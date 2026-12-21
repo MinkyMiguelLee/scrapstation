@@ -218,9 +218,9 @@ body.cmb .ecard .stage>img{width:auto!important;height:100%!important;max-height
 .isc{position:relative;margin:-2px -2px 10px;border:1px solid #14323f;background:#000;line-height:0}.isc canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;image-rendering:pixelated}.isc img.igif{width:100%;height:auto;aspect-ratio:16/9;display:block;image-rendering:pixelated;object-fit:cover}.itx.typing::after{content:'█';color:var(--grn);margin-left:2px;animation:ifade .8s steps(2) infinite}.itx .dim{color:#5d8696}.itx .red{color:#ff2a55}.itx .grn{color:#39ff9c}.itx .acc{color:#ffb000}
 /* 전투: 한 화면 고정 */
 body.cmb{overflow:hidden;height:100dvh}
-body.cmb #app{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+body.cmb #app{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding-top:max(10px,env(safe-area-inset-top))}
 body.cmb #s-game{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
-body.cmb #hud{position:static;flex:0 0 auto;margin-bottom:6px}
+body.cmb #hud{position:static;flex:0 0 auto;margin:0 -10px 6px}
 body.cmb #main{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
 body.cmb #log{flex:0 0 auto;min-height:0;max-height:none;height:calc(3 * 1.4em + 16px);font-size:12px;line-height:1.4;padding:6px 8px;margin-bottom:6px}
 body.cmb .ecard{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;margin-bottom:0}
