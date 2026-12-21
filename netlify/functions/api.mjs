@@ -1,0 +1,390 @@
+// /api  — register / login / load / save  (Netlify Functions v2 + Netlify Blobs)
+import crypto from 'node:crypto';
+
+const NICK = /^[가-힣A-Za-z0-9_]{2,12}$/;
+const LID = /^[A-Za-z0-9_]{4,20}$/;
+// Google 로그인: Google Cloud에서 발급한 웹 클라이언트 ID를 Netlify 환경변수 GOOGLE_CLIENT_ID 에 넣으면 활성화됩니다.
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
+const nkey = (n) => 'n:' + n.toLowerCase();
+async function nickTaken(store, nick, myId) {
+  const o = await store.get(nkey(nick), { type: 'json' });
+  if (o && o.id !== myId) return true;
+  const l = await store.get(key(nick), { type: 'json' });
+  return !!(l && l.id !== myId && (l.id || l.nick).toLowerCase() !== (myId || '').toLowerCase());
+}
+const SEED = /^[\w가-힣\- ]{1,24}$/;
+const UP_CAP = { hp: 30, atk: 30, def: 30, cr: 20, dg: 15, en: 5, rg: 10, sc: 20, kit: 5 };
+const MAX_FLOOR = 99;
+const MOD_IDS = ['famine', 'glass', 'brute', 'scarce'];
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const kstToday = (off = 0) => new Date(Date.now() + 9 * 3600e3 + off * 864e5).toISOString().slice(0, 10);
+const TOKEN_TTL = 1000 * 60 * 60 * 24 * 30;
+
+const json = (o, s = 200) =>
+  new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const key = (n) => 'u:' + n.toLowerCase();
+const ITER_NEW = 210000;
+const hashPin = (pin, salt, it = 60000) => crypto.pbkdf2Sync(pin, salt, it, 32, 'sha256').toString('hex');
+const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+// 비밀번호 정책: 8~64자, 영문 대/소문자 + 숫자 + 특수문자 모두 포함
+const pwOk = (p) => p.length >= 8 && p.length <= 64 && /[a-z]/.test(p) && /[A-Z]/.test(p) && /[0-9]/.test(p) && /[^A-Za-z0-9]/.test(p);
+const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
+const int = (v, lo, hi, d = 0) => {
+  v = Math.floor(Number(v));
+  return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d;
+};
+const str = (v, n) => String(v == null ? '' : v).slice(0, n);
+
+function sanitizeItem(it) {
+  if (!it || typeof it !== 'object') return null;
+  const o = { n: str(it.n, 28), s: ['w', 'a', 'h', 'm', 'c'].includes(it.s) ? it.s : 'c', r: int(it.r, 0, 4) };
+  for (const k of ['at', 'df', 'hp', 'cr', 'ls', 'dg', 'rg', 'en', 'v']) if (it[k]) o[k] = int(it[k], 0, 999);
+  if (it.z) o.z = int(it.z, 0, 12);
+  if (it.u) o.u = int(it.u, 0, 8);
+  if (it.k) o.k = ['kit', 'cell', 'nade', 'beacon', 'ration', 'water', 'mre', 'stim', 'emp', 'shield', 'antidote', 'soda', 'bar', 'mod', 'jerky', 'tonic', 'medgel', 'patch', 'bloodpk', 'spray', 'syringe', 'smoke', 'chip', 'panacea', 'trap'].includes(it.k) ? it.k : 'kit';
+  return o;
+}
+
+const CLS_IDS = ['scav', 'vang', 'hack', 'medic', 'blade', 'iron', 'pyro', 'smug'];
+
+const SK_IDS = ['over', 'bash', 'hijack', 'pulse', 'slash', 'chain', 'bomb', 'phase', 'fort', 'inferno', 'gamble'];
+const PART = /^[echwn][mtapbsgi][1-3]$/;
+const SLOT_IDS = ['e', 'c', 'h', 'w', 'n'];
+function sanitizeSk(k) {
+  k = k && typeof k === 'object' ? k : {};
+  return { id: SK_IDS.includes(k.id) ? k.id : 'over', pw: int(k.pw, 0, 6), cd: int(k.cd, 0, 3) };
+}
+function sanitizeSf(f) {
+  f = f && typeof f === 'object' ? f : {};
+  const o = {};
+  for (const k of ['hp', 'at', 'df', 'cr', 'dg', 'en', 'rg', 'kit', 'food', 'scan', 'skc']) if (f[k]) o[k] = int(f[k], -99, 99);
+  for (const k of ['shard', 'skp']) if (f[k]) o[k] = Math.round(Math.min(1, Math.max(0, Number(f[k]) || 0)) * 100) / 100;
+  return o;
+}
+function sanitizeShip(s, p) {
+  s = s && typeof s === 'object' ? s : {};
+  p = p && typeof p === 'object' ? p : {};
+  const po = (Array.isArray(p.owned) ? p.owned : []).filter((x) => PART.test(String(x)));
+  const fresh = [];
+  for (const x of Array.isArray(s.owned) ? s.owned : []) {
+    if (!PART.test(String(x)) || po.includes(x) || fresh.includes(x)) continue;
+    if (fresh.length >= 3) break;
+    fresh.push(String(x));
+  }
+  const owned = [...po, ...fresh].slice(0, 120);
+  const eq = {}, enh = {};
+  for (const k of SLOT_IDS) { const id = s.eq && s.eq[k]; if (owned.includes(id) && id[0] === k) eq[k] = id; }
+  for (const id of owned) enh[id] = int(s.enh && s.enh[id], 0, 3);
+  const pa = int(p.alloy, 0, 1e6);
+  return { owned, eq, enh, alloy: int(s.alloy, 0, pa + 60), launched: int(s.launched, 0, int(p.launched, 0, 99) + 1) };
+}
+const DM_IDS = ['kill', 'flr', 'chest', 'mg', 'buy'];
+const REL_IDS = ['plate','coil','dronem','heatr','floorfix','ammo','scope','hunter','valve','glove','chain','loot','siphon','phase','heart','mkey','phoenix','contract','ring','cursed','fang','bulwark','vein','gyro','lens','cellx','reactor','talon','shell','pulse'];
+function sanitizeRun(r) {
+  if (!r || typeof r !== 'object') return null;
+  if (!SEED.test(String(r.seed))) return null;
+  const idList = (a) => (Array.isArray(a) ? a.slice(0, 40).map((x) => int(x, 0, 60)) : []);
+  const eq = {};
+  for (const k of ['w', 'a', 'h', 'm']) eq[k] = sanitizeItem(r.eq && r.eq[k]);
+  return {
+    seed: String(r.seed),
+    floor: int(r.floor, 1, MAX_FLOOR, 1),
+    rk: int(r.rk, 0, 5),
+    mods: (Array.isArray(r.mods) ? r.mods : []).filter((x) => MOD_IDS.includes(x)).slice(0, 4),
+    deep: !!r.deep,
+    won: !!r.won,
+    k15: int(r.k15, 0, 99999),
+    st0: int(r.st0, 1, 15, 1),
+    daily: DATE.test(String(r.daily)) ? String(r.daily) : '',
+    wk: DATE.test(String(r.wk)) ? String(r.wk) : '',
+    rc: int(r.rc, 0, 1e8),
+    hp: int(r.hp, 1, 9999, 1),
+    en: int(r.en, 0, 99),
+    pos: int(r.pos, 0, 60),
+    prev: int(r.prev, 0, 60),
+    vis: idList(r.vis),
+    done: idList(r.done),
+    scan: !!r.scan,
+    kills: int(r.kills, 0, 99999),
+    turns: int(r.turns, 0, 1e7),
+    cls: CLS_IDS.includes(r.cls) ? r.cls : 'scav',
+    sk: sanitizeSk(r.sk),
+    sf: sanitizeSf(r.sf),
+    rel: (Array.isArray(r.rel) ? r.rel : []).filter((x) => REL_IDS.includes(x)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 8),
+    rt: ['safe', 'risk', 'unk'].includes(r.rt) ? r.rt : '',
+    rkc: int(r.rkc, 0, 99),
+    sc: int(r.sc, 0, 99999),
+    al: int(r.al, 0, 100),
+    mb: idList(r.mb).slice(0, 8),
+    shs: (Array.isArray(r.shs) ? r.shs : []).map((x) => str(x, 12)).filter((x) => /^\d+:\d+$/.test(x)).slice(0, 200),
+    hu: int(r.hu, 0, 100, 100),
+    th: int(r.th, 0, 100, 100),
+    mv: int(r.mv, 0, 1e7),
+    inv: (Array.isArray(r.inv) ? r.inv.slice(0, 20) : []).map(sanitizeItem).filter(Boolean),
+    eq,
+    log: (Array.isArray(r.log) ? r.log.slice(-10) : []).map((x) => str(x, 120)),
+  };
+}
+
+const rng = (x, hi) => { const v = Math.floor(Number(x)); return Number.isFinite(v) && v >= 0 && v <= hi ? v : -1; };
+
+function unionList(a, b, max, f) {
+  const out = [];
+  for (const x of [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]) {
+    const v = f(x);
+    if (v === -1 || v === '' || out.includes(v)) continue;
+    out.push(v);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+function sanitize(d, prev) {
+  d = d && typeof d === 'object' ? d : {};
+  const pm = (prev && prev.meta) || {};
+  const m = d.meta || {};
+  const up = {};
+  for (const k of Object.keys(UP_CAP)) up[k] = int(m.up && m.up[k], 0, UP_CAP[k]);
+  const pshards = int(pm.shards, 0, 1e9);
+  const pc = Array.isArray(pm.cls) ? pm.cls.filter((c) => CLS_IDS.includes(c)) : [];
+  const nc = (Array.isArray(m.cls) ? m.cls : []).filter((c) => CLS_IDS.includes(c) && !pc.includes(c) && c !== 'scav').slice(0, 4);
+  const meta = {
+    cls: Array.from(new Set(['scav', ...pc, ...nc])),
+    shards: int(m.shards, 0, pshards + 4000),
+    up,
+    best: Math.max(int(pm.best, 0, MAX_FLOOR), int(m.best, 0, MAX_FLOOR)),
+    runs: Math.max(int(pm.runs, 0, 1e6), int(m.runs, 0, 1e6)),
+    kills: Math.max(int(pm.kills, 0, 1e9), int(m.kills, 0, 1e9)),
+    wins: Math.max(int(pm.wins, 0, 1e6), int(m.wins, 0, 1e6)),
+    deep: Math.max(int(pm.deep, 0, MAX_FLOOR), int(m.deep, 0, MAX_FLOOR)),
+    risk: Math.min(5, Math.max(int(pm.risk, 0, 5), Math.min(int(m.risk, 0, 5), int(pm.risk, 0, 5) + 1))),
+    dn: Math.max(int(pm.dn, 0, 1e6), Math.min(int(m.dn, 0, 1e6), int(pm.dn, 0, 1e6) + 3)),
+    mast: Object.fromEntries(CLS_IDS.map((c) => [c, Math.min(int(m.mast && m.mast[c], 0, 9999), int(pm.mast && pm.mast[c], 0, 9999) + 150)]).filter((x) => x[1] > 0)),
+    dm: (() => {
+      const q = m.dm && typeof m.dm === 'object' ? m.dm : null;
+      if (!q || !DATE.test(String(q.d))) return null;
+      const ks = (Array.isArray(q.ks) ? q.ks : []).filter((k) => DM_IDS.includes(k)).filter((k, i, a) => a.indexOf(k) === i).slice(0, 3);
+      const p = {};
+      for (const k of ks) p[k] = int(q.p && q.p[k], 0, 999);
+      return { d: String(q.d), ks, p, c: (Array.isArray(q.c) ? q.c : []).filter((k) => ks.includes(k)).filter((k, i, a) => a.indexOf(k) === i) };
+    })(),
+    logs: unionList(pm.logs, m.logs, 15, (x) => rng(x, 15) > 0 ? Number(x) : -1),
+    codex: {
+      m: unionList(pm.codex && pm.codex.m, m.codex && m.codex.m, 40, (x) => rng(x, 130)),
+      i: unionList(pm.codex && pm.codex.i, m.codex && m.codex.i, 120, (x) => str(x, 24)),
+      e: unionList(pm.codex && pm.codex.e, m.codex && m.codex.e, 40, (x) => rng(x, 99)),
+      r: unionList(pm.codex && pm.codex.r, m.codex && m.codex.r, 40, (x) => (REL_IDS.includes(x) ? x : -1)),
+    },
+  };
+  const hist = (Array.isArray(d.hist) ? d.hist.slice(0, 10) : [])
+    .filter((h) => h && SEED.test(String(h.s)))
+    .map((h) => ({ s: String(h.s), f: int(h.f, 1, MAX_FLOOR, 1), r: ['dead', 'win', 'quit'].includes(h.r) ? h.r : 'dead', k: int(h.k, 0, 99999), c: CLS_IDS.includes(h.c) ? h.c : '', g: int(h.g, 0, 99999), rk: int(h.rk, 0, 5) }));
+  return {
+    meta,
+    run: sanitizeRun(d.run),
+    ship: sanitizeShip(d.ship, prev && prev.ship),
+    lastSeed: SEED.test(String(d.lastSeed)) ? String(d.lastSeed) : '',
+    lastFloorSeed: str(d.lastFloorSeed, 40),
+    bestSeed: SEED.test(String(d.bestSeed)) ? String(d.bestSeed) : '',
+    hist,
+  };
+}
+
+async function auth(store, id, token) {
+  const u = await store.get(key(id), { type: 'json' });
+  if (!u) return null;
+  const h = sha(String(token || ''));
+  const now = Date.now();
+  const tk = await store.get('t:' + h, { type: 'json' });
+  if (tk && tk.id === (u.id || u.nick) && tk.exp > now) return u;
+  if ((u.toks || []).some((t) => t.h === h && t.exp > now)) return u;
+  return null;
+}
+
+async function issue(store, u) {
+  const token = crypto.randomBytes(24).toString('hex');
+  const now = Date.now();
+  const uid = u.id || u.nick;
+  await store.setJSON('t:' + sha(token), { id: uid, exp: now + TOKEN_TTL });
+  u.toks = [...(u.toks || []).filter((t) => t.exp > now), { h: sha(token), exp: now + TOKEN_TTL }].slice(-8);
+  await store.setJSON(key(uid), u);
+  return token;
+}
+
+export async function handle(req, store) {
+  if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
+  let b;
+  try { b = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
+  if (b.action === 'board') {
+    const date = DATE.test(String(b.date)) ? String(b.date) : kstToday();
+    const rec = (await store.get('d:' + date, { type: 'json' })) || { rows: [] };
+    return json({ date, rows: rec.rows.slice(0, 20) });
+  }
+  const monKst = () => { const d = new Date(Date.now() + 9 * 3600e3); const dw = (d.getUTCDay() + 6) % 7; return new Date(d.getTime() - dw * 864e5).toISOString().slice(0, 10); };
+  if (b.action === 'wboard') {
+    const date = DATE.test(String(b.date)) ? String(b.date) : monKst();
+    const rec = (await store.get('w:' + date, { type: 'json' })) || { rows: [] };
+    return json({ date, rows: rec.rows.slice(0, 20) });
+  }
+  if (b.action === 'shipGallery') {
+    const rec = (await store.get('g:ships', { type: 'json' })) || { rows: [] };
+    const pw = (x) => SLOT_IDS.reduce((a, k) => a + (x.eq[k] ? Number(x.eq[k][2]) + (x.enh[x.eq[k]] | 0) : 0), 0);
+    const rows = rec.rows.slice();
+    const so = String(b.sort);
+    if (so === 'p') rows.sort((a, c) => pw(c) - pw(a) || c.t - a.t);
+    else if (so === 'b') rows.sort((a, c) => c.b - a.b || pw(c) - pw(a));
+    else rows.sort((a, c) => c.t - a.t);
+    return json({ rows: rows.slice(0, 30) });
+  }
+  if (b.action === 'cfg') return json({ google: GOOGLE_CLIENT_ID });
+  const view = (u, token) => ({ token, id: u.id || u.nick, nick: u.nick || '', data: u.data });
+
+  if (b.action === 'google') {
+    if (!GOOGLE_CLIENT_ID) return json({ error: 'Google 로그인이 아직 설정되지 않았습니다.' }, 503);
+    let info;
+    try {
+      const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(String(b.credential || '')));
+      info = await r.json();
+      if (!r.ok) throw new Error('bad');
+    } catch { return json({ error: 'Google 인증에 실패했습니다.' }, 401); }
+    if (info.aud !== GOOGLE_CLIENT_ID || !info.sub || !/^(accounts\.google\.com|https:\/\/accounts\.google\.com)$/.test(info.iss || '') || Number(info.exp) * 1000 < Date.now()) return json({ error: 'Google 인증에 실패했습니다.' }, 401);
+    const id = 'g_' + String(info.sub).replace(/[^0-9A-Za-z]/g, '').slice(0, 40);
+    let u = await store.get(key(id), { type: 'json' });
+    if (!u) u = { id, nick: '', nickSet: false, google: true, toks: [], data: sanitize({}, null), created: Date.now() };
+    const token = await issue(store, u);
+    return json({ ...view(u, token), isNew: !u.nick });
+  }
+
+  if (b.action === 'register') {
+    const id = String(b.id || ''), nick = String(b.nick || '').trim(), pw = String(b.pw || '');
+    if (!LID.test(id)) return json({ error: 'ID는 영문/숫자/_ 4~20자입니다.' }, 400);
+    if (!pwOk(pw)) return json({ error: '비밀번호는 8자 이상, 영문 대문자·소문자·숫자·특수문자를 모두 포함해야 합니다.' }, 400);
+    if (!NICK.test(nick)) return json({ error: '닉네임은 한글/영문/숫자/_ 2~12자입니다.' }, 400);
+    if (await store.get(key(id), { type: 'json' })) return json({ error: '이미 사용 중인 ID입니다.' }, 409);
+    if (await nickTaken(store, nick, id)) return json({ error: '이미 사용 중인 닉네임입니다.' }, 409);
+    const salt = crypto.randomBytes(16).toString('hex');
+    const u = { id, nick, salt, it: ITER_NEW, ph: hashPin(pw, salt, ITER_NEW), fails: 0, lock: 0, toks: [], data: sanitize({}, null), created: Date.now() };
+    await store.setJSON(nkey(nick), { id });
+    const token = await issue(store, u);
+    return json(view(u, token));
+  }
+
+  if (b.action === 'login') {
+    const id = String(b.id || '');
+    const u = LID.test(id) || NICK.test(id) ? await store.get(key(id), { type: 'json' }) : null;
+    if (!u || !u.ph) return json({ error: 'ID 또는 비밀번호가 올바르지 않습니다.' }, 401);
+    if (u.lock > Date.now()) return json({ error: '시도 횟수 초과. 잠시 후 다시 시도하세요.' }, 429);
+    const uit = u.it || 60000;
+    if (!safeEq(hashPin(String(b.pw || '').slice(0, 64), u.salt, uit), u.ph)) {
+      u.fails = (u.fails || 0) + 1;
+      if (u.fails >= 5) { u.lock = Date.now() + 5 * 60 * 1000; u.fails = 0; }
+      await store.setJSON(key(id), u);
+      return json({ error: 'ID 또는 비밀번호가 올바르지 않습니다.' }, 401);
+    }
+    u.fails = 0; u.lock = 0;
+    if (uit < ITER_NEW) { u.it = ITER_NEW; u.ph = hashPin(String(b.pw || '').slice(0, 64), u.salt, ITER_NEW); }
+    if (!u.id) { u.id = u.nick; u.legacyNick = true; }
+    const token = await issue(store, u);
+    return json(view(u, token));
+  }
+
+  const u = await auth(store, String(b.id || ''), b.token);
+  if (!u) return json({ error: '세션이 만료되었습니다. 다시 로그인하세요.' }, 401);
+  const uid = u.id || u.nick;
+
+  if (b.action === 'setNick') {
+    const nick = String(b.nick || '').trim();
+    if (!NICK.test(nick)) return json({ error: '닉네임은 한글/영문/숫자/_ 2~12자입니다.' }, 400);
+    if (await nickTaken(store, nick, uid)) return json({ error: '이미 사용 중인 닉네임입니다.' }, 409);
+    if (u.nick && u.nick.toLowerCase() !== nick.toLowerCase() && !u.legacyNick) await store.delete(nkey(u.nick));
+    u.nick = nick; u.nickSet = true; u.legacyNick = false; u.id = uid;
+    await store.setJSON(nkey(nick), { id: uid });
+    await store.setJSON(key(uid), u);
+    return json({ ok: true, nick });
+  }
+  if (['submit', 'wsubmit', 'shipShow'].includes(b.action) && !u.nick) return json({ error: '닉네임을 먼저 설정하세요.' }, 400);
+
+  if (b.action === 'load') return json({ data: u.data });
+  if (b.action === 'submit') {
+    const date = String(b.date);
+    if (!DATE.test(date) || ![kstToday(), kstToday(-1)].includes(date)) return json({ error: 'bad date' }, 400);
+    const k = 'd:' + date;
+    const rec = (await store.get(k, { type: 'json' })) || { rows: [] };
+    const row = { n: u.nick, f: int(b.f, 1, MAX_FLOOR, 1), k: int(b.k, 0, 99999), w: b.w ? 1 : 0 };
+    const i = rec.rows.findIndex((x) => x.n.toLowerCase() === u.nick.toLowerCase());
+    const better = (a, c) => a.f > c.f || (a.f === c.f && a.k > c.k);
+    if (i < 0) rec.rows.push(row);
+    else if (better(row, rec.rows[i])) rec.rows[i] = row;
+    rec.rows.sort((a, c) => c.f - a.f || c.k - a.k);
+    rec.rows = rec.rows.slice(0, 50);
+    await store.setJSON(k, rec);
+    return json({ ok: true, date, rows: rec.rows.slice(0, 20) });
+  }
+  if (b.action === 'wsubmit') {
+    const date = String(b.date), mk = monKst();
+    const prevMk = new Date(new Date(mk + 'T00:00:00Z').getTime() - 7 * 864e5).toISOString().slice(0, 10);
+    if (!DATE.test(date) || ![mk, prevMk].includes(date)) return json({ error: 'bad week' }, 400);
+    const k = 'w:' + date;
+    const rec = (await store.get(k, { type: 'json' })) || { rows: [] };
+    const row = { n: u.nick, f: int(b.f, 1, MAX_FLOOR, 1), k: int(b.k, 0, 99999), w: b.w ? 1 : 0 };
+    const i = rec.rows.findIndex((x) => x.n.toLowerCase() === u.nick.toLowerCase());
+    const better = (a, c) => a.f > c.f || (a.f === c.f && a.k > c.k);
+    if (i < 0) rec.rows.push(row);
+    else if (better(row, rec.rows[i])) rec.rows[i] = row;
+    rec.rows.sort((a, c) => c.f - a.f || c.k - a.k);
+    rec.rows = rec.rows.slice(0, 50);
+    await store.setJSON(k, rec);
+    return json({ ok: true, date, rows: rec.rows.slice(0, 20) });
+  }
+  if (b.action === 'shipShow') {
+    const sh = (u.data && u.data.ship) || {};
+    const eq = sh.eq || {};
+    if (!Object.keys(eq).length) return json({ error: '장착한 부품이 없습니다.' }, 400);
+    const enh = {};
+    for (const k of Object.keys(eq)) enh[eq[k]] = int(sh.enh && sh.enh[eq[k]], 0, 3);
+    const m = (u.data && u.data.meta) || {};
+    const row = { n: u.nick, eq, enh, l: int(sh.launched, 0, 99), b: int(m.best, 0, 99), w: int(m.wins, 0, 1e6), t: Date.now() };
+    const rec = (await store.get('g:ships', { type: 'json' })) || { rows: [] };
+    rec.rows = rec.rows.filter((x) => x.n.toLowerCase() !== u.nick.toLowerCase());
+    rec.rows.push(row);
+    rec.rows.sort((a, c) => c.t - a.t);
+    rec.rows = rec.rows.slice(0, 200);
+    await store.setJSON('g:ships', rec);
+    return json({ ok: true });
+  }
+  if (b.action === 'save') {
+    if (JSON.stringify(b.data || {}).length > 30000) return json({ error: 'too large' }, 413);
+    u.data = sanitize(b.data, u.data);
+    await store.setJSON(key(uid), u);
+    return json({ ok: true, data: u.data });
+  }
+  return json({ error: 'unknown action' }, 400);
+}
+
+// 계정 데이터 이중 보관: 메인 저장소가 비어 있으면 백업에서 자동 복구
+function withBackup(store, bak) {
+  const acct = (k) => /^(u:|n:|t:)/.test(k);
+  return {
+    async get(k, o) {
+      let v = await store.get(k, o);
+      if (v == null && acct(k)) {
+        try { v = await bak.get(k, o); if (v != null) await store.setJSON(k, v); } catch {}
+      }
+      return v;
+    },
+    async setJSON(k, v) {
+      await store.setJSON(k, v);
+      if (acct(k)) { try { await bak.setJSON(k, v); } catch {} }
+    },
+    async delete(k) { await store.delete(k); if (acct(k)) { try { await bak.delete(k); } catch {} } },
+  };
+}
+
+export default async (req) => {
+  const { getStore } = await import('@netlify/blobs');
+  const main = getStore({ name: 'dungeon-users', consistency: 'strong' });
+  const bak = getStore({ name: 'dungeon-users-bak', consistency: 'strong' });
+  return handle(req, withBackup(main, bak));
+};
+
+export const config = { path: '/api' };
