@@ -3515,10 +3515,23 @@ function renderGame(){
 function initMapPan(){
   const mw=document.getElementById('mapwrap');if(!mw)return;
   const svg=mw.querySelector('svg');if(!svg)return;
-  const S=336,c=S/7,W=mw.clientWidth||300,H=mw.clientHeight||220;
-  const clamp=(x,y)=>{const pad=48;return{x:Math.min(pad,Math.max(W-S-pad,x)),y:Math.min(pad,Math.max(H-S-pad,y))}};
-  const center=()=>{if(!F||!R)return{x:(W-S)/2,y:(H-S)/2};const o=room();return clamp(W/2-(o.x+0.5)*c,H/2-(o.y+0.5)*c)};
-  if(!G.mapPan||G.mapPan.fl!==(R&&R.floor)||G.mapPan.pos!==(R&&R.pos)){const p=center();G.mapPan={x:p.x,y:p.y,fl:R&&R.floor,pos:R&&R.pos}}
+  const S=+svg.getAttribute('width')||252,c=S/7,W=mw.clientWidth||300,H=mw.clientHeight||220;
+  const clamp=(x,y)=>{const pad=8;const cx0=W>=S?(W-S)/2:Math.min(pad,Math.max(W-S-pad,x));const cy0=H>=S?(H-S)/2:Math.min(pad,Math.max(H-S-pad,y));return{x:cx0,y:cy0}};
+  const ensureVis=(px,py)=>{
+    if(!F||!R)return clamp((W-S)/2,(H-S)/2);
+    const o=room(),rx=(o.x+0.5)*c,ry=(o.y+0.5)*c,m=c*0.85;
+    let x=px,y=py;
+    if(x+rx-m<0)x=m-rx;else if(x+rx+m>W)x=W-m-rx;
+    if(y+ry-m<0)y=m-ry;else if(y+ry+m>H)y=H-m-ry;
+    return clamp(x,y);
+  };
+  if(!G.mapPan||G.mapPan.fl!==(R&&R.floor)){
+    const b=clamp((W-S)/2,(H-S)/2),p=ensureVis(b.x,b.y);
+    G.mapPan={x:p.x,y:p.y,fl:R&&R.floor,pos:R&&R.pos};
+  }else if(G.mapPan.pos!==(R&&R.pos)){
+    const p=ensureVis(G.mapPan.x,G.mapPan.y);
+    G.mapPan={x:p.x,y:p.y,fl:R&&R.floor,pos:R&&R.pos};
+  }
   const apply=()=>{svg.style.transform='translate3d('+G.mapPan.x+'px,'+G.mapPan.y+'px,0)'};
   apply();
   let drag=null,moved=false;
