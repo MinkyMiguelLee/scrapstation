@@ -15,7 +15,9 @@ async function nickTaken(store, nick, myId) {
 const SEED = /^[\w가-힣\- ]{1,24}$/;
 const UP_CAP = { hp: 30, atk: 30, def: 30, cr: 20, dg: 15, en: 5, rg: 10, sc: 20, kit: 5 };
 const MAX_FLOOR = 99;
+const HARD_FLOOR = 1e6;
 const MOD_IDS = ['famine', 'glass', 'brute', 'scarce'];
+const VAR_IDS = ['v_burn', 'v_bag', 'v_horde'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const kstToday = (off = 0) => new Date(Date.now() + 9 * 3600e3 + off * 864e5).toISOString().slice(0, 10);
 const TOKEN_TTL = 1000 * 60 * 60 * 24 * 30;
@@ -38,16 +40,17 @@ const str = (v, n) => String(v == null ? '' : v).slice(0, n);
 function sanitizeItem(it) {
   if (!it || typeof it !== 'object') return null;
   const o = { n: str(it.n, 28), s: ['w', 'a', 'h', 'm', 'c'].includes(it.s) ? it.s : 'c', r: int(it.r, 0, 4) };
-  for (const k of ['at', 'df', 'hp', 'cr', 'ls', 'dg', 'rg', 'en', 'v']) if (it[k]) o[k] = int(it[k], 0, 999);
+  const ICAP = { at: 80, df: 80, hp: 400, cr: 70, ls: 60, dg: 50, rg: 20, en: 10, v: 1000 };
+  for (const k in ICAP) if (it[k]) o[k] = int(it[k], 0, ICAP[k]);
   if (it.z) o.z = int(it.z, 0, 12);
   if (it.u) o.u = int(it.u, 0, 8);
-  if (it.k) o.k = ['kit', 'cell', 'nade', 'beacon', 'ration', 'water', 'mre', 'stim', 'emp', 'shield', 'antidote', 'soda', 'bar', 'mod', 'jerky', 'tonic', 'medgel', 'patch', 'bloodpk', 'spray', 'syringe', 'smoke', 'chip', 'panacea', 'trap'].includes(it.k) ? it.k : 'kit';
+  if (it.k) o.k = ['kit', 'cell', 'nade', 'beacon', 'ration', 'water', 'mre', 'stim', 'emp', 'shield', 'antidote', 'soda', 'bar', 'mod', 'jerky', 'tonic', 'medgel', 'patch', 'bloodpk', 'spray', 'syringe', 'smoke', 'chip', 'panacea', 'trap', 'skchip', 'camp'].includes(it.k) ? it.k : 'kit';
   return o;
 }
 
 const CLS_IDS = ['scav', 'vang', 'hack', 'medic', 'blade', 'iron', 'pyro', 'smug'];
 
-const SK_IDS = ['over', 'bash', 'hijack', 'pulse', 'slash', 'chain', 'bomb', 'phase', 'fort', 'inferno', 'gamble'];
+const SK_IDS = ['over', 'bash', 'hijack', 'pulse', 'slash', 'chain', 'bomb', 'phase', 'fort', 'inferno', 'gamble', 'arc', 'melt', 'acid', 'riposte', 'burst', 'charge', 'blink', 'scan', 'emp', 'bolt', 'shatter', 'salve'];
 const PART = /^[echwn][mtapbsgi][1-3]$/;
 const SLOT_IDS = ['e', 'c', 'h', 'w', 'n'];
 function sanitizeSk(k) {
@@ -88,9 +91,11 @@ function sanitizeRun(r) {
   for (const k of ['w', 'a', 'h', 'm']) eq[k] = sanitizeItem(r.eq && r.eq[k]);
   return {
     seed: String(r.seed),
-    floor: int(r.floor, 1, MAX_FLOOR, 1),
+    floor: int(r.floor, 1, HARD_FLOOR, 1),
     rk: int(r.rk, 0, 5),
     mods: (Array.isArray(r.mods) ? r.mods : []).filter((x) => MOD_IDS.includes(x)).slice(0, 4),
+    vars: (Array.isArray(r.vars) ? r.vars : []).filter((x) => VAR_IDS.includes(x)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3),
+    sprint: DATE.test(String(r.sprint)) ? String(r.sprint) : '',
     deep: !!r.deep,
     won: !!r.won,
     k15: int(r.k15, 0, 99999),
@@ -109,14 +114,15 @@ function sanitizeRun(r) {
     turns: int(r.turns, 0, 1e7),
     cls: CLS_IDS.includes(r.cls) ? r.cls : 'scav',
     sk: sanitizeSk(r.sk),
+    sk2: r.sk2 ? sanitizeSk(r.sk2) : null,
     sf: sanitizeSf(r.sf),
-    rel: (Array.isArray(r.rel) ? r.rel : []).filter((x) => REL_IDS.includes(x)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 8),
+    rel: (Array.isArray(r.rel) ? r.rel : []).filter((x) => REL_IDS.includes(x)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3),
     rt: ['safe', 'risk', 'unk'].includes(r.rt) ? r.rt : '',
     rkc: int(r.rkc, 0, 99),
     sc: int(r.sc, 0, 99999),
     al: int(r.al, 0, 100),
     mb: idList(r.mb).slice(0, 8),
-    shs: (Array.isArray(r.shs) ? r.shs : []).map((x) => str(x, 12)).filter((x) => /^\d+:\d+$/.test(x)).slice(0, 200),
+    shs: (Array.isArray(r.shs) ? r.shs : []).map((x) => str(x, 12)).filter((x) => /^\d+:(?:\d+|camp|rr)$/.test(x)).slice(0, 200),
     hu: int(r.hu, 0, 100, 100),
     th: int(r.th, 0, 100, 100),
     mv: int(r.mv, 0, 1e7),
@@ -148,18 +154,38 @@ function sanitize(d, prev) {
   const pshards = int(pm.shards, 0, 1e9);
   const pc = Array.isArray(pm.cls) ? pm.cls.filter((c) => CLS_IDS.includes(c)) : [];
   const nc = (Array.isArray(m.cls) ? m.cls : []).filter((c) => CLS_IDS.includes(c) && !pc.includes(c) && c !== 'scav').slice(0, 4);
+  const freshAcct = !(prev && ((pm.runs | 0) > 0 || (prev.hist && prev.hist.length) || prev.run || (pm.best | 0) > 0 || (pm.deep | 0) > 0 || Object.values(pm.up || {}).some((v) => (v | 0) > 0)));
+  // best / deep: 저장 1회당 +2 상한 (신규 계정·게스트 승계 첫 저장은 예외)
+  const pBest = int(pm.best, 0, HARD_FLOOR), pDeep = int(pm.deep, 0, HARD_FLOOR);
+  const nBest = freshAcct ? Math.max(pBest, int(m.best, 0, HARD_FLOOR)) : Math.min(Math.max(pBest, int(m.best, 0, HARD_FLOOR)), pBest + 2);
+  const nDeep = freshAcct ? Math.max(pDeep, int(m.deep, 0, HARD_FLOOR)) : Math.min(Math.max(pDeep, int(m.deep, 0, HARD_FLOOR)), pDeep + 2);
+  const deepDelta = Math.max(0, nDeep - pDeep);
+  // hist: 1회 저장당 새 항목 1개까지. 서버 보관 항목을 기준으로 병합.
+  const pHist = Array.isArray(prev && prev.hist) ? prev.hist : [];
+  const sig = (h) => h.s + '|' + h.f + '|' + h.r + '|' + h.k + '|' + h.g;
+  const prevSigs = new Set(pHist.map(sig));
+  const mhist = (Array.isArray(d.hist) ? d.hist.slice(0, 10) : [])
+    .filter((h) => h && SEED.test(String(h.s)))
+    .map((h) => ({ s: String(h.s), f: int(h.f, 1, HARD_FLOOR, 1), r: ['dead', 'win', 'quit'].includes(h.r) ? h.r : 'dead', k: int(h.k, 0, 99999), c: CLS_IDS.includes(h.c) ? h.c : '', g: int(h.g, 0, 99999), rk: int(h.rk, 0, 5) }));
+  const newEntries = mhist.filter((h) => !prevSigs.has(sig(h))).slice(0, 1);
+  const hist = [...newEntries, ...pHist].slice(0, 10);
+  // 파편: 새 hist 보상 + 일일 미션 상한 200 + 심층 신기록×30 + 함선 발진×300 (+ 신규 계정 게스트 승계)
+  const pLaunch = int(prev && prev.ship && prev.ship.launched, 0, 99);
+  const nLaunch = Math.max(pLaunch, Math.min(pLaunch + 1, int(d.ship && d.ship.launched, 0, 1e6)));
+  const sumG = newEntries.reduce((a, h) => a + (h.g | 0), 0);
+  const allowed = freshAcct ? 1e9 : (sumG + 200 + deepDelta * 30 + Math.max(0, nLaunch - pLaunch) * 300);
   const meta = {
     cls: Array.from(new Set(['scav', ...pc, ...nc])),
-    shards: int(m.shards, 0, pshards + 4000),
+    shards: Math.max(0, Math.min(int(m.shards, 0, 1e9), pshards + allowed)),
     up,
-    best: Math.max(int(pm.best, 0, MAX_FLOOR), int(m.best, 0, MAX_FLOOR)),
+    best: nBest,
     runs: Math.max(int(pm.runs, 0, 1e6), int(m.runs, 0, 1e6)),
     kills: Math.max(int(pm.kills, 0, 1e9), int(m.kills, 0, 1e9)),
     wins: Math.max(int(pm.wins, 0, 1e6), int(m.wins, 0, 1e6)),
-    deep: Math.max(int(pm.deep, 0, MAX_FLOOR), int(m.deep, 0, MAX_FLOOR)),
-    risk: Math.min(5, Math.max(int(pm.risk, 0, 5), Math.min(int(m.risk, 0, 5), int(pm.risk, 0, 5) + 1))),
-    dn: Math.max(int(pm.dn, 0, 1e6), Math.min(int(m.dn, 0, 1e6), int(pm.dn, 0, 1e6) + 3)),
-    mast: Object.fromEntries(CLS_IDS.map((c) => [c, Math.min(int(m.mast && m.mast[c], 0, 9999), int(pm.mast && pm.mast[c], 0, 9999) + 150)]).filter((x) => x[1] > 0)),
+    deep: nDeep,
+    risk: freshAcct ? Math.min(5, Math.max(int(pm.risk, 0, 5), int(m.risk, 0, 5))) : Math.min(5, Math.max(int(pm.risk, 0, 5), Math.min(int(m.risk, 0, 5), int(pm.risk, 0, 5) + 1))),
+    dn: freshAcct ? Math.max(int(pm.dn, 0, 1e6), int(m.dn, 0, 1e6)) : Math.max(int(pm.dn, 0, 1e6), Math.min(int(m.dn, 0, 1e6), int(pm.dn, 0, 1e6) + 3)),
+    mast: Object.fromEntries(CLS_IDS.map((c) => { const a = int(pm.mast && pm.mast[c], 0, 9999), b = int(m.mast && m.mast[c], 0, 9999); return [c, freshAcct ? Math.max(a, b) : Math.min(Math.max(a, b), a + 150)]; }).filter((x) => x[1] > 0)),
     dm: (() => {
       const q = m.dm && typeof m.dm === 'object' ? m.dm : null;
       if (!q || !DATE.test(String(q.d))) return null;
@@ -169,6 +195,8 @@ function sanitize(d, prev) {
       return { d: String(q.d), ks, p, c: (Array.isArray(q.c) ? q.c : []).filter((k) => ks.includes(k)).filter((k, i, a) => a.indexOf(k) === i) };
     })(),
     logs: unionList(pm.logs, m.logs, 15, (x) => rng(x, 15) > 0 ? Number(x) : -1),
+    term: unionList(pm.term, m.term, 40, (x) => (typeof x === 'string' && /^(kai|sera|dock|sec)\d$/.test(x)) ? x : -1),
+    sprint: (() => { const q = m.sprint && typeof m.sprint === 'object' ? m.sprint : null; if (!q || !DATE.test(String(q.date)) || ![kstToday(), kstToday(-1)].includes(String(q.date))) return null; return { date: String(q.date), turns: int(q.turns, 0, 1e7), time: int(q.time, 0, 1e7) }; })(),
     codex: {
       m: unionList(pm.codex && pm.codex.m, m.codex && m.codex.m, 40, (x) => rng(x, 130)),
       i: unionList(pm.codex && pm.codex.i, m.codex && m.codex.i, 120, (x) => str(x, 24)),
@@ -176,9 +204,15 @@ function sanitize(d, prev) {
       r: unionList(pm.codex && pm.codex.r, m.codex && m.codex.r, 40, (x) => (REL_IDS.includes(x) ? x : -1)),
     },
   };
-  const hist = (Array.isArray(d.hist) ? d.hist.slice(0, 10) : [])
-    .filter((h) => h && SEED.test(String(h.s)))
-    .map((h) => ({ s: String(h.s), f: int(h.f, 1, MAX_FLOOR, 1), r: ['dead', 'win', 'quit'].includes(h.r) ? h.r : 'dead', k: int(h.k, 0, 99999), c: CLS_IDS.includes(h.c) ? h.c : '', g: int(h.g, 0, 99999), rk: int(h.rk, 0, 5) }));
+  // deepBest: 심층 최고 기록(서버 보관 meta.deep 이하로 제한)
+  let deepBest = null;
+  const qb = m.deepBest;
+  if (qb && typeof qb === 'object' && nDeep > 15) {
+    const df = Math.min(int(qb.f, 16, HARD_FLOOR, 16), nDeep);
+    if (df > 15) deepBest = { f: df, k: int(qb.k, 0, 99999), c: CLS_IDS.includes(qb.c) ? qb.c : 'scav', rk: int(qb.rk, 0, 5), s: SEED.test(String(qb.s || '')) ? String(qb.s) : '', t: int(qb.t, 0, 1e7), ts: int(qb.ts, 0, 4e12) };
+  }
+  if (!deepBest && nDeep > 15) deepBest = { f: nDeep, k: int(Math.max(int(pm.kills, 0, 1e9), int(m.kills, 0, 1e9)), 0, 99999), c: 'scav', rk: 0, s: '', t: 0, ts: 0 };
+  meta.deepBest = deepBest;
   return {
     meta,
     run: sanitizeRun(d.run),
@@ -221,9 +255,20 @@ export async function handle(req, store) {
     return json({ date, rows: rec.rows.slice(0, 20) });
   }
   const monKst = () => { const d = new Date(Date.now() + 9 * 3600e3); const dw = (d.getUTCDay() + 6) % 7; return new Date(d.getTime() - dw * 864e5).toISOString().slice(0, 10); };
+  if (b.action === 'deepBoard') {
+    const period = b.period === 'week' ? 'week' : 'all';
+    const k = period === 'week' ? 'dp:W:' + monKst() : 'dp:all';
+    const rec = (await store.get(k, { type: 'json' })) || { rows: [] };
+    return json({ period, rows: rec.rows.slice(0, 20) });
+  }
   if (b.action === 'wboard') {
     const date = DATE.test(String(b.date)) ? String(b.date) : monKst();
     const rec = (await store.get('w:' + date, { type: 'json' })) || { rows: [] };
+    return json({ date, rows: rec.rows.slice(0, 20) });
+  }
+  if (b.action === 'sprintBoard') {
+    const date = DATE.test(String(b.date)) ? String(b.date) : kstToday();
+    const rec = (await store.get('sp:' + date, { type: 'json' })) || { rows: [] };
     return json({ date, rows: rec.rows.slice(0, 20) });
   }
   if (b.action === 'shipGallery') {
@@ -302,15 +347,17 @@ export async function handle(req, store) {
     await store.setJSON(key(uid), u);
     return json({ ok: true, nick });
   }
-  if (['submit', 'wsubmit', 'shipShow'].includes(b.action) && !u.nick) return json({ error: '닉네임을 먼저 설정하세요.' }, 400);
+  if (['submit', 'wsubmit', 'shipShow', 'sprintSubmit', 'deepSubmit'].includes(b.action) && !u.nick) return json({ error: '닉네임을 먼저 설정하세요.' }, 400);
 
   if (b.action === 'load') return json({ data: u.data });
   if (b.action === 'submit') {
     const date = String(b.date);
     if (!DATE.test(date) || ![kstToday(), kstToday(-1)].includes(date)) return json({ error: 'bad date' }, 400);
+    const h = ((u.data && u.data.hist) || []).find((x) => x.s === 'D' + date.replace(/-/g, ''));
+    if (!h) return json({ error: '해당 날짜의 일일 던전 기록이 없습니다.' }, 400);
     const k = 'd:' + date;
     const rec = (await store.get(k, { type: 'json' })) || { rows: [] };
-    const row = { n: u.nick, f: int(b.f, 1, MAX_FLOOR, 1), k: int(b.k, 0, 99999), w: b.w ? 1 : 0 };
+    const row = { n: u.nick, f: int(h.f, 1, MAX_FLOOR, 1), k: int(h.k, 0, 99999), w: h.r === 'win' ? 1 : 0 };
     const i = rec.rows.findIndex((x) => x.n.toLowerCase() === u.nick.toLowerCase());
     const better = (a, c) => a.f > c.f || (a.f === c.f && a.k > c.k);
     if (i < 0) rec.rows.push(row);
@@ -324,9 +371,11 @@ export async function handle(req, store) {
     const date = String(b.date), mk = monKst();
     const prevMk = new Date(new Date(mk + 'T00:00:00Z').getTime() - 7 * 864e5).toISOString().slice(0, 10);
     if (!DATE.test(date) || ![mk, prevMk].includes(date)) return json({ error: 'bad week' }, 400);
+    const h = ((u.data && u.data.hist) || []).find((x) => x.s === 'W' + date.replace(/-/g, ''));
+    if (!h) return json({ error: '해당 주간 챌린지 기록이 없습니다.' }, 400);
     const k = 'w:' + date;
     const rec = (await store.get(k, { type: 'json' })) || { rows: [] };
-    const row = { n: u.nick, f: int(b.f, 1, MAX_FLOOR, 1), k: int(b.k, 0, 99999), w: b.w ? 1 : 0 };
+    const row = { n: u.nick, f: int(h.f, 1, MAX_FLOOR, 1), k: int(h.k, 0, 99999), w: h.r === 'win' ? 1 : 0 };
     const i = rec.rows.findIndex((x) => x.n.toLowerCase() === u.nick.toLowerCase());
     const better = (a, c) => a.f > c.f || (a.f === c.f && a.k > c.k);
     if (i < 0) rec.rows.push(row);
@@ -336,6 +385,39 @@ export async function handle(req, store) {
     await store.setJSON(k, rec);
     return json({ ok: true, date, rows: rec.rows.slice(0, 20) });
   }
+  if (b.action === 'sprintSubmit') {
+    const sp = u.data && u.data.meta && u.data.meta.sprint;
+    if (!sp || ![kstToday(), kstToday(-1)].includes(sp.date)) return json({ error: '스프린트 기록이 없습니다.' }, 400);
+    const k = 'sp:' + sp.date;
+    const rec = (await store.get(k, { type: 'json' })) || { rows: [] };
+    const row = { n: u.nick, turns: int(sp.turns, 0, 1e7), time: int(sp.time, 0, 1e7), t: Date.now() };
+    const i = rec.rows.findIndex((x) => x.n.toLowerCase() === u.nick.toLowerCase());
+    const better = (a, c) => a.turns < c.turns || (a.turns === c.turns && a.time < c.time);
+    if (i < 0) rec.rows.push(row);
+    else if (better(row, rec.rows[i])) rec.rows[i] = row;
+    rec.rows.sort((a, c) => a.turns - c.turns || a.time - c.time);
+    rec.rows = rec.rows.slice(0, 50);
+    await store.setJSON(k, rec);
+    return json({ ok: true, date: sp.date, rows: rec.rows.slice(0, 20) });
+  }
+  if (b.action === 'deepSubmit') {
+    const db = u.data && u.data.meta && u.data.meta.deepBest;
+    if (!db || !(int(db.f, 0, HARD_FLOOR) > 15)) return json({ error: '심층 기록이 없습니다.' }, 400);
+    const row = { n: u.nick, f: int(db.f, 16, HARD_FLOOR, 16), k: int(db.k, 0, 99999), c: CLS_IDS.includes(db.c) ? db.c : 'scav', rk: int(db.rk, 0, 5), s: SEED.test(String(db.s || '')) ? String(db.s) : '', t: int(db.t, 0, 1e7), ts: Date.now() };
+    const better = (a, c) => a.f > c.f || (a.f === c.f && (a.k > c.k || (a.k === c.k && a.t < c.t)));
+    let out = [];
+    for (const key of ['dp:all', 'dp:W:' + monKst()]) {
+      const rec = (await store.get(key, { type: 'json' })) || { rows: [] };
+      const i = rec.rows.findIndex((x) => x.n.toLowerCase() === u.nick.toLowerCase());
+      if (i < 0) rec.rows.push(row);
+      else if (better(row, rec.rows[i])) rec.rows[i] = row;
+      rec.rows.sort((a, c) => c.f - a.f || c.k - a.k || a.t - c.t);
+      rec.rows = rec.rows.slice(0, 100);
+      await store.setJSON(key, rec);
+      if (key === 'dp:all') out = rec.rows.slice(0, 20);
+    }
+    return json({ ok: true, rows: out });
+  }
   if (b.action === 'shipShow') {
     const sh = (u.data && u.data.ship) || {};
     const eq = sh.eq || {};
@@ -343,7 +425,7 @@ export async function handle(req, store) {
     const enh = {};
     for (const k of Object.keys(eq)) enh[eq[k]] = int(sh.enh && sh.enh[eq[k]], 0, 3);
     const m = (u.data && u.data.meta) || {};
-    const row = { n: u.nick, eq, enh, l: int(sh.launched, 0, 99), b: int(m.best, 0, 99), w: int(m.wins, 0, 1e6), t: Date.now() };
+    const row = { n: u.nick, eq, enh, l: int(sh.launched, 0, 99), b: int(m.best, 0, HARD_FLOOR), w: int(m.wins, 0, 1e6), t: Date.now() };
     const rec = (await store.get('g:ships', { type: 'json' })) || { rows: [] };
     rec.rows = rec.rows.filter((x) => x.n.toLowerCase() !== u.nick.toLowerCase());
     rec.rows.push(row);
