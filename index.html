@@ -811,24 +811,27 @@ body.cine{overflow:hidden}
 :root.rm #cine.glitch .cine-fx,:root.rm #cine.glitch .cine-view,:root.rm #cine .cine-tc .dot{animation:none!important}
 
 /* ============================================================
- * PWA(standalone) 상단 안전 여백 보정 (2026-12-22 v2.0.2)
- *  · iOS 홈 화면 앱(PWA)으로 실행하면 상태바·상단 블러 영역이 웹뷰 상단을 덮어
+ * PWA(standalone) 상단 안전 여백 보정 (2026-12-22 v2.0.2 → v2.0.3 허브 여백 확대)
+ *  · iOS 홈 화면 앱(PWA)으로 실행하면 상태바·다이나믹 아일랜드·상단 블러 영역이 웹뷰 상단을 덮어
  *    타이틀/허브/게임 HUD 첫 줄이 가려질 수 있다.
- *  · display-mode: standalone 미디어 쿼리로 PWA 실행일 때만 상단 여백을 최소 46px 확보한다.
+ *  · display-mode: standalone 미디어 쿼리로 PWA 실행일 때만 상단 여백을 확보한다.
  *    (일반 브라우저에서는 기존 여백을 그대로 유지)
+ *  · v2.0.3: 인게임 전투(body.cmb)는 괜찮다는 실플레이 피드백에 따라 그대로 두고,
+ *    비전투 허브/도크(#app)와 그 안의 #s-hub(갤러리·함선정비 등 서브뷰 포함)만
+ *    max(58px, env(safe-area-inset-top, 44px) + 14px) 로 넉넉하게 올린다.
  * ============================================================ */
 @media (display-mode: standalone) {
-  /* 본문 컨테이너: 상태바 노치(env) 또는 최소 46px 상단 여백 */
-  #app { padding-top: max(env(safe-area-inset-top, 0px), 46px); }
-  /* 전투 고정 레이아웃(body.cmb #app)은 padding-top 을 따로 덮어쓰므로 함께 보정 */
+  /* 비전투 허브/도크 컨테이너: 다이나믹 아일랜드 아래에서 시작하도록 최소 58px 확보 (v2.0.3) */
+  #app { padding-top: max(58px, calc(env(safe-area-inset-top, 44px) + 14px)); }
+  /* 전투 고정 레이아웃(body.cmb #app)은 현재 여백이 괜찮으므로 v2.0.2 값 유지 */
   body.cmb #app { padding-top: max(env(safe-area-inset-top, 0px), 46px); }
   /* 게임 HUD(진행 중인 런·F2/15 상단 줄): 상단 블러에 가리지 않게 내부 여백 확대 */
   #hud { padding-top: max(calc(6px + env(safe-area-inset-top, 0px)), 46px); }
   body.cmb #hud { padding-top: max(calc(6px + env(safe-area-inset-top, 0px)), 46px); }
   /* 타이틀 콘솔: REC 헤더가 상태바 아래에서 시작하도록 */
   #s-title .tt-inner { padding-top: calc(max(env(safe-area-inset-top, 0px), 46px) + 12px); }
-  /* 허브 섹션은 #app 패딩을 그대로 공유한다 */
-  #s-hub { padding-top: 0; }
+  /* 허브/도크/갤러리·함선정비 등 서브뷰: 상단 여백을 넉넉하게 확보 (v2.0.3) */
+  #s-hub { padding-top: max(58px, calc(env(safe-area-inset-top, 44px) + 14px)); }
 }
 
 /* ============================================================
@@ -1006,8 +1009,20 @@ input::placeholder,textarea::placeholder{color:#5a6675}
  *  · NOTICE_SEEN_KEY: 마지막으로 읽은 공지 버전을 기억하는 localStorage 키.
  *                     NOTICES[0].ver(최신 공지)와 다르면 타이틀 [공지사항] 버튼에 크림슨 [N] 배지를 띄운다.
  * ============================================================ */
-const APP_VER = 'v2.0.2';
+const APP_VER = 'v2.0.3';
 const NOTICES = [
+  {
+    ver: 'v2.0.3',
+    date: '2026-12-22',
+    title: '실플레이 피드백 5종 수정 — 신규 로그인 프롤로그 · 울음소리 밸런스 · PWA 허브 여백',
+    items: [
+      '로그인 유저도 플레이 기록이 없으면 프롤로그 컷신 → 1층 인터랙티브 튜토리얼로 시작',
+      '몬스터 울음소리 볼륨 대폭 하향 (1.15 → 0.42)',
+      '몬스터별 사망 소리 차별화 — 몬스터마다 전용 사망 사운드',
+      '울음소리 재생 타이밍 정리 — 몬스터 등장 1회 · 사망 1회만',
+      'PWA 허브·도크·갤러리 상단 여백 확대 (다이나믹 아일랜드 가림 수정)'
+    ]
+  },
   {
     ver: 'v2.0.2',
     date: '2026-12-22',
@@ -2012,7 +2027,7 @@ function audio() {
   } catch (e) { AC = null; }
   /* 2026-12-22 v2.0.2: AudioContext가 준비되면 리얼 몬스터 울음소리 MP3 24종을 미리 받아 디코딩해 둔다.
    *  (fetch/decodeAudioData 만 사용하므로 오디오 엔진 블록 단독 추출(soundboard)에서도 안전) */
-  if (AC) { try { cryPreload(); } catch (e) {} }
+  if (AC) { try { cryPreload(); } catch (e) {} try { sfxPreload(); } catch (e) {} }
   return AC;
 }
 let AUNL = false;
@@ -2032,6 +2047,7 @@ function wake() {
       AUNL = true;
       if (MUS.id) MUS.next = Math.max(MUS.next, a.currentTime + 0.05);
       try { cryPreload(); } catch (e) {}   // v2.0.2: 제스처로 오디오가 풀리면 울음소리 MP3 프리로드 보장
+      try { sfxPreload(); } catch (e) {}   // 제스처로 오디오가 풀리면 효과음 MP3 34종 프리로드 보장
       if (typeof updateMusic === 'function') updateMusic();
     }
   };
@@ -2042,7 +2058,40 @@ function wake() {
 }
 // iOS Safari는 touchend/click 에서만 오디오 잠금이 풀린다 (pointerdown/touchstart 는 불가)
 ['touchend', 'pointerup', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, wake, { passive: true, capture: true }));
-document.addEventListener('visibilitychange', () => { if (!AC) return; try { document.hidden ? AC.suspend() : AC.resume(); } catch (e) {} });
+
+/* iOS Safari/PWA 백그라운드 복귀 무음 수정 (2026-12-22):
+ *  · 앱을 떠났다 돌아오면 AudioContext.state가 'suspended' 또는 'interrupted'(iOS 전용)가 된다.
+ *  · 'interrupted'를 방치하면 이후 sfx()/cry()가 예약만 되고 소리가 나지 않는다.
+ *  · 이미 있는 AC만 resume()하고, 성공하면 bgmSync()로 현재 장면 BGM을 다시 맞춘다.
+ *  · 음소거(muted) 상태면 소리도 BGM도 켜지 않는다. (첫 제스처 전에는 AC를 만들지 않는다) */
+function resumeAudio() {
+  if (muted) return;
+  const a = AC;
+  if (!a) return;
+  if (a.state !== 'suspended' && a.state !== 'interrupted') return;
+  const done = () => {
+    if (muted || a.state !== 'running') return;
+    AUNL = true;
+    if (MUS.id) MUS.next = Math.max(MUS.next, a.currentTime + 0.05);
+    try { cryPreload(); } catch (e) {}
+    try { sfxPreload(); } catch (e) {}
+    if (typeof updateMusic === 'function') updateMusic();
+    if (typeof bgmSync === 'function') bgmSync();
+  };
+  try {
+    const p = a.resume();
+    if (p && typeof p.then === 'function') p.then(done, () => {});
+    else done();
+  } catch (e) {}
+}
+/* 복귀 시점: 탭 가시성 복원 · bfcache(pageshow) · 창 포커스 */
+document.addEventListener('visibilitychange', () => { if (!AC) return; try { document.hidden ? AC.suspend() : resumeAudio(); } catch (e) {} });
+window.addEventListener('pageshow', resumeAudio);
+window.addEventListener('focus', resumeAudio);
+/* 복귀 후 입력(pointerdown/touchstart/keydown)에서도 컨텍스트가 멈춰 있으면 즉시 재개 */
+['pointerdown', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, () => {
+  if (AC && AC.state !== 'running') resumeAudio();
+}, { passive: true, capture: true }));
 
 const mf = n => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -2448,17 +2497,21 @@ function deathRattle(t) {
  *  · audio/cry_{key}.mp3 23종(기본 13계열 + 수문장 3 + 보스 6 + 범용)과
  *    처치 단말마 audio/cry_death.mp3 를 BGM과 같은 방식(fetch → decodeAudioData)으로
  *    한 번만 디코딩해 CRY_BUFS 에 캐시한다. (AudioContext가 바뀌어도 버퍼는 재사용)
- *  · 재생 경로: AudioBufferSourceNode → 전용 cryGain(1.15) → LIM(마스터 리미터) 직전.
+ *  · 재생 경로: AudioBufferSourceNode → 전용 cryGain(0.42) → LIM(마스터 리미터) 직전.
  *    (LIM 이 없으면 AC.destination 으로 직접 연결하는 폴백)
+ *  · v2.0.3 실플레이 피드백: 울음소리 볼륨 대폭 하향(1.15 → 0.42),
+ *    사망(low === true) 시에는 그 몬스터의 전용 사망 사운드 audio/cry_{kind}_death.mp3 를
+ *    원속도(playbackRate 1.0)로 재생한다. (별도 서브에이전트가 제작한 몬스터별 사망 전용 파일)
+ *    해당 _death 파일이 없거나 디코드 실패한 경우에만 공용 cry_death.mp3 로 폴백한다.
  *  · MP3가 아직 로드 전이거나 로드/재생에 실패한 경우에만, 위의 합성 CRY·deathRattle 을
  *    폴백으로 사용한다. (기존 호출 시그니처 cry(e, low) 그대로 유지)
  * ============================================================ */
 const CRY_BUFS = {};      // { key: AudioBuffer } 디코딩된 울음소리 버퍼 캐시
 const CRY_LOAD = {};      // { key: 'fetch' | 'decode' | null } 중복 요청 방지 플래그
 const CRY_ERR = {};       // { key: 1 } 로드 실패 표시(한 번 실패한 키는 합성 폴백으로 고정)
-let cryGain = null;       // 울음소리 전용 GainNode (게인 1.15)
+let cryGain = null;       // 울음소리 전용 GainNode (게인 0.42)
 let cryGainAC = null;     // cryGain 을 만든 AudioContext (AC가 바뀌면 다시 생성)
-const CRY_GAIN_VAL = 1.15;
+const CRY_GAIN_VAL = 0.42;   // 2026-12-22 v2.0.3: 1.15 → 0.42 (실플레이 피드백: 울음소리가 너무 크다)
 function cryFile(key) { return 'audio/cry_' + key + '.mp3'; }
 
 /* 울음소리 전용 게인 노드를 준비한다. (AC가 새로 만들어졌으면 다시 연결) */
@@ -2507,16 +2560,17 @@ function cryEnsureBuffer(key) {
     .catch(() => { CRY_LOAD[key] = null; CRY_ERR[key] = 1; });
 }
 
-/* 울음소리 24종(CRY 키 23개 + death)을 한 번에 프리로드한다. */
+/* 울음소리 사전 로드: CRY 키 23종 + 몬스터별 사망 전용 cry_{kind}_death 23종 + 공용 cry_death.
+ *  · _death 파일이 아직 없으면 CRY_ERR 로 표시되고 재생 시 공용 cry_death.mp3 로 폴백된다. */
 function cryPreload() {
   if (!AC) return 0;
-  cryEnsureGain();                 // 전용 cryGain(1.15) 노드를 먼저 준비해 둔다 (cryState().gain 검증용)
-  Object.keys(CRY).forEach(cryEnsureBuffer);
+  cryEnsureGain();                 // 전용 cryGain(0.42) 노드를 먼저 준비해 둔다 (cryState().gain 검증용)
+  Object.keys(CRY).forEach(k => { cryEnsureBuffer(k); cryEnsureBuffer(k + '_death'); });
   cryEnsureBuffer('death');
-  return Object.keys(CRY).length + 1;
+  return Object.keys(CRY).length * 2 + 1;
 }
 
-/* 캐시된 AudioBuffer를 cryGain 을 통해 재생한다. 성공했으면 true. */
+/* 캐시된 AudioBuffer를 cryGain 을 통해 원속도(playbackRate 1.0)로 재생한다. 성공했으면 true. */
 function cryPlayBuf(key) {
   if (!AC || !CRY_BUFS[key]) return false;
   const g = cryEnsureGain();
@@ -2524,6 +2578,7 @@ function cryPlayBuf(key) {
   try {
     const src = AC.createBufferSource();
     src.buffer = CRY_BUFS[key];
+    src.playbackRate.value = 1.0;
     src.connect(g);
     src.start(0);
     return true;
@@ -2532,7 +2587,8 @@ function cryPlayBuf(key) {
 
 /* 울음소리 상태 스냅샷 (검증·디버깅용) */
 function cryState() {
-  const keys = Object.keys(CRY).concat(['death']);
+  const base = Object.keys(CRY);
+  const keys = base.concat(base.map(k => k + '_death'), ['death']);
   return {
     total: keys.length,
     loaded: keys.filter(k => !!CRY_BUFS[k]).length,
@@ -2545,7 +2601,8 @@ function cryState() {
 
 /* 기존 호출 시그니처 유지: cry(e, low).
  *  · low !== true → 그 적의 전용 울음소리 cry_{key}.mp3 재생
- *  · low === true  → 처치 단말마 cry_death.mp3 재생
+ *  · low === true  → 그 몬스터의 전용 사망 사운드 cry_{kind}_death.mp3 를 playbackRate 1.0으로 재생.
+ *                    해당 _death 파일이 없거나 디코드 실패한 경우에만 공용 cry_death.mp3 로 폴백. (v2.0.3)
  *  · MP3가 아직 준비되지 않았으면 기존 Web Audio 합성(CRY/deathRattle)을 1줄 폴백으로 사용한다.
  *  · iOS Safari / WKWebView 대응: AudioContext가 suspended면 resume() 완료 뒤에 재생한다. */
 function cry(e, low) {
@@ -2554,12 +2611,18 @@ function cry(e, low) {
     const a = audio();
     if (!a) return;
     const isDeath = (low === true);
-    const key = isDeath ? 'death' : cryKeyOf(e);
-    if (!CRY_BUFS[key]) cryEnsureBuffer(key);       // 미리 안 받은 키는 지금 로드 요청
+    const kindKey = cryKeyOf(e);
+    const deathKey = kindKey + '_death';
+    /* 사망 시: 몬스터 전용 사망 사운드 우선, 없으면 공용 cry_death.mp3 폴백 */
+    const pickKey = () => isDeath ? (CRY_BUFS[deathKey] ? deathKey : 'death') : kindKey;
+    if (isDeath) {
+      if (!CRY_BUFS[deathKey]) cryEnsureBuffer(deathKey);
+      if (!CRY_BUFS['death']) cryEnsureBuffer('death');
+    } else if (!CRY_BUFS[kindKey]) cryEnsureBuffer(kindKey);
     const play = () => {
       try {
-        if (cryPlayBuf(key)) return;                // 리얼 MP3 재생 성공
-        const f = CRY[cryKeyOf(e)];                  // 폴백: 기존 Web Audio 합성 1줄
+        if (cryPlayBuf(pickKey())) return;                   // 리얼 MP3 재생 성공
+        const f = CRY[kindKey];                              // 폴백: 기존 Web Audio 합성 1줄
         if (!f) return;
         const t = a.currentTime + 0.005;
         f(t);
@@ -2567,7 +2630,7 @@ function cry(e, low) {
       } catch (x) {}
     };
     if (a.state === 'running') { play(); return; }          // 이미 실행 중이면 즉시 동기 실행
-    if (a.state === 'suspended') {                          // 잠금 상태면 resume 완료 후 실행
+    if (a.state === 'suspended' || a.state === 'interrupted') { // 잠금·백그라운드 복귀(interrupted)면 resume 완료 후 실행
       try {
         const p = a.resume();
         if (p && typeof p.then === 'function') p.then(play, () => {});
@@ -2577,6 +2640,105 @@ function cry(e, low) {
     }
     play();
   } catch (x) {}
+}
+
+/* ============================================================
+ * 🔊 리얼 효과음(SFX) MP3 34종 (2026-12-22 추가)
+ *  · audio/sfx_{key}.mp3 34종을 울음소리(cryPreload)와 같은 방식(fetch → decodeAudioData)으로
+ *    한 번만 디코딩해 SFX_BUFS 에 캐시한다. (AudioContext가 바뀌어도 버퍼는 재사용)
+ *  · 재생 경로: AudioBufferSourceNode → 전용 sfxGain(0.60) → LIM(마스터 리미터) 직전.
+ *    (LIM 이 없으면 AC.destination 으로 직접 연결하는 폴백)
+ *  · MP3가 아직 로드 전이거나 로드/재생에 실패한 경우에만, 아래 합성 SFX 를 폴백으로 사용한다.
+ *    (기존 호출 시그니처 sfx(key) 그대로 유지)
+ * ============================================================ */
+const SFX_KEYS = ['click','step','hit','crit','hurt','shield','perfect','break','skill','shock','fire','acid','charge','jam','steal','blast','emp','poison','flee','bad','warn','mimic','pickup','equip','chest','heal','drink','stairs','win','die','unlock','buy','mgok','mgbad'];
+const SFX_BUFS = {};      // { key: AudioBuffer } 디코딩된 효과음 버퍼 캐시
+const SFX_LOAD = {};      // { key: 'fetch' | 'decode' | null } 중복 요청 방지 플래그
+const SFX_ERR = {};       // { key: 1 } 로드 실패 표시(한 번 실패한 키는 합성 폴백으로 고정)
+let sfxGain = null;       // 효과음 MP3 전용 GainNode (게인 0.60)
+let sfxGainAC = null;     // sfxGain 을 만든 AudioContext (AC가 바뀌면 다시 생성)
+const SFX_GAIN_VAL = 0.60;   // BGM·울음소리와 어우러지면서 귀가 아프지 않은 레벨
+function sfxFile(key) { return 'audio/sfx_' + key + '.mp3'; }
+
+/* 효과음 MP3 전용 게인 노드를 준비한다. (AC가 새로 만들어졌으면 다시 연결) */
+function sfxEnsureGain() {
+  if (!AC) return null;
+  if (sfxGain && sfxGainAC === AC) return sfxGain;
+  try {
+    sfxGain = AC.createGain();
+    sfxGain.gain.value = SFX_GAIN_VAL;
+    // 마스터 소프트 리미터(LIM) 직전에 연결해 다른 효과음과 같은 천장(0.92) 안에서 섞이게 한다.
+    sfxGain.connect(LIM || AC.destination);
+    sfxGainAC = AC;
+  } catch (e) { sfxGain = null; sfxGainAC = null; }
+  return sfxGain;
+}
+
+/* mp3 ArrayBuffer를 AudioBuffer로 디코딩하는 Promise 래퍼 (구형 Safari 콜백 호환) */
+function sfxDecodeAudio(ac, ab) {
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const ok = buf => { if (!done) { done = true; resolve(buf); } };
+    const bad = err => { if (!done) { done = true; reject(err); } };
+    try {
+      const ret = ac.decodeAudioData(ab, ok, bad);
+      if (ret && typeof ret.then === 'function') ret.then(ok, bad);
+    } catch (e) { bad(e); }
+  });
+}
+
+/* 효과음 키의 MP3를 fetch → decodeAudioData → SFX_BUFS[key] 에 캐시한다. */
+function sfxEnsureBuffer(key) {
+  if (!AC || !key || SFX_BUFS[key] || SFX_LOAD[key] || SFX_ERR[key]) return;
+  if (typeof fetch !== 'function') return;
+  const acAtStart = AC;
+  SFX_LOAD[key] = 'fetch';
+  Promise.resolve()
+    .then(() => fetch(sfxFile(key)))
+    .then(res => { if (res && res.ok === false) throw new Error('HTTP ' + res.status); return res.arrayBuffer(); })
+    .then(ab => { SFX_LOAD[key] = 'decode'; return sfxDecodeAudio(acAtStart, ab); })
+    .then(buf => {
+      SFX_LOAD[key] = null;
+      if (!buf || !(buf.duration > 0)) throw new Error('empty buffer');
+      SFX_BUFS[key] = buf;
+      SFX_ERR[key] = 0;
+    })
+    .catch(() => { SFX_LOAD[key] = null; SFX_ERR[key] = 1; });
+}
+
+/* 효과음 사전 로드: SFX_KEYS 34종 전체. */
+function sfxPreload() {
+  if (!AC) return 0;
+  sfxEnsureGain();                 // 전용 sfxGain(0.60) 노드를 먼저 준비해 둔다 (sfxState().gain 검증용)
+  SFX_KEYS.forEach(k => sfxEnsureBuffer(k));
+  return SFX_KEYS.length;
+}
+
+/* 캐시된 AudioBuffer를 sfxGain 을 통해 원속도(playbackRate 1.0)로 재생한다. 성공했으면 true. */
+function sfxPlayBuf(key) {
+  if (!AC || !SFX_BUFS[key]) return false;
+  const g = sfxEnsureGain();
+  if (!g) return false;
+  try {
+    const src = AC.createBufferSource();
+    src.buffer = SFX_BUFS[key];
+    src.playbackRate.value = 1.0;
+    src.connect(g);
+    src.start(0);
+    return true;
+  } catch (e) { return false; }
+}
+
+/* 효과음 상태 스냅샷 (검증·디버깅용) */
+function sfxState() {
+  return {
+    total: SFX_KEYS.length,
+    loaded: SFX_KEYS.filter(k => !!SFX_BUFS[k]).length,
+    loading: SFX_KEYS.filter(k => !!SFX_LOAD[k]).length,
+    failed: SFX_KEYS.filter(k => !!SFX_ERR[k]).length,
+    gain: sfxGain ? sfxGain.gain.value : 0,
+    keys: SFX_KEYS.map(k => ({ key: k, src: sfxFile(k), loaded: !!SFX_BUFS[k], duration: SFX_BUFS[k] ? SFX_BUFS[k].duration : 0 }))
+  };
 }
 
 /* ── 내부 효과음 (SFX) ────────────────────────────────────────
@@ -2825,19 +2987,28 @@ function sfxPlay(k, t) {
   }
 }
 /* 기존 시그니처 유지: sfx(key) — muted거나 없는 키면 조용히 넘어간다.
- * iOS Safari / WKWebView 대응: AudioContext가 suspended면 resume() 완료 뒤에 합성한다.
+ *  · SFX_BUFS[key] 가 로드돼 있으면 리얼 MP3(AudioBufferSourceNode → sfxGain 0.60 → LIM)를 재생.
+ *  · 아직 로드 중이거나 실패한 경우에만 기존 Web Audio 합성 SFX[key] 로 폴백한다.
+ * iOS Safari / WKWebView 대응: AudioContext가 suspended면 resumeAudio() 후 재생한다.
  * (resume 전에 currentTime 기준으로 동기 스케줄링하면 소리가 씹히거나 무음이 됨) */
 function sfx(k) {
   try {
     if (muted) return;
     const a = audio();
     if (!a || !SFX[k]) return;
-    const play = () => { try { sfxPlay(k, a.currentTime + 0.005); } catch (e) {} };
+    if (!SFX_BUFS[k] && !SFX_LOAD[k] && !SFX_ERR[k]) sfxEnsureBuffer(k); // 프리로드 전 첫 호출도 로드 시도
+    const play = () => {
+      try {
+        if (sfxPlayBuf(k)) return;                       // 리얼 MP3 재생 성공
+        sfxPlay(k, a.currentTime + 0.005);               // 폴백: 기존 Web Audio 합성
+      } catch (e) {}
+    };
     if (a.state === 'running') { play(); return; }           // 이미 실행 중이면 즉시 동기 실행
-    if (a.state === 'suspended') {                           // 잠금 상태면 resume 완료 후 실행
+    if (a.state === 'suspended' || a.state === 'interrupted') { // 잠금·백그라운드 복귀(interrupted)면 resume 완료 후 재생
+      try { resumeAudio(); } catch (e) {}
       try {
         const p = a.resume();
-        if (p && typeof p.then === 'function') p.then(play, () => {});
+        if (p && typeof p.then === 'function') p.then(play, ()=>{});
         else play();
       } catch (e) {}
       return;
@@ -3400,10 +3571,12 @@ document.addEventListener('visibilitychange', () => {
       try { const p = AC.suspend(); if (p && typeof p.catch === 'function') p.catch(() => {}); } catch (e) {}
     }
   } else if (BGM.unlocked && !muted) {
-    if (AC && AC.state === 'suspended' && typeof AC.resume === 'function') {
-      try { const p = AC.resume(); if (p && typeof p.catch === 'function') p.catch(() => {}); } catch (e) {}
+    /* iOS는 복귀 시 state가 'interrupted'일 수 있다 → resumeAudio()가 resume 완료 후 bgmSync 까지 처리한다 */
+    if (AC && (AC.state === 'suspended' || AC.state === 'interrupted') && typeof resumeAudio === 'function') {
+      resumeAudio();
+    } else {
+      bgmSync();
     }
-    bgmSync();
   }
 });
 
@@ -4416,13 +4589,14 @@ function enemyTurn(){
   tickEnemyStat();if(e.hp<=0){winCombat();return}
   if(C.sh>0){C.sh--;if(!C.stun&&roll()<0.25){C.stun=1;say(e.n+'의 회로가 합선되었다!','c')}}
   if(C.stun){
-    const brk=C.stagger;C.stun=0;C.stagger=0;say(e.n+jiga(e.n)+(brk?' 스태거에 빠져':' 마비되어')+' 움직이지 못한다.',brk?'y':'c');if(e.t==='charge')C.cc=0;
+    const brk=C.stagger;C.stun=0;C.stagger=0;say(e.n+jiga(e.n)+(brk?' 스태거로 이번 턴 행동을 건너뛰었다! (기절 해제)':' 마비로 이번 턴 행동을 건너뛰었다! (마비 해제)'),brk?'y':'c');if(e.t==='charge')C.cc=0;
     C.pg=false;tickPoisonC();if(R.hp<=0){die();return}
     if(C.dfb>0){C.dfb--;if(C.dfb===0&&C.dfn){e.df+=C.dfn;C.dfn=0;say(e.n+'의 방어력이 회복되었다.')}}
     newIntent();persist();render();return;
   }
   if(e.t==='berserk'){e.at+=Math.max(1,Math.round(e.at0*0.1));say(e.n+'의 출력이 치솟는다! (공격 '+e.at+')','y')}
-  if(it==='heavy'||it==='crush'||it==='volley'||(it==='attack'&&roll()<0.25))cry(e);
+  /* 2026-12-22 v2.0.3: 전투 중 공격·방어 등 액션마다 울음소리를 내던 호출을 제거.
+   * 몬스터 울음소리는 전투 진입(등장) 1회와 사망 1회에만 난다. */
   if(it==='guard'){sfx('shield');say(e.n+jiga(e.n)+' 방어 태세를 갖췄다.')}
   else if(it==='charge'){sfx('charge');say(e.n+jiga(e.n)+' 에너지를 모으고 있다...','y')}
   else if(it==='jam'){sfx('jam');C.jam=2;say(e.n+jiga(e.n)+' 교란 전파를 쏜다! 과충전 샷을 쓸 수 없다.','r')}
@@ -4683,7 +4857,7 @@ function equip(i){sfx('equip');
   const old=R.eq[it.s];R.eq[it.s]=it;R.inv.splice(i,1);if(old)R.inv.push(old);
   const st=stats();R.hp=Math.min(R.hp,st.mhp);R.en=Math.min(R.en,st.men);
   G.sel=null;G.cand=null;
-  if(R&&R.tut&&(G.tutStep|0)===3){G.tutStep=4;R.tut=0;try{localStorage.setItem('sc_onboard','1')}catch(e){}say('튜토리얼 완료! 자유롭게 탐험하거나 출구로 내려가자.','y');sfx('unlock')}
+  if(R&&R.tut&&(G.tutStep|0)===3){G.tutStep=4;R.tut=0;U.meta.tutDone=1;try{localStorage.setItem('sc_onboard','1')}catch(e){}say('튜토리얼 완료! 자유롭게 탐험하거나 출구로 내려가자.','y');sfx('unlock')}
   persist();
 }
 function unequip(s){
@@ -6306,7 +6480,7 @@ function renderGame(){
   if(G.mode==='combat'){
     const e=C.e;
     h+='<div class="card ecard"><div class="stage'+(C.hit?' hit':'')+(C.eg?' guard':'')+(G.fx?' fx-'+G.fx:'')+(G.fxSkill?' skcast':'')+'">'+monSpr(e,e.t==='boss'?9:11)+fxLayer()+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="en-name">'+esc(e.n)+'</span><span class="dim" style="font-size:12px;white-space:nowrap">공격 '+e.at+' · 방어 '+e.df+'</span></div>'+bar(e.hp,e.mhp)+'<div class="dim" style="font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>HP '+e.hp+'/'+e.mhp+'</span><span style="display:flex;align-items:center;gap:4px">'+breakBar()+'<button data-act="cinfo" style="padding:1px 7px;min-height:22px;font-size:11px">ⓘ</button></span></div>'+statusLine()+(TRAIT[e.t]?'<div class="hint" style="margin:4px 0 0">'+TRAIT[e.t]+'</div>':'')+(C.jam>0?'<div class="intent hot">과충전 샷 봉인 '+C.jam+'턴</div>':'')+(C.eg?'<div class="intent acc">⛨ 방어 중 — 내 공격 피해 50%</div>':'')+(C.bs?'<div class="intent acc">방벽 전개 중</div>':'')+(C.st>0?'<div class="intent acc">자극제 효과 '+C.st+'회</div>':'')
-     +(C.tm!=null&&R.rescue?'<div class="intent hot">구조 대상 생명 신호: '+C.tm+'턴</div>':'')+'<div class="intent '+(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='blast'?'hot':'acc')+'">▶ '+INTENT[C.intent]+' '+previewIncoming()+'</div></div>';
+     +(C.tm!=null&&R.rescue?'<div class="intent hot">구조 대상 생명 신호: '+C.tm+'턴</div>':'')+(C.stun>0?'<div class="intent acc">⚡ 마비 상태 — 다음 턴 행동 불가</div>':'<div class="intent '+(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='blast'?'hot':'acc')+'">▶ '+INTENT[C.intent]+' '+previewIncoming()+'</div>')+'</div>';
     if(C.sub==='item'){
       const items=R.inv.map((it,i)=>[it,i]).filter(x=>x[0].s==='c'&&['kit','medgel','patch','bloodpk','spray','cell','nade','stim','emp','shield','antidote','syringe','smoke','chip','panacea','trap'].includes(x[0].k));
       dock='<div class="cact items">'+(items.map(([it,i])=>'<button data-act="cuse" data-i="'+i+'">'+esc(it.n)+'<small class="dim">'+esc(itemDesc(it))+'</small></button>').join('')||'<div class="dim full">사용할 아이템이 없다.</div>')+'<button class="full" data-act="csub" data-s="">취소</button></div>';
@@ -6691,6 +6865,7 @@ function mergeGuestOnLogin(){let g=null;try{g=JSON.parse(localStorage.getItem('s
   a.cls=Array.from(new Set([...(a.cls||['scav']),...(b.cls||['scav'])]));for(const k of['m','i','e','r'])a.codex[k]=Array.from(new Set([...(a.codex[k]||[]),...(b.codex[k]||[])]));
   a.logs=Array.from(new Set([...(a.logs||[]),...(b.logs||[])])).sort((x,y)=>x-y);a.term=Array.from(new Set([...(a.term||[]),...(b.term||[])]));
   if(!a.mast)a.mast={};for(const c in (b.mast||{}))a.mast[c]=Math.max(a.mast[c]|0,b.mast[c]|0);
+  if(b.tutDone)a.tutDone=1;
   if(g.hist&&g.hist.length){const seen=new Set((U.hist||[]).map(h=>JSON.stringify(h)));for(const h of g.hist){const k=JSON.stringify(h);if(!seen.has(k)){U.hist.push(h);seen.add(k)}}U.hist=U.hist.slice(0,10)}
   if(g.ship&&U.ship){const sh=U.ship;for(const id of(g.ship.owned||[]))if(partOk(id)&&!sh.owned.includes(id))sh.owned.push(id);sh.owned=sh.owned.slice(0,120);for(const k of SLOTS)if(!sh.eq[k]&&g.ship.eq&&g.ship.eq[k]&&sh.owned.includes(g.ship.eq[k]))sh.eq[k]=g.ship.eq[k];sh.alloy=Math.max(sh.alloy|0,(g.ship.alloy|0));sh.launched=Math.max(sh.launched|0,(g.ship.launched|0))}
   if(!U.run&&g.run)U.run=g.run;
@@ -6896,15 +7071,22 @@ document.addEventListener('click',e=>{
     case'setnick':{const n=($('#nk2').value||'').trim();api('setNick',{id:SESS.id,token:SESS.token,nick:n}).then(j=>{SESS.nick=j.nick;localStorage.setItem('sc_sess',JSON.stringify(SESS));G.nickAsk=0;G.msg='';render()}).catch(e=>{G.msg=e.message;render()});return}
     case'nickchg':G.nickAsk=1;G.msg='';render();return;
     case'nickcancel':G.nickAsk=0;render();return;
-    /* 타이틀 화면 [작업 투입] / [계정 전환·연동] (2026-12-22 v2.0.2 개편)
-     *  · 이미 로그인(SESS)된 상태면 게스트 시작·컷신 없이 곧바로 허브로 진입한다.
+    /* 타이틀 화면 [작업 투입] / [계정 전환·연동] (2026-12-22 v2.0.3)
+     *  · 로그인(SESS) 상태라도 플레이 기록이 없으면(도전·최고층·튜토리얼 완료 모두 없음)
+     *    게스트와 동일하게 프롤로그 컷신 → 1층 인터랙티브 튜토리얼로 진입한다.
+     *  · 이미 기록이 있는 로그인 유저는 바로 허브로 진입한다.
      *    (진행 중인 런이 있으면 허브의 [이어하기]로 이을 수 있다)
      *  · 로그인 전(게스트)이면 기존처럼 startGuest()로 시작한다. */
     case 'start':
     case 'guest': {
       if (SESS && U) {
         G.hv = 'dock'; G.acct = false; G.ov = null; G.end = null;
-        G.screen = 'hub'; setSave(''); render(); return;
+        G.screen = 'hub';
+        if (!(U.meta && (U.meta.runs > 0 || U.meta.best > 0 || U.meta.tutDone))) {
+          G.intro = 0;          // 신규 로그인 유저: 프롤로그 컷신부터
+          G.pendingTut = 1;     // 컷신 종료 후 1층 인터랙티브 튜토리얼로 진입
+        }
+        setSave(''); render(); return;
       }
       startGuest(); return;
     }
@@ -6932,7 +7114,7 @@ document.addEventListener('click',e=>{
       else G.ov = null;
       break;
     }
-    case'tutskip':{if(R&&R.tut){R.tut=0;try{localStorage.setItem('sc_onboard','1')}catch(e){}say('튜토리얼을 건너뛰었다.','c');persist();render()}return}
+    case'tutskip':{if(R&&R.tut){R.tut=0;if(U&&U.meta)U.meta.tutDone=1;try{localStorage.setItem('sc_onboard','1')}catch(e){}say('튜토리얼을 건너뛰었다.','c');persist();render()}return}
     case'logout':logout();return;
     case'buy':{const u=UPS[d.k];if(!u)break;const l=(U.meta.up[d.k]|0),c=upCost(u,l);if(l<u.cap&&U.meta.shards>=c){U.meta.shards-=c;U.meta.up[d.k]=l+1;sfx('buy');persist(true)}break}
     case'newrun':{const s=$('#seedin').value;if(U.run){R=U.run;R.log=[];F=genFloor(R.seed,R.floor);abandonSilent()}startRun(s,G.cls,{risk:G.rk|0,mods:G.mods||[],start:G.st|0});G.st=1;return}

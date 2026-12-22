@@ -180,6 +180,7 @@ function sanitize(d, prev) {
     up,
     best: nBest,
     runs: Math.max(int(pm.runs, 0, 1e6), int(m.runs, 0, 1e6)),
+    tutDone: (pm.tutDone || m.tutDone) ? 1 : 0,   // v2.0.3: 튜토리얼 완료 표시(신규 로그인 프롤로그 1회 진입 판정)
     kills: Math.max(int(pm.kills, 0, 1e9), int(m.kills, 0, 1e9)),
     wins: Math.max(int(pm.wins, 0, 1e6), int(m.wins, 0, 1e6)),
     deep: nDeep,
