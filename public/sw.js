@@ -16,7 +16,7 @@
  *               열려 있는 탭을 새 Service Worker가 즉시 제어(self.clients.claim)
  * ============================================================ */
 
-const CACHE_NAME = 'gy09-v2.0.0';
+const CACHE_NAME = 'gy09-v2.0.1';
 
 /* install 단계에서 미리 받아 둘 최소 셸(오프라인 첫 실행용).
  * 이미지는 용량이 크므로 여기 넣지 않고, 게임을 한 번 실행하며 Network-First로 하나씩 캐시된다. */
