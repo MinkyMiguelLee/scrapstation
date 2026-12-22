@@ -986,6 +986,106 @@ input::placeholder,textarea::placeholder{color:#5a6675}
 .cdxg .cdx{background:#10151d}
 .ctabs small{color:#8c98a6}
 /* PWA standalone 은 상단 여백 규칙 그대로 유지 */
+/* ===== v2.0.4 사망 화면 — CRT 글리치 → 암전(#030406) → 회수 드론 페이드인 → KRONOS-MOTHER 콘솔 순차 판독 ===== */
+/* 암전된 사망 화면: 완전 검은 배경(#030406)으로 화면 전체를 덮어 허브/전투 화면이 비치지 않게 한다 */
+#s-game.dscreen{position:fixed;inset:0;z-index:30;width:100%;max-width:480px;margin:0 auto;background:#030406;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding:calc(10px + env(safe-area-inset-top)) 12px calc(22px + env(safe-area-inset-bottom))}
+#s-game.dscreen>img{animation:dimFade .55s ease-out both}
+@keyframes dimFade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+#s-game.dscreen .dterm{animation:dtermIn .32s ease-out both}
+@keyframes dtermIn{from{opacity:0}to{opacity:1}}
+#s-game.dscreen .dback{opacity:0;transition:opacity .3s ease}
+#s-game.dscreen .dback.on{opacity:1}
+#s-game .dterm{background:#050a09;border:1px solid #22332c;border-radius:2px;padding:0;margin:0 0 12px;
+  font-family:'IBM Plex Mono','Limgul12','IBM Plex Sans KR',monospace,sans-serif;font-size:11px;line-height:1.72;letter-spacing:0;
+  color:#9ab3a5;text-shadow:0 0 1px rgba(154,179,165,.22);position:relative;overflow:hidden;cursor:pointer;
+  box-shadow:inset 0 0 30px rgba(0,0,0,.6);-webkit-user-select:none;user-select:none}
+#s-game .dterm::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px);opacity:.45}
+/* 상단 터미널 헤더 바 — KRONOS-MOTHER // NODE-09 · ● REC */
+#s-game .dterm .dt-bar{display:flex;justify-content:space-between;align-items:center;height:20px;padding:0 8px;background:#0a1310;border-bottom:1px solid #1e2f28;
+  font-size:9px;line-height:1;letter-spacing:.14em;color:#5f7d70;position:relative;z-index:1;white-space:nowrap}
+#s-game .dterm .dt-bar .dt-rec{display:flex;align-items:center;gap:4px;color:#d9534f;letter-spacing:.12em}
+#s-game .dterm .dt-bar .dt-rec i{display:inline-block;width:4px;height:4px;border-radius:50%;background:#d9534f;animation:dblink 1.8s steps(2) infinite}
+#s-game .dterm .dt-body{padding:9px 10px 11px;position:relative;z-index:1}
+/* 모서리 1px 타겟 브래킷 */
+#s-game .dterm .dt-c{position:absolute;width:8px;height:8px;pointer-events:none;z-index:4;border:0 solid #4d8a6e;opacity:.7;border-radius:0}
+#s-game .dterm .dt-c.tl{top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}
+#s-game .dterm .dt-c.tr{top:-1px;right:-1px;border-top-width:1px;border-right-width:1px}
+#s-game .dterm .dt-c.bl{bottom:-1px;left:-1px;border-bottom-width:1px;border-left-width:1px}
+#s-game .dterm .dt-c.br{bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
+#s-game .dterm .dln{display:block;visibility:hidden;position:relative;z-index:1;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;padding-left:1.1em;text-indent:-1.1em}
+#s-game .dterm .dln.on{visibility:visible;animation:dline .14s steps(2) both}
+#s-game .dterm .dt-body>.dc{visibility:hidden}
+@keyframes dline{from{opacity:.35}to{opacity:1}}
+/* 토큰 색: 콜드 실버(#9ab3a5) + 터미널 그린(#58c488) 2색 중심, 경고는 앰버(#d49a45)·크림슨(#d9534f) 1~2줄만 */
+#s-game .dterm .dp{font-weight:700;color:#58c488}
+#s-game .dterm .dp.g{color:#58c488}
+#s-game .dterm .dp.r{color:#d9534f}
+#s-game .dterm .dsec{color:#58c488;font-weight:600;letter-spacing:.12em}
+#s-game .dterm .dsec-ko{color:#7d9588;letter-spacing:.02em;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-game .dterm .dk{color:#6f8a7f}
+#s-game .dterm .dv{color:#9ab3a5}
+#s-game .dterm .dv.grn{color:#58c488}
+#s-game .dterm .dv.red{color:#d9534f}
+#s-game .dterm .dv.amb{color:#d49a45}
+#s-game .dterm .dv.acc{color:#c7d5cd}
+#s-game .dterm .dim{color:#6f8a7f}
+#s-game .dterm .dc{display:inline-block;color:#58c488;margin-left:6px;text-shadow:0 0 6px rgba(88,196,136,.55);animation:dblink 1.05s steps(2) infinite}
+@keyframes dblink{50%{opacity:.15}}
+/* 텔레메트리 덤프: 섹션 구분선 + 고정폭 3열(CODE / LABEL / VALUE) · 부채 정산 2열(항목 / 값) */
+#s-game .dterm .dln.sec{display:flex;align-items:center;gap:8px;padding-left:0;text-indent:0;margin-top:7px;line-height:1.5;font-size:9.5px;letter-spacing:.13em}
+#s-game .dterm .dln.sec .rule{flex:1 1 auto;height:1px;min-width:10px;background:#20322b}
+#s-game .dterm .dln.tl{display:grid;grid-template-columns:68px 74px minmax(0,1fr);column-gap:6px;padding-left:0;text-indent:0}
+#s-game .dterm .dln.kd{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:8px;padding-left:0;text-indent:0}
+#s-game .dterm .tk{color:#5d7a6c;letter-spacing:.03em;white-space:nowrap}
+#s-game .dterm .tl2{color:#7d9588;white-space:nowrap}
+#s-game .dterm .tv{color:#a8beb3}
+#s-game .dterm .tv.hi{color:#d2dfd7}
+#s-game .dterm .tv.grn{color:#58c488}
+#s-game .dterm .tv.amb{color:#d49a45}
+#s-game .dterm .tv.red{color:#d9534f}
+#s-game .dterm .tn{color:#6f8a7f;font-size:10px;letter-spacing:-.01em}
+#s-game .dterm .kd-k{color:#8aa397;white-space:nowrap}
+#s-game .dterm .kd-k.grn{color:#58c488}
+#s-game .dterm .kd-k.amb{color:#d49a45}
+#s-game .dterm .kd-k.red{color:#d9534f}
+/* 콘솔 아래 마이크로 라벨(장식 헤드라인 대체) */
+#s-game .dml{font-family:'IBM Plex Mono','Limgul12',monospace,sans-serif;font-size:9px;letter-spacing:.22em;color:#5a7468;text-align:center;margin:0 0 12px;line-height:1.5}
+:root.rm #s-game .dterm .dc,:root.rm #s-game .dterm .dln.on{animation:none!important}
+/* ===== v2.0.4 생환 복귀(승리) 화면 — 다크 터미널(#040706) + 생환 복귀 픽셀아트 + KRONOS-MOTHER 채무 정산 콘솔 ===== */
+#s-game.vscreen{position:fixed;inset:0;z-index:30;width:100%;max-width:480px;margin:0 auto;background:#040706;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding:calc(10px + env(safe-area-inset-top)) 12px calc(22px + env(safe-area-inset-bottom))}
+#s-game.vscreen>img{animation:dimFade .55s ease-out both}
+#s-game.vscreen .dterm{animation:dtermIn .32s ease-out both}
+#s-game.vscreen .dback{opacity:0;transition:opacity .3s ease}
+#s-game.vscreen .dback.on{opacity:1}
+:root.rm #s-game.vscreen .dterm .dc,:root.rm #s-game.vscreen .dterm .dln.on{animation:none!important}
+/* 사망 진입 CRT 글리치·노이즈·붉은 SIGNAL LOST 오버레이 (약 0.65초) → 완전한 #030406 암전 */
+#dfx{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none;background:rgba(3,4,6,.72);animation:dfxFlash .65s steps(1) both}
+#dfx .dfx-noise{position:absolute;inset:-15%;will-change:transform,opacity;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(255,42,42,.18) 0 2px,transparent 2px 6px),
+    radial-gradient(circle at 28% 36%,rgba(214,69,69,.65),transparent 46%),
+    radial-gradient(circle at 72% 64%,rgba(90,140,160,.45),transparent 42%);
+  mix-blend-mode:screen;animation:dfxNoise .65s steps(3) both}
+#dfx .dfx-bars{position:absolute;inset:-10% 0;
+  background:repeating-linear-gradient(0deg,transparent 0 12px,rgba(0,0,0,.62) 12px 20px,rgba(255,255,255,.08) 20px 21px,transparent 21px 34px);
+  animation:dfxBars .65s steps(2) both}
+#dfx .dfx-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:0 14px;text-align:center;font-family:'IBM Plex Mono','Limgul12','IBM Plex Sans KR',monospace,sans-serif;font-weight:700;color:#e05555;
+  text-shadow:3px 0 rgba(220,227,236,.55),-3px 0 rgba(201,74,74,.85),0 0 22px rgba(214,69,69,.9);
+  animation:dfxGlitchTxt .65s steps(1) both}
+#dfx .dfx-txt .a{font-size:31px;letter-spacing:.16em;line-height:1.1}
+#dfx .dfx-txt .b{font-size:13px;letter-spacing:.34em;color:#c6d0da;text-shadow:-2px 0 rgba(201,74,74,.8),2px 0 rgba(140,152,166,.4)}
+#dfx .dfx-txt .c{font-size:10.5px;font-weight:400;letter-spacing:.1em;color:#4cd480;text-shadow:0 0 8px rgba(76,212,128,.6);margin-top:6px}
+@keyframes dfxFlash{0%{background:rgba(3,4,6,.8)}8%{background:rgba(126,14,18,.72)}15%{background:rgba(3,4,6,.96)}24%{background:rgba(3,4,6,.42)}32%{background:rgba(150,20,24,.62)}42%{background:rgba(3,4,6,.92)}52%{background:rgba(3,4,6,.5)}62%{background:rgba(120,12,16,.58)}72%,100%{background:#030406}}
+@keyframes dfxNoise{0%{transform:translate(0,0) scale(1.04);opacity:1}10%{transform:translate(-18px,10px) scale(1.08);opacity:.95}20%{transform:translate(14px,-12px) scale(1.12);opacity:.8}32%{transform:translate(-10px,-8px) scale(1.05);opacity:1}44%{transform:translate(12px,12px) scale(1.1);opacity:.85}56%{transform:translate(-8px,6px) scale(1.06);opacity:1}68%{transform:translate(6px,-6px) scale(1.03);opacity:.5}78%{transform:translate(-3px,2px);opacity:.2}88%,100%{opacity:0}}
+@keyframes dfxBars{0%{opacity:.9;transform:translateY(0)}18%{transform:translateY(-26px)}34%{transform:translateY(18px);opacity:.7}50%{transform:translateY(-12px);opacity:.9}66%{transform:translateY(10px);opacity:.6}80%{transform:translateY(-4px);opacity:.25}90%,100%{opacity:0;transform:none}}
+@keyframes dfxGlitchTxt{0%{opacity:1;transform:translate(0) skewX(0)}7%{opacity:.35;transform:translate(-8px,2px) skewX(-10deg)}14%{opacity:1;transform:translate(6px,-2px) skewX(7deg)}22%{opacity:.5;transform:translate(-4px,1px)}30%{opacity:1;transform:none}38%{opacity:.3;transform:translate(5px,-1px) skewX(5deg)}46%{opacity:1;transform:none}55%{opacity:.55;transform:translate(-6px,1px) skewX(-4deg)}63%{opacity:1;transform:none}72%{opacity:.4;transform:none}80%{opacity:.8}88%{opacity:0}100%{opacity:0}}
+
 </style>
 
 </head>
@@ -1009,8 +1109,20 @@ input::placeholder,textarea::placeholder{color:#5a6675}
  *  · NOTICE_SEEN_KEY: 마지막으로 읽은 공지 버전을 기억하는 localStorage 키.
  *                     NOTICES[0].ver(최신 공지)와 다르면 타이틀 [공지사항] 버튼에 크림슨 [N] 배지를 띄운다.
  * ============================================================ */
-const APP_VER = 'v2.0.3';
+const APP_VER = 'v2.0.4';
 const NOTICES = [
+  {
+    ver: 'v2.0.4',
+    date: '2026-12-22',
+    title: '사망·생환 화면 픽셀아트 & KRONOS-MOTHER 부채 정산 · 전용 BGM 2곡',
+    items: [
+      '사망(생체 회수)·런 성공(생환 복귀) 화면에 전용 픽셀아트와 하드코어 CRT 터미널(KRONOS-MOTHER) 정산 콘솔 적용',
+      '생환 복귀 화면: 직원 코드 인증 → 회수 기록 판독 → 크로노스 메가코프 부채 정산(채무 차감·시설 파손 배상·복리 연체 이자·잔여 부채, 상환 예상 412년)',
+      '사망 화면 콘솔에 직원 코드(KR09-시드) · 회수 비용 청구 · 잔여 부채 추가',
+      '사망·성공 전용 BGM 2곡 추가 (BGM 6단: 타이틀·탐험·전투·보스·사망·성공) — 허브 복귀 시 탐험 BGM으로 전환',
+      'UI 클릭·방 이동·장비 장착 SFX 절제 다듬기 (0.09s / 0.28s / 0.25s) · 키별 볼륨(SFX_VOL) 밸런스'
+    ]
+  },
   {
     ver: 'v2.0.3',
     date: '2026-12-22',
@@ -2658,6 +2770,22 @@ const SFX_ERR = {};       // { key: 1 } 로드 실패 표시(한 번 실패한 �
 let sfxGain = null;       // 효과음 MP3 전용 GainNode (게인 0.60)
 let sfxGainAC = null;     // sfxGain 을 만든 AudioContext (AC가 바뀌면 다시 생성)
 const SFX_GAIN_VAL = 0.60;   // BGM·울음소리와 어우러지면서 귀가 아프지 않은 레벨
+/* v2.0.4: 키별 게인 밸런스 — 자주·반복해서 들리는 UI 계열은 마스터(0.60) 앞에서 한 번 더 눌러 절제한다.
+ *  · sfxPlayBuf(key) 가 재생할 때마다 서브 GainNode(gain = SFX_VOL[key]) → sfxGain(0.60) → LIM 순서로 통과.
+ *  · 목록에 없는 키는 기본 1.0 (기존과 동일한 레벨). */
+const SFX_VOL = { click: 0.30, step: 0.34, equip: 0.42, pickup: 0.65, heal: 0.75 };
+/* v2.0.4: 'step' 중첩 재생 방지 — 여러 방을 한 번에 이동할 때 이동음이 겹쳐 울리지 않게 한다.
+ *  · SFX_STEP_GAP_MS: 직전 step 재생 후 이 시간(ms) 안의 재호출은 생략(쿨다운).
+ *  · sfxStepSrc: 현재 울리고 있는 step 소스. 새로 재생할 때 직전 소스를 즉시 정지시킨다. */
+const SFX_STEP_GAP_MS = 220;
+let sfxStepLastAt = -1e9;
+let sfxStepSrc = null;
+function sfxStepGate() {
+  const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  if (now - sfxStepLastAt < SFX_STEP_GAP_MS) return false;   // 쿨다운 중 → 생략
+  sfxStepLastAt = now;
+  return true;
+}
 function sfxFile(key) { return 'audio/sfx_' + key + '.mp3'; }
 
 /* 효과음 MP3 전용 게인 노드를 준비한다. (AC가 새로 만들어졌으면 다시 연결) */
@@ -2714,16 +2842,31 @@ function sfxPreload() {
   return SFX_KEYS.length;
 }
 
-/* 캐시된 AudioBuffer를 sfxGain 을 통해 원속도(playbackRate 1.0)로 재생한다. 성공했으면 true. */
+/* 캐시된 AudioBuffer를 [키별 서브 GainNode(SFX_VOL) → sfxGain(0.60) → LIM] 을 거쳐 원속도(playbackRate 1.0)로 재생한다. 성공했으면 true.
+ *  · v2.0.4: 키별 게인 밸런스(SFX_VOL) — click/step/equip 등 UI 계열을 배수로 더 눌러 절제.
+ *  · v2.0.4: 'step' 은 220ms 쿨다운 + 직전 소스 정지로 물리적으로 중첩 재생되지 않는다.
+ *            (쿨다운으로 생략된 경우에도 true 를 반환해 sfx() 가 합성 폴백음을 대신 울리지 않게 한다) */
 function sfxPlayBuf(key) {
   if (!AC || !SFX_BUFS[key]) return false;
   const g = sfxEnsureGain();
   if (!g) return false;
+  if (key === 'step') {
+    if (!sfxStepGate()) return true;                        // 220ms 쿨다운: 겹침 방지(생략)
+    if (sfxStepSrc) { try { sfxStepSrc.stop(); } catch (e) {} sfxStepSrc = null; }  // 직전 step 즉시 정지
+  }
   try {
     const src = AC.createBufferSource();
     src.buffer = SFX_BUFS[key];
     src.playbackRate.value = 1.0;
-    src.connect(g);
+    const vg = AC.createGain();                             // 키별 게인 배수 서브 GainNode
+    vg.gain.value = (SFX_VOL[key] != null) ? SFX_VOL[key] : 1.0;
+    src.connect(vg);
+    vg.connect(g);                                          // vg → sfxGain(0.60) → LIM
+    src.onended = () => {
+      try { vg.disconnect(); } catch (e) {}
+      if (key === 'step' && sfxStepSrc === src) sfxStepSrc = null;
+    };
+    if (key === 'step') sfxStepSrc = src;
     src.start(0);
     return true;
   } catch (e) { return false; }
@@ -2999,7 +3142,8 @@ function sfx(k) {
     if (!SFX_BUFS[k] && !SFX_LOAD[k] && !SFX_ERR[k]) sfxEnsureBuffer(k); // 프리로드 전 첫 호출도 로드 시도
     const play = () => {
       try {
-        if (sfxPlayBuf(k)) return;                       // 리얼 MP3 재생 성공
+        if (k === 'step' && !SFX_BUFS[k] && !sfxStepGate()) return; // 합성 폴백 경로에도 같은 220ms 쿨다운 적용
+        if (sfxPlayBuf(k)) return;                       // 리얼 MP3 재생 성공 (step 쿨다운 생략 포함)
         sfxPlay(k, a.currentTime + 0.005);               // 폴백: 기존 Web Audio 합성
       } catch (e) {}
     };
@@ -3100,7 +3244,7 @@ function moodNow(){
  *        (BGM에 리버브가 묻으면 뮤지컬하게 들려서 — BGM은 마스터 직결이 깔끔하다.)
  *
  *  [호환성]
- *    · 기존 <audio id="bgm-ambient|combat|boss"> 태그 3개는 DOM에 그대로 만들어 둔다.
+ *    · 기존 <audio id="bgm-ambient|combat|boss"> 태그 3개는 DOM에 그대로 만들어 둔다. (v2.0.4: death/victory 2개 추가)
  *      (preload='none' + volume 0, 실제 재생에는 관여하지 않는 호환용 껍데기)
  *    · BGM_TRACKS · bgmSceneKey() · bgmState() · updateMusic() 이름과
  *      트랙별 기본 볼륨(ambient 0.26 / combat 0.30 / boss 0.34)은 그대로 유지한다.
@@ -3118,9 +3262,11 @@ const BGM_TRACKS = {
   title:   { src: 'audio/bgm_title.mp3',   volume: 0.28 }, // 메인 타이틀 전용 (2026-12-22 v2.0.2 추가)
   ambient: { src: 'audio/bgm_ambient.mp3', volume: 0.26 }, // 탐험·메뉴 계열 기본 볼륨
   combat:  { src: 'audio/bgm_combat.mp3',  volume: 0.30 }, // 일반 전투 기본 볼륨(효과음이 묻히지 않게)
-  boss:    { src: 'audio/bgm_boss.mp3',    volume: 0.34 }  // 보스전 — 가장 묵직하게
+  boss:    { src: 'audio/bgm_boss.mp3',    volume: 0.34 }, // 보스전 — 가장 묵직하게
+  death:   { src: 'audio/bgm_death.mp3',   volume: 0.30 }, // 사망(생체 회수) 전용 (2026-12-22 v2.0.4 추가)
+  victory: { src: 'audio/bgm_victory.mp3', volume: 0.32 }  // 런 성공(생환 복귀) 전용 (2026-12-22 v2.0.4 추가)
 };
-const BGM_KEYS = ['title', 'ambient', 'combat', 'boss'];
+const BGM_KEYS = ['title', 'ambient', 'combat', 'boss', 'death', 'victory'];
 
 /* 페이드 시간(ms)
  *  · BGM_FADE_IN_MS  : 일반 전투 진입 / 트랙 간 교체(전투↔보스) 크로스페이드
@@ -3146,17 +3292,17 @@ const BGM = {
   /* --- 버퍼 로드/캐시 (AC가 재생성돼도 한 번 디코딩한 버퍼는 재사용) --- */
   buffers: {},                          // { key: AudioBuffer }
   load: {},                             // { key: 'fetch' | 'decode' | null } 중복 fetch 방지 플래그
-  error: { title: 0, ambient: 0, combat: 0, boss: 0 },   // 마지막 로드 실패 여부 (bgmState().tracks[k].error)
-  errorAt: { title: 0, ambient: 0, combat: 0, boss: 0 }, // 실패 시각 (잦은 재요청 방지)
+  error: { title: 0, ambient: 0, combat: 0, boss: 0, death: 0, victory: 0 },   // 마지막 로드 실패 여부 (bgmState().tracks[k].error)
+  errorAt: { title: 0, ambient: 0, combat: 0, boss: 0, death: 0, victory: 0 }, // 실패 시각 (잦은 재요청 방지)
 
   /* --- 재생 위치 기억 (pause/stop 후 이어서 재생) --- */
-  offsets: { title: 0, ambient: 0, combat: 0, boss: 0 }, // 정지 시점에 저장한 트랙 위치(초)
+  offsets: { title: 0, ambient: 0, combat: 0, boss: 0, death: 0, victory: 0 }, // 정지 시점에 저장한 트랙 위치(초)
   startClock: {},                              // { key: AC.currentTime - offset } 소스 시작 시각
 
   /* --- 페이드 상태 (디버깅·테스트용) --- */
-  vols: { title: 0, ambient: 0, combat: 0, boss: 0 },       // 마지막으로 관측한 현재 gain 값
-  fadeFrom: { title: 0, ambient: 0, combat: 0, boss: 0 },   // 이번 페이드 시작 gain
-  fadeTarget: { title: 0, ambient: 0, combat: 0, boss: 0 }, // 이번 페이드 목표 gain
+  vols: { title: 0, ambient: 0, combat: 0, boss: 0, death: 0, victory: 0 },       // 마지막으로 관측한 현재 gain 값
+  fadeFrom: { title: 0, ambient: 0, combat: 0, boss: 0, death: 0, victory: 0 },   // 이번 페이드 시작 gain
+  fadeTarget: { title: 0, ambient: 0, combat: 0, boss: 0, death: 0, victory: 0 }, // 이번 페이드 목표 gain
   fadeTimer: null,                      // 페이드 종료 정리용 setTimeout id
   fadeEpoch: 0,                         // 타이머 무효화용 세대 번호 (레이스 방지)
   fadeMs: 0,                            // 현재(또는 마지막) 페이드 길이(ms)
@@ -3164,7 +3310,7 @@ const BGM = {
 };
 
 /* ────────────────────────────────────────────────────────────
- * 1) 호환용 <audio> 태그 (DOM에 4개 유지: title/ambient/combat/boss)
+ * 1) 호환용 <audio> 태그 (DOM에 6개 유지: title/ambient/combat/boss/death/victory)
  *    실제 소리는 Web Audio가 낸다. 이 태그들은 재생하지 않는다.
  *    (preload='none'으로 두어 네트워크를 두 번 받지 않는다.)
  * ──────────────────────────────────────────────────────────── */
@@ -3305,7 +3451,7 @@ function bgmEnsureBuffer(key) {
  * 3) 현재 장면 트랙 판정 · 소스 재생/정지 · 위치 계산
  * ──────────────────────────────────────────────────────────── */
 
-/* 현재 화면/상태에 맞는 BGM 트랙 키를 돌려준다. (4단: title / ambient / combat / boss)
+/* 현재 화면/상태에 맞는 BGM 트랙 키를 돌려준다. (6단: title / ambient / combat / boss / death / victory)
  *  - 메인 타이틀 화면(G.screen==='title')                      → 'title'   (v2.0.2 추가)
  *  - 전투 화면(G.screen==='game' && G.mode==='combat' && C)일 때:
  *      · 보스전(C.e.t==='boss' — 5·10·15층 및 심층 보스) → 'boss'
@@ -3315,6 +3461,10 @@ function bgmEnsureBuffer(key) {
 function bgmSceneKey() {
   try {
     if (typeof G !== 'undefined' && G && G.screen === 'title') return 'title';   // 2026-12-22 v2.0.2: 타이틀 전용 BGM
+    // 2026-12-22 v2.0.4: 사망(생체 회수)·런 성공(생환 복귀) 종료 화면 전용 BGM
+    if (typeof G !== 'undefined' && G && G.screen === 'game' && G.mode === 'end' && G.end) {
+      return G.end.kind === 'win' ? 'victory' : 'death';
+    }
     if (typeof G !== 'undefined' && G && G.screen === 'game' && G.mode === 'combat' && C) {
       const e = C.e;
       if (e && (e.t === 'boss' || e.mid)) return 'boss';
@@ -3433,7 +3583,7 @@ function bgmHalt() {
  *  · 페이드 중 장면이 또 바뀌면 "현재 실제 gain 값"에서 새 목표로 다시 램프를 건다.
  *  · 페이드 종료 후(fadeEpoch 가드) 목표가 0인 트랙은 source.stop()으로 정리한다. */
 function bgmFadeTo(want) {
-  const target = { title: 0, ambient: 0, combat: 0, boss: 0 };
+  const target = { title: 0, ambient: 0, combat: 0, boss: 0, death: 0, victory: 0 };
   if (BGM_TRACKS[want]) target[want] = BGM_TRACKS[want].volume;
 
   // 이미 같은 목표로 페이드 중이거나, 이미 그 목표값에 도달해 있으면 중복 실행하지 않는다.
@@ -3554,6 +3704,14 @@ function bgmApply() {
 function bgmSync() {
   BGM.scene = bgmSceneKey();
   bgmApply();
+}
+
+/* 2026-12-22 v2.0.4: 특정 트랙으로 즉시 크로스페이드 전환.
+ *  · die() → bgm('death'), victory() → bgm('victory'), tohub → bgm('ambient')
+ *  · 이후 render()의 updateMusic()→bgmSync()가 G 상태로 같은 장면 키를 다시 계산해도 결과가 같다. */
+function bgm(key) {
+  if (!BGM_TRACKS[key]) return;
+  try { BGM.scene = key; bgmApply(); } catch (e) {}
 }
 
 /* 첫 사용자 제스처에서 호출 — 아직 사운드가 켜져 있으면 BGM 잠금을 풀고 재생을 시작한다. */
@@ -4358,13 +4516,15 @@ function arrive(id,resume){
 const MIDF=[4,8,12],ALN=['평온','경계','수색','비상'];
 function alSt(){const a=R.al|0;return a>=75?3:a>=50?2:a>=25?1:0}
 function alAdd(n){const o=alSt();R.al=Math.max(0,Math.min(100,(R.al||0)+n));const s=alSt();if(s>o){sfx('bad');say('경보 상승 — ['+ALN[s]+'] '+(s===1?'적이 날카로워진다.':s===2?'순찰대가 이미 지나온 구역을 되돌아온다.':'정예 개체가 몰려온다!'),'r')}else if(s<o)say('경보 하락 — ['+ALN[o]+']→['+ALN[s]+']','g')}
-function move(id){
+/* move(id, silentStep): silentStep=true 면 이번 이동은 step 사운드를 내지 않는다.
+ *  autoTravel(여러 방 한 번에 이동)에서 첫 이동에만 소리를 내기 위해 사용(v2.0.4). */
+function move(id,silentStep){
   if(G.mode!=='room')return;
   const dk=Object.keys(room().d).find(k=>room().d[k]===id);if(!dk)return;
   R.prev=R.pos;R.turns++;
   if(drain())return;
   alAdd(1.5);
-  const was=pending(id);sfx('step');arrive(id);
+  const was=pending(id);if(!silentStep)sfx('step');arrive(id);
   if(!was&&G.mode==='room'&&alSt()>=2&&room().type!=='exit'&&roll()<0.09*(alSt()-1)){say('순찰대와 마주쳤다!','r');startCombat(id,null,true)}
   persist();render();
 }
@@ -4576,7 +4736,7 @@ function playerAct(a,idx,slot){
   if(C.jam>0)C.jam--;
   if(e.hp<=0){
     if(e.t==='split'&&!C.sp){C.sp=1;e.hp=e.mhp=Math.max(6,Math.round(e.mhp*0.5));e.at=Math.max(2,Math.round(e.at*0.8));e.n='분열체 '+e.n;say('슬라임이 둘로 갈라졌다! 작은 개체가 다시 일어선다.','y')}
-    else{if(e.t==='boom'){const d=Math.max(3,Math.round(e.at*1.4*(0.85+0.3*roll())-st.df*0.5));R.hp-=d;G.hurt=true;sfx('blast');say(e.n+jiga(e.n)+' 폭발했다! '+d+' 피해.','r');if(R.hp<=0){die();return}}winCombat();return}
+    else{if(e.t==='boom'){const d=Math.max(3,Math.round(e.at*1.4*(0.85+0.3*roll())-st.df*0.5));R.hp-=d;G.hurt=true;R.lastBy=e.n;sfx('blast');say(e.n+jiga(e.n)+' 폭발했다! '+d+' 피해.','r');if(R.hp<=0){die();return}}winCombat();return}
   }
   if(C.tm!=null&&R.rescue){C.tm--;if(C.tm<=0){say('생명 신호가 끊겼다... 「'+CLS[R.rescue.cls].n+'」'+jreul(CLS[R.rescue.cls].n)+' 구하지 못했다.','r');R.rescue=null;C.tm=null}else if(C.tm<=3)say('생명 신호 약화 — 남은 '+C.tm+'턴','y')}
   enemyTurn();
@@ -4618,7 +4778,7 @@ function enemyTurn(){
       const dfx=e.t==='snipe'?Math.floor(st.df*0.5):Math.max(0,st.df-(C.rust|0));let d=Math.max(Math.ceil(raw*0.3),Math.round(raw-dfx));
       const cg=C.pg&&it==='crush';
       if(C.pg){d=Math.max(1,Math.round(d*(it==='crush'?0.6:0.4)));if(hasRel('plate'))d=Math.max(1,d-2);if(cg)C.gd=0}
-      R.hp-=d;G.hurt=true;attacked=true;if(!R.hurtBy)R.hurtBy={};R.hurtBy[e.n]=(R.hurtBy[e.n]||0)+d;if(C.pg)playFx('guard');fxOverlay('hurtflash');
+      R.hp-=d;G.hurt=true;attacked=true;if(!R.hurtBy)R.hurtBy={};R.hurtBy[e.n]=(R.hurtBy[e.n]||0)+d;R.lastBy=e.n;if(C.pg)playFx('guard');fxOverlay('hurtflash');
       sfx(it==='blast'?'blast':'hurt');say(e.n+'의 '+(it==='blast'?'집속포':it==='crush'?'파쇄 강타':it==='heavy'?'강타':it==='volley'?'연격':'공격')+'! '+d+' 피해'+(cg?' (파쇄 — 방어 40% 경감)':C.pg?' (방어)':'')+'.','r');
       if(cg)say('방어 자세가 무너졌다. (다음 스킬 EN 할인 소실)','r');
       if(hasRel('valve')){const rf=Math.max(1,Math.round(d*0.4));e.hp=Math.max(1,e.hp-rf);say('역류 밸브가 '+rf+' 피해를 되돌렸다.','c')}
@@ -4737,7 +4897,7 @@ function submitDaily(rec){
 }
 function finishSprint(){const turns=R.turns|0,time=Math.max(1,Math.round((Date.now()-(R.sprintStart||Date.now()))/1000));const gain=calcGain('win');U.meta.shards+=gain;U.meta.wins++;U.meta.sprint={date:R.sprint,turns,time};histPush('win',gain);R.won=true;R.k15=R.kills;
   G.end=Object.assign({kind:'win',sprint:true,floor:R.floor,kills:R.kills,gain,seed:R.seed,sum:runSummary(),sprintTurns:turns,sprintTime:time},endInfo());
-  R=null;C=null;U.run=null;G.mode='end';persist(true);render();submitSprint();}
+  R=null;C=null;U.run=null;G.mode='end';persist(true);bgm('victory');render();submitSprint();}
 function submitSprint(){if(!SESS||!U.meta.sprint)return;const wait=async()=>{for(let i=0;i<40&&(saveBusy||saveDirty);i++)await new Promise(r=>setTimeout(r,100));try{await api('sprintSubmit',{id:SESS.id,token:SESS.token})}catch(e){}};setTimeout(wait,80)}
 function loadSprintBoard(){const d=today();G.sBusy=true;api('sprintBoard',{date:d}).then(j=>{G.sboard={date:j.date||d,rows:j.rows||[]}}).catch(()=>{G.sboard={date:d,rows:[],err:1}}).then(()=>{G.sBusy=false;if(G.screen==='hub')render()})}
 function touchDeepBest(){if(!R||!U||!R.deep)return false;const f=R.floor;if(f<=15)return false;const cur=U.meta.deepBest;const n={f,k:R.kills|0,c:CLS[R.cls]?R.cls:'scav',rk:R.rk|0,s:R.seed,t:R.turns|0,ts:Date.now()};
@@ -4751,19 +4911,26 @@ function loadBoard(){
   api('board',{date:today()}).then(j=>{G.board={date:j.date||today(),rows:j.rows||[]}}).catch(()=>{G.board={date:today(),rows:[],err:1}}).then(()=>{G.boardBusy=false;if(G.screen==='hub')render()});
 }
 function endInfo(){return{rk:R.rk|0,mods:(R.mods||[]).slice(),daily:R.daily,deep:R.deep,ach:newAch()}}
-function runSummary(){if(!R)return null;const skd=R.skD||{},hurt=R.hurtBy||{};let topSk='',topSkD=0;for(const k in skd)if(skd[k]>topSkD){topSkD=skd[k];topSk=k}let topE='',topED=0;for(const k in hurt)if(hurt[k]>topED){topED=hurt[k];topE=k}return{pg:R.pgC|0,sk:topSk,skD:topSkD,enemy:topE,hurt:topED,turns:R.turns|0,kills:R.kills|0,floor:R.floor}}
+function runSummary(){if(!R)return null;const skd=R.skD||{},hurt=R.hurtBy||{};let topSk='',topSkD=0;for(const k in skd)if(skd[k]>topSkD){topSkD=skd[k];topSk=k}let topE='',topED=0;for(const k in hurt)if(hurt[k]>topED){topED=hurt[k];topE=k}return{pg:R.pgC|0,sk:topSk,skD:topSkD,enemy:topE,hurt:topED,turns:R.turns|0,kills:R.kills|0,floor:R.floor,last:R.lastBy||''}}
 function sumCard(s){if(!s)return'';const sk=s.sk&&SK[s.sk]?SK[s.sk].n:s.sk;let h='<div class="card" style="border-color:#34404f"><b class="cy">런 요약</b><div style="font-size:13px;line-height:1.7;margin-top:4px">완벽 방어 <b>'+(s.pg|0)+'회</b> · 총 턴 <b>'+(s.turns|0)+'</b> · 처치 <b>'+(s.kills|0)+'</b><br>';h+=s.sk?('최다 딜 스킬: <b class="acc">「'+esc(sk)+'」</b> ('+(s.skD|0)+' 피해)<br>'):'스킬 피해 기록 없음<br>';h+=s.enemy?('가장 아팠던 적: <b class="red">'+esc(s.enemy)+'</b> ('+(s.hurt|0)+' 피해)'):'피격 기록 없음';return h+'</div></div>'}
 function die(){
   cancelWinDelay();   // v2.0.2: 사망 처리 시 승리 지연 타이머 정리
   if(hasRel('phoenix')&&!R.phx){R.phx=1;R.rel=R.rel.filter(k=>k!=='phoenix');const m=stats().mhp;R.hp=Math.round(m*0.4);G.hurt=false;C=null;G.mode='room';say('불사조 회로가 점화했다! HP '+R.hp+'로 되살아났다.','y');persist(true);render();return}
-  sfx('die');
   const gain=calcGain('dead');
   U.meta.shards+=gain;histPush('dead',gain);
   if(R.floor>=U.meta.best)U.bestSeed=R.seed;
   finishDaily(false);
   const wasDeep=!!R.deep;if(wasDeep)touchDeepBest();
-  G.end=Object.assign({kind:'dead',floor:R.floor,kills:R.kills,gain,seed:R.seed,deep:R.deep,sum:runSummary()},endInfo());
-  R=null;C=null;U.run=null;G.mode='end';persist(true);render();if(wasDeep)submitDeep();
+  const killer=(C&&C.e&&C.e.n)?C.e.n:(R.lastBy||'');
+  G.end=Object.assign({kind:'dead',floor:R.floor,kills:R.kills,gain,seed:R.seed,deep:R.deep,killer,sum:runSummary()},endInfo());
+  if(G.dterm&&G.dterm.timer)clearTimeout(G.dterm.timer);G.dterm=null;
+  G.ov=null;G.rsw=null;   // 사망 화면 위에 다른 오버레이(가방·메뉴 등)가 남지 않게 정리
+  R=null;C=null;U.run=null;G.mode='end';persist(true);
+  startDeathFx();   // v2.0.4: 약 0.65초 CRT 글리치·노이즈 → #030406 암전 → 생체 회수 화면
+  bgm('death');     // v2.0.4: 사망 전용 BGM(bgm_death.mp3)으로 크로스페이드
+  render();
+  setTimeout(()=>{try{sfx('die')}catch(e){}},0);   // v2.0.4: 사망음 합성 지연(~0.1s)이 글리치 첫 프레임을 막지 않게 페인트 뒤로 미룸
+  if(wasDeep)submitDeep();
 }
 function bankWin(){
   const gain=calcGain('win');
@@ -4777,7 +4944,9 @@ function victory(){
   const b=bankWin();
   finishDaily(true);
   G.end=Object.assign({kind:'win',floor:R.floor,kills:R.kills,gain:b.gain,seed:R.seed,riskUp:b.up?U.meta.risk:0,sum:runSummary()},endInfo());
-  R=null;C=null;U.run=null;G.mode='end';persist(true);render();
+  R=null;C=null;U.run=null;G.mode='end';persist(true);
+  bgm('victory');   // v2.0.4: 생환 복귀 전용 BGM(bgm_victory.mp3)으로 크로스페이드
+  render();
 }
 function goDeep(){
   if(!clearReady())return;
@@ -5066,7 +5235,13 @@ function bar(v,m,cls){return'<div class="bar '+(cls||'')+'"><i style="width:'+Ma
 function render(){
   if(G.screen!=='title')ttTitleStop();   // 타이틀을 벗어나면 REC 타임코드·로그 스트림 타이머 정리
   for(const s of['title','hub','game'])$('#s-'+s).hidden=G.screen!==s;
-  if(G.screen!=='game'||G.mode==='end'){document.body.classList.remove('danger','alert','cmb');document.documentElement.style.setProperty('--dock','0px')}
+  // v2.0.4 사망 화면: 암전(black) 단계에서만 완전 검은 고정 패널(#s-game.dscreen) — 글리치 중에는 마지막 게임 화면 유지
+  const _ds=G.screen==='game'&&G.mode==='end'&&G.end&&G.end.kind!=='win'&&G.deathPhase==='black';
+  $('#s-game').classList.toggle('dscreen',!!_ds);
+  // v2.0.4 생환 복귀(승리) 화면: #040706 다크 터미널 고정 패널
+  const _vs=G.screen==='game'&&G.mode==='end'&&!!G.end&&G.end.kind==='win';
+  $('#s-game').classList.toggle('vscreen',!!_vs);
+  if(G.screen!=='game'||(G.mode==='end'&&G.deathPhase!=='glitch')){document.body.classList.remove('danger','alert','cmb');document.documentElement.style.setProperty('--dock','0px')}
   if(G.screen==='title')renderTitle();
   else if(G.screen==='hub')renderHub();
   else renderGame();
@@ -6459,11 +6634,211 @@ function setDock(){const d=document.getElementById('dock');document.documentElem
 window.addEventListener('resize',()=>{if(G.screen==='game')setDock()});
 let LSZ=(()=>{try{const v=+localStorage.getItem('sc_lsz');return v===1?1:0}catch(e){return 1}})();
 function applyLsz(){document.body.classList.toggle('ls1',LSZ===1)}
+/* ===== v2.0.4 사망 화면: CRT 글리치 → 암전(#030406) → 회수 드론 페이드인 → KRONOS-MOTHER 콘솔 순차 판독 → 복귀 ===== */
+const DTERM_MS=125;      // 콘솔 한 줄 출력 간격(ms)
+const DTERM_DELAY=430;   // 암전 후 드론 이미지 페이드인을 기다리는 첫 줄 지연(ms)
+const VT_DELAY=300;      // 생환 복귀 화면: 이미지 페이드인 직후 첫 줄 지연(ms)
+const DTH_FX_MS=650;     // 사망 진입 시 CRT 글리치·노이즈 지속(ms)
+function deathConsoleLines(e){
+  const s=e.sum||{},L=U.meta.logs||[],TM=U.meta.term||[],hurt=s.hurt|0;
+  const killer=e.killer||'',sk=s.sk&&SK[s.sk]?SK[s.sk].n:s.sk;
+  const seed=esc(e.seed||'-');
+  const P=(p,txt)=>({c:'',h:'<span class="dp '+p+'">&gt;</span> '+txt});
+  const SEC=(t,ko)=>({c:'sec',h:'<span class="dsec">'+t+'</span>'+(ko?' <span class="dsec-ko">'+ko+'</span>':'')+' <span class="rule"></span>'});
+  const TL=(code,label,value,cls)=>({c:'tl',h:'<span class="tk">'+code+'</span> <span class="tl2">'+label+'</span> <span class="tv'+(cls?' '+cls:'')+'">'+value+'</span>'});
+  const KD=(k,v,note,cls)=>({c:'kd',h:'<span class="kd-k'+(cls?' '+cls:'')+'">'+k+'</span> <span class="kd-v"><span class="tv'+(cls?' '+cls:'')+'">'+v+'</span>'+(note?' <span class="tn">'+note+'</span>':'')+'</span>'});
+  const A=[
+    P('g','<span class="dv grn">KRONOS-MOTHER</span> <span class="dk">// BIO-RECOVERY TERMINAL</span>'),
+    P('g','<span class="dv grn">[SCAN]</span> 피험체 생체 신호 소멸. 드론-09 시신 수거 완료.'),
+    P('g','<span class="dv grn">[DUMP]</span> 블랙박스 텔레메트리 판독 중...'),
+    SEC('[TELEMETRY]'),
+    TL('ID','직원 코드','<b>KR09-'+seed+'</b>'),
+    TL('DEPTH','도달 구역','F'+String(e.floor|0).padStart(2,'0')+' 도달'+(e.deep?' <span class="tn">(심층)</span>':''),'hi'),
+    TL('KILLS','처치 개체','<b>'+(e.kills|0)+'</b>','hi')
+  ];
+  if(killer)A.push(TL('CAUSE','사인 판정',esc(killer)+(killer===s.enemy&&hurt?' <span class="tn">('+hurt+' DMG)</span>':''),'hi'));
+  else A.push(TL('CAUSE','사인 판정','환경 · 탈진','hi'));
+  if(s.enemy&&s.enemy!==killer)A.push(TL('LAST','마지막 교전',esc(s.enemy)+' <span class="tn">('+hurt+' DMG)</span>'));
+  A.push(
+    TL('SHARDS','회수 파편','<b>+'+e.gain+'</b>','grn'),
+    TL('INTEL','수집 단말','<b>'+L.length+'</b>/15 · <b>'+TM.length+'</b>/15'),
+    TL('TURNS','턴 수','<b>'+(s.turns|0)+'</b>'),
+    TL('PERFECT','완벽 방어','<b>'+(s.pg|0)+'</b>회'),
+    TL('SKILL','최다 딜 스킬',sk?('「'+esc(sk)+'」 <b>'+(s.skD|0)+'</b> DMG'):'<span class="tn">기록 없음</span>'),
+    TL('SEED','시드',seed)
+  );
+  if(e.rk)A.push(TL('RISK','위험도','<b>'+e.rk+'</b>'));
+  if(e.mods&&e.mods.length)A.push(TL('MODS','런 수정자',esc(e.mods.map(k=>MODS[k].n).join(' · '))));
+  if(e.daily)A.push(TL('DAILY','일일 던전',esc(e.daily)+' 기록 제출'));
+  if(G.parts&&G.parts.length)G.parts.forEach(x=>A.push(TL('PART','함선 부품',esc(x))));
+  if(e.ach&&e.ach.length)e.ach.forEach(x=>A.push(TL('ACH','업적',esc(x.n))));
+  if(G.newCls&&G.newCls.length)A.push(TL('CLASS','직업 해금',esc(G.newCls.map(c=>CLS[c].n).join(', ')),'grn'));
+  if(e.deep)A.push(P('r','<span class="dv red">[DEEP]</span> 심층 탐사 중 사망 — 정복 보상은 이미 지급됨'));
+  const dbt=kronosDebt(e);
+  A.push(
+    SEC('[RECOVERY]'),
+    KD('회수 비용 청구','<b>+'+kronosNum(45000+(e.floor|0)*8000)+' CR</b>','드론 출동·포트 재출력·시설 파손'),
+    KD('잔여 부채','<b>약 '+kronosNum(dbt.remain)+' CR</b>','상환 예상 '+dbt.years+'년','amb'),
+    P('r','<span class="dv red">[CLAUSE 4-B]</span> 죽음은 계약 종료 사유가 아니다. 채무 미상환.'),
+    P('g','<span class="dv grn">[REBUILD]</span> 생체 포트 동기화 · 의식 재구축 완료. 재투입 대기.')
+  );
+  return A;
+}
+function dtermShow(box,cur,n){const all=box.querySelectorAll('.dln'),m=Math.min(n,all.length);for(let i=0;i<m;i++)all[i].classList.add('on');if(m>0&&cur)all[m-1].appendChild(cur);return m}
+function dtermBtnOn(){const b=$('#dback');if(b)b.classList.add('on')}
+function dtermStep(key){
+  const q=G.dterm;if(!q||q.key!==key)return;q.timer=null;
+  const box=$('#dterm'),cur=$('#dcur');if(!box||!cur)return;
+  if(q.i>=q.lines.length){q.done=true;dtermBtnOn();return}
+  q.i++;const m=dtermShow(box,cur,q.i);
+  if(q.i>=q.lines.length||m>=q.lines.length){q.done=true;q.i=q.lines.length;dtermBtnOn();return}
+  q.timer=setTimeout(()=>dtermStep(key),DTERM_MS);
+}
+function deathConsoleSkip(){
+  const a=G.dterm;if(!a||a.done)return;
+  if(a.timer){clearTimeout(a.timer);a.timer=null}
+  const box=$('#dterm');if(!box)return;
+  dtermShow(box,$('#dcur'),a.lines.length);
+  a.i=a.lines.length;a.done=true;dtermBtnOn();
+}
+function startDeathFx(){
+  G.deathPhase='glitch';
+  const old=document.getElementById('dfx');if(old)old.remove();
+  const d=document.createElement('div');d.id='dfx';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dfx-noise"></div><div class="dfx-bars"></div><div class="dfx-txt"><div class="a">SIGNAL LOST</div><div class="b">// 신호 소실 //</div><div class="c">&gt; KRONOS-MOTHER // 생체 신호 소멸 감지</div></div>';
+  document.body.appendChild(d);
+  if(G._dfxTimer)clearTimeout(G._dfxTimer);
+  G._dfxTimer=setTimeout(()=>{
+    G._dfxTimer=null;
+    const el=document.getElementById('dfx');if(el)el.remove();
+    if(G.mode!=='end'||!G.end||G.end.kind==='win')return;
+    G.deathPhase='black';   // 완전한 검은 화면(#030406)으로 암전 완료
+    render();
+  },DTH_FX_MS);
+}
+function renderDeathScreen(e){
+  const key=[e.seed,e.floor,e.kills,e.gain,e.killer||'',e.sum?e.sum.turns:0].join('|');
+  if(!G.dterm||G.dterm.key!==key)G.dterm={key,i:0,done:false,timer:null};
+  const a=G.dterm;if(a.timer){clearTimeout(a.timer);a.timer=null}
+  const lines=deathConsoleLines(e);a.lines=lines;
+  const extra=(e.riskUp?'<div class="card" style="border-color:#4cd480">위험도 <b class="acc">'+e.riskUp+'</b> 해금</div>':'')
+    +(G.parts&&G.parts.length?'<div class="card" style="border-color:#d49b3a">함선 부품 획득<br>'+G.parts.map(x=>'<b class="acc">'+esc(x)+'</b>').join('<br>')+'<div class="dim" style="font-size:12px;margin-top:4px">허브의 함선 도크에서 장착하세요.</div></div>':'')
+    +(e.ach&&e.ach.length?'<div class="card" style="border-color:#d49b3a">새 업적<br>'+e.ach.map(x=>'<b class="acc">'+esc(x.n)+'</b> <span class="dim">'+Object.keys(x.p).map(k=>PK[k]+(k==='shard'?Math.round(x.p[k]*100)+'%':x.p[k])).join(', ')+'</span>').join('<br>')+'</div>':'')
+    +(G.newCls&&G.newCls.length?'<div class="card" style="border-color:#4cd480">새 직업 해금: <b class="acc">'+G.newCls.map(c=>CLS[c].n).join(', ')+'</b></div>':'');
+  $('#s-game').innerHTML='<img src="img/death_recovery.png" alt="생체 회수" style="width:100%;height:auto;display:block;image-rendering:pixelated;border:1px solid #3c1f24;border-radius:4px;margin:0 0 10px">'
+    +'<div class="dterm" id="dterm" data-act="dterm" role="button" aria-label="KRONOS-MOTHER 생체 회수 콘솔 — 누르면 전체 출력">'
+    +'<div class="dt-bar"><span>KRONOS-MOTHER // NODE-09</span> <span class="dt-rec"><i></i>REC</span></div>'
+    +'<i class="dt-c tl"></i><i class="dt-c tr"></i><i class="dt-c bl"></i><i class="dt-c br"></i>'
+    +'<div class="dt-body">'
+    +lines.map((x,i)=>'<div class="dln'+(x.c?' '+x.c:'')+'" data-i="'+i+'">'+x.h+'</div>').join('')
+    +'<span class="dc" id="dcur">█</span></div></div>'
+    +'<div class="dml">SIGNAL LOST // 신호 소실</div>'
+    +'<button class="pri dback" id="dback" data-act="tohub" style="width:100%">허브로 복귀</button>'
+    +extra;
+  dtermKick(key,DTERM_DELAY,lines);
+}
+
+/* ===== v2.0.4 크로노스 메가코프 부채 정산 원장 (블랙코미디) =====
+ *  · 채무 차감   : 보유 파편 × 12 CR
+ *  · 시설 파손   : 처치수 × 3,500 CR + 층수 × 12,000 CR (격벽·배관 손상 — 원리금에 가산)
+ *  · 회수 비용   : 45,000 + 층수 × 8,000 CR (드론 출동·포트 재출력·시설 파손 — 사망 시 청구)
+ *  · 복리 연체   : (이월 원금 + 런 시설 손상) × 0.12% + 런마다 누적 4,100 CR
+ *  · 잔여 부채   : 매 런 이월 원금이 87,000 CR씩 불어나 차감액을 웃돈다 — 런 돌수록 오히려 늘어난다.
+ *  · 상환 예상   : 412년 고정 (계약서상 소급 불가). */
+function kronosNum(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function kronosDebt(e){
+  const m=(typeof U!=='undefined'&&U&&U.meta)||{};
+  const runs=Math.max(0,m.runs|0), shards=Math.max(0,m.shards|0);
+  const floor=e.floor|0, kills=e.kills|0;
+  const credit=shards*12;
+  const base=94000000+runs*87000;
+  const damage=kills*3500+floor*12000;
+  const recovery=45000+floor*8000;
+  const interest=Math.round((base+damage)*0.0012)+runs*4100;
+  const remain=Math.max(0,base+damage+interest+(e.kind==='dead'?recovery:0)-credit);
+  return {runs,shards,credit,base,damage,recovery,interest,remain,years:412};
+}
+function victoryConsoleLines(e){
+  const s=e.sum||{},L=U.meta.logs||[],TM=U.meta.term||[];
+  const sk=s.sk&&SK[s.sk]?SK[s.sk].n:s.sk;
+  const seed=esc(e.seed||'-');
+  const d=kronosDebt(e);
+  const P=(p,txt)=>({c:'',h:'<span class="dp '+p+'">&gt;</span> '+txt});
+  const SEC=(t,ko)=>({c:'sec',h:'<span class="dsec">'+t+'</span>'+(ko?' <span class="dsec-ko">'+ko+'</span>':'')+' <span class="rule"></span>'});
+  const TL=(code,label,value,cls)=>({c:'tl',h:'<span class="tk">'+code+'</span> <span class="tl2">'+label+'</span> <span class="tv'+(cls?' '+cls:'')+'">'+value+'</span>'});
+  const KD=(k,v,note,cls)=>({c:'kd',h:'<span class="kd-k'+(cls?' '+cls:'')+'">'+k+'</span> <span class="kd-v"><span class="tv'+(cls?' '+cls:'')+'">'+v+'</span>'+(note?' <span class="tn">'+note+'</span>':'')+'</span>'});
+  const A=[
+    P('g','<span class="dv grn">KRONOS-MOTHER</span> <span class="dk">// EXTRACTION &amp; DEBT AUDIT</span>'),
+    P('g','<span class="dv grn">[AUTH]</span> 직원 코드 <b>KR09-'+seed+'</b> 생환 확인. 에어락 도크 정산 개시.'),
+    P('g','<span class="dv grn">[DUMP]</span> 회수 기록 판독 중...'),
+    SEC('[TELEMETRY]'),
+    TL('DEPTH','도달 구역','F'+String(e.floor|0).padStart(2,'0')+' 탈출'+(e.deep?' <span class="tn">(심층)</span>':''),'hi'),
+    TL('KILLS','처치 개체','<b>'+(e.kills|0)+'</b>','hi'),
+    TL('SHARDS','회수 파편','<b>+'+e.gain+'</b>','grn'),
+    TL('INTEL','수집 단말','<b>'+L.length+'</b>/15 · <b>'+TM.length+'</b>/15'),
+    TL('TURNS','턴 수','<b>'+(s.turns|0)+'</b>'),
+    TL('PERFECT','완벽 방어','<b>'+(s.pg|0)+'</b>회'),
+    TL('SKILL','최다 딜 스킬',sk?('「'+esc(sk)+'」 <b>'+(s.skD|0)+'</b> DMG'):'<span class="tn">기록 없음</span>'),
+    TL('SEED','시드',seed)
+  ];
+  if(e.rk)A.push(TL('RISK','위험도','<b>'+e.rk+'</b>'));
+  if(e.mods&&e.mods.length)A.push(TL('MODS','런 수정자',esc(e.mods.map(k=>MODS[k].n).join(' · '))));
+  if(e.daily)A.push(TL('DAILY','일일 던전',esc(e.daily)+' 기록 제출'));
+  if(e.sprint)A.push(TL('SPRINT','일일 스프린트','5F 보스 · <b>'+e.sprintTurns+'</b>턴 · <b>'+e.sprintTime+'</b>초'));
+  if(G.parts&&G.parts.length)G.parts.forEach(x=>A.push(TL('PART','함선 부품',esc(x))));
+  if(e.ach&&e.ach.length)e.ach.forEach(x=>A.push(TL('ACH','업적',esc(x.n))));
+  if(G.newCls&&G.newCls.length)A.push(TL('CLASS','직업 해금',esc(G.newCls.map(c=>CLS[c].n).join(', ')),'grn'));
+  A.push(
+    SEC('[DEBT AUDIT]','크로노스 메가코프 부채 정산'),
+    KD('채무 차감','<b>-'+kronosNum(d.credit)+' CR</b>','보유 파편 '+kronosNum(d.shards)+' × 12','grn'),
+    KD('시설 파손 배상','<b>+'+kronosNum(d.damage)+' CR</b>','격벽·배관 손상'),
+    KD('복리 연체 이자','<b>+'+kronosNum(d.interest)+' CR</b>',''),
+    KD('잔여 부채','<b>약 '+kronosNum(d.remain)+' CR</b>','상환 예상 '+d.years+'년','amb')
+  );
+  if(e.kind==='win'&&(U.meta.logs||[]).length>=12)A.push(P('g','<span class="dv grn">[TRUE ENDING]</span> 코어는 당신을 부품이 아닌 관리자로 인식했다. 정거장은 추락하지 않고, 처음으로 침묵 속에서 항해를 시작한다.'));
+  A.push(P('g','<span class="dv grn">[EXTRACTION COMPLETE]</span> 생환 확인 · 도크 정산 완료. 다음 교대까지 대기하십시오.'));
+  return A;
+}
+/* 콘솔 타이핑 시작 공통부 — 사망/생환 두 화면이 같은 상태기계(G.dterm)를 공유한다. */
+function dtermKick(key,delay,lines){
+  const a=G.dterm;const box=$('#dterm'),cur=$('#dcur');
+  if(!a||!box||!cur)return;
+  if(a.done||a.i>=lines.length){a.done=true;a.i=lines.length;dtermShow(box,cur,lines.length);dtermBtnOn();return}
+  if(a.i>0){dtermShow(box,cur,a.i);a.timer=setTimeout(()=>dtermStep(key),DTERM_MS);return}
+  // 첫 줄: 이미지가 페이드인된 뒤에 출력 시작
+  a.timer=setTimeout(()=>{
+    const q=G.dterm;if(!q||q.key!==key)return;q.timer=null;
+    const bx=$('#dterm'),cu=$('#dcur');if(!bx||!cu)return;
+    q.i=1;dtermShow(bx,cu,1);
+    if(q.i>=q.lines.length){q.done=true;dtermBtnOn();return}
+    q.timer=setTimeout(()=>dtermStep(key),DTERM_MS);
+  },delay);
+}
+function renderVictoryScreen(e){
+  const key='WIN|'+[e.seed,e.floor,e.kills,e.gain,e.sum?e.sum.turns:0].join('|');
+  if(!G.dterm||G.dterm.key!==key)G.dterm={key,i:0,done:false,timer:null};
+  const a=G.dterm;if(a.timer){clearTimeout(a.timer);a.timer=null}
+  const lines=victoryConsoleLines(e);a.lines=lines;
+  const extra=(e.riskUp?'<div class="card" style="border-color:#4cd480">위험도 <b class="acc">'+e.riskUp+'</b> 해금</div>':'')
+    +(G.parts&&G.parts.length?'<div class="card" style="border-color:#d49b3a">함선 부품 획득<br>'+G.parts.map(x=>'<b class="acc">'+esc(x)+'</b>').join('<br>')+'<div class="dim" style="font-size:12px;margin-top:4px">허브의 함선 도크에서 장착하세요.</div></div>':'')
+    +(e.ach&&e.ach.length?'<div class="card" style="border-color:#d49b3a">새 업적<br>'+e.ach.map(x=>'<b class="acc">'+esc(x.n)+'</b> <span class="dim">'+Object.keys(x.p).map(k=>PK[k]+(k==='shard'?Math.round(x.p[k]*100)+'%':x.p[k])).join(', ')+'</span>').join('<br>')+'</div>':'')
+    +(G.newCls&&G.newCls.length?'<div class="card" style="border-color:#4cd480">새 직업 해금: <b class="acc">'+G.newCls.map(c=>CLS[c].n).join(', ')+'</b></div>':'');
+  $('#s-game').innerHTML='<img src="img/victory_return.png" alt="생환 복귀" style="width:100%;height:auto;display:block;image-rendering:pixelated;border:1px solid #1f3c2a;border-radius:4px;margin:0 0 10px">'
+    +'<div class="dterm" id="dterm" data-act="dterm" role="button" aria-label="KRONOS-MOTHER 생환 복귀 정산 콘솔 — 누르면 전체 출력">'
+    +'<div class="dt-bar"><span>KRONOS-MOTHER // NODE-09</span> <span class="dt-rec"><i></i>REC</span></div>'
+    +'<i class="dt-c tl"></i><i class="dt-c tr"></i><i class="dt-c bl"></i><i class="dt-c br"></i>'
+    +'<div class="dt-body">'
+    +lines.map((x,i)=>'<div class="dln'+(x.c?' '+x.c:'')+'" data-i="'+i+'">'+x.h+'</div>').join('')
+    +'<span class="dc" id="dcur">█</span></div></div>'
+    +'<div class="dml">EXTRACTION COMPLETE // 생환 복귀</div>'
+    +'<button class="pri dback" id="dback" data-act="tohub" style="width:100%">허브로 복귀</button>'
+    +extra;
+  dtermKick(key,VT_DELAY,lines);
+}
 function renderGame(){
   if(G.mode==='end'){
-    const e=G.end;$('#s-game').innerHTML='<h1 class="'+(e.kind==='win'?'grn':'red')+'" style="color:'+(e.kind==='win'?'#4cd480':'#e07070')+'">'+(e.kind==='win'?'정거장 정복 // CORE SILENCED':'SIGNAL LOST // 신호 소실')+'</h1>'
-     +'<div class="card">도달 층: <b>'+e.floor+'</b><br>처치: <b>'+e.kills+'</b><br>시드: <span class="seed">'+esc(e.seed)+'</span><br>획득 파편: <b class="acc">+'+e.gain+'</b>'+(e.rk?'<br>위험도: <b>'+e.rk+'</b>':'')+(e.mods&&e.mods.length?'<br>수정자: '+e.mods.map(k=>MODS[k].n).join(' · '):'')+(e.daily?'<br>일일 던전 '+e.daily+' 기록 제출':'')+(e.sprint?'<br><span class="acc">일일 스프린트: 5층 보스 · '+e.sprintTurns+'턴 · '+e.sprintTime+'초</span>':'')+(e.kind==='win'&&(U.meta.logs||[]).length>=12?'<br><span class="cy">진짜 결말: 코어는 당신을 부품이 아닌 관리자로 인식했다. 정거장은 추락하지 않고, 처음으로 침묵 속에서 항해를 시작한다.</span>':'')+(e.deep?'<br><span class="dim">심층 탐사 중 사망 (정복 보상은 이미 지급됨)</span>':'')+'</div>'+sumCard(e.sum)+(e.riskUp?'<div class="card" style="border-color:#4cd480">위험도 <b class="acc">'+e.riskUp+'</b> 해금</div>':'')+(G.parts&&G.parts.length?'<div class="card" style="border-color:#d49b3a">함선 부품 획득<br>'+G.parts.map(x=>'<b class="acc">'+esc(x)+'</b>').join('<br>')+'<div class="dim" style="font-size:12px;margin-top:4px">허브의 함선 도크에서 장착하세요.</div></div>':'')+(e.ach&&e.ach.length?'<div class="card" style="border-color:#d49b3a">새 업적<br>'+e.ach.map(a=>'<b class="acc">'+a.n+'</b> <span class="dim">'+Object.keys(a.p).map(k=>PK[k]+(k==='shard'?Math.round(a.p[k]*100)+'%':a.p[k])).join(', ')+'</span>').join('<br>')+'</div>':'')+(G.newCls&&G.newCls.length?'<div class="card" style="border-color:#4cd480">새 직업 해금: <b class="acc">'+G.newCls.map(c=>CLS[c].n).join(', ')+'</b></div>':'')+'<button class="pri" data-act="tohub" style="width:100%">허브로</button>';
-    return;
+    const e=G.end;if(e.kind!=='win'){if(G.deathPhase==='glitch')return;renderDeathScreen(e);return}
+    renderVictoryScreen(e);return;
   }
   const st=stats(),o=room();
   applyLsz();{const cm=G.mode!=='end';if(cm!==document.body.classList.contains('cmb')){document.body.classList.toggle('cmb',cm);window.scrollTo(0,0)}}
@@ -6562,9 +6937,10 @@ function travelPath(to){
 function autoTravel(to){
   const p=travelPath(to);if(!p)return;
   if(G.ov==='map')G.ov=null;
-  for(const id of p){
+  for(let i=0;i<p.length;i++){
+    const id=p[i];
     if(!R||G.mode!=='room')break;
-    move(id);
+    move(id, i>0);            // v2.0.4: 한 번의 자동 이동 명령에서는 첫 이동에만 step 재생(이후는 침묵)
     if(!R||G.mode!=='room'||pending(R.pos))break;
   }
 }
@@ -7134,7 +7510,8 @@ document.addEventListener('click',e=>{
     case'deepgo':goDeep();return;
     case'resume':resumeRun();return;
     case'pickcls':{const c=d.c;G.sv=$('#seedin')?$('#seedin').value:'';G.view=c;if(U.meta.cls.includes(c))G.cls=c;break}
-    case'tohub':{G.hv='dock';G.end=null;G.newCls=null;G.screen='hub';G.mode='room';if(!SESS&&!localStorage.getItem('sc_link_seen')){localStorage.setItem('sc_link_seen','1');setTimeout(showLinkModal,350)}break}
+    case'dterm':deathConsoleSkip();return;
+    case'tohub':{if(G.dterm&&G.dterm.timer)clearTimeout(G.dterm.timer);G.dterm=null;if(G._dfxTimer){clearTimeout(G._dfxTimer);G._dfxTimer=null}const dx=document.getElementById('dfx');if(dx)dx.remove();G.deathPhase=null;G.hv='dock';G.end=null;G.newCls=null;G.screen='hub';G.mode='room';bgm('ambient');if(!SESS&&!localStorage.getItem('sc_link_seen')){localStorage.setItem('sc_link_seen','1');setTimeout(showLinkModal,350)}break}
     case'tohub2':G.hv='dock';persist(true);R=null;G.ov=null;G.screen='hub';break;
     case'abandon':uiConfirm('런을 포기할까요?',1).then(ok=>{if(ok)abandon()});return;
     case'ov':G.ov=d.o;G.sel=null;G.slot=null;G.cand=null;G.multi=false;G.msel=[];break;
@@ -7242,7 +7619,7 @@ function flushBeacon(){if(!SESS)return;if(R)syncRun();if(!saveDirty&&!R)return;s
 window.addEventListener('beforeunload',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 window.addEventListener('pagehide',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SESS&&(saveDirty||R))flushBeacon()});
-window.__SC={ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer};
+window.__SC={deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer};
 boot();
 
 // Netlify 배지 제거 (CSS 보조)
