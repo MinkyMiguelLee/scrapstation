@@ -4,6 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>SCRAP STATION — GRAVEYARD-09</title>
+<!-- Open Graph / SNS·카카오톡 링크 공유용 메타태그 (2026-12-22 추가) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="SCRAP STATION — GRAVEYARD-09">
+<meta property="og:description" content="묘지 궤도 09구역 폐기지 턴제 로그라이크">
+<meta property="og:image" content="https://scrap-station.netlify.app/img/og_image.png">
+<meta property="og:url" content="https://scrap-station.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- PWA (2026-12-22 추가): 홈 화면에 추가하면 앱처럼 전체 화면으로 실행된다.
+     · manifest.webmanifest : 앱 이름·아이콘·테마 색·standalone 표시 설정
+     · apple-touch-icon     : iOS 홈 화면 아이콘(180×180)
+     · apple-mobile-web-app-* / theme-color : iOS 상태바·브라우저 상단 색을 어두운 콘솔 톤으로 맞춤 -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GRAVEYARD-09">
+<meta name="theme-color" content="#070b0a">
+<!-- 웹 폰트 (2026-12-22): CRT 터미널 감성 — 로고 / 서브타이틀·배지 / 영문 HUD·로그 / 한글 도트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.530/neodgm/style.css">
 <style>
 :root{--bg:#06080b;--panel:#0b1015;--line:#1c3340;--tx:#b9d6da;--dim:#5d7a86;--acc:#ffb000;--cy:#00e5ff;--red:#ff2a55;--grn:#39ff9c;--mg:#ff2bd6;--r0:#9aa7b0;--r1:#5fd0a0;--r2:#4aa8ff;--r3:#e6a23c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -98,6 +120,22 @@ input{font:inherit;font-size:16px;background:#05090c;color:var(--grn);border:1px
 #ov .sheet{width:100%;max-width:480px;max-height:86vh;max-height:86dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(14px + env(safe-area-inset-bottom))!important;background:#070b0f;border:1px solid var(--cy);border-bottom:0;padding:12px;box-shadow:0 0 24px rgba(0,229,255,.25)}
 .sheet h2{position:sticky;top:-12px;z-index:2;background:#070b0f;padding:8px 0;margin:-4px 0 8px;font-size:14px;color:var(--acc);display:flex;justify-content:space-between;align-items:center;letter-spacing:.1em;text-shadow:0 0 8px rgba(255,176,0,.6)}
 .sheet h2::before{content:"// ";color:var(--dim)}
+/* 공지사항 모달(NOTICES) — 터미널 다크 디스토피아 톤 */
+.sheet .notice-sub{font-size:9.5px;letter-spacing:.16em;color:var(--dim);margin:-4px 0 8px}
+.sheet .notice{border:1px solid var(--line);background:#0a1116;padding:9px 10px;margin-bottom:8px;position:relative}
+.sheet .notice.latest{border-color:rgba(201,52,68,.65);background:linear-gradient(180deg,rgba(201,52,68,.08),#0a1116 70%);box-shadow:0 0 14px rgba(201,52,68,.14)}
+.sheet .notice-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+.sheet .notice-ver{display:inline-block;padding:2px 7px;font-size:10px;font-weight:700;letter-spacing:.08em;color:#e2e6eb;background:rgba(201,52,68,.16);border:1px solid rgba(201,52,68,.6);border-radius:2px;text-shadow:none}
+.sheet .notice.latest .notice-ver{color:#fff;background:rgba(201,52,68,.38)}
+.sheet .notice-date{font-size:10px;letter-spacing:.08em;color:var(--dim)}
+.sheet .notice-new{font-size:9px;font-weight:700;letter-spacing:.1em;color:#fff;background:#c93444;padding:1px 5px;border-radius:2px;text-shadow:none}
+.sheet .notice-title{font-size:13px;line-height:1.45;color:var(--acc);margin-bottom:5px;text-shadow:0 0 8px rgba(255,176,0,.35);word-break:keep-all}
+.sheet .notice-items{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.6;color:var(--tx)}
+.sheet .notice-items li{position:relative;padding-left:12px;margin-top:3px;word-break:keep-all}
+.sheet .notice-items li::before{content:"▸";position:absolute;left:0;color:var(--cy);opacity:.75}
+.sheet .notice-foot{font-size:9.5px;letter-spacing:.14em;color:#3c434a;text-align:center;margin:2px 0 8px}
+/* 인게임 메뉴 모달 최하단 버전 표기 */
+.sheet .verfoot{font-size:9.5px;letter-spacing:.14em;color:#3c434a;text-align:center;margin-top:10px}
 .irow{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);margin-bottom:5px;background:#0a1116;cursor:pointer;font-size:13px}
 .irow.sel{border-color:var(--acc);box-shadow:0 0 8px rgba(255,176,0,.3)}
 .irow small{color:var(--dim)}
@@ -382,6 +420,375 @@ body.cmb .cact button{min-height:40px;padding:3px}
 :root.rm .fxgif,body.rm .fxgif{display:none!important}
 :root.rm .stage.hit,:root.rm .stage.guard::after,body.rm .stage.hit,body.rm .stage.guard::after{animation:none!important}
 :root.rm #s-game,body.rm #s-game{animation:none!important}
+
+/* =====================================================================
+ * 2026-12-22 실플레이 피드백 반영 스타일
+ *  1) 스킬 이펙트 확대(.fxw/.fxgif) + 스킬 사용 시 스테이지 흔들림·플래시(.stage.skcast)
+ *  2) 풀스크린 타이틀(#s-title) — 다크 디스토피아 CRT 콘솔: 16:9 title_bg.gif + 페더링 + 백금/크림슨 타이틀 + 녹색 로그 스트림
+ *  3) 시네마틱 오프닝 컷신(#cine) — 레터박스 16:9 뷰포트 + 상단 HUD + 자막 + 글리치 전환
+ * ===================================================================== */
+
+/* --- 1) 스킬 이펙트 표시 보정: 스테이지보다 13% 크게 그려 화면을 확실히 채운다 --- */
+.fxw{inset:-13%}
+.fxgif{
+  inset:-4%;
+  width:108%;
+  height:108%;
+  filter:drop-shadow(0 0 12px rgba(0,229,255,.5)) drop-shadow(0 0 22px rgba(255,176,0,.28));
+  opacity:.98;
+}
+/* 스킬을 쓰면 스테이지 자체가 짧게 흔들리고 밝게 번쩍인다 (평타에서는 이 클래스가 붙지 않는다) */
+.stage.skcast{animation:skCastShake .42s steps(6)!important}
+.stage.skcast::before{
+  content:"";
+  position:absolute;
+  inset:-8%;
+  z-index:4;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.55),rgba(0,229,255,.22) 34%,transparent 66%);
+  animation:skCastFlash .5s ease-out forwards;
+}
+@keyframes skCastShake{
+  0%{transform:translate(0,0) scale(1.02)}
+  15%{transform:translate(-7px,3px) rotate(-1deg)}
+  30%{transform:translate(7px,-3px) rotate(1deg)}
+  45%{transform:translate(-5px,2px)}
+  60%{transform:translate(4px,-2px)}
+  80%{transform:translate(-2px,1px)}
+  100%{transform:none}
+}
+@keyframes skCastFlash{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
+:root.rm .stage.skcast,body.rm .stage.skcast{animation:none!important}
+:root.rm .stage.skcast::before,body.rm .stage.skcast::before{display:none!important}
+
+/* --- 2) 풀스크린 타이틀 — 다크 초미래 SF 디스토피아 콘솔 (2026-12-22 최종 확정 시안) ---
+ *  · 확정 시안(downloads/scrap/title_gif_preview.html)의 색감·레이아웃·애니메이션·구조를 그대로 옮긴 스타일.
+ *  · 배경: 깊은 심우주 암흑(#020203 → #090c10) + 중앙의 옅은 스틸 블루 글로우.
+ *    그 위에 16:9 title_bg.gif(움직이는 키아트)를 화면 가로 100%로 얹고,
+ *    saturate(.68) contrast(1.14) brightness(.92) 필터와 상하 페더링 마스크로 톤을 가라앉힌다.
+ *  · 로고 SCRAP STATION: 차가운 백금(#e2e6eb) + 미세한 크림슨/스틸 색수차 글리치(6초 주기).
+ *  · 서브타이틀 GRAVEYARD-09 · REC 점 · 메인 버튼 강조색: 절제된 크림슨 레드(#c93444)로 통일.
+ *  · 하단 .tt-term-box: 최대 5줄이 위로 쌓여 올라가는 녹색(#39ff9c) 터미널 로그 스트림.
+ *  · 구조: .tt-crt(프레임) > [배경 레이어 3겹 + .tt-inner(상단 HUD · 중앙 타이틀 · 하단 콘솔)].
+ */
+
+/* 텍스트 선택/탭 하이라이트 방지 + 전체 심우주 암흑 바탕 */
+#s-title{
+  position:fixed;inset:0;z-index:20;overflow:hidden;
+  background:#010102;color:#b8c0c8;text-shadow:none;
+  font-family:'SF Mono','JetBrains Mono','Consolas',monospace;
+  display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+/* CRT 콘솔 프레임: 모바일에서는 화면을 꽉 채우고, 넓은 화면에서는 410×860 콘솔로 중앙 정렬 */
+#s-title .tt-crt{
+  position:relative;width:100%;max-width:410px;height:100%;max-height:860px;
+  background:#030406;border:1px solid #181c22;border-radius:14px;
+  box-shadow:inset 0 0 90px rgba(0,0,0,.96),0 0 50px rgba(0,0,0,1);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+/* 배경 레이어 ① — 심우주 암흑 그라데이션 + 중앙의 옅은 스틸 블루 글로우 */
+#s-title .tt-bg-ext{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 90% 24% at 50% 52%,rgba(65,82,102,.16) 0%,transparent 70%),
+    linear-gradient(180deg,#020203 0%,#050608 40%,#090c10 58%,#040507 85%,#010102 100%);
+}
+/* 배경 레이어 ② — 움직이는 키아트: 화면 중앙 49%에 가로 100%로 배치 (이미지 픽셀 유지) */
+#s-title .tt-gif-stage{
+  position:absolute;left:0;right:0;top:49%;transform:translateY(-50%);
+  z-index:1;pointer-events:none;
+}
+/* GIF 톤 다운 필터 + 상하 20%/80% 지점부터 페더링 마스크로 배경에 자연스럽게 녹인다 */
+#s-title .tt-gif-stage .tt-bg{
+  width:100%;height:auto;display:block;image-rendering:pixelated;
+  filter:saturate(.68) contrast(1.14) brightness(.92);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);
+}
+/* 배경 레이어 ③ — 수평 스캔라인(1px 간격 3px) + 가장자리 비네팅 */
+#s-title .tt-scan{
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.85) 100%);
+}
+/* 콘텐츠 레이어 — 상단 HUD · 중앙 타이틀 · 하단 콘솔을 세로 양끝 정렬 (계정 패널이 열리면 스크롤) */
+#s-title .tt-inner{
+  position:relative;z-index:3;flex:1 1 auto;min-height:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(20px + env(safe-area-inset-top,0px)) 22px calc(28px + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+
+/* 상단 HUD — 좌: REC // CAM-09 ● 00:00:00 / 우: O2 18% · SEALED */
+#s-title .tt-top-hud{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex:0 0 auto;
+  font-size:10px;letter-spacing:.16em;color:#545d66;white-space:nowrap;
+}
+#s-title .tt-rec{display:inline-flex;align-items:center;gap:6px;color:#b82938;font-weight:700}
+#s-title .tt-rec .tt-tc{color:#5e6770;font-weight:400;letter-spacing:.12em}
+/* REC 녹화 점: 크림슨 레드 발광 + 1.2초 주기 점멸 */
+#s-title .tt-rec .tt-dot{
+  width:6px;height:6px;border-radius:50%;background:#d92638;
+  box-shadow:0 0 8px rgba(217,38,56,.8);animation:ttRecBlink 1.2s steps(2) infinite;
+}
+@keyframes ttRecBlink{50%{opacity:.1}}
+
+/* 로고 블록 — KRONOS ORBITAL CORP. → SCRAP STATION → GRAVEYARD-09 섹터 바 */
+#s-title .tt-title-wrap{position:relative;text-align:center;margin-top:22px;flex:0 0 auto}
+#s-title .tt-corp{font-size:9px;letter-spacing:.38em;color:#525a63;margin-bottom:10px}
+#s-title .tt-logo{
+  margin:0;font-size:26px;font-weight:800;letter-spacing:.28em;padding-left:.28em;line-height:1.2;
+  color:#e2e6eb;white-space:nowrap;
+  text-shadow:
+    -1px 0 rgba(217,38,56,.4),
+     1px 0 rgba(120,160,190,.25),
+     0 0 24px rgba(226,230,235,.14);
+  animation:ttGlitchTick 6s infinite;
+}
+/* 6초 중 0.3초만 좌우로 1.5px 튀는 미세 글리치 */
+@keyframes ttGlitchTick{
+  0%,95%,100%{transform:translate(0,0);opacity:1}
+  96%{transform:translate(-1.5px,0);opacity:.88}
+  97%{transform:translate(1.5px,0);opacity:1}
+}
+/* 서브타이틀: 크림슨 레드 섹터 배지 (위아래 얇은 크림슨 룰) */
+#s-title .tt-sector{
+  display:inline-block;margin-top:12px;padding:4px 14px 4px calc(14px + .32em);
+  font-size:10px;letter-spacing:.32em;color:#c93444;
+  border-top:1px solid rgba(201,52,68,.35);
+  border-bottom:1px solid rgba(201,52,68,.35);
+}
+
+/* 하단 콘솔 — 터미널 로그 스트림 + 메인/서브 버튼 + 안내·계정·도움말·푸터 */
+#s-title .tt-bottom{
+  position:relative;z-index:3;flex:0 0 auto;
+  display:flex;flex-direction:column;gap:9px;
+}
+/* 터미널 로그 스트림: 높이 70px 고정, 새 줄이 아래에 붙고 오래된 줄은 위로 밀려 올라간다.
+ * 상단 0~38% 구간은 페이드 마스크로 부드럽게 사라진다. */
+#s-title .tt-term-box{
+  height:70px;overflow:hidden;flex:0 0 auto;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  font-size:10.5px;line-height:1.55;letter-spacing:.06em;padding:4px 2px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%,#000 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 38%,#000 100%);
+}
+/* 지나간 줄은 어두운 녹색(#2b7a56), 현재 타이핑 중인 활성 줄만 밝은 네온 그린(#39ff9c) */
+#s-title .tt-term-line{flex:0 0 auto;color:#2b7a56;white-space:nowrap;overflow:hidden}
+#s-title .tt-term-line.active{color:#39ff9c;text-shadow:0 0 6px rgba(57,255,156,.35)}
+#s-title .tt-term-line .tt-gt{color:#39ff9c;font-weight:700;margin-right:5px}
+/* 활성 줄 끝의 깜빡이는 녹색 블록 커서 */
+#s-title .tt-cursor{
+  display:inline-block;width:6px;height:11px;margin-left:3px;vertical-align:-1px;
+  background:#39ff9c;box-shadow:0 0 6px #39ff9c;
+  animation:ttLogBlink .8s steps(2) infinite;
+}
+@keyframes ttLogBlink{50%{opacity:.1}}
+
+/* 공통 버튼 룰 — 전역 button 스타일(청록 각진 테두리)을 덮어콘솔 톤의 사각 버튼으로 */
+#s-title .tt-btn{
+  width:100%;padding:13px 14px;font-family:inherit;font-size:12px;font-weight:700;
+  letter-spacing:.16em;cursor:pointer;text-align:left;text-shadow:none;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  border-radius:2px;clip-path:none;
+}
+#s-title .tt-btn:active{filter:brightness(1.25)}
+/* 메인 버튼 [작업 투입]: 짙은 크림슨 반투명 바탕 + 크림슨 테두리, 글자는 백금 */
+#s-title .tt-btn-main{
+  background:rgba(201,52,68,.12);color:#e2e6eb;
+  border:1px solid rgba(201,52,68,.65);
+  box-shadow:0 0 20px rgba(201,52,68,.1);
+}
+#s-title .tt-btn-main .tt-btn-tag{color:#c93444}
+/* 서브 버튼 [계정 연동 / 불러오기]: 검푸른 유리 바탕 + 침침한 회색 글자 */
+#s-title .tt-btn-sub{
+  background:rgba(10,12,15,.82);color:#707982;
+  border:1px solid #1f242b;font-size:11px;font-weight:400;
+}
+#s-title .tt-btn-sub .tt-btn-tag{color:#3c434a}
+
+/* 게스트 안내 문구 · 오류 메시지 (#terr 는 비어 있으면 자리 차지하지 않음) */
+#s-title .tt-note{font-size:10px;line-height:1.5;letter-spacing:.04em;color:#59616a;text-align:center;margin:0}
+#s-title #terr{font-size:11px;line-height:1.45;color:#e05566;text-align:center}
+#s-title #terr:empty{display:none}
+
+/* 보조 버튼 줄(HOW TO PLAY | 공지사항 | 사운드 ON·OFF) — 3열 동일 너비, 서브 버튼과 같은 다크 팔레트 */
+#s-title .tt-util{display:flex;gap:6px}
+#s-title .tt-util button{
+  flex:1 1 0;min-width:0;padding:8px 10px;font-family:inherit;
+  font-size:10px;letter-spacing:.1em;text-align:center;cursor:pointer;
+  color:#707982;background:rgba(10,12,15,.82);border:1px solid #1f242b;
+  border-radius:2px;clip-path:none;text-shadow:none;
+}
+#s-title .tt-util button.tt-util-mute{flex:1 1 0}
+#s-title .tt-util button:active{background:#11161b;color:#b8c0c8}
+/* [공지사항] 버튼 — 미확인 공지가 있으면 우상단 모서리에 작은 크림슨 [N] 배지 */
+#s-title .tt-util button.tt-util-notice{position:relative}
+#s-title .tt-util .tt-nbadge{
+  position:absolute;top:-6px;right:-4px;min-width:14px;height:14px;padding:0 3px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:700;line-height:1;letter-spacing:0;
+  color:#fff;background:#c93444;border:1px solid #ff5a6a;border-radius:7px;
+  box-shadow:0 0 8px rgba(201,52,68,.75);text-shadow:none;
+}
+
+/* 계정 연동 패널 · HOW TO PLAY 카드도 타이틀 콘솔 팔레트(암흑·크림슨·녹색 입력)에 맞춘다 */
+#s-title .card{
+  background:rgba(10,12,15,.86);border:1px solid #1f242b;border-radius:2px;
+  margin-top:8px;padding:9px 10px;color:#b8c0c8;
+  box-shadow:inset 0 0 22px rgba(0,0,0,.6);
+}
+#s-title .card::before,#s-title .card::after{display:none}
+#s-title .card .acc{color:#c93444}
+#s-title .card .dim{color:#707982}
+#s-title .card .gdiv{color:#59616a}
+#s-title .card .gdiv:before,#s-title .card .gdiv:after{border-top-color:#1f242b}
+#s-title .card button{
+  font-family:inherit;font-size:11px;letter-spacing:.04em;padding:8px 10px;
+  color:#b8c0c8;background:rgba(10,12,15,.9);border:1px solid #2a3038;
+  border-radius:2px;clip-path:none;text-shadow:none;
+}
+#s-title .card button.pri{
+  color:#e2e6eb;border-color:rgba(201,52,68,.65);background:rgba(201,52,68,.12);
+}
+#s-title .card button:active{background:#11161b;color:#fff}
+#s-title .card input{
+  font-family:inherit;font-size:16px;color:#39ff9c;background:#05070a;
+  border:1px solid #1f242b;border-radius:2px;box-shadow:none;
+  caret-color:#39ff9c;
+}
+#s-title .card input::placeholder{color:#4c555f}
+
+/* 최하단 푸터 — 계약 조항 번호 / 크레딧 */
+#s-title .tt-foot{
+  display:flex;justify-content:space-between;gap:8px;
+  font-size:9px;letter-spacing:.12em;color:#3c434a;margin-top:6px;
+}
+
+/* 하단 탐험/전투 로그도 영문은 Share Tech Mono, 한글은 NeoDunggeunmo 로 터미널 느낌을 이어간다 */
+#log{font-family:'Share Tech Mono','NeoDunggeunmo','D2Coding',ui-monospace,monospace!important}
+/* 모션 줄이기 설정: 타이틀 장식 애니메이션 정지 */
+:root.rm #s-title .tt-dot,:root.rm #s-title .tt-logo,:root.rm #s-title .tt-cursor{animation:none!important}
+
+/* --- 3) 시네마틱 오프닝 컷신 --- */
+body.cine{overflow:hidden}
+#cine{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#000;color:var(--tx);overflow:hidden}
+#cine .cine-stage{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:radial-gradient(ellipse at 50% 42%,rgba(0,40,56,.35),#000 72%);
+}
+#cine .cine-hud{
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 14px 6px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+#cine .cine-tc{
+  font-size:12px;
+  letter-spacing:.14em;
+  color:#ff2a55;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  text-shadow:0 0 8px rgba(255,42,85,.5);
+}
+#cine .cine-tc .dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#ff2a55;box-shadow:0 0 10px #ff2a55;
+  animation:cineRec 1.1s steps(2) infinite;
+}
+#cine .cine-tc b{color:var(--acc);font-weight:400;text-shadow:0 0 8px rgba(255,176,0,.5)}
+#cine .clog{font-size:10.5px;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes cineRec{50%{opacity:.15}}
+/* 16:9 레터박스 뷰포트 — 카드 테두리 없이 화면 폭을 꽉 채운다 */
+#cine .cine-view{
+  position:relative;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  aspect-ratio:16/9;
+  background:#000;
+  overflow:hidden;
+  border-top:1px solid #14414f;
+  border-bottom:1px solid #14414f;
+  box-shadow:0 0 34px rgba(0,229,255,.14);
+  cursor:pointer;
+}
+#cine .cine-img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+#cine .cine-view::after{
+  content:"";
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),
+             radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55) 100%);
+}
+/* 장면 전환 글리치/플래시 오버레이 */
+#cine .cine-fx{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
+#cine.glitch .cine-fx{animation:cineGlitch .42s steps(5) forwards}
+#cine.glitch .cine-view{animation:cineViewGlitch .4s steps(4) forwards}
+@keyframes cineGlitch{
+  0%{opacity:1;transform:translateX(-6px);mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(255,255,255,.85) 0 3px,transparent 3px 8px)}
+  20%{opacity:1;transform:translateX(6px);background:repeating-linear-gradient(0deg,rgba(0,229,255,.55) 0 2px,transparent 2px 9px)}
+  40%{opacity:1;transform:translateX(-4px);background:linear-gradient(180deg,transparent 0 38%,rgba(255,43,214,.6) 38% 43%,transparent 43%)}
+  60%{opacity:1;transform:translateX(4px);background:repeating-linear-gradient(0deg,rgba(255,255,255,.6) 0 2px,transparent 2px 12px)}
+  80%{opacity:.7;transform:translateX(-2px);background:#fff;mix-blend-mode:overlay}
+  100%{opacity:0;transform:none;background:transparent}
+}
+@keyframes cineViewGlitch{
+  0%{filter:brightness(2.2) saturate(0) contrast(1.4);transform:scaleY(.98)}
+  25%{filter:brightness(1.6) hue-rotate(30deg);transform:translateX(-4px) skewX(-1deg)}
+  50%{filter:brightness(1.8) hue-rotate(-25deg);transform:translateX(5px) skewX(1deg)}
+  75%{filter:brightness(1.3);transform:translateX(-2px)}
+  100%{filter:none;transform:none}
+}
+/* 자막창 */
+#cine .cine-sub{width:100%;max-width:480px;margin:0 auto;padding:14px 16px 4px;cursor:pointer}
+#cine .cine-sub .ct{font-size:13px;color:var(--acc);letter-spacing:.1em;margin-bottom:6px;text-shadow:0 0 8px rgba(255,176,0,.5)}
+#cine .cine-sub .ct::before{content:"// ";color:var(--dim)}
+#cine .cine-txt{
+  font-size:14px;
+  line-height:1.85;
+  min-height:7.4em;
+  color:var(--tx);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  text-shadow:0 0 6px rgba(0,229,255,.25);
+}
+#cine .cine-txt.typing::after{content:"█";color:var(--grn);margin-left:2px;animation:ifade .8s steps(2) infinite}
+#cine .cine-txt .acc{color:#ffb000;text-shadow:0 0 8px rgba(255,176,0,.55)}
+#cine .cine-txt .dim{color:#6b8b98}
+#cine .cine-txt .red{color:#ff2a55;text-shadow:0 0 8px rgba(255,42,85,.5)}
+#cine .cine-txt .grn{color:#39ff9c}
+/* 하단 컨트롤 바: 건너뛰기 · 장면 진행 점 · 다음 */
+#cine .cine-ctl{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid #10242e;
+  background:#04070b;
+}
+#cine button{min-height:36px}
+#cine .cine-dots{display:flex;gap:4px;flex:1;justify-content:center}
+#cine .cine-dots b{width:14px;height:3px;background:#16303c}
+#cine .cine-dots b.on{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+#cine .cine-skip{min-height:32px;padding:4px 10px;font-size:11.5px;border-color:#1c3340;color:var(--dim);background:transparent}
+#cine .cine-next{min-height:38px;padding:4px 18px;font-size:13px}
+:root.rm #cine.glitch .cine-fx,:root.rm #cine.glitch .cine-view,:root.rm #cine .cine-tc .dot{animation:none!important}
 </style>
 </head>
 <body>
@@ -396,6 +803,60 @@ body.cmb .cact button{min-height:40px;padding:3px}
 </div>
 <script>
 'use strict';
+/* ============================================================
+ * 버전 · 공지사항 설정 (최상단 설정 영역)
+ *  · APP_VER        : 현재 게임 버전. 업데이트마다 여기 숫자를 올린다.
+ *  · NOTICES        : 공지사항 목록(최신순). 새 버전을 낼 때 맨 앞에 항목을 추가한다.
+ *                     (타이틀 [공지사항] 버튼 · 공지 모달 · 타이틀 푸터 · 인게임 메뉴 최하단이 모두 이 값을 쓴다)
+ *  · NOTICE_SEEN_KEY: 마지막으로 읽은 공지 버전을 기억하는 localStorage 키.
+ *                     NOTICES[0].ver(최신 공지)와 다르면 타이틀 [공지사항] 버튼에 크림슨 [N] 배지를 띄운다.
+ * ============================================================ */
+const APP_VER = 'v2.0.0';
+const NOTICES = [
+  {
+    ver: 'v2.0.0',
+    date: '2026-12-22',
+    title: '〈GRAVEYARD-09〉 대규모 개편 & 사운드 리뉴얼',
+    items: [
+      '세계관·스토리 전면 개편 (메가코프 크로노스 궤도공사 · 묘지 궤도 09구역 · 프롤로그 8장면 시네마틱 컷신)',
+      '단말 기록 30편(카이·세라·13번 도크·보안국 + 구역 15편) & 홀로그램 삽화 8종 추가, 메뉴에서 즉시 열람',
+      '전투 시스템 개편 (평타/방어/완벽 방어 삼각구도 · 스킬 2슬롯 23종 · 약점 브레이크 · 투명 픽셀아트 GIF 12종)',
+      '3단 다크 산업 SF BGM(탐험/전투/보스) 및 전 SFX·몬스터 울음소리 리뉴얼',
+      '게스트 선플레이, 1층 인터랙티브 튜토리얼, 수동 분해, 야전 캠프, 심층 무한의 탑 리더보드'
+    ]
+  },
+  {
+    ver: 'v1.0.0',
+    date: '2026-12-21',
+    title: '64×64 스프라이트·페이퍼돌 & 정식 오픈',
+    items: [
+      '전 캐릭터/몬스터/장비 64×64 도트 그래픽 및 4부위 페이퍼돌, 함선 120종, 이벤트 30종 픽셀아트 적용'
+    ]
+  }
+];
+const NOTICE_SEEN_KEY = 'sc_notice_seen';
+
+/* 최신 공지 버전 문자열 — [N] 배지 판정과 읽음 처리의 기준 */
+function latestNoticeVer() {
+  return (NOTICES[0] && NOTICES[0].ver) || APP_VER;
+}
+
+/* 아직 확인하지 않은 공지가 있는가 — 저장소를 못 쓰는 환경(시크릿 모드 등)에서는 배지를 띄운다 */
+function noticeUnseen() {
+  try {
+    return localStorage.getItem(NOTICE_SEEN_KEY) !== latestNoticeVer();
+  } catch (e) {
+    return true;
+  }
+}
+
+/* 공지사항을 열면 최신 공지 버전을 읽음으로 기록한다 */
+function noticeMarkSeen() {
+  try {
+    localStorage.setItem(NOTICE_SEEN_KEY, latestNoticeVer());
+  } catch (e) {}
+}
+
 /* ============ 시드 RNG ============ */
 function xmur3(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1128,10 +1589,43 @@ function logArt(kind,id){
   return EX[i]||(i<=4?'log_sector_upper':'log_sector_mid');
 }
 function logArtHtml(kind,id){return'<div class="logart"><img src="img/logs/'+logArt(kind,id)+'.png" width="160" height="100" alt="" draggable="false"></div>'}
-function queueLog(kind,id){G.logQ=G.logQ||[];if(G.logQ.some(q=>q.kind===kind&&String(q.id)===String(id)))return;G.logQ.push({kind,id})}
-function showNextLog(){G.logQ=G.logQ||[];if(!G.logQ.length){G.logOpen=0;G.logOffer=null;if(G.ov==='logoffer'||G.ov==='logview')G.ov=null;return}G.logOpen=1;G.logOffer=G.logQ.shift();G.logView=null;G.ov='logoffer';if(G.screen)render()}
-function unlockTerm(id){if(!U||!U.meta||!TERM_FLAT[id])return;U.meta.term=U.meta.term||[];if(U.meta.term.includes(id))return;U.meta.term.push(id);queueLog('term',id);sfx('unlock');if(typeof persist==='function')persist()}
-function termOnFloor(f){if(f===1)return;if(f===2)unlockTerm('kai1');if(f===3)unlockTerm('dock1');if(f===7)unlockTerm('kai3');if(f===10)unlockTerm('kai4');if(f===12)unlockTerm('sera4');if(f>=16)unlockTerm('sec3')}
+/* ============================================================
+ * 단말 기록 습득 알림 — 2026-12-22 피드백
+ *  · 예전: 기록을 얻으면 'logoffer' 모달(바로 읽기 / 나중에 보관)을 띄워 플레이를 끊었다.
+ *  · 변경: 모달 없이 탐험/전투 로그에 한 줄만 남긴다.
+ *          [단말 기록 저장됨] {제목} (메뉴 → 단말 기록)
+ *    (#log div::before 가 앞에 "> "를 붙이므로 say()에는 본문만 넣는다.)
+ *  · 열람: 하단 퀵바 [메뉴 ☰] → [단말 기록 (n/30)] → 도감 단말 기록 탭.
+ * ============================================================ */
+function logSavedLine(kind, id) {
+  const e = logEntryObj(kind, id);
+  return '[단말 기록 저장됨] ' + e.t + ' (메뉴 → 단말 기록)';
+}
+function notifyLogSaved(kind, id) {
+  if (!R || !R.log) return;          // 런(탐험/전투) 중이 아니면 로그 창이 없으므로 생략
+  say(logSavedLine(kind, id), 'c');
+}
+/* 구 이름 호환 — 이제 모달 큐에 쌓지 않고 로그 한 줄 알림만 보낸다. */
+function queueLog(kind, id) { notifyLogSaved(kind, id); }
+/* 연속/구역 단말 기록 해금: 목록에 추가하고 로그 한 줄만 남긴다. */
+function unlockTerm(id) {
+  if (!U || !U.meta || !TERM_FLAT[id]) return;
+  U.meta.term = U.meta.term || [];
+  if (U.meta.term.includes(id)) return;
+  U.meta.term.push(id);
+  notifyLogSaved('term', id);
+  sfx('unlock');
+  if (typeof persist === 'function') persist();
+}
+function termOnFloor(f){
+  if(f===1)return;
+  if(f===2)unlockTerm('kai1');
+  if(f===3)unlockTerm('dock1');
+  if(f===7)unlockTerm('kai3');
+  if(f===10)unlockTerm('kai4');
+  if(f===12)unlockTerm('sera4');
+  if(f>=16)unlockTerm('sec3');
+}
 function termCodexHtml(){const m=U.meta,lg=m.logs||[],tm=m.term||[];
   let h='<div class="card"><div class="dim" style="font-size:11px">층을 내려가거나 숨겨진 조건을 만나면 회수됩니다 · 눌러서 읽기</div>';
   TERM_SERIES.forEach(S=>{const got=S.ep.filter(e=>tm.includes(e.id));h+='<div class="dim" style="font-size:11px;margin-top:10px;letter-spacing:.06em"><b class="acc">'+S.n+'</b> '+got.length+'/'+S.ep.length+' · '+S.cat+'</div><div class="cdxg" style="grid-template-columns:repeat(2,1fr)">';
@@ -1178,7 +1672,7 @@ SP.herocls.smug=Object.assign({},SP.herocls.medic,{su:'#5a4a2a',v:['#e6c34c','#f
 
 /* ============ 상태 ============ */
 let U=null,R=null,F=null,C=null,SESS=null;
-const G={screen:'title',mode:'room',ov:null,sel:null,slot:null,ev:null,msg:'',end:null,pend:null};
+const G={screen:'title',mode:'room',ov:null,sel:null,slot:null,ev:null,msg:'',end:null,pend:null,fxSkill:0,acct:false,logBack:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1187,148 +1681,785 @@ function fixU(u){const m=u.meta=Object.assign(newUser().meta,u.meta||{});const u
   sh.owned=Array.from(new Set((Array.isArray(sh.owned)?sh.owned:[]).filter(partOk)));const eq2={};for(const k of SLOTS){const id=sh.eq&&sh.eq[k];if(partOk(id)&&id[0]===k&&sh.owned.includes(id))eq2[k]=id}sh.eq=eq2;const en2={};for(const id of sh.owned)en2[id]=Math.max(0,Math.min(3,(sh.enh&&sh.enh[id])|0));sh.enh=en2;sh.alloy=Math.max(0,sh.alloy|0);sh.launched=sh.launched|0;
   return u}
 function newUser(){return{meta:{shards:0,up:{hp:0,atk:0,def:0,cr:0,dg:0,en:0,rg:0,sc:0,kit:0},best:0,runs:0,kills:0,wins:0,cls:['scav'],deep:0,risk:0,dn:0,codex:{m:[],i:[],e:[],r:[]},logs:[],term:[],deepBest:null},run:null,ship:{owned:[],eq:{},enh:{},alloy:0,launched:0},lastSeed:'',lastFloorSeed:'',bestSeed:'',hist:[]}}
-let AC=null,muted=false,MB=null,SB=null,NB=null;
-try{muted=localStorage.getItem('sc_mute')==='1'}catch(e){}
-const MUS={id:null,timer:null,step:0,next:0,bus:null};
-function audio(){if(AC||muted)return AC;try{
-  AC=new(window.AudioContext||window.webkitAudioContext)();
-  const m=AC.createGain();m.gain.value=.9;m.connect(AC.destination);
-  SB=AC.createGain();SB.gain.value=.8;SB.connect(m);
-  MB=AC.createGain();MB.gain.value=.5;MB.connect(m);
-  const dl=AC.createDelay(1),fb=AC.createGain(),lp=AC.createBiquadFilter(),sd=AC.createGain();
-  dl.delayTime.value=.3;fb.gain.value=.32;lp.type='lowpass';lp.frequency.value=1800;sd.gain.value=.28;
-  MB.connect(sd);sd.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(m);
-  NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  }catch(e){AC=null}return AC}
-let AUNL=false;
-function wake(){if(muted)return;const a=audio();if(!a)return;
-  if(!AUNL){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
-  const go=()=>{if(a.state==='running'){AUNL=true;if(MUS.id){MUS.next=Math.max(MUS.next,a.currentTime+.05)}updateMusic()}};
-  if(a.state!=='running'){try{const p=a.resume();if(p&&p.then)p.then(go,()=>{})}catch(e){}}
-  go()}
+/* [SCRAP AUDIO ENGINE : START] */
+/* ============================================================
+ * 🔊 SCRAP STATION 오디오 엔진 (2026-12-22 다크 산업 SF 전면 업그레이드)
+ *  1) 마스터 버스:
+ *       [효과음 SB / 구형 음악 MB] → masterIn
+ *         ├─ dry ───────────────────────────────┐
+ *         └─ wet → Convolver(절차적 메탈 임펄스) ─┤
+ *                                               ↓
+ *                     DynamicsCompressor → destination
+ *     · 얇고 삑삑거리던 단발음 대신 압축기+짧은 금속성 리버브로 묵직하게 뭉치게 한다.
+ *  2) 합성 헬퍼:
+ *     · subPunch  : 서브베이스 펀치 (저역 사인 드롭)
+ *     · fmStrike  : 금속성 FM 타격 (캐리어를 모듈레이터로 빠르게 흔드는 금속 '탕')
+ *     · dnoise    : 웨이브셰이퍼(디스토션)를 통과한 노이즈 (그로울·폭발·화염)
+ *     · lpTone    : 로우패스 필터 스윕이 붙은 톤 (브라스성 신스·서보 휘파람)
+ *     · servo     : 기계 서보 그로울 (AM 변조 밴드패스)
+ *     · relayTick : 건조한 터미널 릴레이 틱 (UI·확인음)
+ *     · crackle   : 바이오 크래클 (잘게 터지는 유기물 파열음)
+ *  3) CRY : 괴물 13개 계열 + 수문장 3종 + 보스 6종(+범용) + 처치 단말마.
+ *  4) SFX : 기존 29개 키 100% 유지 + 전격/화염/산성/완벽 방어/브레이크 5개 키 추가.
+ *  ※ 이 블록은 soundboard.html 제작 스크립트가 그대로 추출해 쓰므로,
+ *    DOM/게임 상태에 의존하는 코드를 넣지 않는다. (MUS/updateMusic은 typeof 가드)
+ * ============================================================ */
+let AC = null, muted = false, MB = null, SB = null, NB = null, COMP = null, RVB = null;
+try { muted = localStorage.getItem('sc_mute') === '1'; } catch (e) {}
+/* 구형 절차적 BGM(TRK)용 상태 — 현재는 MP3 BGM 매니저를 쓰지만 호환용으로 유지한다. */
+const MUS = { id: null, timer: null, step: 0, next: 0, bus: null };
+
+/* 짧은 다크 금속성 공간감을 주는 절차적 임펄스 응답(IR)을 만든다.
+ * · 어둡게 저역통과된 노이즈 감쇠 + 서로 어긋난 금속 배음 공명 + 초기 반사 클러스터. */
+function makeMetalImpulse(dur, decay) {
+  const sr = AC.sampleRate;
+  const len = Math.max(1, Math.floor(sr * dur));
+  const buf = AC.createBuffer(2, len, sr);       // 스테레오 (좌우 위상차로 공간 폭 확보)
+  const partials = [127, 173, 281, 419, 613, 887, 1231]; // 금속성 공명 배음(비정수비)
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    let lp = 0;
+    for (let i = 0; i < len; i++) {
+      const tt = i / sr;
+      const env = Math.pow(1 - tt / dur, decay);  // 빠르게 꺼지는 잔향 꼬리
+      const n = Math.random() * 2 - 1;
+      lp += (n - lp) * 0.2;                       // 저역 통과 노이즈(어두운 공간)
+      let s = lp * 0.9 * env;
+      for (let p = 0; p < partials.length; p++) {
+        const fr = partials[p] * (ch ? 1.017 : 1);
+        s += Math.sin(2 * Math.PI * fr * tt) * Math.exp(-tt * (10 + p * 2.4)) * 0.035 * env;
+      }
+      if (tt < 0.05) s += n * 0.55 * Math.exp(-tt * 70); // 초기 반사(짧은 슬랩백)
+      d[i] = s;
+    }
+  }
+  return buf;
+}
+
+/* AudioContext를 만들고 마스터 체인(컴프레서 + 메탈 리버브)을 구성한다.
+ * 음소거 상태(muted)면 아예 만들지 않고 null을 돌려준다. */
+function audio() {
+  if (AC || muted) return AC;
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    /* --- 마스터 입력 --- */
+    const m = AC.createGain();
+    m.gain.value = 0.9;
+    /* --- 마스터 컴프레서: 소리가 뭉치고 클리핑 없이 묵직하게 --- */
+    COMP = AC.createDynamicsCompressor();
+    COMP.threshold.value = -20;
+    COMP.knee.value = 18;
+    COMP.ratio.value = 5;
+    COMP.attack.value = 0.003;
+    COMP.release.value = 0.22;
+    /* --- 절차적 임펄스 컨볼루션 리버브: 짧은 다크 금속성 공간감 --- */
+    RVB = AC.createConvolver();
+    RVB.buffer = makeMetalImpulse(1.15, 2.6);
+    const wetSend = AC.createGain(); wetSend.gain.value = 0.22; // 리버브 센드
+    const wetRet = AC.createGain(); wetRet.gain.value = 0.7;    // 리버브 리턴
+    m.connect(COMP);                                             // dry 경로
+    m.connect(wetSend); wetSend.connect(RVB); RVB.connect(wetRet); wetRet.connect(COMP); // wet 경로
+    COMP.connect(AC.destination);
+    /* --- 효과음 버스(SB) / 구형 절차적 음악 버스(MB) --- */
+    SB = AC.createGain(); SB.gain.value = 0.85; SB.connect(m);
+    MB = AC.createGain(); MB.gain.value = 0.5; MB.connect(m);
+    /* 구형 절차적 음악용 딜레이 센드 (현재 BGM은 MP3라 미사용, 호환 유지) */
+    const dl = AC.createDelay(1), fb = AC.createGain(), lp = AC.createBiquadFilter(), sd = AC.createGain();
+    dl.delayTime.value = 0.3; fb.gain.value = 0.3; lp.type = 'lowpass'; lp.frequency.value = 1600; sd.gain.value = 0.26;
+    MB.connect(sd); sd.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(m);
+    /* --- 노이즈 원음 버퍼 (2초 백색소음) --- */
+    NB = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
+    const d = NB.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  } catch (e) { AC = null; }
+  return AC;
+}
+let AUNL = false;
+/* 첫 사용자 제스처에서 AudioContext 잠금을 해제하고(모바일 정책 대응) BGM을 갱신한다. */
+function wake() {
+  if (muted) return;
+  const a = audio();
+  if (!a) return;
+  if (!AUNL) {
+    try {
+      const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource();
+      s.buffer = b; s.connect(a.destination); s.start(0);
+    } catch (e) {}
+  }
+  const go = () => {
+    if (a.state === 'running') {
+      AUNL = true;
+      if (MUS.id) MUS.next = Math.max(MUS.next, a.currentTime + 0.05);
+      if (typeof updateMusic === 'function') updateMusic();
+    }
+  };
+  if (a.state !== 'running') {
+    try { const p = a.resume(); if (p && p.then) p.then(go, () => {}); } catch (e) {}
+  }
+  go();
+}
 // iOS Safari는 touchend/click 에서만 오디오 잠금이 풀린다 (pointerdown/touchstart 는 불가)
-['touchend','pointerup','click','keydown'].forEach(ev=>window.addEventListener(ev,wake,{passive:true,capture:true}));
-document.addEventListener('visibilitychange',()=>{if(!AC)return;try{document.hidden?AC.suspend():AC.resume()}catch(e){}});
-const mf=n=>440*Math.pow(2,(n-69)/12);
-function tone(f,t,d,type,v,dst,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);
-  if(f2)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.012,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
-  o.connect(g);g.connect(dst||SB);o.start(t);o.stop(t+d+.03)}
-function noise(t,d,v,ft,fq,dst,fq2){const s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();s.buffer=NB;f.type=ft||'lowpass';f.frequency.setValueAtTime(fq||1000,t);
-  if(fq2)f.frequency.exponentialRampToValueAtTime(fq2,t+d);
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(dst||SB);s.start(t);s.stop(t+d+.03)}
-function padTone(f,t,d,v,type,dst){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=type||'sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=700;
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.5,d*.4));g.gain.linearRampToValueAtTime(.0001,t+d);
-  o.connect(fl);fl.connect(g);g.connect(dst);o.start(t);o.stop(t+d+.05)}
-const CRY={
- drone:t=>{
-  tone(860,t,.07,'sawtooth',.09,0,620);tone(640,t+.08,.09,'square',.08,0,410);
-  tone(1280,t+.02,.14,'sine',.05,0,920);noise(t,.18,.04,'bandpass',1800,0,900);
- },
- rat:t=>{
-  [0,.055,.11,.17].forEach((d,i)=>tone(1750+i*140,t+d,.045,'sawtooth',.075,0,2550+i*120));
-  noise(t,.22,.05,'highpass',3200,0,5200);
- },
- robot:t=>{
-  tone(165,t,.14,'sawtooth',.13,0,120);tone(169,t,.14,'square',.09,0,123);
-  tone(130,t+.16,.22,'sawtooth',.13,0,82);noise(t+.02,.12,.09,'bandpass',1100,0,650);
-  tone(920,t+.01,.05,'square',.05,0,440);
- },
- spider:t=>{
-  noise(t,.38,.12,'bandpass',4200,0,7200);
-  [0,.05,.1,.16,.22].forEach((d,i)=>tone(2600-i*180,t+d,.045,'triangle',.065,0,3400));
-  tone(190,t+.05,.25,'sawtooth',.05,0,110);
- },
- ghost:t=>{
-  tone(420,t,.85,'sine',.11,0,960);tone(427,t,.85,'sine',.09,0,948);
-  tone(840,t+.08,.72,'triangle',.045,0,620);noise(t+.05,.75,.06,'bandpass',1400,0,2600);
- },
- slime:t=>{
-  tone(190,t,.28,'sine',.14,0,62);tone(145,t+.09,.3,'sine',.12,0,48);
-  tone(260,t+.18,.14,'triangle',.07,0,95);noise(t,.32,.08,'lowpass',520,0,180);
- },
- insect:t=>{
-  for(let i=0;i<8;i++)tone(240+(i%2)*85,t+i*.035,.045,'sawtooth',.07,0,310);
-  noise(t,.3,.09,'bandpass',2600,0,3800);
- },
- beast:t=>{
-  tone(95,t,.58,'sawtooth',.16,0,46);tone(98,t,.58,'square',.09,0,48);
-  tone(190,t+.04,.35,'sawtooth',.08,0,88);noise(t,.52,.15,'lowpass',900,0,220);
- },
- bat:t=>{
-  [0,.08,.16].forEach((d,i)=>{tone(3200+i*250,t+d,.055,'triangle',.07,0,4900);tone(2400,t+d+.01,.05,'sine',.04,0,3600)});
-  noise(t,.25,.05,'highpass',4000);
- },
- fire:t=>{
-  noise(t,.62,.16,'bandpass',1500,0,360);noise(t+.06,.5,'highpass',2800,0,1200);
-  tone(105,t,.55,'sawtooth',.09,0,45);tone(210,t+.05,.38,'triangle',.05,0,90);
- },
- void:t=>{
-  tone(64,t,1.05,'sawtooth',.15,0,32);tone(67,t,1.05,'sawtooth',.12,0,34);
-  tone(132,t+.06,.9,'sine',.08,0,58);noise(t,.95,.1,'lowpass',420,0,120);
- },
- doll:t=>{
-  [880,831,784,659].forEach((n,i)=>{tone(n,t+i*.13,.22,'sine',.09,0,n*0.95);tone(n*2,t+i*.13,.15,'triangle',.035,0,n*1.85)});
- },
- mimic:t=>{
-  [0,.11,.22].forEach(d=>{tone(110,t+d,.1,'sawtooth',.16,0,52);noise(t+d,.08,.09,'bandpass',1400)});
-  noise(t+.34,.24,.15,'highpass',2600,0,4800);tone(540,t+.34,.18,'square',.08,0,220);
- },
- boss_scrap:t=>{
-  tone(75,t,1.05,'sawtooth',.18,0,36);tone(112,t+.03,.95,'square',.11,0,52);
-  [0,.18,.36].forEach(d=>noise(t+d,.16,.14,'bandpass',1800,0,600));
-  tone(420,t+.08,.45,'sawtooth',.07,0,140);
- },
- boss_mother:t=>{
-  [1046,784,1318,523,1568].forEach((n,i)=>tone(n,t+i*.065,.07,'square',.085,0,n*0.8));
-  tone(82,t+.05,1.05,'sawtooth',.15,0,42);tone(86,t+.05,1.05,'sine',.12,0,44);
-  noise(t+.25,.7,.1,'bandpass',2200,0,500);
- },
- boss_omega:t=>{
-  tone(52,t,1.25,'sawtooth',.21,0,26);tone(55,t,1.25,'sawtooth',.16,0,28);
-  tone(104,t+.04,1.1,'square',.1,0,48);tone(310,t+.12,.8,'sine',.07,0,92);
-  noise(t,1.15,.15,'lowpass',620,0,90);
- },
- boss:t=>{
-  tone(60,t,1.15,'sawtooth',.2,0,28);tone(90,t+.05,1.05,'square',.11,0,40);
-  noise(t,1.05,.15,'lowpass',550,0,90);
- }
+['touchend', 'pointerup', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, wake, { passive: true, capture: true }));
+document.addEventListener('visibilitychange', () => { if (!AC) return; try { document.hidden ? AC.suspend() : AC.resume(); } catch (e) {} });
+
+const mf = n => 440 * Math.pow(2, (n - 69) / 12);
+
+/* ── 기본 합성기 (기존 시그니처 유지) ─────────────────────────── */
+function tone(f, t, d, type, v, dst, f2) {
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type || 'square';
+  o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(v, t + Math.min(0.012, d / 3));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(dst || SB);
+  o.start(t); o.stop(t + d + 0.03);
+}
+function noise(t, d, v, ft, fq, dst, fq2) {
+  const s = AC.createBufferSource(), g = AC.createGain(), f = AC.createBiquadFilter();
+  s.buffer = NB; s.loop = true;
+  f.type = ft || 'lowpass';
+  f.frequency.setValueAtTime(fq || 1000, t);
+  if (fq2) f.frequency.exponentialRampToValueAtTime(fq2, t + d);
+  g.gain.setValueAtTime(v, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  s.connect(f); f.connect(g); g.connect(dst || SB);
+  s.start(t); s.stop(t + d + 0.03);
+}
+function padTone(f, t, d, v, type, dst) {
+  const o = AC.createOscillator(), g = AC.createGain(), fl = AC.createBiquadFilter();
+  o.type = type || 'sawtooth'; o.frequency.value = f;
+  fl.type = 'lowpass'; fl.frequency.value = 700;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(v, t + Math.min(0.5, d * 0.4));
+  g.gain.linearRampToValueAtTime(0.0001, t + d);
+  o.connect(fl); fl.connect(g); g.connect(dst); o.start(t); o.stop(t + d + 0.05);
+}
+
+/* ── 다크 산업 SF 합성 헬퍼 ──────────────────────────────────── */
+/* 탄젠트 소프트 클리핑 커브 캐시 (디스토션 그로울/포효용) */
+let WSC = null, WSC_K = 0;
+function distCurve(k) {
+  const kk = Math.max(1, k || 4);
+  if (WSC && WSC_K === kk) return WSC;
+  const n = 1024, c = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = (i * 2) / n - 1;
+    c[i] = Math.tanh(x * kk);
+  }
+  WSC = c; WSC_K = kk;
+  return c;
+}
+/* 서브베이스 펀치: 저역 사인파를 f0→f1로 빠르게 떨어뜨린다. */
+function subPunch(t, f0, f1, d, v, dst) {
+  try {
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(Math.max(16, f0), t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(16, f1), t + d);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(dst || SB);
+    o.start(t); o.stop(t + d + 0.03);
+  } catch (e) {}
+}
+/* 금속성 FM 타격: 캐리어(f→f1)를 f*ratio 모듈레이터로 세게 흔들어 '깡' 대신 묵직한 금속 '탕'을 만든다. */
+function fmStrike(t, f, ratio, idx, d, v, dst, f1, modDecay) {
+  try {
+    const c = AC.createOscillator(), m = AC.createOscillator(), mg = AC.createGain(), g = AC.createGain();
+    c.type = 'sine';
+    c.frequency.setValueAtTime(Math.max(20, f), t);
+    if (f1) c.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d);
+    m.type = 'sine';
+    m.frequency.setValueAtTime(Math.max(20, f * ratio), t);
+    mg.gain.setValueAtTime(Math.max(1, idx), t);
+    mg.gain.exponentialRampToValueAtTime(1, t + (modDecay || d * 0.45));
+    m.connect(mg); mg.connect(c.frequency);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    c.connect(g); g.connect(dst || SB);
+    c.start(t); m.start(t); c.stop(t + d + 0.03); m.stop(t + d + 0.03);
+  } catch (e) {}
+}
+/* 디스토션 노이즈: 웨이브셰이퍼를 통과시킨 노이즈를 필터 스윕과 함께 낸다. (그로울·폭발·화염) */
+function dnoise(t, d, v, ft, fq, fq2, dst, drive, q) {
+  try {
+    const s = AC.createBufferSource(), f = AC.createBiquadFilter(), ws = AC.createWaveShaper(), g = AC.createGain();
+    s.buffer = NB; s.loop = true;
+    f.type = ft || 'lowpass';
+    f.frequency.setValueAtTime(Math.max(20, fq || 700), t);
+    if (fq2) f.frequency.exponentialRampToValueAtTime(Math.max(20, fq2), t + d);
+    if (q) f.Q.value = q;
+    ws.curve = distCurve(drive || 5);
+    ws.oversample = '2x';
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(ws); ws.connect(g); g.connect(dst || SB);
+    s.start(t); s.stop(t + d + 0.03);
+  } catch (e) {}
+}
+/* 로우패스 필터 스윕 톤: 톱니/사각파를 fc0→fc1로 거르며 낸다. (브라스성 신스·서보·라이저) */
+function lpTone(t, f, d, type, v, dst, f2, fc0, fc1, q) {
+  try {
+    const o = AC.createOscillator(), fl = AC.createBiquadFilter(), g = AC.createGain();
+    o.type = type || 'sawtooth';
+    o.frequency.setValueAtTime(Math.max(16, f), t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(16, f2), t + d);
+    fl.type = 'lowpass';
+    fl.frequency.setValueAtTime(Math.max(40, fc0 || 600), t);
+    if (fc1) fl.frequency.exponentialRampToValueAtTime(Math.max(40, fc1), t + d);
+    if (q) fl.Q.value = q;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + Math.min(0.03, d / 4));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(fl); fl.connect(g); g.connect(dst || SB);
+    o.start(t); o.stop(t + d + 0.03);
+  } catch (e) {}
+}
+/* 기계 서보 그로울: 톱니파의 필터 주파수를 저주파 구형파로 흔들어 '르르르' 기계 질감을 낸다. */
+function servo(t, f0, f1, d, v, dst) {
+  try {
+    const o = AC.createOscillator(), am = AC.createOscillator(), amg = AC.createGain(), fl = AC.createBiquadFilter(), g = AC.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(Math.max(16, f0), t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(16, f1), t + d);
+    am.type = 'square';
+    am.frequency.setValueAtTime(Math.max(8, f0 * 0.45), t);
+    am.frequency.exponentialRampToValueAtTime(Math.max(8, f1 * 0.45), t + d);
+    amg.gain.value = 0.35;
+    am.connect(amg); amg.connect(fl.frequency);
+    fl.type = 'bandpass';
+    fl.frequency.setValueAtTime(Math.max(60, f0 * 5), t);
+    fl.Q.value = 2.2;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + Math.min(0.05, d * 0.25));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(fl); fl.connect(g); g.connect(dst || SB);
+    o.start(t); am.start(t); o.stop(t + d + 0.03); am.stop(t + d + 0.03);
+  } catch (e) {}
+}
+/* 건조한 터미널 릴레이 틱: 짧은 고역 밴드패스 노이즈 + 기계식 저역 썸. (UI 클릭·확인음) */
+function relayTick(t, v, fq) {
+  try {
+    const vv = v || 0.05, f = fq || 2200;
+    const s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain();
+    s.buffer = NB;
+    fl.type = 'bandpass'; fl.frequency.setValueAtTime(f, t); fl.Q.value = 7;
+    g.gain.setValueAtTime(vv, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+    s.connect(fl); fl.connect(g); g.connect(SB);
+    s.start(t); s.stop(t + 0.03);
+    subPunch(t, 170, 95, 0.035, vv * 0.9);
+  } catch (e) {}
+}
+/* 바이오 크래클: 잘게 터지는 유기물 파열음 grains. */
+function crackle(t, d, v, dst, n) {
+  try {
+    const cnt = n || 8;
+    for (let i = 0; i < cnt; i++) {
+      const tt = t + Math.random() * Math.max(0.01, d);
+      const dd = 0.01 + Math.random() * 0.025;
+      const s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain();
+      s.buffer = NB;
+      fl.type = 'bandpass'; fl.frequency.setValueAtTime(900 + Math.random() * 2600, tt); fl.Q.value = 9;
+      g.gain.setValueAtTime((v || 0.06) * (0.4 + Math.random() * 0.8), tt);
+      g.gain.exponentialRampToValueAtTime(0.0001, tt + dd);
+      s.connect(fl); fl.connect(g); g.connect(dst || SB);
+      s.start(tt); s.stop(tt + dd + 0.02);
+    }
+  } catch (e) {}
+}
+
+/* ── 괴물 · 수문장 · 보스 울음소리 (CRY) ─────────────────────────
+ * 기존 13개 계열 키(drone·rat·robot·spider·ghost·slime·insect·beast·bat·fire·void·doll·mimic)와
+ * 기존 보스 키(boss_scrap·boss_mother·boss_omega·boss)를 그대로 유지하고,
+ * 수문장 3종(gate_warden·gate_sentinel·gate_warden_x)과 보스 3종(boss_krab·boss_seraph·boss_leviathan)을 추가했다.
+ * 모든 키는 저역 포르만트 스윕 + 서보 그로울 + 디스토션 웨이브셰이퍼 + 바이오 크래클 계열로 재설계. */
+const CRY = {
+  /* ── 13개 기본 계열 ── */
+  drone: t => {
+    // 고장난 청소 드론: 로터 서보 상승음 + 금속 FM 울림 + 전자 릴레이
+    servo(t, 260, 540, 0.22, 0.09);
+    fmStrike(t + 0.01, 880, 2.31, 260, 0.16, 0.07, SB, 620);
+    subPunch(t, 110, 60, 0.16, 0.1);
+    dnoise(t, 0.18, 0.05, 'bandpass', 1900, 900, SB, 4);
+    relayTick(t + 0.12, 0.04, 2600);
+  },
+  rat: t => {
+    // 변이 쥐떼: 빠른 고역 스퀵 + 배경 그르렁 + 크래클
+    for (let i = 0; i < 4; i++) fmStrike(t + i * 0.055, 1580 + i * 120, 2.03, 320, 0.05, 0.055, SB, 2500 + i * 90);
+    dnoise(t, 0.2, 0.035, 'highpass', 2600, 5200, SB, 4);
+    servo(t, 140, 90, 0.22, 0.06);
+    crackle(t, 0.18, 0.04, SB, 6);
+  },
+  robot: t => {
+    // 경비 로봇: 금속 서보 그로울 + 단단한 FM 바크 + 릴레이
+    servo(t, 120, 82, 0.34, 0.12);
+    fmStrike(t + 0.02, 165, 1.41, 520, 0.2, 0.11, SB, 105);
+    subPunch(t, 120, 55, 0.26, 0.16);
+    dnoise(t, 0.16, 0.07, 'bandpass', 1200, 500, SB, 6, 1.4);
+    relayTick(t + 0.02, 0.05, 3200);
+  },
+  spider: t => {
+    // 진공 거미: 키틴 클릭 연타 + 저역 진동 + 밴드패스 휘슬
+    for (let i = 0; i < 5; i++) relayTick(t + i * 0.045, 0.05, 3000 + i * 420);
+    dnoise(t, 0.3, 0.09, 'bandpass', 3600, 6800, SB, 5, 2.5);
+    subPunch(t, 170, 70, 0.28, 0.1);
+    servo(t + 0.04, 210, 110, 0.3, 0.06);
+  },
+  ghost: t => {
+    // 플라즈마 유령: 비현실적 FM 웨일 + 리버브 잔향 + 서브
+    fmStrike(t, 420, 1.5, 90, 0.85, 0.09, SB, 940);
+    fmStrike(t + 0.06, 427, 2.01, 70, 0.78, 0.06, SB, 630);
+    dnoise(t, 0.8, 0.05, 'bandpass', 1400, 2800, SB, 3, 1.8);
+    subPunch(t, 80, 42, 0.7, 0.07);
+  },
+  slime: t => {
+    // 폐기물 슬라임: 저역 물웅덩이 그르렁 + 기포 크래클
+    subPunch(t, 190, 58, 0.3, 0.16);
+    subPunch(t + 0.1, 145, 46, 0.32, 0.13);
+    dnoise(t, 0.34, 0.07, 'lowpass', 620, 180, SB, 4);
+    crackle(t + 0.04, 0.28, 0.05, SB, 7);
+  },
+  insect: t => {
+    // 독침 말벌 군체: 날갯짓 버즈 + 고역 노이즈 + 고음 금속 sting
+    for (let i = 0; i < 8; i++) lpTone(t + i * 0.034, 230 + (i % 2) * 90, 0.05, 'sawtooth', 0.06, SB, 320, 1400, 700);
+    dnoise(t, 0.3, 0.07, 'bandpass', 2600, 3900, SB, 5, 2.2);
+    servo(t + 0.05, 360, 300, 0.22, 0.04);
+    fmStrike(t + 0.18, 1300, 1.9, 200, 0.08, 0.04, SB, 1900);
+  },
+  beast: t => {
+    // 변이 거수: 저역 포르만트 스윕 + 디스토션 웨이브셰이퍼 + 서보 그로울 + 크래클
+    subPunch(t, 96, 46, 0.62, 0.2);
+    lpTone(t, 98, 0.58, 'sawtooth', 0.16, SB, 46, 900, 180, 4);
+    lpTone(t + 0.03, 190, 0.4, 'square', 0.07, SB, 82, 1200, 300, 3);
+    dnoise(t, 0.55, 0.14, 'lowpass', 1200, 200, SB, 8, 1.6);
+    servo(t + 0.08, 75, 46, 0.48, 0.07);
+    crackle(t + 0.1, 0.4, 0.05, SB, 5);
+  },
+  bat: t => {
+    // 흡혈 박쥐 떼: 초음파 스퀵 + 날개 펄럭임
+    for (let i = 0; i < 3; i++) {
+      fmStrike(t + i * 0.08, 3100 + i * 260, 2.1, 260, 0.06, 0.055, SB, 4700 + i * 200);
+      fmStrike(t + i * 0.08 + 0.01, 2350, 1.5, 140, 0.05, 0.035, SB, 3500);
+    }
+    dnoise(t, 0.26, 0.045, 'highpass', 3600, 6000, SB, 4);
+    servo(t + 0.02, 150, 95, 0.2, 0.05);
+  },
+  fire: t => {
+    // 화염 분사기: 용광로 럼블 + 스파크 크래클 + 저역 화염 스웰
+    dnoise(t, 0.68, 0.16, 'lowpass', 1500, 320, SB, 9, 1.5);
+    dnoise(t + 0.05, 0.55, 0.09, 'bandpass', 2600, 1100, SB, 6, 2);
+    subPunch(t, 108, 42, 0.6, 0.16);
+    crackle(t, 0.6, 0.07, SB, 12);
+    servo(t, 70, 40, 0.5, 0.06);
+  },
+  void: t => {
+    // 공허 포식자: 거대한 서브 드론 + 역방향 금속 공명
+    subPunch(t, 62, 28, 1.1, 0.2);
+    lpTone(t, 66, 1.05, 'sawtooth', 0.14, SB, 31, 600, 120, 4);
+    fmStrike(t + 0.05, 130, 2.71, 90, 0.95, 0.07, SB, 55);
+    dnoise(t, 1.0, 0.1, 'lowpass', 440, 110, SB, 8, 1.5);
+    crackle(t + 0.2, 0.7, 0.04, SB, 4);
+  },
+  doll: t => {
+    // 저주받은 인형: 비틀린 오르골 핑 + 톱니 긁힘 + 저역 썸
+    [880, 831, 784, 659].forEach((n, i) => {
+      fmStrike(t + i * 0.13, n, 2.02, 140, 0.24, 0.08, SB, n * 0.94);
+      fmStrike(t + i * 0.13 + 0.01, n * 2, 1.49, 60, 0.16, 0.03, SB, n * 1.82);
+    });
+    dnoise(t, 0.4, 0.03, 'bandpass', 3000, 1200, SB, 4, 3);
+    subPunch(t, 120, 60, 0.4, 0.07);
+  },
+  mimic: t => {
+    // 미믹 상자: 금속 경첩 끼익 + 강철 턱 스냅 + 그로울
+    lpTone(t, 110, 0.12, 'sawtooth', 0.15, SB, 52, 900, 300, 3);
+    fmStrike(t + 0.11, 300, 1.7, 300, 0.1, 0.1, SB, 150);
+    dnoise(t + 0.02, 0.09, 0.1, 'bandpass', 1500, 700, SB, 6, 2);
+    dnoise(t + 0.26, 0.28, 0.15, 'highpass', 2400, 4600, SB, 6, 1.5);
+    fmStrike(t + 0.27, 520, 2.31, 420, 0.2, 0.09, SB, 190);
+    servo(t + 0.3, 90, 55, 0.3, 0.07);
+  },
+  /* ── 수문장 3종 (4·8·12층 중간 보스) ── */
+  gate_warden: t => {
+    // 격벽 파수꾼: 유압 격벽 강타 + 서보 그로울 + 금속 잠금
+    subPunch(t, 110, 42, 0.5, 0.2);
+    fmStrike(t + 0.02, 210, 1.71, 520, 0.42, 0.12, SB, 78);
+    servo(t + 0.04, 130, 70, 0.44, 0.11);
+    dnoise(t, 0.34, 0.1, 'lowpass', 900, 260, SB, 7, 1.6);
+    relayTick(t + 0.28, 0.05, 2000);
+  },
+  gate_sentinel: t => {
+    // 중장갑 센티넬: 중화력 터렛 서보 + 조준음 연발 + 저역 포효
+    servo(t, 100, 62, 0.5, 0.13);
+    subPunch(t, 96, 40, 0.48, 0.19);
+    [0, 0.1, 0.2].forEach((d, i) => relayTick(t + 0.12 + d, 0.055, 2600 + i * 400));
+    fmStrike(t + 0.05, 180, 2.31, 480, 0.4, 0.1, SB, 74);
+    dnoise(t, 0.36, 0.09, 'bandpass', 1200, 420, SB, 7, 1.8);
+  },
+  gate_warden_x: t => {
+    // 코어 문지기: 대형 격벽 강타 + 디스토션 포효 + 서보 파워
+    subPunch(t, 88, 30, 0.75, 0.24);
+    lpTone(t, 86, 0.7, 'sawtooth', 0.15, SB, 40, 800, 160, 4);
+    fmStrike(t + 0.03, 150, 1.41, 620, 0.6, 0.13, SB, 62);
+    servo(t + 0.05, 120, 48, 0.66, 0.12);
+    dnoise(t, 0.56, 0.13, 'lowpass', 1100, 220, SB, 9, 1.5);
+    crackle(t + 0.15, 0.5, 0.05, SB, 7);
+  },
+  /* ── 보스 6종 + 범용 ── */
+  boss_scrap: t => {
+    // 해체 크레인 「스크래퍼」: 거대 금속 비명 + 서브 펀치 + 서보
+    subPunch(t, 78, 34, 1.1, 0.22);
+    lpTone(t, 74, 1.05, 'sawtooth', 0.15, SB, 36, 800, 160, 3);
+    fmStrike(t + 0.02, 112, 2.71, 520, 0.9, 0.11, SB, 48);
+    servo(t + 0.05, 140, 60, 0.9, 0.1);
+    dnoise(t, 0.5, 0.12, 'bandpass', 1900, 500, SB, 7, 2.5);
+    crackle(t + 0.2, 0.7, 0.05, SB, 6);
+  },
+  boss_krab: t => {
+    // 용접 크랩 「크라브」: 유압 집게 강타 + 금속 비명 + 용접 스파크
+    subPunch(t, 92, 34, 1.0, 0.23);
+    fmStrike(t + 0.02, 140, 2.31, 560, 0.85, 0.12, SB, 56);
+    lpTone(t + 0.03, 190, 0.8, 'sawtooth', 0.12, SB, 68, 1400, 240, 3);
+    dnoise(t + 0.1, 0.7, 0.12, 'bandpass', 2200, 600, SB, 8, 2.4);
+    crackle(t + 0.08, 0.8, 0.07, SB, 10);
+    servo(t + 0.06, 110, 54, 0.8, 0.09);
+  },
+  boss_mother: t => {
+    // 관리 노드 「M.O.T.H.E.R.」: 기계 합창 + 데이터 글리치 + 저역 드론
+    [1046, 784, 1318, 523, 1568].forEach((n, i) => fmStrike(t + i * 0.065, n, 1.5, 180, 0.16, 0.07, SB, n * 0.78));
+    subPunch(t + 0.04, 84, 40, 1.05, 0.21);
+    lpTone(t + 0.05, 88, 1.0, 'sawtooth', 0.12, SB, 42, 700, 180, 3);
+    dnoise(t + 0.1, 0.8, 0.1, 'bandpass', 2300, 480, SB, 7, 2);
+    crackle(t + 0.25, 0.6, 0.05, SB, 7);
+  },
+  boss_seraph: t => {
+    // 궤도 유지보수 기체 「세라프」: 궤도 기계 합창 + 서보 링 + 금속 공명
+    [784, 1046, 1318, 1568, 2093].forEach((n, i) => fmStrike(t + i * 0.07, n, 1.41, 220, 0.22, 0.075, SB, n));
+    subPunch(t + 0.03, 86, 36, 1.0, 0.21);
+    servo(t + 0.04, 150, 58, 0.9, 0.11);
+    dnoise(t, 0.85, 0.11, 'bandpass', 2600, 620, SB, 8, 2.2);
+    lpTone(t + 0.06, 92, 0.9, 'sawtooth', 0.11, SB, 44, 800, 200, 3);
+  },
+  boss_omega: t => {
+    // 심층 개체 「Ω」: 심연 서브 드롭 + 디스토션 포효
+    subPunch(t, 54, 24, 1.3, 0.24);
+    lpTone(t, 57, 1.2, 'sawtooth', 0.16, SB, 27, 700, 120, 4);
+    fmStrike(t + 0.04, 104, 2.71, 480, 1.1, 0.1, SB, 46);
+    dnoise(t, 1.0, 0.15, 'lowpass', 620, 90, SB, 9, 1.5);
+    crackle(t + 0.2, 0.8, 0.05, SB, 6);
+  },
+  boss_leviathan: t => {
+    // 심층 리바이어던 / 용광로 관리 중기: 용광로 럼블 + 거대 포효 + 크래클
+    subPunch(t, 70, 26, 1.25, 0.24);
+    lpTone(t, 72, 1.15, 'sawtooth', 0.16, SB, 32, 900, 140, 4);
+    dnoise(t, 1.1, 0.16, 'lowpass', 1400, 140, SB, 10, 1.5);
+    fmStrike(t + 0.03, 96, 1.71, 560, 1.0, 0.11, SB, 40);
+    servo(t + 0.06, 90, 34, 0.95, 0.1);
+    crackle(t + 0.1, 0.9, 0.07, SB, 12);
+  },
+  boss: t => {
+    // 범용 보스: 거대 기계 포효
+    subPunch(t, 64, 28, 1.15, 0.22);
+    lpTone(t, 66, 1.1, 'sawtooth', 0.15, SB, 30, 800, 150, 4);
+    fmStrike(t + 0.04, 92, 2.01, 480, 1.0, 0.1, SB, 40);
+    dnoise(t, 1.0, 0.14, 'lowpass', 700, 120, SB, 9, 1.5);
+  }
 };
-const CRYMAP=[[/거미|갑각|거북/,'spider'],[/쥐/,'rat'],[/유령|위상/,'ghost'],[/슬라임|점액/,'slime'],[/말벌/,'insect'],[/박쥐/,'bat'],[/견|거수|변이체|거신/,'beast'],[/화염/,'fire'],[/공허|포식|추적/,'void'],[/인형/,'doll'],[/미믹/,'mimic'],[/드론/,'drone'],[/로봇|포대|작업기|경비|저격/,'robot']];
-function cryOf(n){for(const [re,k] of CRYMAP)if(re.test(n))return k;return 'robot'}
-function cry(e,low){try{if(muted||!e)return;const a=audio();if(!a)return;let k=cryOf(e.n.replace(/^(수문장|정예) /,''));if(e.t==='boss'){if(/스크래퍼|크라브|크랩/.test(e.n))k='boss_scrap';else if(/M\.O\.T\.H\.E\.R|세라프/.test(e.n))k='boss_mother';else if(/Ω|리바이어던/.test(e.n))k='boss_omega';else k='boss'}const f=CRY[k];if(!f)return;f(a.currentTime+.005);if(low){tone(140,a.currentTime+.04,.35,'sawtooth',.08,0,38);noise(a.currentTime+.05,.25,.06,'lowpass',360,0,120)}}catch(x){}}
-const SFX={
- hit:t=>{tone(220,t,.16,'square',.16,0,60);noise(t,.08,.12,'highpass',2000)},
- crit:t=>{tone(440,t,.22,'square',.16,0,90);noise(t,.14,.16,'highpass',1500);tone(1400,t+.05,.14,'triangle',.08)},
- hurt:t=>{tone(110,t,.28,'sawtooth',.16,0,40);noise(t,.2,.14,'lowpass',500)},
- click:t=>tone(900,t,.04,'square',.06,0,700),
- step:t=>noise(t,.07,.07,'lowpass',500+Math.random()*250),
- pickup:t=>{tone(880,t,.08,'triangle',.12);tone(1320,t+.07,.12,'triangle',.12)},
- equip:t=>{tone(150,t,.12,'square',.14,0,70);noise(t+.04,.08,.12,'highpass',3000);tone(600,t+.1,.06,'square',.08)},
- chest:t=>{noise(t,.1,.12,'bandpass',800);[523,659,784,1047].forEach((n,i)=>tone(n,t+.1+i*.07,.14,'triangle',.12))},
- heal:t=>[523,659,784,1047].forEach((n,i)=>tone(n,t+i*.07,.16,'sine',.14)),
- drink:t=>[300,380,480].forEach((n,i)=>tone(n,t+i*.09,.1,'sine',.12,0,n*2)),
- stairs:t=>{tone(400,t,.7,'sawtooth',.1,0,70);noise(t,.7,.08,'lowpass',900,0,200)},
- win:t=>[523,659,784,1047,784,1047,1319].forEach((n,i)=>tone(n,t+i*.13,.3,'square',.1)),
- die:t=>{tone(300,t,1.3,'sawtooth',.16,0,35);noise(t,1,.14,'lowpass',1200,0,100)},
- poison:t=>{tone(220,t,.5,'sine',.12,0,160);tone(230,t,.5,'sine',.1,0,150)},
- steal:t=>{tone(1200,t,.12,'square',.09,0,300);tone(1000,t+.12,.12,'square',.09,0,250)},
- jam:t=>{for(let i=0;i<4;i++)noise(t+i*.06,.05,.12,'bandpass',1500+i*500)},
- charge:t=>{tone(100,t,.45,'sawtooth',.12,0,800)},
- blast:t=>{noise(t,.45,.2,'lowpass',2500,0,150);tone(200,t,.45,'sawtooth',.16,0,30)},
- emp:t=>{tone(1500,t,.5,'sine',.12,0,100);noise(t,.4,.1,'highpass',3000)},
- shield:t=>{tone(500,t,.18,'triangle',.12,0,900);tone(700,t+.1,.2,'triangle',.1,0,1100)},
- flee:t=>{for(let i=0;i<4;i++)tone(300+i*150,t+i*.05,.06,'square',.08)},
- bad:t=>{tone(160,t,.22,'sawtooth',.12,0,90)},
- skill:t=>{tone(120,t,.25,'sawtooth',.12,0,900);tone(900,t+.22,.2,'square',.14,0,200);noise(t+.22,.2,.14,'highpass',1500)},
- warn:t=>{tone(220,t,.12,'square',.12);tone(220,t+.2,.12,'square',.12)},
- mimic:t=>{for(let i=0;i<3;i++)tone(90,t+i*.14,.12,'sawtooth',.16,0,50)},
- mgok:t=>{tone(660,t,.1,'square',.1);tone(990,t+.1,.16,'square',.1)},
- mgbad:t=>{tone(180,t,.3,'sawtooth',.13,0,90)},
- unlock:t=>[392,523,659,784,1047].forEach((n,i)=>tone(n,t+i*.09,.25,'triangle',.13)),
- buy:t=>{tone(1200,t,.07,'square',.09);tone(1600,t+.07,.14,'square',.09)}
+/* 이름 → 울음 키 매핑 (기존 13계열 + 수문장 이름 패턴 추가) */
+const CRYMAP = [[/파수꾼/, 'gate_warden'], [/센티넬/, 'gate_sentinel'], [/문지기/, 'gate_warden_x'], [/거미|갑각|거북/, 'spider'], [/박쥐/, 'bat'], [/쥐/, 'rat'], [/유령|위상/, 'ghost'], [/슬라임|점액/, 'slime'], [/말벌/, 'insect'], [/견|거수|변이체|거신/, 'beast'], [/화염/, 'fire'], [/공허|포식|추적/, 'void'], [/인형/, 'doll'], [/미믹/, 'mimic'], [/드론/, 'drone'], [/로봇|포대|작업기|경비|저격/, 'robot']];
+function cryOf(n) { for (const [re, k] of CRYMAP) if (re.test(n)) return k; return 'robot'; }
+/* 적 개체(e)를 받아 CRY 키를 결정한다. (보스 이름 → 전용 보스 키, 수문장 → gate 키) */
+function cryKeyOf(e) {
+  const n = String((e && e.n) || '').replace(/^(수문장|정예) /, '');
+  if (e && e.t === 'boss') {
+    if (/크라브|크랩/.test(n)) return 'boss_krab';
+    if (/스크래퍼/.test(n)) return 'boss_scrap';
+    if (/세라프/.test(n)) return 'boss_seraph';
+    if (/M\.O\.T\.H\.E\.R/.test(n)) return 'boss_mother';
+    if (/리바이어던/.test(n)) return 'boss_leviathan';
+    if (/Ω/.test(n)) return 'boss_omega';
+    return 'boss';
+  }
+  if (e && e.gate && CRY[e.gate]) return e.gate; // 수문장 전용 id
+  if (e && e.mid) { // 구형/이름만 있는 수문장도 이름 패턴으로
+    if (/파수꾼/.test(n)) return 'gate_warden';
+    if (/센티넬/.test(n)) return 'gate_sentinel';
+    if (/문지기/.test(n)) return 'gate_warden_x';
+  }
+  return cryOf(n);
+}
+/* 처치 단말마: 꺾여 내려가는 저역 포효 + 서보 파워다운 + 바이오 크래클 */
+function deathRattle(t) {
+  subPunch(t + 0.05, 135, 30, 0.55, 0.18);
+  lpTone(t + 0.05, 150, 0.5, 'sawtooth', 0.12, SB, 38, 900, 150, 4);
+  dnoise(t + 0.04, 0.42, 0.1, 'lowpass', 700, 130, SB, 8, 1.5);
+  servo(t + 0.06, 180, 45, 0.42, 0.07);
+  crackle(t + 0.08, 0.4, 0.06, SB, 7);
+}
+/* 기존 호출 시그니처 유지: cry(e, low) — low가 true면 처치 단말마가 겹친다.
+ * iOS Safari / WKWebView 대응: AudioContext가 suspended면 resume() 완료 뒤에 합성한다.
+ * (resume 전에 currentTime 기준으로 동기 스케줄링하면 소리가 씹히거나 무음이 됨) */
+function cry(e, low) {
+  try {
+    if (muted || !e) return;
+    const a = audio();
+    if (!a) return;
+    const f = CRY[cryKeyOf(e)];
+    if (!f) return;
+    const play = () => {
+      try {
+        const t = a.currentTime + 0.005;
+        f(t);
+        if (low) deathRattle(t + 0.02);
+      } catch (x) {}
+    };
+    if (a.state === 'running') { play(); return; }          // 이미 실행 중이면 즉시 동기 실행
+    if (a.state === 'suspended') {                          // 잠금 상태면 resume 완료 후 실행
+      try {
+        const p = a.resume();
+        if (p && typeof p.then === 'function') p.then(play, () => {});
+        else play();
+      } catch (x) {}
+      return;
+    }
+    play();
+  } catch (x) {}
+}
+
+/* ── 내부 효과음 (SFX) ────────────────────────────────────────
+ * 기존 29개 키 100% 유지 + shock / fire / acid / perfect / break 5개 키 추가.
+ * 전부 다크 산업 SF 톤: 서브베이스 펀치 · 금속성 FM 타격 · 유압 피스톤 에어 ·
+ * 홀로그램 쉴드 공명 · 건조한 터미널 릴레이 틱. */
+const SFX = {
+  /* ── UI · 이동 ── */
+  click: t => { relayTick(t, 0.06, 2400); },                                  // UI 클릭: 터미널 릴레이 틱
+  step: t => {                                                               // 이동: 유압 공압 + 금속 발판
+    dnoise(t, 0.09, 0.055, 'bandpass', 620 + Math.random() * 260, 280, SB, 4, 1.2);
+    subPunch(t, 92, 48, 0.1, 0.09);
+    fmStrike(t + 0.005, 190 + Math.random() * 50, 1.41, 140, 0.06, 0.035, SB, 135);
+  },
+  /* ── 전투 ── */
+  hit: t => {                                                                // 공격: 서브 펀치 + 금속 FM 타격
+    subPunch(t, 115, 42, 0.18, 0.22);
+    fmStrike(t, 340, 2.76, 460, 0.16, 0.13, SB, 90);
+    dnoise(t, 0.07, 0.09, 'highpass', 2300, 900, SB, 5);
+  },
+  crit: t => {                                                               // 치명타: 무거운 서브 + 고음 금속 공명
+    subPunch(t, 155, 36, 0.3, 0.27);
+    fmStrike(t, 520, 3.41, 680, 0.28, 0.15, SB, 130);
+    fmStrike(t + 0.02, 1320, 1.51, 230, 0.36, 0.07, SB, 960);
+    dnoise(t, 0.16, 0.12, 'bandpass', 2600, 650, SB, 6, 2);
+    crackle(t + 0.02, 0.18, 0.05, SB, 4);
+  },
+  hurt: t => {                                                               // 피격: 몸통 타격 + 하강 톱니 + 유압 에어
+    subPunch(t, 120, 40, 0.26, 0.2);
+    lpTone(t, 115, 0.26, 'sawtooth', 0.13, SB, 42, 800, 220, 3);
+    dnoise(t, 0.2, 0.1, 'lowpass', 520, 170, SB, 7, 1.4);
+  },
+  shield: t => {                                                             // 방어·실드: 홀로그램 쉴드 공명
+    fmStrike(t, 500, 1.5, 60, 0.26, 0.1, SB, 880);
+    fmStrike(t + 0.09, 700, 2.01, 50, 0.26, 0.08, SB, 1080);
+    dnoise(t, 0.22, 0.035, 'bandpass', 1500, 2600, SB, 3, 2.2);
+    subPunch(t, 110, 70, 0.16, 0.07);
+  },
+  perfect: t => {                                                            // 완벽 방어: 동조된 금속 종 공명 + 섬광
+    subPunch(t, 150, 70, 0.18, 0.12);
+    fmStrike(t, 640, 1.0, 40, 0.46, 0.11, SB, 640);
+    fmStrike(t + 0.015, 960, 1.5, 120, 0.4, 0.08, SB, 980);
+    fmStrike(t + 0.03, 1440, 2.0, 80, 0.34, 0.05, SB, 1500);
+    dnoise(t, 0.3, 0.05, 'highpass', 3200, 6200, SB, 3);
+    relayTick(t, 0.05, 3600);
+  },
+  break: t => {                                                              // 약점 브레이크: 장갑 균열 다중 파열
+    subPunch(t, 140, 38, 0.3, 0.22);
+    fmStrike(t, 780, 2.71, 600, 0.22, 0.12, SB, 260);
+    fmStrike(t + 0.03, 1180, 1.41, 400, 0.24, 0.09, SB, 380);
+    dnoise(t, 0.24, 0.13, 'bandpass', 2200, 700, SB, 8, 2.4);
+    crackle(t, 0.22, 0.07, SB, 8);
+  },
+  /* ── 스킬 ── */
+  skill: t => {                                                              // 스킬 시전: 터빈 상승 + 라이저 + 착탄 펀치
+    lpTone(t, 90, 0.24, 'sawtooth', 0.1, SB, 760, 500, 2600, 3);
+    dnoise(t, 0.22, 0.06, 'bandpass', 800, 3200, SB, 5, 2.6);
+    subPunch(t + 0.22, 150, 44, 0.2, 0.16);
+    fmStrike(t + 0.22, 420, 2.31, 320, 0.18, 0.09, SB, 140);
+  },
+  shock: t => {                                                              // 전격 스킬: 아크 방전
+    fmStrike(t, 2400, 2.31, 520, 0.24, 0.1, SB, 520);
+    lpTone(t, 1300, 0.26, 'square', 0.07, SB, 120, 3200, 800, 2);
+    dnoise(t, 0.26, 0.09, 'highpass', 2400, 5200, SB, 8, 1.5);
+    subPunch(t, 120, 55, 0.18, 0.1);
+    crackle(t, 0.24, 0.06, SB, 6);
+  },
+  fire: t => {                                                               // 화염 스킬: 화염 럼블 + 스파크
+    dnoise(t, 0.5, 0.15, 'lowpass', 1600, 380, SB, 9, 1.5);
+    dnoise(t + 0.05, 0.42, 0.09, 'bandpass', 2800, 1200, SB, 6, 2);
+    subPunch(t, 105, 44, 0.46, 0.12);
+    crackle(t + 0.02, 0.42, 0.06, SB, 9);
+  },
+  acid: t => {                                                               // 산성 스킬: 부식 히스 + 기포 그르렁
+    dnoise(t, 0.42, 0.11, 'bandpass', 2400, 900, SB, 7, 1.8);
+    subPunch(t, 210, 80, 0.2, 0.1);
+    subPunch(t + 0.11, 165, 66, 0.22, 0.08);
+    crackle(t + 0.04, 0.34, 0.06, SB, 8);
+  },
+  charge: t => {                                                             // 충전: 터빈 서보 상승
+    lpTone(t, 100, 0.42, 'sawtooth', 0.11, SB, 880, 500, 3200, 3);
+    servo(t, 120, 460, 0.42, 0.07);
+    subPunch(t + 0.1, 80, 120, 0.3, 0.08);
+  },
+  jam: t => {                                                                // 교란: 정적 스터터 + 글리치 사각파
+    for (let i = 0; i < 4; i++) dnoise(t + i * 0.06, 0.05, 0.1, 'bandpass', 1500 + i * 480, 1500 + i * 480, SB, 8, 3);
+    lpTone(t, 900, 0.22, 'square', 0.06, SB, 140, 2400, 600, 2);
+  },
+  steal: t => {                                                              // 약탈: 기계 낚아채기 + 클랭크
+    lpTone(t, 1200, 0.12, 'square', 0.07, SB, 300, 2800, 900, 2);
+    dnoise(t + 0.1, 0.1, 0.09, 'bandpass', 1800, 700, SB, 6, 2);
+    fmStrike(t + 0.1, 300, 1.71, 260, 0.14, 0.07, SB, 150);
+  },
+  blast: t => {                                                              // 폭발·집속포: 대형 폭발
+    subPunch(t, 170, 30, 0.44, 0.26);
+    dnoise(t, 0.46, 0.2, 'lowpass', 2600, 130, SB, 10, 1.5);
+    lpTone(t, 200, 0.42, 'sawtooth', 0.14, SB, 32, 1400, 120, 3);
+    crackle(t + 0.04, 0.36, 0.07, SB, 9);
+  },
+  emp: t => {                                                                // EMP·에너지 흡수: 하강 홀로그램 링
+    fmStrike(t, 1500, 1.5, 200, 0.48, 0.1, SB, 105);
+    dnoise(t, 0.4, 0.09, 'highpass', 3200, 1400, SB, 6);
+    subPunch(t, 130, 40, 0.3, 0.12);
+  },
+  poison: t => {                                                             // 중독·화상: 기포 + 가스 히스
+    fmStrike(t, 220, 1.41, 120, 0.5, 0.1, SB, 160);
+    fmStrike(t + 0.01, 230, 1.5, 100, 0.5, 0.08, SB, 150);
+    dnoise(t, 0.46, 0.06, 'bandpass', 1700, 800, SB, 5, 1.8);
+    crackle(t + 0.03, 0.4, 0.05, SB, 6);
+  },
+  flee: t => {                                                               // 도주: 상승 기류 후프 + 서보 발걸음
+    dnoise(t, 0.2, 0.09, 'bandpass', 400, 2400, SB, 4, 1.6);
+    for (let i = 0; i < 3; i++) lpTone(t + i * 0.055, 260 + i * 90, 0.06, 'square', 0.05, SB, 340 + i * 100, 1500, 900);
+  },
+  bad: t => {                                                                // 경고·실패: 건조한 저역 부저
+    lpTone(t, 160, 0.24, 'sawtooth', 0.11, SB, 88, 900, 500, 3);
+    lpTone(t + 0.01, 164, 0.24, 'square', 0.06, SB, 90, 900, 500, 3);
+    dnoise(t, 0.12, 0.05, 'bandpass', 900, 400, SB, 6, 2);
+  },
+  warn: t => {                                                               // 경보: 산업용 사이렌 두 번
+    [0, 0.2].forEach(d => {
+      lpTone(t + d, 220, 0.12, 'square', 0.1, SB, 220, 1200, 900, 2);
+      subPunch(t + d, 110, 80, 0.12, 0.08);
+    });
+  },
+  mimic: t => {                                                              // 미믹: 금속 끼익 + 턱 스냅
+    [0, 0.11, 0.22].forEach((d, i) => {
+      lpTone(t + d, 110 - i * 6, 0.1, 'sawtooth', 0.15, SB, 52, 800, 300, 3);
+      dnoise(t + d, 0.08, 0.08, 'bandpass', 1400, 800, SB, 6, 2);
+    });
+    dnoise(t + 0.34, 0.24, 0.13, 'highpass', 2600, 4800, SB, 6);
+    fmStrike(t + 0.34, 540, 2.01, 320, 0.18, 0.08, SB, 220);
+  },
+  /* ── 아이템 · 회복 ── */
+  pickup: t => {                                                             // 아이템 획득·분해·판매: 서보 + 금속 차임
+    servo(t, 220, 360, 0.14, 0.06);
+    fmStrike(t + 0.02, 880, 1.5, 180, 0.14, 0.09, SB, 880);
+    fmStrike(t + 0.1, 1320, 2.0, 160, 0.18, 0.09, SB, 1320);
+    relayTick(t + 0.02, 0.04, 2800);
+  },
+  equip: t => {                                                              // 장비 장착: 공압 래치 + 잠금 클릭
+    dnoise(t, 0.08, 0.1, 'bandpass', 900, 400, SB, 5, 1.6);
+    fmStrike(t + 0.01, 150, 1.41, 220, 0.13, 0.1, SB, 72);
+    relayTick(t + 0.07, 0.06, 3000);
+    subPunch(t + 0.07, 110, 70, 0.1, 0.08);
+  },
+  chest: t => {                                                              // 상자: 유압 해제 + 공명 상승
+    dnoise(t, 0.1, 0.1, 'bandpass', 800, 360, SB, 5, 1.6);
+    subPunch(t, 120, 55, 0.2, 0.13);
+    [523, 659, 784, 1047].forEach((n, i) => fmStrike(t + 0.1 + i * 0.07, n, 1.5, 120, 0.16, 0.07, SB, n));
+    servo(t + 0.02, 180, 300, 0.2, 0.05);
+  },
+  heal: t => {                                                               // 회복·수리: 홀로그램 의료 펄스
+    [523, 659, 784, 1047].forEach((n, i) => {
+      fmStrike(t + i * 0.07, n, 2.0, 40, 0.2, 0.08, SB, n);
+      fmStrike(t + i * 0.07, n * 1.005, 1.0, 30, 0.2, 0.07, SB, n);
+    });
+    dnoise(t, 0.3, 0.03, 'bandpass', 2000, 3600, SB, 3, 2);
+  },
+  drink: t => {                                                              // 음료: 기포 + 저역 꿀꺽
+    [300, 380, 480].forEach((n, i) => lpTone(t + i * 0.09, n, 0.1, 'sine', 0.1, SB, n * 2, 1400, 700, 1));
+    crackle(t, 0.26, 0.045, SB, 6);
+    dnoise(t, 0.26, 0.04, 'lowpass', 500, 260, SB, 3);
+  },
+  /* ── 진행 · 보상 ── */
+  stairs: t => {                                                             // 층 이동·승강기: 리프트 강하 + 히스
+    lpTone(t, 400, 0.7, 'sawtooth', 0.1, SB, 68, 1200, 300, 3);
+    dnoise(t, 0.66, 0.08, 'lowpass', 1000, 220, SB, 5);
+    servo(t + 0.05, 220, 70, 0.62, 0.07);
+    fmStrike(t + 0.02, 180, 1.41, 200, 0.18, 0.07, SB, 90);
+  },
+  win: t => {                                                                // 승리·클리어: 저역 브라스 화음 계단
+    [261.6, 311.1, 392, 523.3, 622.3, 783.9, 1046.5].forEach((n, i) => {
+      lpTone(t + i * 0.12, n, 0.36, 'sawtooth', 0.08, SB, n, 900, 2400, 2);
+      fmStrike(t + i * 0.12, n * 2, 1.5, 90, 0.28, 0.06, SB, n * 2);
+    });
+    subPunch(t, 130, 65, 0.5, 0.16);
+    dnoise(t, 0.5, 0.05, 'bandpass', 2400, 4200, SB, 4, 2);
+  },
+  die: t => {                                                                // 사망: 대형 기체 붕괴 + 파워다운
+    subPunch(t, 300, 28, 1.3, 0.22);
+    lpTone(t, 290, 1.25, 'sawtooth', 0.14, SB, 34, 1400, 140, 3);
+    dnoise(t, 1.0, 0.14, 'lowpass', 1200, 100, SB, 9, 1.5);
+    servo(t + 0.05, 220, 36, 0.95, 0.09);
+    crackle(t + 0.1, 0.8, 0.05, SB, 8);
+  },
+  unlock: t => {                                                             // 레벨업·강화·해금: 파워 서지 상승
+    lpTone(t, 80, 0.3, 'sawtooth', 0.09, SB, 620, 500, 2600, 3);
+    [392, 523, 659, 784, 1047].forEach((n, i) => fmStrike(t + i * 0.09, n, 1.5, 140, 0.24, 0.08, SB, n));
+    subPunch(t, 140, 55, 0.4, 0.14);
+    relayTick(t + 0.09, 0.045, 3200);
+  },
+  buy: t => {                                                                // 상점·구매: 릴레이 + 금속 코인 핑
+    relayTick(t, 0.05, 2800);
+    fmStrike(t, 1200, 2.01, 200, 0.09, 0.07, SB, 1200);
+    fmStrike(t + 0.07, 1600, 1.5, 160, 0.16, 0.07, SB, 1600);
+    subPunch(t, 120, 80, 0.1, 0.07);
+  },
+  /* ── 미니게임 ── */
+  mgok: t => {                                                               // 미니게임 성공: 릴레이 확인 + 차임
+    relayTick(t, 0.05, 3000);
+    fmStrike(t + 0.02, 660, 1.5, 120, 0.12, 0.07, SB, 660);
+    fmStrike(t + 0.11, 990, 1.5, 120, 0.16, 0.07, SB, 990);
+  },
+  mgbad: t => {                                                              // 미니게임 실패: 저역 부저 + 파워다운
+    lpTone(t, 180, 0.3, 'sawtooth', 0.12, SB, 84, 900, 400, 3);
+    subPunch(t, 120, 48, 0.26, 0.1);
+  }
 };
-function sfx(k){try{if(muted)return;const a=audio();if(!a||!SFX[k])return;SFX[k](a.currentTime+.005)}catch(e){}}
+/* 기존 시그니처 유지: sfx(key) — muted거나 없는 키면 조용히 넘어간다.
+ * iOS Safari / WKWebView 대응: AudioContext가 suspended면 resume() 완료 뒤에 합성한다.
+ * (resume 전에 currentTime 기준으로 동기 스케줄링하면 소리가 씹히거나 무음이 됨) */
+function sfx(k) {
+  try {
+    if (muted) return;
+    const a = audio();
+    if (!a || !SFX[k]) return;
+    const play = () => { try { SFX[k](a.currentTime + 0.005); } catch (e) {} };
+    if (a.state === 'running') { play(); return; }           // 이미 실행 중이면 즉시 동기 실행
+    if (a.state === 'suspended') {                           // 잠금 상태면 resume 완료 후 실행
+      try {
+        const p = a.resume();
+        if (p && typeof p.then === 'function') p.then(play, () => {});
+        else play();
+      } catch (e) {}
+      return;
+    }
+    play();
+  } catch (e) {}
+}
+/* [SCRAP AUDIO ENGINE : END] */
 const SCL={min:[0,2,3,5,7,8,10],phr:[0,1,3,5,7,8,10],hrm:[0,2,3,5,7,8,11],maj:[0,2,4,5,7,9,11],dor:[0,2,3,5,7,9,10],loc:[0,1,3,5,6,8,10]};
 const TK=(bpm,root,sc,prog,o)=>Object.assign({bpm,root,sc,prog,bass:'',k:'',s:'',h:'',pad:.03,pw:'sawtooth',lead:0,lw:'triangle',lv:.05,lo:12,arp:0,dr:0,dv:1,bw:'sawtooth'},o||{});
 const TRK={
@@ -1391,7 +2522,242 @@ function moodNow(){
     if(o.type==='treasure')return'treasure'}
   if(clearReady())return'clear';
   return R.floor>15?'deep':'explore'}
-function updateMusic(){try{if(muted)return;const a=audio();if(!a)return;musicSet(moodNow())}catch(e){}}
+/* ============================================================
+ * 🔊 BGM 매니저 (2026-12-22) — MP3 3곡 크로스페이드 (탐험 / 전투 / 보스)
+ *  · audio/bgm_ambient.mp3 : 타이틀 · 시네마틱 오프닝 · 허브 · 도감 · 일반 던전 탐험 · 이벤트
+ *  · audio/bgm_combat.mp3  : 일반 전투
+ *  · audio/bgm_boss.mp3    : 보스전 (5·10·15층 보스 + 4·8·12층 수문장 = 중간 보스)
+ *  · <audio> 3개를 미리 만들어 두고, 장면이 바뀌면 볼륨을 420ms(350~500ms 범위)에
+ *    걸쳐 교차 페이드한다. 페이드 아웃이 끝난 트랙은 pause()로 멈춘다.
+ *  · 브라우저 자동재생 차단 정책 대응:
+ *      페이지 첫 사용자 제스처(pointerdown/keydown/click/touchend) 전에는 재생을
+ *      시도하지 않고(unlocked=false), 제스처가 들어오면 현재 장면에 맞는 BGM을 재생한다.
+ *  · 기존 사운드 토글(muted) · 백그라운드 탭(visibilitychange)과 연동한다.
+ * ============================================================ */
+const BGM_TRACKS = {
+  ambient: { src: 'audio/bgm_ambient.mp3', volume: 0.38 }, // 탐험·메뉴 계열 기본 볼륨
+  combat:  { src: 'audio/bgm_combat.mp3',  volume: 0.42 }, // 일반 전투 기본 볼륨(효과음이 묻히지 않게)
+  boss:    { src: 'audio/bgm_boss.mp3',    volume: 0.46 }  // 보스전 — 가장 묵직하게
+};
+const BGM_KEYS = ['ambient', 'combat', 'boss'];
+const BGM_FADE_MS = 420;      // 전환 크로스페이드 길이 (350~500ms)
+const BGM_FADE_STEP = 30;     // 페이드 볼륨 갱신 간격(ms)
+
+const BGM = {
+  ready: false,                         // <audio> 엘리먼트 준비 완료 여부
+  unlocked: false,                      // 사용자 제스처로 재생 잠금 해제됨?
+  scene: 'ambient',                     // 현재 장면이 요구하는 트랙 키
+  els: {},                              // { ambient, combat, boss: HTMLAudioElement }
+  vols: { ambient: 0, combat: 0, boss: 0 },        // 현재 실제 출력 볼륨
+  fadeFrom: { ambient: 0, combat: 0, boss: 0 },    // 현 페이드 시작 볼륨
+  fadeTarget: { ambient: 0, combat: 0, boss: 0 },  // 현 페이드 목표 볼륨 (대기 중에도 유지)
+  fadeTimer: null,                      // 단일 크로스페이드 타이머 (중복 방지)
+  fadeStartedAt: 0,
+  fadeEpoch: 0                          // 타이머 무효화용 세대 번호 (레이스 방지)
+};
+
+/* 세 개의 <audio> 엘리먼트를 지연 생성한다. (요소가 DOM에 있어야 검증/디버깅도 쉽다) */
+function bgmInit() {
+  if (BGM.ready) return;
+  if (!document.body) return;           // 스크립트가 body 안이라 보통 즉시 준비되지만 방어
+  BGM_KEYS.forEach(key => {
+    const cfg = BGM_TRACKS[key];
+    const el = document.createElement('audio');
+    el.id = 'bgm-' + key;
+    el.dataset.bgm = key;               // data-bgm="ambient" | "combat" | "boss"
+    el.src = cfg.src;
+    el.loop = true;                     // 무한 반복
+    el.preload = 'auto';
+    el.volume = 0;                      // 페이드로 올린다
+    el.setAttribute('playsinline', ''); // iOS 인라인 재생 허용
+    el.style.display = 'none';
+    // 로딩 실패는 콘솔 에러를 내지 않고 조용히 무시 (BGM은 게임 진행에 필수 아님)
+    el.addEventListener('error', () => { BGM.error = key; });
+    document.body.appendChild(el);
+    BGM.els[key] = el;
+  });
+  BGM.ready = true;
+}
+
+/* 현재 화면/상태에 맞는 BGM 트랙 키를 돌려준다. (3단: ambient / combat / boss)
+ *  - 전투 화면(G.screen==='game' && G.mode==='combat' && C)일 때:
+ *      · 보스전(C.e.t==='boss' — 5·10·15층 및 심층 보스) → 'boss'
+ *      · 수문장전(C.e.mid===1 — 4·8·12층 중간 보스)      → 'boss'
+ *      · 그 밖의 일반 전투                                 → 'combat'
+ *  - 타이틀 · 시네마틱 오프닝 · 허브 · 도감 · 일반 던전 탐험 · 이벤트는 모두 앰비언트 */
+function bgmSceneKey() {
+  try {
+    if (typeof G !== 'undefined' && G && G.screen === 'game' && G.mode === 'combat' && C) {
+      const e = C.e;
+      if (e && (e.t === 'boss' || e.mid)) return 'boss';
+      return 'combat';
+    }
+  } catch (e) {}
+  return 'ambient';
+}
+
+/* 진행 중인 페이드를 무효화한다. (타이머 정리 + 세대 증가로 늦게 도착한 콜백도 차단) */
+function bgmCancelFade() {
+  if (BGM.fadeTimer) {
+    clearInterval(BGM.fadeTimer);
+    BGM.fadeTimer = null;
+  }
+  BGM.fadeEpoch++;
+}
+
+/* BGM을 즉시 정지한다. (음소거 · 백그라운드 탭 진입 시 사용) */
+function bgmHalt() {
+  bgmCancelFade();
+  BGM_KEYS.forEach(key => {
+    BGM.fadeTarget[key] = 0;
+    BGM.vols[key] = 0;
+    const el = BGM.els[key];
+    if (!el) return;
+    try {
+      el.pause();
+      el.volume = 0;
+    } catch (e) {}
+  });
+}
+
+/* 목표 트랙(want)으로 크로스페이드한다.
+ *  - 단일 fadeTimer + fadeEpoch로 중복 타이머/레이스 컨디션을 막는다.
+ *  - 페이드 중 다시 장면이 바뀌면 현재 실제 볼륨에서 새 목표로 다시 페이드한다.
+ *  - 페이드가 끝나면 0 볼륨이 된 트랙은 pause()로 멈춘다. */
+function bgmFadeTo(want) {
+  const target = { ambient: 0, combat: 0, boss: 0 };
+  BGM_KEYS.forEach(key => {
+    if (want === key) target[key] = BGM_TRACKS[key].volume;
+  });
+
+  // 이미 같은 목표로 페이드 중이거나 이미 그 목표에 도달했으면 중복 실행하지 않는다.
+  if (BGM_KEYS.every(key => BGM.fadeTarget[key] === target[key])) return;
+
+  bgmCancelFade();                      // 기존 페이드 취소(세대 증가)
+  const epoch = BGM.fadeEpoch;          // 이번 페이드의 세대 번호
+  BGM_KEYS.forEach(key => {
+    BGM.fadeFrom[key] = BGM.vols[key];
+    BGM.fadeTarget[key] = target[key];
+  });
+  BGM.fadeStartedAt = performance.now();
+
+  const step = () => {
+    if (epoch !== BGM.fadeEpoch) return;        // 뒤늦게 실행된 옛 타이머 무시
+    const t = Math.min(1, (performance.now() - BGM.fadeStartedAt) / BGM_FADE_MS);
+    BGM_KEYS.forEach(key => {
+      const v = BGM.fadeFrom[key] + (BGM.fadeTarget[key] - BGM.fadeFrom[key]) * t; // 선형 페이드
+      BGM.vols[key] = v;
+      const el = BGM.els[key];
+      if (el) {
+        try { el.volume = Math.max(0, Math.min(1, v)); } catch (e) {}
+      }
+    });
+    if (t >= 1) {
+      // 페이드 종료: 더 이상 들리지 않는 트랙은 재생을 멈춰 배터리를 아낀다.
+      BGM_KEYS.forEach(key => {
+        if (BGM.fadeTarget[key] === 0 && BGM.els[key] && !BGM.els[key].paused) {
+          try { BGM.els[key].pause(); } catch (e) {}
+        }
+      });
+      clearInterval(BGM.fadeTimer);
+      BGM.fadeTimer = null;
+      BGM.fadeEpoch++;                  // 종료 후 잔여 콜백 무효화
+    }
+  };
+
+  step();                               // 첫 스텝 즉시 반영
+  BGM.fadeTimer = setInterval(step, BGM_FADE_STEP);
+}
+
+/* 현재 장면·음소거·탭 표시 상태를 반영해 BGM 재생을 갱신한다. (여러 번 불려도 안전) */
+function bgmApply() {
+  bgmInit();
+  if (!BGM.ready) return;
+
+  // 재생 가능 조건: 사용자 제스처로 잠금 해제 + 음소거 아님 + 탭이 화면에 보임
+  const allowed = BGM.unlocked && !muted && !document.hidden;
+  if (!allowed) {
+    bgmHalt();                          // 조건이 깨지면 즉시 정지
+    return;
+  }
+
+  const want = BGM.scene;
+  const elWant = BGM.els[want];
+
+  // 원하는 트랙이 멈춰 있으면 재생 시작.
+  // play()는 자동재생 정책 등으로 거부될 수 있으므로 Promise rejection은 조용히 무시한다.
+  if (elWant && elWant.paused) {
+    try {
+      const p = elWant.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) {}
+  }
+
+  // 트랙 볼륨을 목표값으로 이동시킨다. (나머지 트랙은 0으로 페이드 아웃 후 pause)
+  bgmFadeTo(want);
+}
+
+/* 장면 키를 다시 계산하고 BGM을 갱신한다. */
+function bgmSync() {
+  BGM.scene = bgmSceneKey();
+  bgmApply();
+}
+
+/* 첫 사용자 제스처에서 호출 — 아직 사운드가 켜져 있으면 BGM 잠금을 풀고 재생을 시작한다. */
+function bgmUnlock() {
+  if (muted) return;                    // 음소거 상태면 해제하지 않는다(켜면 그 클릭에서 해제됨)
+  BGM.unlocked = true;
+  bgmSync();
+}
+
+/* 탭 가시성 변경: 숨김 → 일시정지, 복귀 → 현재 장면 BGM 재개 */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    bgmHalt();
+  } else if (BGM.unlocked && !muted) {
+    bgmSync();
+  }
+});
+
+/* 자동재생 정책 대응: 첫 제스처(pointerdown/keydown/click + iOS touchend)에서 언락 */
+['pointerdown', 'keydown', 'click', 'touchend'].forEach(ev => {
+  window.addEventListener(ev, bgmUnlock, { passive: true, capture: true });
+});
+
+/* 테스트·디버깅용 상태 스냅샷 (Playwright 검증에서 재생 여부/볼륨 확인) */
+function bgmState() {
+  const tracks = {};
+  BGM_KEYS.forEach(key => {
+    const el = BGM.els[key];
+    tracks[key] = el ? {
+      src: el.getAttribute('src'),
+      paused: el.paused,
+      currentTime: el.currentTime,
+      volume: el.volume,
+      loop: el.loop,
+      readyState: el.readyState,
+      error: el.error ? el.error.code : 0
+    } : null;
+  });
+  return {
+    ready: BGM.ready,
+    unlocked: BGM.unlocked,
+    scene: BGM.scene,
+    muted: muted,
+    hidden: document.hidden,
+    fading: !!BGM.fadeTimer,
+    tracks: tracks
+  };
+}
+
+/* 배경음악 갱신 — render()·wake()·미니게임 렌더에서 호출된다.
+ * 기존 절차적 Web Audio 트랙(TRK/MUS)이 남아 있으면 정리하고, MP3 BGM 매니저로 일원화한다. */
+function updateMusic() {
+  try {
+    if (MUS.timer || MUS.id) musStop(); // 이중 재생 방지
+    bgmSync();
+  } catch (e) {}
+}
 function roll(){const v=rngFrom(R.seed+'|C|'+R.rc)();R.rc++;return v}
 
 /* ============ 저장 ============ */
@@ -1753,14 +3119,76 @@ function skillCost(i){ensureSk();const sk=(i===1?R.sk2:R.sk);if(!sk)return 99;co
 function swapOffers(){ensureSk();const r=rngFrom(R.seed+'|F'+R.floor+'|K'+R.pos),own=[R.sk.id,R.sk2?R.sk2.id:''];const pool=Object.keys(SK).filter(k=>!own.includes(k));const a=pick(r,pool);const b=pick(r,pool.filter(k=>k!==a));return[a,b]}
 function evCh(g){const e=g===99?EV_RESCUE:EVENTS[g];return e.dyn?e.dyn():e.ch}
 function evImg(id){return '<img class="evimg" src="img/events/ev'+String(id).padStart(2,'0')+'.png" alt="">'}
-const SKFX={over:'shock',arc:'shock',bolt:'shock',chain:'shock',emp:'shock',melt:'fire',inferno:'fire',acid:'acid',slash:'slash',burst:'slash',blink:'slash',shatter:'barrier',phase:'barrier',riposte:'barrier',bash:'impact',fort:'impact',gamble:'impact',bomb:'impact',pulse:'heal',salve:'heal',scan:'scan',hijack:'scan',charge:'charge'};
-const FXGIF={guard:'guard',barrier:'guard',perfect:'perfect',break:'break',stagger:'break',slash:'slash',crit:'crit',shock:'shock',fire:'fire',acid:'acid'};
-let FXSEQ=0;
-function fxGif(k){const n=FXGIF[k];if(!n)return'';return'<img class="fxgif" src="img/fx/'+n+'.gif?f='+(++FXSEQ)+'" alt="" draggable="false">'}
-function clearFxLater(ms){clearTimeout(G.fxT);G.fxT=setTimeout(()=>{if(G.fx){G.fx=null;if(G.mode==='combat')render()}},ms)}
-function skillFx(id){G.fx=SKFX[id]||'impact';clearFxLater(FXGIF[G.fx]?850:650)}
-function shakeScreen(){if(document.documentElement.classList.contains('rm'))return;try{const h=document.documentElement;h.classList.remove('shk');void h.offsetWidth;h.classList.add('shk');setTimeout(()=>h.classList.remove('shk'),320)}catch(e){}}
-function playFx(kind){G.fx=kind;clearFxLater(FXGIF[kind]?850:700);if(kind==='crit'||kind==='stagger'||kind==='perfect')shakeScreen()}
+/* ============================================================
+ * 전투 이펙트 매핑 (2026-12-22 개선)
+ *  · `SKFX`  : 스킬 id → 이펙트 종류
+ *  · `FXGIF` : 이펙트 종류 → img/fx/{파일}.gif
+ *     ↑ impact / heal / scan / charge 4종 GIF를 새로 만들어
+ *       GIF가 없어 빈약했던 1스킬들(방벽 돌진·시스템 교란·수리 펄스·요새화·도박 사격)에
+ *       전용 픽셀아트 이펙트를 붙였다.
+ * ============================================================ */
+const SKFX = {
+  over: 'shock', arc: 'shock', bolt: 'shock', chain: 'shock', emp: 'shock',
+  melt: 'fire', inferno: 'fire', acid: 'acid',
+  slash: 'slash', burst: 'slash', blink: 'slash',
+  shatter: 'barrier', phase: 'barrier', riposte: 'barrier',
+  bash: 'impact', fort: 'impact', gamble: 'impact', bomb: 'impact',
+  pulse: 'heal', salve: 'heal', scan: 'scan', hijack: 'scan', charge: 'charge',
+};
+const FXGIF = {
+  guard: 'guard', barrier: 'guard', perfect: 'perfect', break: 'break', stagger: 'break',
+  slash: 'slash', crit: 'crit', shock: 'shock', fire: 'fire', acid: 'acid',
+  impact: 'impact', heal: 'heal', scan: 'scan', charge: 'charge',
+};
+let FXSEQ = 0;
+function fxGif(k) {
+  const n = FXGIF[k];
+  if (!n) return '';
+  // ?f= 순번을 붙여 같은 GIF를 연속 재생해도 처음부터 다시 재생되게 한다.
+  return '<img class="fxgif" src="img/fx/' + n + '.gif?f=' + (++FXSEQ) + '" alt="" draggable="false">';
+}
+/* 이펙트 자동 종료 타이머 — GIF 길이(0.7~0.9초)에 맞춰 여유 있게 유지한다. */
+function clearFxLater(ms) {
+  clearTimeout(G.fxT);
+  G.fxT = setTimeout(() => {
+    if (G.fx) {
+      G.fx = null;
+      G.fxSkill = 0;                 // 스킬 이펙트 표시 해제
+      if (G.mode === 'combat') render();
+    }
+  }, ms);
+}
+/* 스킬 이펙트 — G.fxSkill=1 로 '스킬 이펙트 표시 중'을 표시해 둔다.
+ * 같은 턴에 치명타가 터져도 crit.gif가 스킬 GIF를 덮어쓰지 않게 하려는 것
+ * (블레이드 1스킬 '연속 베기'는 확정 치명이라 예전에는 slash.gif가 crit.gif에 가려 보이지 않았다). */
+function skillFx(id) {
+  G.fx = SKFX[id] || 'impact';
+  G.fxSkill = 1;
+  clearFxLater(950);
+  /* 스킬 계열별 전용 효과음 (전격·화염·산성) — 시전음 sfx('skill') 위에 겹쳐 울린다. */
+  try {
+    if (G.fx === 'shock') sfx('shock');
+    else if (G.fx === 'fire') sfx('fire');
+    else if (G.fx === 'acid') sfx('acid');
+  } catch (e) {}
+}
+function shakeScreen() {
+  if (document.documentElement.classList.contains('rm')) return;
+  try {
+    const h = document.documentElement;
+    h.classList.remove('shk');
+    void h.offsetWidth;
+    h.classList.add('shk');
+    setTimeout(() => h.classList.remove('shk'), 320);
+  } catch (e) {}
+}
+/* 방어·완벽 방어·치명타·약점 브레이크 등 핵심 연출용 (평타 일반 공격에는 더 이상 쓰지 않는다) */
+function playFx(kind) {
+  G.fx = kind;
+  G.fxSkill = 0;
+  clearFxLater(950);
+  if (kind === 'crit' || kind === 'stagger' || kind === 'perfect') shakeScreen();
+}
 function fxLayer(){
   if(!G.fx)return'';const k=G.fx;const W=inner=>'<div class="fxw fx-'+k+'">'+inner+'</div>';
   if(FXGIF[k]){const g=fxGif(k);if(k==='stagger')return W(g+'<div class="brkbanner">BREAK!!</div>');if(k==='perfect')return W(g+'<div class="perftxt">PERFECT</div>');return W(g)}
@@ -1950,7 +3378,7 @@ function startRun(seedIn,cid,opt){
   loadFloor(sf0);G.screen='game';G.mode='room';persist(true);render();
 }
 function loadFloor(f){
-  {const pal=R.al|0;R.al=Math.floor(pal*0.7);if(f>1&&pal>0&&R.al!==pal)say('경보 이월: '+pal+' → '+R.al,'a')}R.floor=f;if(f>(R.st0||1))dmAdd('flr');if(f>=1&&f<=15&&!(U.meta.logs||[]).includes(f)){(U.meta.logs=U.meta.logs||[]).push(f);queueLog('floor',f)}termOnFloor(f);F=genFloor(R.seed,f);R.pos=0;R.prev=0;R.vis=[0];R.done=[0];R.scan=false;C=null;
+  {const pal=R.al|0;R.al=Math.floor(pal*0.7);if(f>1&&pal>0&&R.al!==pal)say('경보 이월: '+pal+' → '+R.al,'a')}R.floor=f;if(f>(R.st0||1))dmAdd('flr');if(f>=1&&f<=15&&!(U.meta.logs||[]).includes(f)){(U.meta.logs=U.meta.logs||[]).push(f);notifyLogSaved('floor',f)}termOnFloor(f);F=genFloor(R.seed,f);R.pos=0;R.prev=0;R.vis=[0];R.done=[0];R.scan=false;C=null;
   U.lastFloorSeed=R.seed+'|F'+f;
   if(f>U.meta.best){U.meta.best=f}
   if(f>15&&f>(U.meta.deep|0)){U.meta.deep=f;const sh=(f-15)*30;U.meta.shards+=sh;let tx='심층 '+f+'층 신기록! 파편 +'+sh;
@@ -1994,7 +3422,7 @@ const MIDF=[4,8,12],ALN=['평온','경계','수색','비상'];
 function alSt(){const a=R.al|0;return a>=75?3:a>=50?2:a>=25?1:0}
 function alAdd(n){const o=alSt();R.al=Math.max(0,Math.min(100,(R.al||0)+n));const s=alSt();if(s>o){sfx('bad');say('경보 상승 — ['+ALN[s]+'] '+(s===1?'적이 날카로워진다.':s===2?'순찰대가 이미 지나온 구역을 되돌아온다.':'정예 개체가 몰려온다!'),'r')}else if(s<o)say('경보 하락 — ['+ALN[o]+']→['+ALN[s]+']','g')}
 function move(id){
-  if(G.mode!=='room')return;coach('move');
+  if(G.mode!=='room')return;
   const dk=Object.keys(room().d).find(k=>room().d[k]===id);if(!dk)return;
   R.prev=R.pos;R.turns++;
   if(drain())return;
@@ -2013,7 +3441,6 @@ function drain(){
   if(hasRel('contract')&&R.hp>1)R.hp-=1;
   if(hasRel('dronem')&&R.mv%5===0){const m=stats().mhp;if(R.hp<m){R.hp=Math.min(m,R.hp+3);say('구급 드론이 상처를 봉합했다. (HP +3)','g')}}
   const cross=(a,b,lim)=>a>lim&&b<=lim;
-  if(cross(h0,R.hu,50))coach('hunger');
   if(cross(h0,R.hu,50))say('배가 고프다. (공격력 -8%)','y');
   if(cross(h0,R.hu,30))say('배 속이 쓰리다. 뭔가 먹어야 한다. (공격력 -20%, 회복 효율 70%)','y');
   if(cross(h0,R.hu,10))say('현기증이 난다. 손이 떨린다. (공격력 -40%, 치명 -5%, 회복 효율 50%)','r');
@@ -2040,12 +3467,12 @@ function cdxKey(it){
 function giveItem(it){
   cdxAdd('i',cdxKey(it));
   if(R.inv.length>=invMax()){(G.pq=G.pq||[]).push(it);G.fsel=null;sfx('bad');say('가방이 가득 찼다! '+it.n+' — 처리 방법을 고르자.','r');return false}
-  coach('item');sfx('pickup');R.inv.push(it);say('획득: '+it.n+' ('+itemDesc(it)+')','g');return true;
+  sfx('pickup');R.inv.push(it);say('획득: '+it.n+' ('+itemDesc(it)+')','g');return true;
 }
 
 /* ============ 전투 ============ */
 function bossStatAt(f,rk){const bb=bossOf(f);if(!bb)return null;const br=hasMod('brute');return{hp:Math.round(bb.hp*1.15*(1+0.12*(rk|0))*(br?1.2:1)),at:Math.round(bb.at*1.08*(1+0.08*(rk|0))*(br?1.1:1))}}
-function startCombat(id,forced,wander,mid){coach('fight');
+function startCombat(id,forced,wander,mid){
   if(R&&R.tut&&!mid&&!wander&&forced==null&&F.rooms[id]&&F.rooms[id].id===1){const hp=11;C={e:{mid:0,n:'훈련용 경비 드론',hp,mhp:hp,at:2,at0:2,df:0,t:'',si:0,fl:1,el:0,img:'',gate:'',bk:0,bkM:3,tut:1},id,sub:null,pg:false,eg:false,intent:'heavy',w:0};G.tutStep=1;G.mode='combat';cry(C.e);say('훈련용 경비 드론'+jiga('훈련용 경비 드론')+' 나타났다! 강타를 준비한다 — [방어]를 눌러 막아보자.','r');return}
   const o=F.rooms[id],r=rngFrom(R.seed+'|F'+R.floor+'|R'+id),f=R.floor;
   const pool=[];ENEMIES.forEach((q,i)=>{if((q.mn||1)<=f)pool.push(i)});
@@ -2103,7 +3530,7 @@ function addBleed(n){C.bl=Math.min(3,(C.bl||0)+n);C.blt=3;say(C.e.n+jiga(C.e.n)+
 function corrode(n){let c=0;for(let i=0;i<n;i++){if(C.e.df>0){C.e.df--;C.cr=(C.cr||0)+1;c++}}if(c)say(C.e.n+'의 장갑이 부식된다. (방어 -'+(C.cr||0)+')','g');return c}
 function fxOverlay(cls){if(document.documentElement.classList.contains('rm'))return;try{const d=document.createElement('div');d.className='fxov '+cls;document.body.appendChild(d);setTimeout(()=>d.remove(),520)}catch(e){}}
 function hitStop(){if(document.documentElement.classList.contains('rm'))return;try{const g=document.querySelector('.stage');if(!g)return;g.classList.add('hstop');setTimeout(()=>g.classList.remove('hstop'),180)}catch(e){}}
-function addBreak(n){if(!C||!C.e||!C.e.bkM)return;const e=C.e;if(e.hp<=0||C.stun)return;e.bk=Math.min(e.bkM,(e.bk||0)+n);if(e.bk>=e.bkM){e.bk=0;C.stun=1;C.stagger=1;playFx('stagger');sfx('crit');say('약점 브레이크! 스태거 — '+e.n+jiga(e.n)+' 1턴 기절한다!','y')}}
+function addBreak(n){if(!C||!C.e||!C.e.bkM)return;const e=C.e;if(e.hp<=0||C.stun)return;e.bk=Math.min(e.bkM,(e.bk||0)+n);if(e.bk>=e.bkM){e.bk=0;C.stun=1;C.stagger=1;playFx('stagger');sfx('crit');sfx('break');say('약점 브레이크! 스태거 — '+e.n+jiga(e.n)+' 1턴 기절한다!','y')}}
 function breakBar(){const e=C&&C.e;if(!e||!e.bkM)return'';let h='<div class="bkg" title="약점 브레이크 게이지 — 스킬·완벽 방어·상태이상으로 채운다">';for(let i=0;i<e.bkM;i++)h+='<b class="'+(i<(e.bk||0)?'on':'')+'"></b>';return h+'<span class="dim">브레이크 '+(e.bk||0)+'/'+e.bkM+'</span></div>'}
 function previewIncoming(){
   if(!C||!C.e)return'';const e=C.e,st=stats(),it=C.intent;
@@ -2136,25 +3563,62 @@ function pdmg(mult,pierce,fc){
   const d=Math.max(Math.ceil(raw*0.2),Math.round(raw-df));
   return[d,crit];
 }
-function dealToEnemy(d,crit,label){
-  label=label||'';
-  if(C.e.t==='bshield'&&!C.bsd&&label.indexOf('폭발')<0){C.bsd=1;C.hit=true;sfx('shield');say(C.e.n+jiga(C.e.n)+'의 방벽이 공격을 흡수했다!','c');return}
-  C.e.hp=Math.max(0,C.e.hp-d);C.hit=true;sfx(crit?'crit':'hit');
-  if(C.lastSk){if(!R.skD)R.skD={};R.skD[C.lastSk]=(R.skD[C.lastSk]||0)+d}
-  if(crit){playFx('crit');fxOverlay('critflash');hitStop()}
-  if(!C.rv){C.rv=1;say('적을 분석했다 — 스킬·완벽 방어·상태이상으로 브레이크 게이지를 깎는다.','c')}
-  const st=stats();
-  say(label+' '+d+' 피해'+(crit?' (치명타!)':'')+(C.eg?' (방어로 50%)':'')+'.',crit?'y':'');
-  if(st.ls){const h=Math.max(1,Math.round(d*st.ls/100));R.hp=Math.min(st.mhp,R.hp+h);}
-  if(C.e.t==='thorn'&&label.indexOf('파열탄')<0){const rf=Math.max(1,Math.round(d*0.25));R.hp-=rf;G.hurt=true;say('가시 반사! '+rf+' 피해.','r')}
+function dealToEnemy(d, crit, label) {
+  label = label || '';
+  // 1회용 방벽(bshield)이 공격을 한 번 흡수한다 (폭발 피해는 무시).
+  if (C.e.t === 'bshield' && !C.bsd && label.indexOf('폭발') < 0) {
+    C.bsd = 1;
+    C.hit = true;
+    sfx('shield');
+    say(C.e.n + jiga(C.e.n) + '의 방벽이 공격을 흡수했다!', 'c');
+    return;
+  }
+  C.e.hp = Math.max(0, C.e.hp - d);
+  C.hit = true;
+  sfx(crit ? 'crit' : 'hit');
+  if (C.lastSk) {
+    if (!R.skD) R.skD = {};
+    R.skD[C.lastSk] = (R.skD[C.lastSk] || 0) + d;
+  }
+  /* 치명타 연출 — 2026-12-22 변경:
+   *  · 일반 공격(평타)의 치명타는 예전처럼 crit.gif + 화면 플래시 + 히트스톱 + 진동.
+   *  · 스킬 사용 중(G.fxSkill=1)에 치명타가 터지면 스킬 전용 GIF를 그대로 두고
+   *    플래시·히트스톱·진동만 덧입혀, 1스킬 이펙트가 crit.gif에 덮여 사라지지 않게 했다.
+   */
+  if (crit) {
+    fxOverlay('critflash');
+    hitStop();
+    if (G.fxSkill) shakeScreen();
+    else playFx('crit');
+  }
+  if (!C.rv) {
+    C.rv = 1;
+    say('적을 분석했다 — 스킬·완벽 방어·상태이상으로 브레이크 게이지를 깎는다.', 'c');
+  }
+  const st = stats();
+  say(label + ' ' + d + ' 피해' + (crit ? ' (치명타!)' : '') + (C.eg ? ' (방어로 50%)' : '') + '.', crit ? 'y' : '');
+  if (st.ls) {
+    const h = Math.max(1, Math.round(d * st.ls / 100));
+    R.hp = Math.min(st.mhp, R.hp + h);
+  }
+  if (C.e.t === 'thorn' && label.indexOf('파열탄') < 0) {
+    const rf = Math.max(1, Math.round(d * 0.25));
+    R.hp -= rf;
+    G.hurt = true;
+    say('가시 반사! ' + rf + ' 피해.', 'r');
+  }
 }
 function playerAct(a,idx,slot){
   if(G.mode!=='combat')return;
   const e=C.e,st=stats();R.turns++;
   C.sub=null;
   if(a==='atk'){
+    /* 평타(일반 공격) — 2026-12-22 피드백:
+     *  예전에는 playFx('impact')로 매 평타마다 이펙트가 떴다.
+     *  이제 평타는 이펙트 GIF 없이 타격만 한다. (치명타가 터지면 dealToEnemy에서
+     *  crit.gif·화면 플래시가 따로 재생되고, 스킬·방어·완벽 방어·브레이크 연출은 그대로다.) */
     if(((e.t==='evade'&&roll()<0.2)||(e.t==='phase'&&roll()<0.35)))say('공격이 빗나갔다!');
-    else{playFx('impact');const[d,c]=pdmg(1,false);dealToEnemy(d,c,'공격!')}
+    else{const[d,c]=pdmg(1,false);dealToEnemy(d,c,'공격!')}
     R.en=Math.min(st.men,R.en+1);
   }else if(a==='skill'){
     const which=slot===1?1:0,sk=which===1?R.sk2:R.sk;if(!sk){sfx('bad');return}
@@ -2203,7 +3667,7 @@ function enemyTurn(){
     let attacked=false;
     for(const m of hits){
       if(C.pg&&(it==='heavy'||it==='blast')){
-        sfx('shield');C.pfb=1;R.pgC=(R.pgC||0)+1;playFx('perfect');fxOverlay('guardring');
+        sfx('perfect');C.pfb=1;R.pgC=(R.pgC||0)+1;playFx('perfect');fxOverlay('guardring');
         if(e.bkM&&e.hp>0)addBreak(1,'pg');
         if(e.hp>0){const cdmg=Math.max(1,Math.round(st.at*0.5*(0.85+0.3*roll())-e.df*0.4));e.hp=Math.max(0,e.hp-cdmg);say('완벽 방어! 피해 없음. 반격 '+cdmg+', 다음 공격 +15%.','g');if(e.hp<=0){winCombat();return}}
         continue;
@@ -2630,13 +4094,13 @@ function pkPick(i){
 function svBar(n,v,c){const low=v<=30;return'<div class="svi'+(low?' low':'')+(v<=0?' zero':'')+'"><span>'+n+' '+Math.round(v)+'</span><div class="svb"><i style="width:'+v+'%;background:'+(low?'#ff2a55':c)+'"></i></div></div>'}
 function bar(v,m,cls){return'<div class="bar '+(cls||'')+'"><i style="width:'+Math.max(0,Math.min(100,v/m*100))+'%"></i></div>'}
 function render(){
+  if(G.screen!=='title')ttTitleStop();   // 타이틀을 벗어나면 REC 타임코드·로그 스트림 타이머 정리
   for(const s of['title','hub','game'])$('#s-'+s).hidden=G.screen!==s;
   if(G.screen!=='game'||G.mode==='end'){document.body.classList.remove('danger','alert','cmb');document.documentElement.style.setProperty('--dock','0px')}
   if(G.screen==='title')renderTitle();
   else if(G.screen==='hub')renderHub();
   else renderGame();
   renderOv();
-  if(G.logQ&&G.logQ.length&&!G.logOpen){showNextLog();return}
   updateMusic();
 }
 function formulaCard(){return'<div class="card" style="font-size:12.5px;line-height:1.65"><b class="acc">전투 공식</b><br>내 피해 = (공격 × 배율 × 0.85~1.15 − 적 방어), 치명 ×1.8(블레이드 ×2.2), 최소 피해는 원피해의 20%.<br>받는 피해 = 적 공격 × 의도 배율(공격 1.0 · 강타 1.8 · 파쇄 강타 1.5 · 집속포 3.2 · 연격 0.6×3) × 0.85~1.15 − 방어, 최소 30%.<br>방어 자세: 받는 피해 60% 감소 · 다음 스킬 EN −1 · 완벽 방어(강타·집속포)는 피해 0 + 반격 + 다음 공격 +15%.<br>파쇄 강타: 방어해도 피해가 40%만 경감되고 방어 할인이 풀린다.<br>약점 브레이크: 스킬 · 완벽 방어 · 상태이상으로 게이지(일반 3 · 보스 5)를 채우면 1턴 스태거.</div>'}
@@ -2657,17 +4121,207 @@ function helpCard(){
    +b('도감과 업적')+'만난 몬스터, 아이템, 이벤트가 도감에 기록됩니다. 업적을 달성하면 최대 HP나 공격력 같은 영구 보너스를 받습니다.'+e
    +b('시드')+'같은 시드는 같은 던전을 만듭니다. 시드를 비우면 무작위입니다. 진행 상황은 계정에 자동 저장되고, 게스트는 이 기기에만 저장됩니다.'+e+'</div>'
 }
-function renderTitle(){
-  const bl=['BIOS v2.07 ...... OK','O2 RESERVE ....... 18%','M.O.T.H.E.R. ..... ONLINE','UPPER DOCKS ...... SEALED'];
-  $('#s-title').innerHTML='<div class="logo"><span class="l1">SCRAP</span><span class="l2">STATION</span><div class="bar2"></div><span class="tag">// NO SIGNAL //</span></div><div class="boot">'+bl.map((t,i)=>'<div style="animation-delay:'+(i*0.35)+'s">'+t+'</div>').join('')+'</div><br>'
-   +'<div class="card"><input id="lid" placeholder="ID (영문/숫자 4~20자)" maxlength="20" autocomplete="username" autocapitalize="off" value="'+esc(localStorage.getItem('sc_id')||'')+'"><input id="pw" placeholder="'+(G.reg?'비밀번호 (8자 이상, 대·소문자/숫자/특수문자)':'비밀번호')+'" maxlength="64" type="password" autocomplete="'+(G.reg?'new-password':'current-password')+'">'
-   +(G.reg?'<input id="nick" placeholder="닉네임 (2~12자, 랭킹에 표시)" maxlength="12" autocomplete="nickname">':'')
-   +(G.reg?'<div class="row"><button class="pri" data-act="register">가입하기</button><button data-act="regtoggle">취소</button></div>':'<div class="row"><button class="pri" data-act="login">로그인</button><button data-act="regtoggle">새 계정</button></div>')
-   +'<div id="gbtn" style="margin-top:8px;display:flex;justify-content:center"></div>'
-   +'<div id="terr" class="red" style="font-size:13px;margin-top:6px">'+esc(G.msg)+'</div></div>'
-   +(hasGuest()?'<button data-act="guest" style="width:100%">게스트로 계속하기 (이 기기에 저장)</button>':'<button data-act="guest" style="width:100%">게스트로 플레이 (이 기기에만 저장)</button>')
-   +'<div class="row" style="gap:6px;margin-top:8px"><button data-act="help" style="flex:1">HOW TO PLAY</button><button data-act="mute" style="flex:0 0 38%">사운드 '+(muted?'OFF':'ON')+'</button></div>'+(G.help?helpCard():'');
-  setTimeout(initGoogle,0);
+/* ============================================================
+ * 공지사항 모달 내용 (타이틀 [공지사항] 버튼 → #ov 오버레이)
+ *  · NOTICES(최신순)를 버전 배지 · 날짜 · 제목 · 항목 목록으로 그린다.
+ *  · 최신 항목(NOTICES[0])에는 NEW 표시와 크림슨 강조를 준다.
+ *  · 열고 닫기는 renderOv()와 G.ov='notice'가 담당한다 (타이틀·인게임 공용 오버레이).
+ * ============================================================ */
+function noticeHtml() {
+  let h = '<h2>공지사항<button data-act="close" style="padding:4px 10px">닫기</button></h2>'
+        + '<div class="notice-sub">KRONOS ORBITAL CORP. // SYSTEM NOTICE</div>';
+  NOTICES.forEach((n, i) => {
+    const isNew = i === 0;   // NOTICES는 최신순이므로 첫 항목이 최신 공지
+    h += '<section class="notice' + (isNew ? ' latest' : '') + '">'
+       + '<div class="notice-head">'
+         + '<span class="notice-ver">' + esc(n.ver) + '</span>'
+         + '<span class="notice-date">' + esc(n.date) + '</span>'
+         + (isNew ? '<span class="notice-new">NEW</span>' : '')
+       + '</div>'
+       + '<div class="notice-title">' + esc(n.title) + '</div>'
+       + '<ul class="notice-items">'
+         + (n.items || []).map(t => '<li>' + esc(t) + '</li>').join('')
+       + '</ul>'
+       + '</section>';
+  });
+  h += '<div class="notice-foot">SCRAP STATION · ' + esc(APP_VER) + '</div>'
+     + '<button data-act="close" style="width:100%">닫기</button>';
+  return h;
+}
+/* ============================================================
+ * 타이틀 화면 (2026-12-22 다크 초미래 SF 디스토피아 최종 확정 시안)
+ *  · 최초 접속(게스트 포함)에서도 프롤로그로 바로 던지지 않고 이 화면을 먼저 보여 준다.
+ *  · 확정 시안(downloads/scrap/title_gif_preview.html)의 구조를 그대로 옮겼다:
+ *      .tt-crt  ─ 배경 3겹(.tt-bg-ext 심우주 그라데이션 / .tt-gif-stage 안의 title_bg.gif /
+ *                 .tt-scan 스캔라인·비네팅) + .tt-inner(상단 HUD · 중앙 타이틀 · 하단 콘솔)
+ *      콘솔     ─ .tt-term-box(녹색 로그 스트림) → 작업 투입(크림슨) → 계정 연동 / 불러오기
+ *                 → 게스트 안내·오류 → 계정 패널 → HOW TO PLAY·사운드 → 푸터
+ *  · 기존 기능(작업 투입, 계정 연동, HOW TO PLAY, 사운드 ON/OFF, Google 로그인 영역)의
+ *    버튼 바인딩(data-act)과 ID(#gbtn, #lid, #pw, #nick, #terr, #tttc)는 그대로 유지한다.
+ * ============================================================ */
+/* ============================================================
+ * 타이틀 CRT 콘솔 연출
+ *  · 상단 REC // CAM-09 옆 실시간 타임코드(00:00:00 → 1초마다 증가)
+ *  · 하단 터미널 로그 스트림: 상태 로그를 한 글자씩 타이핑해 최대 5줄까지 위로 쌓아 올리고,
+ *    활성 줄 끝에 깜빡이는 녹색 커서를 붙인다. (한 줄을 지웠다 다시 쓰던 예전 타자기 효과를 대체)
+ *  · 타이틀 화면을 벗어나면(render에서 screen !== 'title') 타이머를 전부 정리한다.
+ * ============================================================ */
+const TT_LOG_LINES = [
+  'BOOT KRONOS-OS v4.2...',
+  'ORBITAL LINK: DISCONNECTED',
+  'UPPER DOCKS: WELDED SHUT',
+  'M.O.T.H.E.R. PURGE MODE ACTIVE',
+  'DOCK-13 BIO-PORT: STANDBY',
+  'LOCAL PING: CORE -15F',
+  'CONTRACT #40912 // CLAUSE 4-B',
+  'AWAITING SUBJECT DEPLOYMENT...',
+];
+const TT_LOG_MAX = 5;          // 로그 영역에 남기는 최대 줄 수 (오래된 줄부터 위로 밀려 사라짐)
+let ttClockT = 0, ttLogT = 0, ttElapsed = 0;
+
+/* 타이틀 타이머 정리 (다른 화면으로 넘어가거나 다시 그릴 때 호출) */
+function ttTitleStop() {
+  if (ttClockT) clearInterval(ttClockT);
+  if (ttLogT) clearTimeout(ttLogT);
+  ttClockT = 0;
+  ttLogT = 0;
+}
+
+/* 타이틀 타이머 시작 — REC 타임코드 1초 증가 + 터미널 로그 스트림 */
+function ttTitleStart() {
+  ttTitleStop();
+  ttElapsed = 0;
+
+  /* ① 실시간 타임코드: 00:00:00 에서 1초마다 증가 */
+  const fmt = n => {
+    const h = String(Math.floor(n / 3600)).padStart(2, '0');
+    const m = String(Math.floor(n / 60) % 60).padStart(2, '0');
+    const s = String(n % 60).padStart(2, '0');
+    return h + ':' + m + ':' + s;
+  };
+  const tc0 = document.getElementById('tttc');
+  if (tc0) tc0.textContent = '00:00:00';
+  ttClockT = setInterval(() => {
+    const el = document.getElementById('tttc');
+    if (!el || window.__SC && window.__SC.G.screen !== 'title') { ttTitleStop(); return; }
+    ttElapsed++;
+    el.textContent = fmt(ttElapsed);
+  }, 1000);
+
+  /* ② 터미널 로그 스트림 (.tt-term-box) */
+  const box = document.getElementById('ttterm');
+  if (!box) return;
+  box.innerHTML = '';
+  let li = 0, pos = 0;      // 현재 로그 줄 인덱스 / 현재 줄에 찍은 글자 수
+  let txtEl = null;         // 현재 활성 줄의 글자 스팬
+
+  /* 새 활성 줄 추가: 직전 줄의 깜빡이는 커서를 떼고, 새 줄에 '> 텍스트 + 커서'를 붙인다.
+   * 5줄을 넘으면 가장 오래된 줄(첫 자식)을 제거해 로그가 위로 쌓여 올라가는 효과를 만든다. */
+  const newRow = () => {
+    const prev = box.querySelector('.tt-term-line.active');
+    if (prev) {
+      prev.classList.remove('active');
+      const c = prev.querySelector('.tt-cursor');
+      if (c) c.remove();
+    }
+    const row = document.createElement('div');
+    row.className = 'tt-term-line active';
+    row.innerHTML = '<span class="tt-gt">&gt;</span><span class="tt-txt"></span><span class="tt-cursor"></span>';
+    box.appendChild(row);
+    while (box.children.length > TT_LOG_MAX) box.removeChild(box.firstChild);
+    txtEl = row.querySelector('.tt-txt');
+  };
+
+  /* 한 글자씩 타이핑(34~62ms 간격) → 줄이 끝나면 900ms 정지 → 다음 줄을 새로 만들어 계속 */
+  const tick = () => {
+    if (!box.isConnected || window.__SC && window.__SC.G.screen !== 'title') { ttTitleStop(); return; }
+    if (!txtEl) newRow();
+    const line = TT_LOG_LINES[li % TT_LOG_LINES.length];
+    if (pos < line.length) {
+      pos++;
+      txtEl.textContent = line.slice(0, pos);
+      ttLogT = setTimeout(tick, 34 + Math.random() * 28);
+    } else {
+      li++;
+      pos = 0;
+      ttLogT = setTimeout(() => {
+        if (!box.isConnected || window.__SC && window.__SC.G.screen !== 'title') { ttTitleStop(); return; }
+        newRow();
+        tick();
+      }, 900);
+    }
+  };
+  newRow();                              // 첫 줄(빈 활성 줄 + 커서)을 미리 만들어 둔다
+  ttLogT = setTimeout(tick, 120);
+}
+function ttTitleState() { return { clock: !!ttClockT, type: !!ttLogT }; }
+
+function renderTitle() {
+  const guestReady = hasGuest();
+  /* 계정 패널(펼쳤을 때만): Google 로그인 버튼 영역(#gbtn) + ID·PW 로그인 폼 (기존 그대로) */
+  const acct = G.acct
+    ? '<div class="card">'
+      + '<b class="acc" style="font-size:13px">계정 연동 — Google 로그인</b>'
+      + '<div id="gbtn" style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px"></div>'
+      + '<div class="gdiv"><span>OR · ID / PW</span></div>'
+      + '<input id="lid" placeholder="ID (영문/숫자 4~20자)" maxlength="20" autocomplete="username" autocapitalize="off" value="' + esc(localStorage.getItem('sc_id') || '') + '">'
+      + '<input id="pw" placeholder="' + (G.reg ? '비밀번호 (8자 이상, 대·소문자/숫자/특수문자)' : '비밀번호') + '" maxlength="64" type="password" autocomplete="' + (G.reg ? 'new-password' : 'current-password') + '">'
+      + (G.reg ? '<input id="nick" placeholder="닉네임 (2~12자, 랭킹에 표시)" maxlength="12" autocomplete="nickname">' : '')
+      + (G.reg
+          ? '<div class="row"><button class="pri" data-act="register">가입하기</button><button data-act="regtoggle">취소</button></div>'
+          : '<div class="row"><button class="pri" data-act="login">로그인</button><button data-act="regtoggle">새 계정</button></div>')
+      + '</div>'
+    : '';
+  $('#s-title').innerHTML =
+    '<div class="tt-crt">'
+      /* ① 배경 3겹 — 심우주 그라데이션 → 톤 다운된 16:9 키아트(GIF, 실패 시 PNG 폴백) → 스캔라인·비네팅 */
+      + '<div class="tt-bg-ext" aria-hidden="true"></div>'
+      + '<div class="tt-gif-stage" aria-hidden="true">'
+        + '<img class="tt-bg" src="img/title_bg.gif" onerror="this.onerror=null;this.src=\'img/title_bg.png\'" alt="" draggable="false">'
+      + '</div>'
+      + '<div class="tt-scan" aria-hidden="true"></div>'
+      /* ② 콘텐츠 — 상단 HUD · 중앙 타이틀 · 하단 콘솔 */
+      + '<div class="tt-inner">'
+        // 상단 HUD: 좌 REC // CAM-09 ● 00:00:00 / 우 O2 18% · SEALED
+        + '<div class="tt-top-hud">'
+          + '<div class="tt-rec"><span class="tt-dot"></span>REC // CAM-09 <span class="tt-tc" id="tttc">00:00:00</span></div>'
+          + '<div>O2 18% · SEALED</div>'
+        + '</div>'
+        // 중앙 타이틀: 회사명 → SCRAP STATION(백금 + 색수차 글리치) → GRAVEYARD-09(크림슨 섹터 바)
+        + '<div class="tt-title-wrap">'
+          + '<div class="tt-corp">KRONOS ORBITAL CORP.</div>'
+          + '<div class="tt-logo">SCRAP STATION</div>'
+          + '<div class="tt-sector">GRAVEYARD-09</div>'
+        + '</div>'
+        // 하단 콘솔
+        + '<div class="tt-bottom">'
+          // 녹색 터미널 로그 스트림 — ttTitleStart()가 한 글자씩 채우고 위로 쌓아 올린다
+          + '<div class="tt-term-box" id="ttterm" aria-hidden="true"></div>'
+          // 메인 버튼 [작업 투입] — 기존 data-act="start" 바인딩 유지
+          + '<button class="tt-btn tt-btn-main" data-act="start"><span>작업 투입</span><span class="tt-btn-tag">[DEPLOY]</span></button>'
+          // 서브 버튼 [계정 연동 / 불러오기] — 기존 data-act="acctoggle" 바인딩 유지
+          + '<button class="tt-btn tt-btn-sub" data-act="acctoggle"><span>계정 연동 / 불러오기</span><span>[AUTH]</span></button>'
+          + '<div class="tt-note">' + (guestReady ? '이 기기에 저장된 게스트 진행을 이어서 시작합니다.' : '게스트로 시작합니다 · 이 기기에만 저장됩니다.') + '</div>'
+          + '<div id="terr">' + esc(G.msg) + '</div>'
+          + acct
+          // 보조 버튼 3열: HOW TO PLAY(help) | 공지사항(notice) | 사운드 ON/OFF(mute)
+          //  · 공지사항 버튼에는 아직 안 읽은 최신 공지가 있으면 크림슨 [N] 배지를 붙인다.
+          //    (localStorage.sc_notice_seen != 최신 공지 버전 → 배지 표시, 공지를 열면 읽음 처리)
+          + '<div class="tt-util">'
+            + '<button data-act="help">HOW TO PLAY</button>'
+            + '<button class="tt-util-notice" data-act="notice">공지사항'
+              + (noticeUnseen() ? '<span class="tt-nbadge" aria-label="새 공지">N</span>' : '')
+            + '</button>'
+            + '<button class="tt-util-mute" data-act="mute">사운드 ' + (muted ? 'OFF' : 'ON') + '</button>'
+          + '</div>'
+          + (G.help ? helpCard() : '')
+          // 최하단 푸터 — 현재 버전(APP_VER) · 계약 조항 번호 / 크레딧
+          + '<div class="tt-foot"><span>' + esc(APP_VER) + ' · CONTRACT #40912 // CLAUSE 4-B</span><span>© MIGUEL LEE</span></div>'
+        + '</div>'
+      + '</div>'
+    + '</div>';
+  ttTitleStart();          // REC 타임코드(초 증가) + 하단 녹색 터미널 로그 스트림 시작
+  setTimeout(initGoogle, 0);
 }
 /* ============ 도감 설정집 ============ */
 const MLORE=["청소 드론의 자가 패치 개체. 무인 해체 전환 이후 「청소 대상: 생명체」로 분류 코드가 갱신됐다. 부품이 부족해 주변 고철과 절단기를 몸에 붙였고, 손전등 불빛만 따라온다.", "고준위 슬래그 저장고와 폐약품 더미에서 불어난 쥐 무리. 방사선 내성은 있지만 조명을 피하지 않는다. 무리 단위로 둥지 배관을 따라 이동한다.", "구역 경비용 2족 경비 유닛. M.O.T.H.E.R. 무인 해체 모드에서 통행 코드가 말소된 작업자를 「미분류 폐기물」로 처리하도록 덮어씌워졌다. 장갑판은 두껍고 판단 주기는 느리다.", "환기 덕트에 둥지를 튼 절지형 정비 드론 계열. 끊어진 케이블을 끌고 다니며 자가 패치를 반복하다 다리가 엉켜 거미 형태가 됐다. 벽면을 타고 내려와 호흡 호스를 노린다.", "플라즈마 절단기 냉매 누출구에서 발생한 고온 방전체. 배기 팬과 방열핀을 뒤틀어 붙인 잔해가 열을 따라 떠다닌다. 냉각수 배관 통로에서만 관측된다.", "정화조에서 배양 슬러지와 폐오일, 금속 분진이 뭉친 반고체 덩어리. 스스로 이동하지는 않지만 통로 바닥을 덮어 장비를 부식시킨다.", "심층 의료 격납고 배양조에서 유출된 개량 말벌의 후손. 신경독 침에 폐 냉각수 계열 화합물이 섞여 있다. 환기 팬 소리에 반응해 군체로 몰려든다.", "폐선 외판에 붙은 채 자란 갑각형 정비 드론. 슬래그를 먹고 굳은 등딱지가 가시 철판처럼 되어 근접 타격을 반사한다. 전면 공격보다 스킬·상태이상이 유효하다.", "도크 생체 포트 오작동 출력물의 한 형태. 방사화 냉각수에 노출된 작업자 조직과 정화 슬러지가 재생 반응을 일으켜 손상 부위를 고철로 메우며 재생한다. 매 턴 상처가 봉합된다.", "M.O.T.H.E.R. 회수 프로토콜이 남은 회수 드론. 작업자의 가방을 회수 대상으로 분류해 소모품을 뜯어 간다. 처치하면 훔친 물건이 돌아온다.", "배양 슬러지가 자기 복제 성질을 얻어 만든 분열체. 한 번 쓰러져도 작은 덩어리로 다시 뭉친다. 첫 번째 격파는 분열로 처리된다.", "철거 구역에 고정 설치된 구형 레일 포대. 무인 해체 모드에서 전력망에 연결돼 충전을 반복한다. 충전음이 멎으면 발사 직전이다.", "해체 구역 대형 작업기. 안전 제한 장치가 손상돼 피격 횟수를 속도 보정값으로 처리한다. 전투가 길어질수록 공격 속도가 오른다.", "통신망 교란용 소형 드론. 스킬 모듈의 신호를 끊어 일시적으로 사용하지 못하게 만든다. 회로가 낡아 위치를 수시로 바꾼다.", "외벽 냉각재 누출구에서 발생한 고방사성 플라즈마 응집체. 배선과 배터리를 흡수해 형태를 유지한다. 접촉하는 장비의 전력을 빨아들인다.", "보급 상자를 흉내 내는 개체. 생체 포트 오작동으로 출력된 유기 금속 덩어리가 상자 외피를 흡착해 위장하고 내부 온도를 올려 작업자를 유인한다. 주변 상자보다 표면 온도가 높다.", "산소 필터실과 의무 격납고 환기구에서 자란 박쥐형 변이체. 폐혈액과 응고 슬러지를 먹고 자라 살아 있는 개체의 혈액에 반응한다. 피해를 주면 일부를 회복한다.", "폐기된 방화용 소각 드론. 소화 가스가 떨어지고 연료 계통이 손상돼 무인 해체 모드에서도 화염을 계속 분사한다. 지나간 통로에는 그을음과 녹은 배관만 남는다.", "M.O.T.H.E.R. 호위 드론 계열. 첫 일격을 흡수하는 1회용 방벽을 전개한다. 방벽이 소진되면 외피가 얇아져 다음 공격에 취약해진다.", "바이오-스크랩 키메라로 분류된 사냥견형 출력물. 작업자 생체 데이터 두 개체가 하나의 몸으로 잘못 출력돼 머리가 둘이다. 각각 다른 목표를 노리지만 같은 부위를 물어뜯는다.", "생체 포트 주변 방사화 냉각수에서 발생한 위상 변이체. 몸체 일부가 위상 오프셋 상태로 출력돼 실탄이 자주 빗나간다. 스킬·상태이상으로 고정해야 타격이 들어간다.", "자폭 명령 코드만 남은 소형 드론. M.O.T.H.E.R. 해체 모드에서 회수 불가 자산으로 분류돼 근접 시 자체 폭발한다. 접근음 간격이 짧아질수록 폭발이 임박하다.", "정비 구역에 남은 수리 로봇. 통행 코드가 말소된 작업자를 수리 대상 설비로 오인해 적 개체를 수리한다. 장기전 시 매 턴 HP를 회복한다.", "폐약품 탱크와 정화조에서 나온 산성 점액. 생체 포트 오작동 출력물의 잔여 배양액과 금속 가루가 섞여 있다. 접촉하면 방어력이 깎인다.", "고지대 감시탑에 배치된 저격 유닛. 통행 코드 말소 이후 감지 범위 내 작업자를 미분류 폐기물로 분류한다. 방어력의 절반을 무시하는 정밀 조준탄을 쏜다.", "방사선 차폐 장갑판을 겹겹이 두른 철갑 개체. 1세대 핵추진 잔해의 방사화 슬래그를 먹고 자란 작업자 변이체에 고철 외피가 융합된 형태다. 방어력이 높지만 기동이 느리다.", "폐쇄된 아동 거주 모듈에서 발견되는 인형형 개체. 생체 포트 오작동으로 출력된 소형 유기 출력물에 작업복 섬유와 고철 부품이 결합돼 있다. 접촉하면 공격력이 약화된다.", "심층 오염수를 먹고 거대화한 바이오-스크랩 키메라. 작업자 골격 데이터에 용광로용 철골과 슬래그가 융합됐다. 한 대 한 대가 무겁고 강타가 잦다.", "15층 이하에서 처음 보고된 추적형 개체. 심층 냉각 배관을 따라 이동하며 위상 이동으로 공격을 회피한다. 부여된 식별 코드는 없다.", "심층 균열부의 고방사성 슬러지에서 발생한 포식체. 설비와 생체의 전력을 흡수해 몸집을 유지한다. 접근하면 에너지가 빠져나간다.", "심층 폐기물 압축 구역의 슬래그와 고철이 수십 년간 뭉쳐 형성된 거신형 개체. 방어력이 높고 멈추지 않는다. 약점 브레이크로 구조를 파괴해야 한다."];
@@ -3556,18 +5210,166 @@ const PRO=(()=>{
   return {SCENES,RENDERERS,glitchSlice,drawHud,W,H};
 })();
 
-const INTRO=PRO.SCENES.map((s,i)=>({t:s.title,l:s.log,x:s.text,v:()=>'<div class="isc"><img class="igif" src="img/intro/intro'+i+'.gif" alt=""></div>'}));
-let IRAF=0,ITM=0,ITYPING=false,IFR=0;
-function introStop(){if(IRAF)cancelAnimationFrame(IRAF);IRAF=0;if(ITM)clearInterval(ITM);ITM=0;ITYPING=false}
-function introFinish(){const el=document.getElementById('itxt');if(!el||G.intro==null||!ITYPING)return false;clearInterval(ITM);ITM=0;ITYPING=false;el.innerHTML=INTRO[G.intro].x;el.classList.remove('typing');return true}
-function introStart(){
-  introStop();const cv=document.getElementById('icv'),el=document.getElementById('itxt');if(!el||G.intro==null)return;
-  const idx=G.intro,sc=PRO.SCENES[idx],ctx=cv&&cv.getContext&&cv.getContext('2d');
-  if(el){const tk=sc.text.match(/<[^>]+>|[\s\S]/g)||[];let o='',n=0;el.classList.add('typing');el.innerHTML='';ITYPING=true;
-    ITM=setInterval(()=>{let st=3;while(st-->0&&n<tk.length){const t=tk[n++];o+=t;if(t[0]==='<')st++}el.innerHTML=o;if(n>=tk.length){clearInterval(ITM);ITM=0;ITYPING=false;el.classList.remove('typing')}},22)}
-  if(!ctx)return;let last=0;
-  const loop=now=>{IRAF=requestAnimationFrame(loop);if(!document.getElementById('icv')){introStop();return}if(now-last<1000/18)return;last=now;IFR++;ctx.imageSmoothingEnabled=false;PRO.RENDERERS[idx](ctx,IFR);PRO.glitchSlice(ctx,IFR,true,idx+1);PRO.drawHud(ctx,sc.hudColor,sc.hudLabel,IFR)};
-  IRAF=requestAnimationFrame(loop)}
+/* ============================================================
+ * 시네마틱 오프닝 컷신 (2026-12-22 개편)
+ *  · 예전: 허브 화면 안 카드 박스를 넘기는 'pagedHtml' 방식.
+ *  · 변경: 레터박스 풀스크린 #cine 오버레이.
+ *      - 상단 HUD: [REC ● 01/08] 타임코드 + 장면 로그([LOG] ...)
+ *      - 16:9 뷰포트: img/intro/introN.gif (픽셀아트, image-rendering:pixelated)
+ *      - 장면 전환: 짧은 CRT 스캔라인 글리치/플래시 + 저음 스캔 사운드
+ *      - 자막: HTML 태그를 깨뜨리지 않는 텔레타입(타자기) 출력 + 미세한 틱 사운드
+ *      - 화면 또는 [다음 ▶] 탭: 출력 중이면 즉시 전체 표시, 완료 후엔 다음 장면
+ *      - [건너뛰기]: 하단 왼쪽에 항상 작게 유지
+ *  · 음소거(muted) 설정을 존중한다.
+ * ============================================================ */
+const INTRO = PRO.SCENES.map((s, i) => ({
+  t: s.title,                 // 장면 제목 (자막창 상단)
+  l: s.log,                   // 장면 로그 (상단 HUD; 이미 [LOG]/[SYS]/[ALERT] 접두사 포함)
+  x: s.text,                  // 자막 본문 (HTML <span> 포함 가능)
+  src: 'img/intro/intro' + i + '.gif',
+}));
+
+let ITM = 0, ITYPING = false, cineGlitchT = 0;
+
+/* 시네마틱 전용 효과음 — 음소거면 재생하지 않고, Web Audio가 없으면 조용히 넘어간다. */
+function cineSfx(kind) {
+  try {
+    if (muted) return;
+    const a = audio();
+    if (!a) return;
+    const t = a.currentTime + 0.005;
+    if (kind === 'tick') {
+      // 타자기 틱: 아주 미세한 고음 클릭 (글자마다가 아니라 몇 글자당 한 번)
+      tone(1500 + Math.random() * 500, t, 0.022, 'square', 0.018, SB, 900);
+    } else if (kind === 'glitch') {
+      // 장면 전환: 짧은 저음 스캔 + 노이즈 스웜
+      tone(70, t, 0.22, 'sawtooth', 0.075, SB, 42);
+      noise(t, 0.16, 0.045, 'bandpass', 1600, SB, 240);
+    }
+  } catch (e) {}
+}
+
+function introStop() {
+  if (ITM) clearInterval(ITM);
+  ITM = 0;
+  ITYPING = false;
+}
+
+/* 타자기 출력 중이면 즉시 전체 자막을 보여 주고 true를 돌려준다 (같은 장면 유지). */
+function introFinish() {
+  const el = document.getElementById('itxt');
+  if (!el || G.intro == null || !ITYPING) return false;
+  clearInterval(ITM);
+  ITM = 0;
+  ITYPING = false;
+  el.innerHTML = INTRO[G.intro].x;
+  el.classList.remove('typing');
+  return true;
+}
+
+/* 현재 장면 자막을 텔레타입으로 출력한다. HTML 태그(<span ...>)는 통째로 한 토큰으로 처리해 깨지지 않게 한다. */
+function introStart() {
+  introStop();
+  const el = document.getElementById('itxt');
+  if (!el || G.intro == null) return;
+  const text = INTRO[G.intro].x || '';
+  const tk = text.match(/<[^>]+>|[\s\S]/g) || [];   // 태그 또는 글자 1개 단위
+  let out = '', n = 0, chars = 0;
+  el.classList.add('typing');
+  el.innerHTML = '';
+  ITYPING = true;
+  ITM = setInterval(() => {
+    if (!document.getElementById('itxt') || G.intro == null) { introStop(); return; }
+    let quota = 3;                                  // 한 틱에 글자 3개 (태그 토큰은 글자 수에서 제외)
+    while (quota-- > 0 && n < tk.length) {
+      const tok = tk[n++];
+      out += tok;
+      if (tok[0] === '<') quota++;                  // 태그는 바로 붙여서 깨지지 않게
+      else if (tok.trim()) {
+        chars++;
+        if (chars % 4 === 0) cineSfx('tick');       // 4글자마다 미세한 틱
+      }
+    }
+    el.innerHTML = out;
+    if (n >= tk.length) {
+      clearInterval(ITM);
+      ITM = 0;
+      ITYPING = false;
+      el.classList.remove('typing');
+    }
+  }, 22);
+}
+
+/* #cine 오버레이 DOM을 그리고 첫 장면을 시작한다. render()는 renderHub()에서 이걸 호출한다. */
+function renderCine() {
+  let el = document.getElementById('cine');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'cine';
+    document.body.appendChild(el);
+  }
+  const i = G.intro, o = INTRO[i], n = INTRO.length;
+  const tc = String(i + 1).padStart(2, '0') + '/' + String(n).padStart(2, '0');
+  el.innerHTML =
+    '<div class="cine-stage">' +
+      // 상단 HUD: [REC ● 01/08] 타임코드 + 장면 로그만 깔끔하게
+      '<div class="cine-hud">' +
+        '<div class="cine-tc">[REC <i class="dot"></i> <b>' + tc + '</b>]</div>' +
+        '<div class="clog">' + esc(o.l || '') + '</div>' +
+      '</div>' +
+      // 16:9 레터박스 뷰포트 (탭하면 다음/전체 표시)
+      '<div class="cine-view" data-act="inext">' +
+        '<img class="cine-img" src="' + o.src + '" alt="" draggable="false">' +
+        '<div class="cine-fx" aria-hidden="true"></div>' +
+      '</div>' +
+      // 자막창 (탭하면 다음/전체 표시)
+      '<div class="cine-sub" data-act="inext">' +
+        '<div class="ct">' + esc(o.t) + '</div>' +
+        '<div class="cine-txt" id="itxt"></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cine-ctl">' +
+      '<button class="cine-skip" data-act="iskip">건너뛰기</button>' +
+      '<div class="cine-dots">' + INTRO.map((_, k) => '<b class="' + (k === i ? 'on' : '') + '"></b>').join('') + '</div>' +
+      '<button class="pri cine-next" data-act="inext">' + (i >= n - 1 ? '시작하기 ▶' : '다음 ▶') + '</button>' +
+    '</div>';
+  document.body.classList.add('cine');
+  // 장면 전환 글리치/플래시 (재트리거를 위해 클래스 제거 후 강제 리플로우)
+  el.classList.remove('glitch');
+  void el.offsetWidth;
+  el.classList.add('glitch');
+  clearTimeout(cineGlitchT);
+  cineGlitchT = setTimeout(() => {
+    const c = document.getElementById('cine');
+    if (c) c.classList.remove('glitch');
+  }, 430);
+  cineSfx('glitch');
+  introStart();
+}
+
+/* 컷신 종료: 타이머·오버레이 정리 + '프롤로그를 봤다' 표시. */
+function introClose() {
+  introStop();
+  clearTimeout(cineGlitchT);
+  const c = document.getElementById('cine');
+  if (c) c.remove();
+  document.body.classList.remove('cine');
+  markIntroSeen();
+}
+
+/* 컷신을 끝내고(또는 건너뛰고) 허브/튜토리얼로 넘긴다. 튜토리얼을 시작한 경우 true. */
+function introExit() {
+  introClose();
+  G.intro = null;
+  if (G.pendingTut) {
+    G.pendingTut = 0;
+    startTutorial();
+    return true;
+  }
+  G.tut = null;
+  G.hv = 'dock';
+  return false;
+}
 const TUT=[
  {t:'1. 목표',x:'GRAVEYARD-09을 15층까지 내려가 최하층 보스를 쓰러뜨리세요. 15층 이상 보스를 격파하면 탈출선 규격 부품을 회수할 수 있고, 부품 5개를 조립하면 13번 도크의 셔틀을 띄울 수 있습니다.'},
  {t:'2. 이동과 맵',x:'십자 버튼이나 맵의 방을 눌러 이동합니다. 방에는 적, 상자, 이벤트, 휴식처, 계단이 있습니다. 한 번 지난 방은 안전하고, 이미 간 방은 누르면 자동으로 이동합니다.',v:()=>'<div style="text-align:center;margin:8px 0"><span class="acc" style="font-size:20px;line-height:1.1;display:inline-block">&nbsp;&nbsp;&nbsp;▲<br>◀ ● ▶<br>&nbsp;&nbsp;&nbsp;▼</span></div>'},
@@ -3576,12 +5378,11 @@ const TUT=[
  {t:'5. 가방과 장비',x:'가방은 20칸입니다. 아이템을 누르면 현재 장비와 비교해 장착하거나 버릴 수 있고, 가득 차면 무엇을 버릴지 고르게 됩니다. 정렬과 다중 선택 버리기도 가능합니다.'},
  {t:'6. 영구 성장과 함선',x:'사망해도 생체 포트에 동기화된 숙련 데이터(파편)는 계정에 남습니다. 영구 강화에 쓰거나, 구조 신호 이벤트로 새 직업을 해금하세요. 함선 도크에서는 부품을 장착하고 합금으로 강화합니다. 같은 계열 3개 이상이면 세트 보너스가 붙습니다.',v:()=>shipSvg({e:'em2',c:'ct2',h:'ha2',w:'wm2',n:'nt2'},{},300)},
  {t:'7. 첫 출격',x:'준비됐습니다. 「출격」에서 직업과 시드를 고르세요. 시드를 비우면 무작위 던전입니다. 처음에는 짧게 죽어도 괜찮으니 이것저것 눌러 보세요. 첫 런에는 상황별 힌트도 한 번씩 나옵니다.'}];
-function coachSeen(){try{return JSON.parse(localStorage.getItem('sc_co_'+(SESS?SESS.id:'_g'))||'{}')}catch(e){return{}}}
-const COACH={move:'이동은 십자 버튼이나 맵의 방을 눌러서 합니다. 이동할 때마다 배고픔과 목마름이 줄고, 한 번 지난 방은 안전합니다.',fight:'전투는 턴제입니다. 적 머리 위의 의도 표시를 보고 공격, 방어, 스킬, 도주를 고르세요. 스킬은 EN이 있어야 씁니다.',item:'획득한 아이템은 가방(20칸)에 들어갑니다. 가방에서 장비를 누르면 현재 장비와 비교해 장착할 수 있습니다.',hunger:'배고픔이 50 아래로 내려갔습니다. 가방의 식량과 물을 쓰거나 이벤트로 채우세요. 30 이하부터는 능력치가 크게 떨어집니다.'};
-function coach(k){
-  try{if(!U||U.meta.runs>=3||!COACH[k]||document.getElementById('coach'))return;const s=coachSeen();if(s[k])return;s[k]=1;localStorage.setItem('sc_co_'+(SESS?SESS.id:'_g'),JSON.stringify(s));
-    const d=document.createElement('div');d.id='coach';d.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:60;background:#07161d;border:1px solid var(--acc);padding:12px;font-size:13px;line-height:1.6;box-shadow:0 0 16px #000';
-    d.innerHTML='<b class="acc">TIP</b><br>'+COACH[k]+'<div style="text-align:right;margin-top:8px"><button class="pri" id="coachok">확인</button></div>';document.body.appendChild(d);document.getElementById('coachok').onclick=()=>d.remove()}catch(e){}}
+/* ============================================================
+ * 화면 하단 노란 TIP 팝업(coach) 제거 — 2026-12-22 피드백
+ *  1층 인터랙티브 튜토리얼(TUTORIAL 카드·tutCard)이 이동/전투/장비/생존을
+ *  이미 단계별로 안내하므로, 중복으로 뜨던 노란 TIP 박스(COACH/coach)를 전부 삭제했다.
+ * ============================================================ */
 function pagedHtml(arr,i,ttl,nl,sk){
   const o=arr[i],last=i>=arr.length-1,sc=arr===INTRO;
   return'<h1>'+ttl+'</h1><div class="card">'+(sc?o.v():'')+'<b class="acc">'+o.t+'</b>'+(sc&&o.l?'<div class="ilog">'+o.l+'</div>':'')+'<div class="endtx'+(sc?' itx':'')+'"'+(sc?' id="itxt"':'')+' style="margin-top:8px">'+(sc?'':o.x)+'</div>'+(!sc&&o.v?o.v():'')+'<div class="dim" style="text-align:center;font-size:12px;margin:8px 0">'+(i+1)+' / '+arr.length+'</div><div class="row"><button class="pri" data-act="'+nl+'" style="flex:2">'+(last?'시작하기':'다음')+'</button>'+'<button data-act="'+sk+'" style="flex:1">건너뛰기</button>'+'</div></div>'}
@@ -3589,8 +5390,9 @@ function renderHub(){
   const m=U.meta,nick=SESS?esc(SESS.nick):'게스트';
   if(SESS&&(!SESS.nick||G.nickAsk)){$('#s-hub').innerHTML='<h1>CALLSIGN</h1><div class="card"><div class="endtx">랭킹과 갤러리에 표시될 닉네임을 정하세요.</div><input id="nk2" placeholder="닉네임 (2~12자)" maxlength="12" value="'+esc(SESS.nick)+'" style="margin-top:8px"><div class="red" style="font-size:13px;margin:6px 0">'+esc(G.msg)+'</div><div class="row"><button class="pri" data-act="setnick">확인</button>'+(SESS.nick?'<button data-act="nickcancel">취소</button>':'')+'</div></div>';return}
   if(G.ending!=null){const i=G.ending;$('#s-hub').innerHTML='<h1>LAUNCH</h1><div class="card"><div class="endtx">'+esc(ENDTX[i])+'</div><button class="pri" data-act="lnext" style="width:100%">'+(i>=ENDTX.length-1?'귀환':'다음')+'</button></div>';return}
-  if(G.intro!=null){$('#s-hub').innerHTML=pagedHtml(INTRO,G.intro,'STORY','inext','iskip');introStart();return}
-  if(IRAF||ITM)introStop();
+  // 오프닝 컷신이 진행 중이면 허브 대신 시네마틱 오버레이(#cine)를 그린다.
+  if(G.intro!=null){$('#s-hub').innerHTML='';renderCine();return}
+  if(ITM)introStop();
   if(G.tut!=null){$('#s-hub').innerHTML=pagedHtml(TUT,G.tut,'TUTORIAL','tnext','tskip');return}
   const TT={sortie:'출격',daily:'일일 던전',ship:'함선 정비',codex:'도감 · 업적',gal:'갤러리',upg:'영구 강화',rec:'기록 · 설정'};
   const pg=TT[G.hv]?G.hv:'dock';
@@ -3654,7 +5456,7 @@ function renderHub(){
     h+='<div class="up"><div>'+u.n+' <span class="dim">Lv '+l+'/'+u.cap+'</span><br><small class="dim">'+u.d+'</small></div><button data-act="buy" data-k="'+k+'" '+(max||m.shards<cost?'disabled':'')+'>'+(max?'MAX':cost+' 파편')+'</button></div>'}
       h+='</div>';
     }else{
-      h+='<div class="row" style="gap:6px;margin-bottom:8px"><button data-act="help" style="flex:1">HOW TO PLAY</button><button data-act="tutor" style="flex:1">튜토리얼</button><button data-act="story" style="flex:1">스토리</button>'+(SESS?'<button data-act="nickchg" style="flex:1">닉네임</button>':'')+'<button data-act="mute" style="flex:0 0 38%">사운드 '+(muted?'OFF':'ON')+'</button></div>'+(G.help?helpCard():'');
+      h+='<div class="row" style="gap:6px;margin-bottom:8px"><button data-act="help" style="flex:1">HOW TO PLAY</button><button data-act="tutor" style="flex:1">튜토리얼</button><button data-act="story" style="flex:1">오프닝 다시 보기</button>'+(SESS?'<button data-act="nickchg" style="flex:1">닉네임</button>':'')+'<button data-act="mute" style="flex:0 0 38%">사운드 '+(muted?'OFF':'ON')+'</button></div>'+(G.help?helpCard():'');
   h+='<div class="card"><b>기록</b><div style="font-size:13px;line-height:1.7;margin-top:4px">'
    +'최종 시드: <span class="seed">'+esc(U.lastSeed||'-')+'</span> <span class="dim">('+esc(U.lastFloorSeed||'-')+')</span><br>최고 기록 시드: <span class="seed">'+esc(U.bestSeed||'-')+'</span><br>누적 처치 '+m.kills+'</div>'
    +(U.hist.length?'<div class="dim" style="font-size:12px;margin-top:6px">'+U.hist.map(x=>(x.c&&CLS[x.c]?CLS[x.c].n+' · ':'')+'<span class="seed">'+esc(x.s)+'</span> '+x.f+'층 · 처치 '+x.k+' · '+({dead:'사망',win:'클리어',quit:'포기'}[x.r])+(x.rk?' · 위험도'+x.rk:'')+(x.g?' · +'+x.g+'파편':'')).join('<br>')+'</div>':'')+'</div>';
@@ -3697,7 +5499,7 @@ function renderGame(){
   let dock='';
   if(G.mode==='combat'){
     const e=C.e;
-    h+='<div class="card ecard"><div class="stage'+(C.hit?' hit':'')+(C.eg?' guard':'')+(G.fx?' fx-'+G.fx:'')+'">'+monSpr(e,e.t==='boss'?9:11)+fxLayer()+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="en-name">'+esc(e.n)+'</span><span class="dim" style="font-size:12px;white-space:nowrap">공격 '+e.at+' · 방어 '+e.df+'</span></div>'+bar(e.hp,e.mhp)+'<div class="dim" style="font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>HP '+e.hp+'/'+e.mhp+'</span><span style="display:flex;align-items:center;gap:4px">'+breakBar()+'<button data-act="cinfo" style="padding:1px 7px;min-height:22px;font-size:11px">ⓘ</button></span></div>'+statusLine()+(TRAIT[e.t]?'<div class="hint" style="margin:4px 0 0">'+TRAIT[e.t]+'</div>':'')+(C.jam>0?'<div class="intent hot">과충전 샷 봉인 '+C.jam+'턴</div>':'')+(C.eg?'<div class="intent acc">⛨ 방어 중 — 내 공격 피해 50%</div>':'')+(C.bs?'<div class="intent acc">방벽 전개 중</div>':'')+(C.st>0?'<div class="intent acc">자극제 효과 '+C.st+'회</div>':'')
+    h+='<div class="card ecard"><div class="stage'+(C.hit?' hit':'')+(C.eg?' guard':'')+(G.fx?' fx-'+G.fx:'')+(G.fxSkill?' skcast':'')+'">'+monSpr(e,e.t==='boss'?9:11)+fxLayer()+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="en-name">'+esc(e.n)+'</span><span class="dim" style="font-size:12px;white-space:nowrap">공격 '+e.at+' · 방어 '+e.df+'</span></div>'+bar(e.hp,e.mhp)+'<div class="dim" style="font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>HP '+e.hp+'/'+e.mhp+'</span><span style="display:flex;align-items:center;gap:4px">'+breakBar()+'<button data-act="cinfo" style="padding:1px 7px;min-height:22px;font-size:11px">ⓘ</button></span></div>'+statusLine()+(TRAIT[e.t]?'<div class="hint" style="margin:4px 0 0">'+TRAIT[e.t]+'</div>':'')+(C.jam>0?'<div class="intent hot">과충전 샷 봉인 '+C.jam+'턴</div>':'')+(C.eg?'<div class="intent acc">⛨ 방어 중 — 내 공격 피해 50%</div>':'')+(C.bs?'<div class="intent acc">방벽 전개 중</div>':'')+(C.st>0?'<div class="intent acc">자극제 효과 '+C.st+'회</div>':'')
      +(C.tm!=null&&R.rescue?'<div class="intent hot">구조 대상 생명 신호: '+C.tm+'턴</div>':'')+'<div class="intent '+(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='blast'?'hot':'acc')+'">▶ '+INTENT[C.intent]+' '+previewIncoming()+'</div></div>';
     if(C.sub==='item'){
       const items=R.inv.map((it,i)=>[it,i]).filter(x=>x[0].s==='c'&&['kit','medgel','patch','bloodpk','spray','cell','nade','stim','emp','shield','antidote','syringe','smoke','chip','panacea','trap'].includes(x[0].k));
@@ -3837,17 +5639,29 @@ function renderOv(){
   if(!R){G.pq=[]}
   const full=!!(R&&G.pq&&G.pq.length);
   if(G.rsw&&G.ov!=='rswap')rswCancel();
-  if(!full&&(!G.ov||(!R&&G.ov!=='logoffer'&&G.ov!=='logview'))){ov.hidden=true;ov.innerHTML='';ov.dataset.k='';return}
+  if(!full&&(!G.ov||(!R&&G.ov!=='logview'&&G.ov!=='terms'&&G.ov!=='notice'))){ov.hidden=true;ov.innerHTML='';ov.dataset.k='';return}
   const key=full?'full':G.ov,old=ov.querySelector('.sbody'),sy=old&&ov.dataset.k===key?old.scrollTop:0;
   ov.hidden=false;let h='<div class="sheet'+(full||G.ov==='bag'||G.ov==='eq'||G.ov==='shop'?' fx':'')+'" data-stop="1">';
   const close='<button data-act="close" style="padding:4px 10px">닫기</button>';
   const dis=G.mode==='combat'?'disabled':'';
-  if(G.ov==='logoffer'&&G.logOffer){
-    const e=logEntryObj(G.logOffer.kind,G.logOffer.id);
-    h+='<h2>단말 기록 회수</h2><div class="card">'+logArtHtml(G.logOffer.kind,G.logOffer.id)+'<div class="dim" style="font-size:12px">새 단말 기록을 회수했다.</div><div class="acc" style="font-size:15px;margin:6px 0 2px">'+esc(e.t)+'</div>'+(e.sn?'<div class="dim" style="font-size:12px">'+esc(e.sn)+'</div>':'')+'</div><div class="row"><button class="pri" data-act="logread" style="flex:1">바로 읽기</button><button data-act="loglater" style="flex:1">나중에 (보관)</button></div>';
-  }else if(G.ov==='logview'&&G.logView){
+  if(G.ov==='logview'&&G.logView){
+    // 단말 기록 읽기 화면 — 도감/메뉴(단말 기록 목록) 어디서 열었든 같은 오버레이를 쓴다.
     const e=logEntryObj(G.logView.kind,G.logView.id);
-    h+='<h2>단말 기록</h2><div class="card">'+logArtHtml(G.logView.kind,G.logView.id)+'<div class="acc" style="font-size:15px">'+esc(e.t)+'</div>'+(e.sn?'<div class="dim" style="font-size:12px;margin-bottom:4px">'+esc(e.sn)+'</div>':'')+'<div class="endtx" style="font-size:13px;line-height:1.8;min-height:auto;padding:6px 2px">'+esc(e.x)+'</div></div><button class="pri" data-act="logclose" style="width:100%">'+((G.logQ&&G.logQ.length)?'다음 기록 보기':'보관하고 닫기')+'</button>';
+    h+='<h2>단말 기록'+close+'</h2>'
+      +'<div class="card">'+logArtHtml(G.logView.kind,G.logView.id)
+      +'<div class="acc" style="font-size:15px">'+esc(e.t)+'</div>'
+      +(e.sn?'<div class="dim" style="font-size:12px;margin-bottom:4px">'+esc(e.sn)+'</div>':'')
+      +'<div class="endtx" style="font-size:13px;line-height:1.8;min-height:auto;padding:6px 2px">'+esc(e.x)+'</div></div>'
+      +'<button class="pri" data-act="logclose" style="width:100%">'+(G.logBack==='terms'?'목록으로 돌아가기':'닫기')+'</button>';
+  }else if(G.ov==='terms'){
+    // 인게임 단말 기록 열람 — 도감의 '단말 기록' 탭(termCodexHtml)과 같은 내용.
+    const lg=U.meta.logs||[],tm=U.meta.term||[];
+    h+='<h2>도감 · 단말 기록'+close+'</h2>'
+      +'<div class="dim" style="font-size:12px;margin-bottom:4px">수집 '+(lg.length+tm.length)+'/30 · 항목을 누르면 내용을 읽을 수 있습니다.</div>'
+      +'<div class="sbody">'+termCodexHtml()+'</div>';
+  }else if(G.ov==='notice'){
+    // 타이틀 [공지사항] 버튼 → 버전별 공지 목록 모달 (renderOv가 아니라 noticeHtml이 내용을 그린다)
+    h+=noticeHtml();
   }else if(full){
     const it=G.pq[0];
     if(G.fsel!=null&&!R.inv[G.fsel])G.fsel=null;
@@ -3904,8 +5718,18 @@ function renderOv(){
   }else if(G.ov==='map'){
     h+='<h2>지도 — '+R.floor+'층'+close+'</h2><div class="mapwrap" style="height:min(360px,62dvh)">'+mapSvg(336)+'</div><div class="dim" style="font-size:12px;margin-top:6px">⚔ 적 ▣ 보급 ✚ 충전 ? 이벤트 ▼ 출구 ☠ 보스 · 밝은 테두리 방을 눌러 이동</div>';
   }else if(G.ov==='menu'){
-    h+='<h2>메뉴'+close+'</h2><div class="card">현재 시드: <span class="seed">'+esc(R.seed)+'</span> · 층 시드: <span class="seed">'+esc(R.seed+'|F'+R.floor)+'</span><div class="dim" style="font-size:12px;margin-top:4px">같은 시드를 입력하면 같은 던전이 생성됩니다.</div></div>'
-     +'<button data-act="mute" style="width:100%;margin-bottom:6px">사운드: '+(muted?'OFF':'ON')+'</button><button data-act="tohub2" style="width:100%;margin-bottom:6px">저장하고 허브로 (런 유지)</button><button class="dng" data-act="abandon" style="width:100%">런 포기 (파편 일부 획득)</button>';
+    /* 하단 퀵바 [메뉴 ☰] — 2026-12-22 피드백:
+     * 단말 기록 획득이 모달 없이 로그 한 줄로만 안내되므로, 메뉴 맨 위의 큰 버튼 한 번으로
+     * 도감 단말 기록 탭(열람 화면)에 바로 들어갈 수 있게 눈에 띄게 배치한다. */
+    const logN=((U.meta.logs||[]).length+(U.meta.term||[]).length);
+    h+='<h2>메뉴'+close+'</h2>'
+      +'<button class="pri" data-act="openterms" style="width:100%;min-height:48px;margin-bottom:8px;font-size:14px;letter-spacing:.04em">단말 기록 ('+logN+'/30) <span style="font-size:11px;opacity:.85">→</span></button>'
+      +'<div class="card">현재 시드: <span class="seed">'+esc(R.seed)+'</span> · 층 시드: <span class="seed">'+esc(R.seed+'|F'+R.floor)+'</span><div class="dim" style="font-size:12px;margin-top:4px">같은 시드를 입력하면 같은 던전이 생성됩니다.</div></div>'
+      +'<button data-act="mute" style="width:100%;margin-bottom:6px">사운드: '+(muted?'OFF':'ON')+'</button>'
+      +'<button data-act="tohub2" style="width:100%;margin-bottom:6px">저장하고 허브로 (런 유지)</button>'
+      +'<button class="dng" data-act="abandon" style="width:100%">런 포기 (파편 일부 획득)</button>'
+      // 메뉴 모달 최하단 — 현재 게임 버전 표시 (APP_VER)
+      +'<div class="verfoot">SCRAP STATION ' + esc(APP_VER) + '</div>';
   }
   ov.innerHTML=h+'</div>';ov.dataset.k=key;
   const nb=ov.querySelector('.sbody');if(nb&&sy)nb.scrollTop=sy;
@@ -3917,31 +5741,118 @@ function pwProblem(p){
   if(p.length>64)return'비밀번호는 64자 이하여야 합니다.';
   const miss=[];if(!/[a-z]/.test(p))miss.push('영문 소문자');if(!/[A-Z]/.test(p))miss.push('영문 대문자');if(!/[0-9]/.test(p))miss.push('숫자');if(!/[^A-Za-z0-9]/.test(p))miss.push('특수문자');
   return miss.length?'비밀번호에 '+miss.join(', ')+'가 필요합니다.':''}
-async function auth(kind){
-  const id=($('#lid').value||'').trim(),pw=$('#pw').value||'',nk=$('#nick'),nick=nk?(nk.value||'').trim():'';
-  G.msg='';
-  if(kind==='register'){const bad=pwProblem(pw);if(bad){const t=$('#terr');if(t)t.textContent=bad;return}}
-  try{const j=await api(kind,{id,pw,nick});localStorage.setItem('sc_id',id);finishLogin(j,kind==='register')}catch(e){G.msg=e.message;render()}
+async function auth(kind) {
+  const id = ($('#lid').value || '').trim(), pw = $('#pw').value || '', nk = $('#nick'), nick = nk ? (nk.value || '').trim() : '';
+  G.msg = '';
+  if (kind === 'register') {
+    const bad = pwProblem(pw);
+    if (bad) { const t = $('#terr'); if (t) t.textContent = bad; return; }
+  }
+  try {
+    const j = await api(kind, { id, pw, nick });
+    localStorage.setItem('sc_id', id);
+    finishLogin(j, kind === 'register');
+  } catch (e) { G.msg = e.message; G.acct = 1; render(); }
 }
-function finishLogin(j,fresh){
-  SESS={id:j.id,nick:j.nick||'',token:j.token};localStorage.setItem('sc_sess',JSON.stringify(SESS));
-  U=fixU(Object.assign(newUser(),j.data));
-  const merged=mergeGuestOnLogin();
-  if(fresh||j.isNew){localStorage.removeItem('sc_co_'+SESS.id);if(!merged&&!localStorage.getItem('sc_onboard_'+SESS.id)){G.intro=0;G.pendingTut=1}}
-  if(merged)persist(true);
-  G.reg=false;setupAfterLogin();
+
+/* 로그인/가입/Google 성공 공통 처리.
+ * 처음 만든 계정이고 게스트 승계도 아니며 오프닝을 아직 본 적 없으면 프롤로그 컷신을 재생한다. */
+function finishLogin(j, fresh) {
+  SESS = { id: j.id, nick: j.nick || '', token: j.token };
+  localStorage.setItem('sc_sess', JSON.stringify(SESS));
+  U = fixU(Object.assign(newUser(), j.data));
+  const merged = mergeGuestOnLogin();
+  if ((fresh || j.isNew) && !merged && !hasSeenIntro()) {
+    G.intro = 0;
+    if (!localStorage.getItem('sc_onboard_' + SESS.id) && !localStorage.getItem('sc_onboard')) G.pendingTut = 1;
+  }
+  if (merged) persist(true);
+  G.reg = false;
+  G.acct = false;
+  setupAfterLogin();
 }
-let gInit=0;
-async function initGoogle(){
-  const box=document.getElementById('gbtn');if(!box||G.screen!=='title')return;
-  try{
-    if(gInit===0){const c=await api('cfg',{});gInit=c.google||-1;if(gInit!==-1&&!window.google){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}}
-    if(gInit===-1||!window.google)return;
-    if(!window.__gi){window.__gi=1;window.google.accounts.id.initialize({client_id:gInit,auto_select:false,callback:async r=>{if(SESS)return;try{finishLogin(await api('google',{credential:r.credential}))}catch(e){G.msg=e.message;render()}}})}
-    const b=document.getElementById('gbtn');if(b){const w=Math.max(200,Math.min(400,b.clientWidth||300));b.innerHTML='<div class="gdiv"><span>OR</span></div><div class="gwrap" style="width:'+w+'px"><div class="gcus"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg><span>GOOGLE 계정으로 접속</span></div><div class="gov"></div></div>';window.google.accounts.id.renderButton(b.querySelector('.gov'),{theme:'filled_black',size:'large',text:'signin_with',shape:'rectangular',width:w})}
-  }catch(e){}
+
+let gInit = 0;
+/* Google Identity Services 로그인 버튼을 #gbtn 에 렌더링한다. (계정 패널이 펼쳐졌을 때만) */
+async function initGoogle() {
+  const box = document.getElementById('gbtn');
+  if (!box || G.screen !== 'title' || !G.acct) return;
+  try {
+    if (gInit === 0) {
+      const c = await api('cfg', {});
+      gInit = c.google || -1;
+      if (gInit !== -1 && !window.google) {
+        await new Promise((ok, no) => {
+          const s = document.createElement('script');
+          s.src = 'https://accounts.google.com/gsi/client';
+          s.onload = ok; s.onerror = no;
+          document.head.appendChild(s);
+        });
+      }
+    }
+    const b = document.getElementById('gbtn');
+    if (!b) return;
+    if (gInit === -1 || !window.google) {
+      // Netlify 환경변수에 Google 클라이언트 ID가 없는 경우(로컬 테스트 포함)
+      b.innerHTML = '<div class="dim" style="font-size:12px;text-align:center;line-height:1.5">지금은 Google 로그인을 사용할 수 없습니다.<br>아래 ID·PW 로그인을 이용하세요.</div>';
+      return;
+    }
+    if (!window.__gi) {
+      window.__gi = 1;
+      window.google.accounts.id.initialize({
+        client_id: gInit, auto_select: false,
+        callback: async r => {
+          if (SESS) return;
+          try { finishLogin(await api('google', { credential: r.credential })); }
+          catch (e) { G.msg = e.message; G.acct = 1; render(); }
+        }
+      });
+    }
+    const w = Math.max(200, Math.min(400, b.clientWidth || 300));
+    b.innerHTML = '<div class="gwrap" style="width:' + w + 'px"><div class="gcus"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg><span>GOOGLE 계정으로 접속</span></div><div class="gov"></div></div>';
+    window.google.accounts.id.renderButton(b.querySelector('.gov'), { theme: 'filled_black', size: 'large', text: 'signin_with', shape: 'rectangular', width: w });
+  } catch (e) {
+    const b = document.getElementById('gbtn');
+    if (b) b.innerHTML = '<div class="dim" style="font-size:12px">Google 로그인을 불러오지 못했습니다. 아래 ID·PW 로그인을 이용하세요.</div>';
+  }
 }
 function hasGuest(){try{return !!(JSON.parse(localStorage.getItem('sc_guest')||'null')||{}).meta}catch(e){return false}}
+
+/* ---- 오프닝 프롤로그 시청 여부 (2026-12-22 추가) ----
+ * 기기 단위(sc_intro_seen)와 계정 단위(sc_intro_<id>)를 함께 본다.
+ * 한 번이라도 컷신을 끝까지 보거나 건너뛰면 '봤다'로 기록해 다시 강제 재생하지 않는다. */
+function hasSeenIntro() {
+  try {
+    return localStorage.getItem('sc_intro_seen') === '1'
+      || (SESS && localStorage.getItem('sc_intro_' + SESS.id) === '1');
+  } catch (e) { return false; }
+}
+function markIntroSeen() {
+  try {
+    localStorage.setItem('sc_intro_seen', '1');
+    if (SESS) localStorage.setItem('sc_intro_' + SESS.id, '1');
+  } catch (e) {}
+}
+
+/* 작업 투입(게스트 시작) — 타이틀의 [작업 투입 (게임 시작)] 버튼.
+ * 기존 게스트 저장이 있으면 이어서, 없으면 새 게스트로 시작한다.
+ * 오프닝을 아직 본 적 없으면 컷신(G.intro=0)을 재생하고, 이미 본 상태면 곧바로 허브로 들어간다. */
+function startGuest() {
+  let g = null;
+  try { g = JSON.parse(localStorage.getItem('sc_guest') || 'null'); } catch (e) {}
+  U = fixU(Object.assign(newUser(), g || {}));
+  SESS = null;
+  G.screen = 'hub';
+  G.hv = 'dock';
+  G.ov = null;
+  G.end = null;
+  G.acct = false;
+  if (!hasSeenIntro()) {
+    G.intro = 0;
+    if (!g && !localStorage.getItem('sc_onboard')) G.pendingTut = 1;  // 첫 시작이면 컷신 뒤 1층 튜토리얼로
+  }
+  render();
+}
 function genTutFloor(){const rooms=[
   {id:0,x:3,y:3,d:{N:1,E:2,S:3,W:4},type:'start',name:'도킹 베이',var:0},
   {id:1,x:3,y:2,d:{S:0},type:'enemy',name:'경비 초소',var:0},
@@ -3957,7 +5868,6 @@ function startTutorial(){
   F=genTutFloor();R.floor=1;R.pos=0;R.prev=0;R.vis=[0];R.done=[0];R.scan=false;R.tut=1;R.vars=[];R.log=[];R.seed='TUTORIAL';
   R.inv=[{n:CONS.kit.n,s:'c',r:0,k:'kit',v:0}];R.sc=0;R.en=3;R.hp=stats().mhp;
   G.tutStep=0;G.pk=null;G.ov=null;G.ev=null;G.intro=null;G.screen='game';G.mode='room';C=null;
-  if(G.logOffer){G.logQ=G.logQ||[];G.logQ.unshift(G.logOffer);G.logOffer=null}G.logOpen=0;
   say('도킹 베이 — 발밑의 격자 바닥이 낯설게 느껴진다.','c');
   persist(true);render();
 }
@@ -3980,19 +5890,42 @@ function mergeGuestOnLogin(){let g=null;try{g=JSON.parse(localStorage.getItem('s
   if(g.meta.deepBest&&(!a.deepBest||g.meta.deepBest.f>a.deepBest.f))a.deepBest=g.meta.deepBest;
   try{localStorage.removeItem('sc_guest')}catch(e){}
   return true}
-function showLinkModal(){if(!U||SESS)return;const m=U.meta;uiModal({title:'계정 연동',msg:'게스트로 플레이 중입니다.\n모은 파편 '+m.shards+'개와 강화·도감·함선 기록은 이 기기에만 저장됩니다.\n계정을 연동하면 지금까지의 진행을 그대로 이어서 보관합니다.',ok:'연동하기 (로그인/가입)',cancel:1}).then(ok=>{if(ok){G.screen='title';G.ov=null;G.msg='';render()}})}
-function setupAfterLogin(){G.hv='dock';G.screen='hub';setSave('');render()}
-function logout(expired){
-  if(SESS&&!expired)flush();
-  SESS=null;U=null;R=null;localStorage.removeItem('sc_sess');G.screen='title';G.ov=null;G.msg=expired?'세션이 만료되었습니다.':'';render();
+function showLinkModal() {
+  if (!U || SESS) return;
+  const m = U.meta;
+  uiModal({
+    title: '계정 연동',
+    msg: '게스트로 플레이 중입니다.\n모은 파편 ' + m.shards + '개와 강화·도감·함선 기록은 이 기기에만 저장됩니다.\n계정을 연동하면 지금까지의 진행을 그대로 이어서 보관합니다.',
+    ok: '연동하기 (로그인/가입)', cancel: 1
+  }).then(ok => { if (ok) { G.screen = 'title'; G.ov = null; G.msg = ''; G.acct = 1; render(); } });
 }
-async function boot(){loadImgs();
-  try{const s=JSON.parse(localStorage.getItem('sc_sess')||'null');
-    if(s){s.id=s.id||s.nick;SESS=s;const j=await api('load',{id:s.id||s.nick,token:s.token});U=fixU(Object.assign(newUser(),j.data));if(mergeGuestOnLogin())persist(true);setupAfterLogin();return}}catch(e){SESS=null}
-  let g=null;try{g=JSON.parse(localStorage.getItem('sc_guest')||'null')}catch(e){}
-  const first=!g;
-  U=fixU(Object.assign(newUser(),g||{}));SESS=null;G.hv='dock';G.screen='hub';
-  if(first&&!localStorage.getItem('sc_onboard')){G.intro=0;G.pendingTut=1}
+function setupAfterLogin() { G.hv = 'dock'; G.screen = 'hub'; G.acct = false; setSave(''); render(); }
+function logout(expired) {
+  if (SESS && !expired) flush();
+  SESS = null; U = null; R = null;
+  localStorage.removeItem('sc_sess');
+  G.screen = 'title'; G.ov = null; G.acct = false;
+  G.msg = expired ? '세션이 만료되었습니다.' : '';
+  render();
+}
+async function boot() {
+  loadImgs();
+  // 1) 저장된 로그인 세션이 있으면 바로 불러와 허브로 (기존 동작 유지)
+  try {
+    const s = JSON.parse(localStorage.getItem('sc_sess') || 'null');
+    if (s) {
+      s.id = s.id || s.nick;
+      SESS = s;
+      const j = await api('load', { id: s.id || s.nick, token: s.token });
+      U = fixU(Object.assign(newUser(), j.data));
+      if (mergeGuestOnLogin()) persist(true);
+      setupAfterLogin();
+      return;
+    }
+  } catch (e) { SESS = null; }
+  // 2) 세션이 없으면 — 게스트 저장 유무와 관계없이 항상 타이틀 화면부터 보여 준다.
+  //    (예전에는 첫 게스트를 곧바로 프롤로그로 보냈다 → 2026-12-22 피드백으로 변경)
+  G.screen = 'title'; G.ov = null; G.msg = ''; G.hv = 'dock'; G.acct = false;
   render();
 }
 
@@ -4156,12 +6089,33 @@ document.addEventListener('click',e=>{
     case'setnick':{const n=($('#nk2').value||'').trim();api('setNick',{id:SESS.id,token:SESS.token,nick:n}).then(j=>{SESS.nick=j.nick;localStorage.setItem('sc_sess',JSON.stringify(SESS));G.nickAsk=0;G.msg='';render()}).catch(e=>{G.msg=e.message;render()});return}
     case'nickchg':G.nickAsk=1;G.msg='';render();return;
     case'nickcancel':G.nickAsk=0;render();return;
-    case'guest':{G.hv='dock';let g=null;try{g=JSON.parse(localStorage.getItem('sc_guest')||'null')}catch(x){}U=fixU(Object.assign(newUser(),g||{}));SESS=null;G.screen='hub';if(!g&&!localStorage.getItem('sc_onboard')){G.intro=0;G.pendingTut=1}break}
-    case'golink':{G.screen='title';G.msg='';G.ov=null;render();return}
-    case'logread':{if(G.logOffer){G.logView=G.logOffer;G.ov='logview';render()}return}
-    case'loglater':{if(G.logOffer){const e=logEntryObj(G.logOffer.kind,G.logOffer.id);say('단말 기록 「'+e.t+'」'+jreul(e.t)+' 보관했다. — 기록 · 설정 또는 도감에서 다시 읽을 수 있다.','c')}G.logOffer=null;G.logOpen=0;if(G.logQ&&G.logQ.length){showNextLog()}else{G.ov=null;render()}return}
-    case'logclose':{if(G.logQ&&G.logQ.length){G.logOpen=0;showNextLog()}else{G.ov=null;G.logOpen=0;G.logView=null;render()}return}
-    case'logshow':{const k=d.k==='floor'?'floor':'term';G.logView={kind:k,id:k==='floor'?(+d.id):d.id};G.logOffer=null;G.ov='logview';render();return}
+    /* 타이틀 화면 [작업 투입 (게임 시작)] / [계정 연동] (2026-12-22 개편) */
+    case 'start':
+    case 'guest': { startGuest(); return; }
+    case 'acctoggle': { G.acct = !G.acct; G.msg = ''; render(); return; }
+    /* 타이틀 [공지사항] — 최신 공지를 읽음 처리(N 배지 제거)한 뒤 공지 모달(G.ov='notice')을 연다 */
+    case 'notice': {
+      noticeMarkSeen();
+      G.ov = 'notice';
+      break;
+    }
+    case 'golink': { G.screen = 'title'; G.msg = ''; G.ov = null; G.acct = 1; render(); return; }
+    /* 단말 기록(2026-12-22 개편): 획득 모달(logoffer)과 '바로 읽기/나중에 보관' 액션은 제거했다.
+     * 메뉴의 [단말 기록] 버튼 → 도감 단말 기록 목록(terms) → 항목 탭(logshow) → 읽기(logview). */
+    case 'openterms': { G.ov = 'terms'; G.sel = null; break; }
+    case 'logshow': {
+      const k = d.k === 'floor' ? 'floor' : 'term';
+      G.logView = { kind: k, id: k === 'floor' ? (+d.id) : d.id };
+      G.logBack = (G.ov === 'terms') ? 'terms' : null;   // 목록에서 열었으면 닫을 때 목록으로 복귀
+      G.ov = 'logview';
+      break;
+    }
+    case 'logclose': {
+      G.logView = null;
+      if (G.logBack === 'terms') { G.logBack = null; G.ov = 'terms'; }
+      else G.ov = null;
+      break;
+    }
     case'tutskip':{if(R&&R.tut){R.tut=0;try{localStorage.setItem('sc_onboard','1')}catch(e){}say('튜토리얼을 건너뛰었다.','c');persist();render()}return}
     case'logout':logout();return;
     case'buy':{const u=UPS[d.k];if(!u)break;const l=(U.meta.up[d.k]|0),c=upCost(u,l);if(l<u.cap&&U.meta.shards>=c){U.meta.shards-=c;U.meta.up[d.k]=l+1;sfx('buy');persist(true)}break}
@@ -4188,7 +6142,23 @@ document.addEventListener('click',e=>{
     case'ov':G.ov=d.o;G.sel=null;G.slot=null;G.cand=null;G.multi=false;G.msel=[];break;
     case'cand':G.cand=G.cand===+d.i?null:+d.i;break;
     case'close':G.ov=null;break;
-    case'mute':muted=!muted;try{localStorage.setItem('sc_mute',muted?'1':'0')}catch(e){}if(muted){musStop();if(AC){try{AC.close()}catch(e){}AC=null}}else{wake()}break;
+    /* 사운드 ON/OFF — BGM(MP3)과 효과음(Web Audio)을 함께 즉시 끄고 켠다. */
+    case 'mute': {
+      muted = !muted;
+      try { localStorage.setItem('sc_mute', muted ? '1' : '0'); } catch (e) {}
+      if (muted) {
+        // 끄는 즉시: 절차적 트랙 정리 + BGM 페이드 없이 즉시 정지 + 효과음 컨텍스트 종료
+        musStop();
+        bgmHalt();
+        if (AC) { try { AC.close(); } catch (e) {} AC = null; SB = MB = NB = COMP = RVB = null; AUNL = false; }
+      } else {
+        // 켜는 클릭 자체가 사용자 제스처 → BGM 잠금을 풀고 현재 장면 트랙을 즉시 재생
+        BGM.unlocked = true;
+        wake();    // Web Audio(SFX) 컨텍스트 재개 + updateMusic() 호출
+        bgmSync(); // wake()가 조용히 넘어가도 BGM은 독립적으로 즉시 재생
+      }
+      break;
+    }
     case'sel':G.sel=+d.i;break;
     case'slot':G.slot=G.slot===d.k?null:d.k;G.cand=null;break;
     case'unq':unequip(d.k);break;
@@ -4216,8 +6186,15 @@ document.addEventListener('click',e=>{
     case'deq':{const id=d.id,sh=U.ship;if(partOk(id)&&sh.owned.includes(id)){sh.eq[id[0]]=id;sfx('buy');persist(true)}break}
     case'denh':{const id=d.id,sh=U.ship,e=sh.enh[id]|0,cost=4*(e+1);if(sh.owned.includes(id)&&e<3&&sh.alloy>=cost){sh.alloy-=cost;sh.enh[id]=e+1;sfx('buy');persist(true)}break}
     case'launch':if(SLOTS.every(k=>U.ship.eq[k])){G.ending=0;sfx('stairs')}break;
-    case'inext':if(introFinish())break;G.intro++;if(G.intro>=INTRO.length){G.intro=null;if(G.pendingTut){G.pendingTut=0;startTutorial()}else{G.tut=null;G.hv='dock'}}break;
-    case'iskip':G.intro=null;if(G.pendingTut){G.pendingTut=0;startTutorial()}else{G.tut=null;G.hv='dock'}break;
+    /* 시네마틱 오프닝(2026-12-22 개편): 자막 출력 중이면 먼저 전체 표시, 완료 후엔 다음 장면으로. */
+    case 'inext': {
+      // 타자기 출력 중 → introFinish()가 자막을 전체로 채웠으므로 화면을 다시 그리지 않고 즉시 종료
+      if (introFinish()) return;
+      G.intro++;
+      if (G.intro >= INTRO.length) { introExit(); break; }
+      break;
+    }
+    case 'iskip': { introExit(); break; }
     case'tnext':G.tut++;if(G.tut>=TUT.length){G.tut=null;G.hv='sortie'}break;
     case'tskip':G.tut=null;break;
     case'story':G.intro=0;break;
@@ -4267,12 +6244,33 @@ function flushBeacon(){if(!SESS)return;if(R)syncRun();if(!saveDirty&&!R)return;s
 window.addEventListener('beforeunload',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 window.addEventListener('pagehide',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SESS&&(saveDirty||R))flushBeacon()});
-window.__SC={render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,TRK,musicSet,musStop,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill};
+window.__SC={ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill};
 boot();
 
 // Netlify 배지 제거 (CSS 보조)
 (()=>{const kill=()=>document.querySelectorAll('#nl-badge-frame,iframe[title="Powered by Netlify"]').forEach(e=>e.remove());
  kill();new MutationObserver(kill).observe(document.documentElement,{childList:true,subtree:true})})();
+
+/* ============================================================
+ * PWA — Service Worker 등록 (2026-12-22 추가)
+ *  · /sw.js: 동일 출처 GET을 Network-First로 캐시해 오프라인에서도 실행되고,
+ *            온라인이면 항상 네트워크에서 최신 파일을 먼저 받아 게임 업데이트가 즉시 반영된다.
+ *  · /api/ · /.netlify/ 요청은 sw.js 안에서 캐시를 건너뛰고 바로 네트워크로 통과한다.
+ *  · 등록 실패(구형 브라우저·비보안 컨텍스트 등)는 게임 플레이에 영향이 없으므로 콘솔 경고만 남긴다.
+ *  · 페이지 로드가 끝난 뒤(window load) 등록해 첫 화면·에셋 로딩을 방해하지 않는다.
+ * ============================================================ */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then((reg) => {
+        // 등록 핸들(검증·디버그용 참조) — 브라우저가 관리하는 ServiceWorkerRegistration 객체
+        window.__SC_SW_REG = reg;
+      })
+      .catch((err) => {
+        console.warn('[PWA] Service Worker 등록 실패:', err);
+      });
+  });
+}
 </script>
 </body>
 </html>
