@@ -1,0 +1,4 @@
+# 2026-12-22 v2.0.2 QA P2-3: Netlify 가 .webmanifest 를 application/octet-stream 으로 내려주던 문제 수정
+#  · PWA 설치성/Lighthouse 검사에서 올바른 MIME 타입(application/manifest+json)을 받도록 지정한다.
+/manifest.webmanifest
+  Content-Type: application/manifest+json
