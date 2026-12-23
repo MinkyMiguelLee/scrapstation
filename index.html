@@ -3019,7 +3019,8 @@ const BMC916 = {
 /* 시네마틱 런타임 상태 — 열려 있을 때만 채워진다 */
 const BMC = { stage:'idle', n:1, els:null, raf:0, t0:0, lastNow:0, boomT0:-1e9,
   burst:[], timers:[], typeIv:0, drag:false, startX:0, items:[], top:'JUNK', res:null,
-  fxW:180, fxH:320, stageW:390, stageH:693, sfxLog:[] };
+  fxW:180, fxH:320, stageW:390, stageH:693, sfxLog:[],
+  sealPreload:null, dealBlob:null, dealFetching:false, dealBlobUrl:null };
 
 function bmcT(fn, ms) {
   const id = setTimeout(() => { const i = BMC.timers.indexOf(id); if (i >= 0) BMC.timers.splice(i, 1); fn(); }, ms);
@@ -3386,12 +3387,14 @@ function bmCineStart(n) {
   if (G.bmCine) return;   /* 이미 개봉 중이면 중복 실행 금지 */
   const cost = n === 10 ? BM_COST10 : BM_COST1;
   if ((U.meta.shards | 0) < cost) { G.bmMsg = '파편이 부족합니다. (' + cost + ' 파편 필요 · 보유 ' + (U.meta.shards | 0) + ')'; sfx('bad'); render(); return; }
-  /* p28v2: deal GIF·seal PNG 사전 프리로드 — 대기(터치 전) 동안 미리 받아 둔다.
-   *   → 터치 즉시 0프레임부터 재생되고, 9.5초 정지 전환도 로딩 지연 없이 이뤄진다.
-   *   BMC.preload 가 Image 객체 참조를 쥐고 있어 GC로 사라지지 않는다. */
-  BMC.preload = [new Image(), new Image()];
-  BMC.preload[0].src = 'img/fx/bm_deal_916.gif';
-  BMC.preload[1].src = 'img/fx/bm_seal_916.png';
+  /* p28v4: deal GIF·seal PNG 사전 프리로드 — 대기(터치 전) 동안 미리 받아 둔다.
+   *   · WebKit은 <img>로 프리로드한 GIF의 타임라인을 백그라운드에서 미리 진행시켜,
+   *     터치 시 중간 프레임부터 재생되다 10초 끝에서 초반이 재재생된다 → 동일 URL Image 프리로드 제거.
+   *   · deal GIF는 순수 바이너리 Blob으로만 받아 두었다가(BMC.dealBlob) bmcStartDeal에서
+   *     URL.createObjectURL(BMC.dealBlob)로 할당해 0프레임부터 재생을 보장한다.
+   *   · 봉인 정지 프레임(PNG)만 Image로 프리로드한다(BMC.sealPreload가 참조를 쥐어 GC 방지). */
+  BMC.sealPreload = new Image(); BMC.sealPreload.src = 'img/fx/bm_seal_916.png';
+  if (!BMC.dealBlob && !BMC.dealFetching) { BMC.dealFetching = true; fetch('img/fx/bm_deal_916.gif').then(r => r.ok ? r.blob() : null).then(b => { if (b) BMC.dealBlob = b; }).catch(() => {}).finally(() => { BMC.dealFetching = false; }); }
   const old = document.getElementById('bmcine'); if (old) old.remove();
   BMC.n = n; BMC.res = null; BMC.items = []; BMC.top = 'JUNK'; BMC.burst = []; BMC.drag = false; BMC.sfxLog = [];
   BMC.stage = 'idle'; BMC.boomT0 = -1e9;
@@ -3436,6 +3439,7 @@ function bmCineCleanup() {
   if (BMC.raf) { cancelAnimationFrame(BMC.raf); BMC.raf = 0; }
   BMC.drag = false;
   bmcAmbStop();   /* 개봉 완료·닫기·도크 복귀: idle 루프/deal 시퀀스 인스턴스 즉시 정지·해제 */
+  bmcRevokeDealBlobUrl();   /* p28v4: 남아 있는 deal Blob URL 정리 */
   const ov = document.getElementById('bmcine'); if (ov) ov.remove();
   BMC.els = null; BMC.res = null; BMC.items = []; BMC.stage = 'idle';
 }
@@ -3487,6 +3491,13 @@ function bmcOnSealMove(cx) {
 }
 
 /* ============================ 1) 거래 시작: deal GIF 1회 재생(10.0초 · 9.5초에 정지 전환) + 랜덤 대사 콘솔 타자 ============================ */
+/* p28v4: 이전에 만든 deal Blob URL 정리(있을 때만 안전하게 revoke) */
+function bmcRevokeDealBlobUrl() {
+  if (BMC.dealBlobUrl) {
+    try { URL.revokeObjectURL(BMC.dealBlobUrl); } catch (_) {}
+    BMC.dealBlobUrl = null;
+  }
+}
 function bmcStartDeal() {
   if (BMC.stage !== 'idle' || !BMC.els) return;
   const e = BMC.els;
@@ -3499,7 +3510,8 @@ function bmcStartDeal() {
   /* p28v3: 검은 화면 0ms + onload 동시 개시 —
    *   oldGif(idle GIF)는 바로 지우지 않고 그대로 표시해 둔 채,
    *   새 deal <img>를 opacity:0 으로 같은 자리에 겹쳐 두고 onload(=begin)되는 순간 교체한다.
-   *   · 사전 프리로드(BMC.preload[0]) 캐시를 재사용하므로 ?t= 캐시 버스팅 없음.
+   *   · 사전에 fetch해 둔 BMC.dealBlob을 URL.createObjectURL()로 할당하므로(GIF 타임라인 사전 진행 없음)
+   *     ?t= 캐시 버스팅 없이 0프레임부터 재생된다. fetch 미완료 시 원본 경로 폴백.
    *   · begin()에서 oldGif 제거 + opacity 1 + bmcAmbDeal() + 자막 타이머 + 9.5초 타이머를 0.0초로 동시 시작. */
   const oldGif = e.gif;
   const newGif = document.createElement('img');
@@ -3541,7 +3553,14 @@ function bmcStartDeal() {
   };
   newGif.onload = begin;
   newGif.onerror = begin;      /* 로드 실패 시에도 안전 타임아웃과 함께 무한 대기 방지 */
-  newGif.src = 'img/fx/bm_deal_916.gif';
+  /* p28v4: deal GIF는 Blob URL로 할당한다(이전 URL은 먼저 revoke). 아직 fetch 완료 전이라면 원본 경로 폴백. */
+  bmcRevokeDealBlobUrl();
+  if (BMC.dealBlob) {
+    BMC.dealBlobUrl = URL.createObjectURL(BMC.dealBlob);
+    newGif.src = BMC.dealBlobUrl;
+  } else {
+    newGif.src = 'img/fx/bm_deal_916.gif';
+  }
   if (newGif.complete) begin();   /* 캐시 완료(preload) 시 onload가 안 올 수 있는 경우 대비 */
   bmcT(begin, 3000);              /* 안전 타임아웃 — onload 누락 시에도 검은 화면에 머물지 않음 */
 }
@@ -3553,6 +3572,7 @@ function bmcEnterSeal() {
   bmcAmbStop();   /* deal 시퀀스(또는 idle 루프)를 즉시 정지·해제 — 9.5초 정지 시점에 확실히 끊는다 */
   const e = BMC.els; if (!e) return;
   e.gif.src = 'img/fx/bm_seal_916.png';   /* deal 마지막 프레임 = 정면 박스 정지 화면 */   /* deal 마지막 프레임 = 정면 박스 정지 화면 */
+  bmcRevokeDealBlobUrl();   /* p28v4: seal PNG로 교체한 뒤 deal Blob URL 안전 revoke */
   e.subOv.classList.remove('on'); e.subOv.textContent = '';
   bmcResetKnob();
   e.sealOv.classList.add('on');
