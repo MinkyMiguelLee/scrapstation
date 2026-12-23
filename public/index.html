@@ -462,6 +462,20 @@ body.cmb .cact button{min-height:40px;padding:3px}
 .esk-cutin.esk-over .esk-title{color:#ffd7a1;text-shadow:0 0 14px #ff9a3c,0 0 26px #d64545,2px 2px 0 #40140a}
 .esk-cutin.esk-double .esk-title{color:#ffc2c2;text-shadow:0 0 14px #ff5a5f,0 0 26px #7a1d2a,2px 2px 0 #3a0b10}
 @keyframes eskCutin{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.35) scaleY(1.5)}10%{opacity:1;transform:translate(-50%,-50%) scale(1)}14%{transform:translate(-50%,-52%) translateX(-4px)}18%{transform:translate(-50%,-50%) translateX(4px)}22%,80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.14)}}
+/* =====================================================================
+ * v2.1.0 Phase 11 — 보스 2페이즈 각성 컷인(.p2-cutin) · efx_awake
+ *  · checkBossPhase2() 가 각성 순간 document.body 에 #p2cut(.p2-cutin)을 직접 붙인다.
+ *  · 붉은/금색 보스 톤으로 0.9초 동안 ⚡ PHASE 2 · 각성 + 보스 이름 + 기믹 요약을 크게 표시하고
+ *    P2_CUT_MS(900ms) 뒤 스스로 제거된다. (#s-game 재렌더와 무관 · z-index 79 = .esk-cutin 위, #uim 아래)
+ * ===================================================================== */
+.p2-cutin{position:fixed;left:50%;top:31%;transform:translate(-50%,-50%);width:min(96vw,460px);z-index:79;pointer-events:none;text-align:center;padding:13px 12px 11px;border-top:3px solid #ff3b30;border-bottom:3px solid #ffd166;background:linear-gradient(90deg,rgba(30,2,4,0),rgba(36,4,7,.96) 8% 92%,rgba(30,2,4,0));box-shadow:0 0 46px rgba(255,59,48,.65),0 0 90px rgba(255,209,102,.32),inset 0 0 28px rgba(255,59,48,.22);animation:p2Cutin 900ms ease-out forwards}
+.p2-cutin::before,.p2-cutin::after{content:"";position:absolute;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,#ffd166,transparent)}
+.p2-cutin::before{top:4px}.p2-cutin::after{bottom:4px}
+.p2-kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:#ffd166;text-shadow:0 0 10px rgba(255,90,60,.95),0 0 20px rgba(255,209,102,.6)}
+.p2-title{margin-top:3px;font-size:var(--p2fs,27px);font-weight:900;letter-spacing:.02em;line-height:1.2;color:#fff3d6;text-shadow:0 0 14px #ff4d3a,0 0 30px #ff9a3c,0 0 50px rgba(255,209,102,.55),2px 2px 0 #4a0a08;white-space:nowrap;overflow:hidden}
+.p2-gimmick{margin-top:5px;font-size:12px;color:#ffe9b8;letter-spacing:.02em;line-height:1.45;word-break:keep-all;text-shadow:0 0 8px rgba(255,90,60,.6)}
+.p2-gimmick b{color:#fff;font-weight:700;text-shadow:0 0 10px #ff4d3a,0 0 20px rgba(255,209,102,.7)}
+@keyframes p2Cutin{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.3) scaleY(1.6)}8%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}12%{transform:translate(-50%,-52%) translateX(-5px)}16%{transform:translate(-50%,-50%) translateX(5px)}20%,82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.16)}}
 /* 적 턴 준비 모션 — 피해 적용 450ms 전 짧게 웅크렸다가 치는 동작 */
 .stage.en-wind{animation:enWind .45s ease-in forwards}
 @keyframes enWind{0%{transform:scale(1);filter:drop-shadow(0 0 10px rgba(214,69,69,.35))}60%{transform:scale(.94) translateY(3px);filter:drop-shadow(0 0 16px rgba(214,69,69,.85)) brightness(1.15)}100%{transform:scale(1.04) translateY(-3px);filter:drop-shadow(0 0 20px rgba(255,90,90,.9)) brightness(1.3)}}
@@ -474,6 +488,13 @@ body.cmb .cact button{min-height:40px;padding:3px}
 .esk-fxov img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 0 12px rgba(220,227,236,.55)) drop-shadow(0 0 26px rgba(184,108,255,.4));animation:eskFxIn .16s steps(3) both}
 @keyframes eskFxIn{0%{opacity:0;transform:scale(.72)}100%{opacity:1;transform:scale(1)}}
 :root.rm .esk-fxov{display:none!important}
+/* 플레이어·적 공격/스킬 GIF 독립 오버레이 (v2.1.0 Phase 12)
+ *  · document.body 에 직접 붙는 고정 레이어(#pfx.pfx-ov)라 #s-game.innerHTML 재렌더에도 GIF가 끊기지 않는다.
+ *  · 위치·크기는 JS(fxOverlayShow)가 .stage 사각형의 1.3608배(기존 .fxw inset -13% + .fxgif inset -4%)로 맞춘다.
+ *  · z-index 75 = 화면 플래시(.fxov)와 같은 층, 적 고유 스킬(efx, 76)·컷인(78)·#uim(80) 아래. */
+.pfx-ov{position:fixed;left:0;top:0;z-index:75;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:visible}
+.pfx-ov img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 0 12px rgba(220,227,236,.5)) drop-shadow(0 0 22px rgba(212,155,58,.28));opacity:.98}
+:root.rm .pfx-ov,body.rm .pfx-ov{display:none!important}
 /* 속성별 화면 플래시 (fxOverlay + 750ms) *//* 속성별 화면 플래시 (fxOverlay + 750ms) */
 .fxov.poisonflash::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 32%,rgba(110,220,70,.55) 100%);animation:fxFlash .7s ease-out forwards}
 .fxov.fireflash::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,138,76,.7),rgba(255,60,30,.3) 45%,transparent 78%);animation:fxFlash .7s ease-out forwards}
@@ -2321,7 +2342,7 @@ SP.herocls.smug=Object.assign({},SP.herocls.medic,{su:'#5a4a2a',v:['#e6c34c','#f
 let U=null,R=null,F=null,C=null,SESS=null;
 let enemyTurnT=0;   /* v2.0.5 Phase2: 적 턴 지연 실행 타이머 id (v2.1.0 Phase 8: 650·450·450ms 2박자 타이머도 이 변수 하나로 관리, cancelEnemyTurn으로 정리) */
 /* v2.1.0 Phase 8: esk=적 고유 스킬 컷인 키, eskT=컷인 해제 타이머, enWind=적 준비 모션 플래그 */
-const G={screen:'title',mode:'room',ov:null,sel:null,slot:null,ev:null,msg:'',end:null,pend:null,fxSkill:0,acct:false,logBack:null,esk:null,eskT:0,eskSeq:0,enWind:0};
+const G={screen:'title',mode:'room',ov:null,sel:null,slot:null,ev:null,msg:'',end:null,pend:null,fxSkill:0,acct:false,logBack:null,esk:null,eskT:0,eskSeq:0,enWind:0,p2Cut:null,p2T:0};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -4702,7 +4723,7 @@ const REL={
  cursed:{n:'깨진 방패',g:3,d:'방어 +6 · 피격 피해 20% 반사 / 최대 HP -15',l:'금이 간 방패. 막아 주지만, 그만큼 무너져 있다.'},
 };
 const RELG=['일반','희귀','전설','저주'],RELC=['#9fb4bf','#8c98a6','#d49b3a','#d64545'];
-const ROUTES={safe:{n:'안전 정비로',d:'적이 약해지고 보급품 1개. 유물 없음.'},std:{n:'표준로',d:'변화 없음.'},risk:{n:'위험 구역',d:'적 +25%. 유물 선택(저주 유물 포함) + 파편 ×1.5.'},unk:{n:'미지 구역',d:'좋은 일 또는 나쁜 일이 벌어진다.'}};
+const ROUTES={safe:{n:'안전 정비로',d:'적이 약해지고 보급품 1개. 유물 없음.'},std:{n:'표준로',d:'변화 없음.'},risk:{n:'위험 구역',d:'적 +25%. 유물 선택(저주 유물 포함) + 파편 +25%(최대 +150%).'},unk:{n:'미지 구역',d:'좋은 일 또는 나쁜 일이 벌어진다.'}};
 function hasRel(k){return!!(R&&R.rel&&R.rel.includes(k))}
 function relIcon(id,sz){
   const q=REL[id]||{g:0},col=RELC[q.g||0],s=Math.round(sz);
@@ -4802,18 +4823,65 @@ const FXGIF = {
    * double 스킬은 efx_over 를 공유한다 (ESK_FX 매핑). */
   efx_toxic: 'efx_toxic', efx_thorns: 'efx_thorns', efx_cell: 'efx_cell', efx_flame: 'efx_flame',
   efx_acid: 'efx_acid', efx_absorb: 'efx_absorb', efx_jam: 'efx_jam', efx_aim: 'efx_aim', efx_over: 'efx_over',
+  /* v2.1.0 Phase 11 — 보스 2페이즈 각성 전용 픽셀 이펙트 (img/fx/efx_awake.gif) */
+  efx_awake: 'efx_awake',
 };
 let FXSEQ = 0;
 function fxGif(k) {
   const n = FXGIF[k];
   if (!n) return '';
   // ?f= 순번을 붙여 같은 GIF를 연속 재생해도 처음부터 다시 재생되게 한다.
+  // (v2.1.0 Phase 12: 전투 GIF는 fxLayer() 대신 fxOverlayShow() 가 #pfx.pfx-ov 오버레이에 재생한다. fxGif()는 호환용으로 남겨 둔다.)
   return '<img class="fxgif" src="img/fx/' + n + '.gif?f=' + (++FXSEQ) + '" alt="" draggable="false">';
+}
+/* =====================================================================
+ * v2.1.0 Phase 12 — 전투 GIF 이펙트 독립 오버레이 (#pfx.pfx-ov)
+ *  · 플레이어 공격(치명)·스킬·방어·완벽 방어·브레이크·반격과 적 일반 공격의 GIF(FXGIF)를
+ *    #s-game.innerHTML 바깥인 document.body 고정 레이어(#pfx)에 띄운다.
+ *  · 턴 호흡 분할(650 / 450 / 450ms) 동안 renderGame() 이 여러 번 돌아도
+ *    진행 중인 #pfx img 노드는 파괴·재시작되지 않아 GIF가 끊기거나 깜빡이지 않는다.
+ *  · 위치·크기는 .stage 사각형을 기준으로 기존 CSS 와 같은 배율(.fxw inset -13% + .fxgif inset -4% = 1.3608배)로 잡고,
+ *    종료 타이머(clearFxLater)·cancelEnemyTurn()·전투 종료/도주/사망에서 함께 정리한다.
+ * ===================================================================== */
+function clearFxOverlay() {
+  const o = document.getElementById('pfx');
+  if (o && o.parentNode) o.parentNode.removeChild(o);
+}
+function fxOverlayShow(kind) {
+  clearFxOverlay();
+  const n = FXGIF[kind];
+  if (!n) return;   // boom 처럼 전용 SVG(fxLayer)로 그리는 이펙트는 오버레이를 쓰지 않는다
+  if (document.documentElement.classList.contains('rm')) return;   // 움직임 줄임: GIF 재생 안 함
+  const st = document.querySelector('#s-game .stage');
+  if (!st) return;   // 전투 스테이지가 없으면 띄울 위치가 없다
+  const el = document.createElement('div');
+  el.id = 'pfx'; el.className = 'pfx-ov'; el.setAttribute('aria-hidden', 'true');
+  const img = document.createElement('img');
+  img.alt = ''; img.draggable = false;
+  img.src = 'img/fx/' + n + '.gif?f=' + (++FXSEQ);   // 매번 새 노드 + 새 ?f= 로 처음부터 1회 재생
+  el.appendChild(img);
+  document.body.appendChild(el);
+  const place = () => {
+    try {
+      const s = document.querySelector('#s-game .stage');
+      const r = s ? s.getBoundingClientRect() : null;
+      if (!r || !(r.width > 0 && r.height > 0)) { el.style.display = 'none'; return; }
+      el.style.display = '';
+      const w = r.width * 1.3608, h = r.height * 1.3608;   // 기존 .fxw(-13%) + .fxgif(-4%) 와 같은 크기
+      el.style.width = w + 'px'; el.style.height = h + 'px';
+      el.style.left = Math.round(r.left - (w - r.width) / 2) + 'px';
+      el.style.top = Math.round(r.top - (h - r.height) / 2) + 'px';
+    } catch (x) {}
+  };
+  place();
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(place);
 }
 /* 이펙트 자동 종료 타이머 — GIF 길이(0.7~0.9초)에 맞춰 여유 있게 유지한다. */
 function clearFxLater(ms) {
   clearTimeout(G.fxT);
   G.fxT = setTimeout(() => {
+    G.fxT = 0;
+    clearFxOverlay();                // v2.1.0 Phase 12: #pfx 오버레이도 같은 시점에 제거
     if (G.fx) {
       G.fx = null;
       G.fxSkill = 0;                 // 스킬 이펙트 표시 해제
@@ -4828,6 +4896,7 @@ function skillFx(id) {
   G.fx = SKFX[id] || 'impact';
   G.fxSkill = 1;
   clearFxLater(950);
+  fxOverlayShow(G.fx);               // v2.1.0 Phase 12: 스킬 GIF는 #pfx 오버레이에서 독립 재생
   /* 스킬 계열별 전용 효과음 (전격·화염·산성) — 시전음 sfx('skill') 위에 겹쳐 울린다. */
   try {
     if (G.fx === 'shock') sfx('shock');
@@ -4850,11 +4919,14 @@ function playFx(kind) {
   G.fx = kind;
   G.fxSkill = 0;
   clearFxLater(950);
+  fxOverlayShow(kind);               // v2.1.0 Phase 12: GIF는 #pfx 오버레이에서 독립 재생
   if (kind === 'crit' || kind === 'stagger' || kind === 'perfect') shakeScreen();
 }
 function fxLayer(){
   if(!G.fx)return'';const k=G.fx;const W=inner=>'<div class="fxw fx-'+k+'">'+inner+'</div>';
-  if(FXGIF[k]){const g=fxGif(k);if(k==='stagger')return W(g+'<div class="brkbanner">BREAK!!</div>');if(k==='perfect')return W(g+'<div class="perftxt">PERFECT</div>');return W(g)}
+  /* v2.1.0 Phase 12: GIF <img>는 #pfx 오버레이(fxOverlayShow)에서 독립 재생한다.
+   * 여기서는 무대 위 텍스트 배너(BREAK!! · PERFECT)만 그리고 GIF 종류는 빈 문자열을 돌려 중복 렌더를 막는다. */
+  if(FXGIF[k]){if(k==='stagger')return W('<div class="brkbanner">BREAK!!</div>');if(k==='perfect')return W('<div class="perftxt">PERFECT</div>');return''}
   if(k==='slash')return W('<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="fxsvg"><defs><linearGradient id="slag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#ff2a55"/></linearGradient></defs><path d="M2 12 L98 88" stroke="url(#slag)" stroke-width="4" class="sl1"/><path d="M98 10 L2 90" stroke="url(#slag)" stroke-width="3" class="sl2"/><circle cx="50" cy="50" r="6" fill="#fff" class="spark"/></svg>');
   if(k==='shock')return W('<svg viewBox="0 0 100 100" class="fxsvg"><polygon points="12,4 40,36 26,42 55,72 44,76 78,98 58,62 70,58 46,30 58,25" fill="none" stroke="#6ab7ff" stroke-width="2.5" class="bolt1"/><polygon points="88,8 64,34 76,40 50,70 60,74 28,96 48,60 38,56 60,28 50,22" fill="none" stroke="#c8e8ff" stroke-width="1.5" class="bolt2"/></svg>');
   if(k==='fire')return W('<svg viewBox="0 0 100 100" class="fxsvg"><path class="flame f1" d="M50 92 C18 92 16 58 34 40 C36 54 44 48 46 22 C62 40 84 56 84 72 C84 84 70 92 50 92 Z" fill="#ff8a4c"/><path class="flame f2" d="M50 92 C32 92 30 70 42 58 C44 66 48 60 50 42 C58 56 70 66 70 76 C70 86 62 92 50 92 Z" fill="#ffd166"/><circle class="ember e1" cx="24" cy="38" r="2.5" fill="#ffb000"/><circle class="ember e2" cx="78" cy="30" r="2" fill="#ff6a3d"/><circle class="ember e3" cx="66" cy="16" r="1.8" fill="#ffd166"/></svg>');
@@ -5071,7 +5143,7 @@ function loadFloor(f){
   say(f+'층 — '+(bossOf(f)?'대형 기체 반응이 감지된다.':'전력이 끊긴 통로가 이어진다.'),'y');
   if(R.rt&&f>1){const rr=rngFrom(R.seed+'|F'+f+'|RT'),st=stats();
     if(R.rt==='safe'){giveItem(genCons(rr,f));say('안전 정비로: 보급품을 확보했다.','g')}
-    else if(R.rt==='risk'){R.rkc=(R.rkc|0)+1;say('위험 구역: 적이 날카롭다. 대신 파편 ×1.5 · 유물에 저주 유물이 섞인다.','r')}
+    else if(R.rt==='risk'){R.rkc=(R.rkc|0)+1;say('위험 구역: 적이 날카롭다. 대신 파편 +25%(최대 +150%) · 유물에 저주 유물이 섞인다.','r')}
     else if(R.rt==='unk'){const x=rr();if(x<0.5){const h=Math.round(st.mhp*0.2);R.hp=Math.min(st.mhp,R.hp+h);say('미지 구역: 정체불명의 안정제. HP +'+h,'g')}else if(x<0.8){giveItem(genItem(rr,f,1));say('미지 구역: 버려진 컨테이너에서 장비를 찾았다.','y')}else{const d=Math.max(1,Math.round(st.mhp*0.12));R.hp=Math.max(1,R.hp-d);G.hurt=true;say('미지 구역: 함정이 작동했다. '+d+' 피해.','r')}}
   }
   if(G.deepMsg){say(G.deepMsg,'y');G.deepMsg=''}
@@ -5409,7 +5481,8 @@ function eskPixelFx(key){
   el.id='eskfx';el.className='esk-fxov';el.setAttribute('aria-hidden','true');
   const img=document.createElement('img');
   img.alt='';img.draggable=false;
-  img.src='img/fx/'+FXGIF[key]+'.gif?t='+(++FXSEQ)+'_'+Date.now();
+  const gf=FXGIF[key];
+  img.src=(/^img\//.test(gf)?gf:('img/fx/'+gf+'.gif'))+'?t='+(++FXSEQ)+'_'+Date.now();
   el.appendChild(img);document.body.appendChild(el);
   const place=()=>{
     try{
@@ -5443,13 +5516,55 @@ function enemyEnBar(){
 const isG4=e=>!!(e&&e.mid&&e.fl===4);
 const isG8=e=>!!(e&&e.mid&&e.fl===8);
 const isG12=e=>!!(e&&e.mid&&e.fl===12);
+/* =====================================================================
+ * v2.1.0 Phase 11 — 보스 2페이즈 각성 연출 (전용 컷인 배너 · efx_awake · charge + 포효)
+ *  · P2_CUT_MS(900ms): .p2-cutin 배너 유지 시간. 배너는 document.body 에 직접 붙는 고정 레이어라
+ *    #s-game 재렌더에도 끊기지 않고, #eskfx 오버레이로 img/fx/efx_awake.gif 를 1회 크게 재생한다.
+ *  · clearP2Cutin() 은 cancelEnemyTurn()·보스 처치(winCombatNow)에서 호출되어
+ *    컷인 DOM·타이머·G.p2Cut 상태를 안전하게 정리한다.
+ * ===================================================================== */
+const P2_CUT_MS=900;
+/* 보스별 2페이즈 기믹 요약 — 컷인 배너·로그 문구와 같은 내용을 짧게 정리한다. */
+const P2_GIMMICK={
+  5:{g:'압착 카운트다운',d:'3턴 뒤 방어 무시 강타 · 브레이크로 초기화'},
+  10:{g:'시스템 해킹',d:'2턴 스킬 봉인 · 드론 방벽 (받는 피해 40% 경감)'},
+  15:{g:'용광로 과열',d:'매 턴 화상 누적 · [방어]로 열기 해제'},
+  nemesis:{g:'중력 왜곡',d:'회피율 -25% · 2턴마다 중력 강타 (방어 50% 무시)'},
+  archon:{g:'절대 방벽',d:'받는 피해 45% 경감 · 브레이크로 파쇄 · 3턴마다 재충전'},
+  omega:{g:'코어 침식',d:'매 턴 공격력 +1 누적 · 고열·감전 압박'}
+};
+function p2GimmickOf(e){
+  if(!e)return{g:'기믹 전개',d:'보스가 제한을 해제했다'};
+  if(e.dk&&P2_GIMMICK[e.dk])return P2_GIMMICK[e.dk];
+  if(P2_GIMMICK[e.fl])return P2_GIMMICK[e.fl];
+  return{g:'기믹 전개',d:'보스가 제한을 해제했다'};
+}
+function clearP2Cutin(){
+  if(G&&G.p2T){clearTimeout(G.p2T);G.p2T=0}
+  if(G)G.p2Cut=null;
+  const o=document.getElementById('p2cut');if(o&&o.parentNode)o.parentNode.removeChild(o);
+}
+function p2CutinShow(e){
+  if(!e)return;
+  clearP2Cutin();
+  const gm=p2GimmickOf(e);
+  G.p2Cut={n:e.n,g:gm.g,d:gm.d};
+  const el=document.createElement('div');
+  el.id='p2cut';el.className='p2-cutin';el.setAttribute('role','status');el.setAttribute('aria-live','assertive');
+  /* 보스 이름 길이에 따라 제목 글자 크기를 줄여 390px 폭에서도 한 줄에 들어오게 한다. */
+  const L=[...String(e.n||'')].length,fs=L>=16?20:L>=13?23:27;
+  el.innerHTML='<div class="p2-kicker">⚡ PHASE 2 · 각성</div>'
+    +'<div class="p2-title" style="--p2fs:'+fs+'px">'+esc(e.n)+'</div>'
+    +'<div class="p2-gimmick"><b>'+esc(gm.g)+'</b> — '+esc(gm.d)+'</div>';
+  document.body.appendChild(el);
+  G.p2T=setTimeout(()=>{G.p2T=0;G.p2Cut=null;if(el.parentNode)el.parentNode.removeChild(el)},P2_CUT_MS);
+}
 /* 보스 2페이즈 진입 — HP 50% 이하가 되면 1회만 발동하고, 보스층별 전용 기믹을 전개한다. */
 function checkBossPhase2(){
   if(!C||!C.e)return;
   const e=C.e;
   if(e.t!=='boss'||e.p2||e.hp<=0||e.hp>e.mhp*0.5)return;
   e.p2=1;
-  sfx('bad');fxOverlay('hurtflash');shakeScreen();
   let extra='';
   if(e.fl===5){
     /* 5층 보스(스크래퍼 / 크라브): 압착 카운트다운 — 3턴 뒤 방어 무시 강타, 브레이크로 초기화 */
@@ -5476,6 +5591,11 @@ function checkBossPhase2(){
     e.erosion=0;
     extra=' 코어 침식 — 매 턴 공격력 +1 누적 · 고열/감전 압박';
   }
+  /* v2.1.0 Phase 11 — 각성 연출: 충전음 + 보스 전용 포효 + 흔들림/붉은 플래시 + 전용 컷인 배너 + efx_awake 픽셀 GIF.
+   * 기믹 전개(10층 sfx('jam') 등) 뒤에 배치해 어느 보스든 충전음·포효가 각성의 마지막 소리로 울리게 한다. */
+  sfx('charge');fxOverlay('hurtflash');shakeScreen();
+  try{cry(e)}catch(x){}
+  p2CutinShow(e);eskPixelFx('efx_awake');
   say('[ PHASE 2 · 각성 ] '+e.n+jiga(e.n)+' 각성했다!'+extra,'r');
 }
 /* 수문장 턴 시작 기믹 — startCombat 직후와 endEnemyTurn(턴 증가) 때마다 호출된다. */
@@ -5742,7 +5862,7 @@ function playerAct(a,idx,slot){
   else if(a==='use'){if(!useItem(idx,true))return;if(!C){persist();render();return}}
   else if(a==='flee'){
     if(e.t==='boss'){sfx('bad');say('보스에게서는 도망칠 수 없다!','r')}
-    else if(roll()<0.55){sfx('flee');say('도주에 성공했다!'+(R.rescue?' 포로를 두고 떠났다.':'')+(C.stolen?' 빼앗긴 '+C.stolen.n+jreul(C.stolen.n)+' 포기했다.':''),'g');R.rescue=null;alAdd(8);C=null;G.mode='room';R.pos=R.prev;R.vis.includes(R.prev)||R.vis.push(R.prev);persist();render();return}
+    else if(roll()<0.55){sfx('flee');say('도주에 성공했다!'+(R.rescue?' 포로를 두고 떠났다.':'')+(C.stolen?' 빼앗긴 '+C.stolen.n+jreul(C.stolen.n)+' 포기했다.':''),'g');R.rescue=null;alAdd(8);cancelEnemyTurn();C=null;G.mode='room';R.pos=R.prev;R.vis.includes(R.prev)||R.vis.push(R.prev);persist();render();return}
     else{sfx('bad');say('도주 실패!','r')}
   }
   if(C.bomb>0){if(C.bset)C.bset=false;else{C.bomb--;if(C.bomb===0&&C.e.hp>0){const[d,c]=pdmg(3.2*(C.bpm||1),true);dealToEnemy(d,c,'시한폭탄 폭발!')}}}
@@ -5770,11 +5890,18 @@ function playerAct(a,idx,slot){
 const TURN_PRE_MS=650, TURN_HIT_MS=450, TURN_AFTER_MS=450, TURN_RM_MS=80;
 function turnDelay(ms){return document.documentElement.classList.contains('rm')?TURN_RM_MS:ms}
 function rmDelay(){return turnDelay(TURN_PRE_MS)}
-function cancelEnemyTurn(){
+function cancelEnemyTurn(keepAwake){
   if(enemyTurnT){clearTimeout(enemyTurnT);enemyTurnT=0}
   /* v2.1.0 Phase 8: 컷인 해제 타이머와 연출 상태도 함께 정리 */
   if(G&&G.eskT){clearTimeout(G.eskT);G.eskT=0}
-  if(G){G.esk=null;G.enWind=0;clearEskPixelFx()}
+  if(G){G.esk=null;G.enWind=0;if(!keepAwake)clearEskPixelFx()}
+  /* v2.1.0 Phase 11: 보스 각성 컷인(.p2-cutin)·efx_awake 는 다음 적 턴 진입(queueEnemyTurn → keepAwake)에서는
+   * 유지하고, 전투 종료·사망·이탈·새 전투 시작·보스 처치(winCombatNow)에서만 정리한다. */
+  if(!keepAwake)clearP2Cutin();
+  /* v2.1.0 Phase 12: #pfx GIF 오버레이·종료 타이머도 keepAwake 가 아닐 때만 정리한다.
+   * queueEnemyTurn() → cancelEnemyTurn(true) 는 방금 시작한 플레이어/적 공격 GIF를 그대로 이어 재생하고,
+   * 전투 종료·도주·사망·이탈·새 전투 시작에서는 G.fx 상태와 함께 깔끔히 지운다. */
+  if(!keepAwake){if(G&&G.fxT){clearTimeout(G.fxT);G.fxT=0}if(G){G.fx=null;G.fxSkill=0}clearFxOverlay()}
 }
 function enemyTurnTimer(ms,fn){
   /* 적 턴 타이머만 교체한다 — 컷인(G.esk) 상태는 건드리지 않는다 (cancelEnemyTurn 과 분리) */
@@ -5783,7 +5910,7 @@ function enemyTurnTimer(ms,fn){
 }
 function queueEnemyTurn(){
   if(!C||G.mode!=='combat'||C.winPend)return;
-  cancelEnemyTurn();          /* 이전 연출·타이머 잔여 정리 */
+  cancelEnemyTurn(true);      /* 이전 연출·타이머 잔여 정리 (방금 뜬 보스 각성 컷인·efx_awake 는 유지) */
   C.busy=true;C.phase='enemy';render();
   enemyTurnTimer(TURN_PRE_MS,()=>{if(C&&G.mode==='combat'&&C.e&&C.e.hp>0&&!C.winPend)enemyTurn()});
 }
@@ -5826,6 +5953,7 @@ function selfDestruct(){
   say(e.n+jiga(e.n)+' 폭발했다! '+d+' 피해. (자폭 — 전리품 없음)','r');
   R.kills++;if(U&&U.meta)U.meta.kills++;if(!R.done.includes(id))R.done.push(id);
   if(R.hp<=0){die();return}
+  cancelEnemyTurn();                 /* v2.1.0 Phase 12: 자폭 종료 시 #pfx GIF 오버레이·타이머 정리 */
   C=null;G.mode='room';
   if(R.tut&&(G.tutStep|0)<4)G.tutStep=4;
   persist();render();
@@ -6092,11 +6220,11 @@ function dmAdd(k,n){if(!U||!U.meta)return;const d=dmToday();if(d.ks.includes(k))
 let ACC={z:1,cb:0,hc:0,rm:0};try{Object.assign(ACC,JSON.parse(localStorage.getItem('sc_acc')||'{}'))}catch(e){}
 function applyAcc(){const h=document.documentElement;h.style.zoom='';h.style.setProperty('--fz',ACC.z===1?'1':String(ACC.z));h.classList.toggle('cb',!!ACC.cb);h.classList.toggle('hc',!!ACC.hc);h.classList.toggle('rm',!!ACC.rm)}
 applyAcc();
-function runMult(){const rb=(hasRel('loot')?0.25:0)+(R.rkc?Math.pow(1.5,R.rkc|0)-1:0);const mb=(R.mods||[]).reduce((a,k)=>a+(MODS[k]?MODS[k].b:0),0);return(1+0.25*(R.rk|0))*(1+mb+varB())*(1+rb)*(1+perk('shard')+((R.sf&&R.sf.shard)||0))}
+function runMult(){const rb=(hasRel('loot')?0.25:0)+Math.min(1.5,(R.rkc|0)*0.25);const mb=(R.mods||[]).reduce((a,k)=>a+(MODS[k]?MODS[k].b:0),0);return(1+0.15*(R.rk|0))*(1+mb+varB())*(1+rb)*(1+perk('shard')+((R.sf&&R.sf.shard)||0))}
 function calcGain(kind){
   let base;
-  if(R.won)base=Math.max(0,(R.floor-15)*15+(R.kills-(R.k15|0))*2);
-  else{const s0=R.st0||1;base=Math.max(0,R.floor-s0)*10+R.kills*2+(kind==='win'?Math.round(150*(16-s0)/15):kind==='dead'?5:0)}
+  if(R.won)base=Math.max(0,(R.floor-15)*8+(R.kills-(R.k15|0))*1);
+  else{const s0=R.st0||1;base=Math.max(0,R.floor-s0)*6+R.kills*1+(kind==='win'?Math.round(80*(16-s0)/15):kind==='dead'?5:0)}
   if(kind==='quit')base=Math.floor(base/2);
   return Math.round(base*runMult());
 }
@@ -6245,7 +6373,7 @@ function useItem(i,inCombat){sfx('heal');
     if(inCombat){
       if(C.e.t==='boss'){say('보스에게서는 도망칠 수 없다!','r');return false}
       /* 전투 중 사용: 기존 확정 도주 + 경보 -15 (v2.0.5 Phase1 경보 감소 수단 추가) */
-      R.inv.splice(i,1);sfx('flee');alAdd(-15);say('연막 속으로 사라졌다. 도주 성공! (경보 -15)','g');R.rescue=null;C=null;G.mode='room';R.pos=R.prev;R.vis.includes(R.prev)||R.vis.push(R.prev);return true;
+      R.inv.splice(i,1);sfx('flee');alAdd(-15);say('연막 속으로 사라졌다. 도주 성공! (경보 -15)','g');R.rescue=null;cancelEnemyTurn();C=null;G.mode='room';R.pos=R.prev;R.vis.includes(R.prev)||R.vis.push(R.prev);return true;
     }
     /* 비전투(방) 중 사용: 자리를 피해 경보를 -20 낮춘다 */
     R.inv.splice(i,1);sfx('flee');alAdd(-20);say('연막탄을 피웠다. 연기 너머로 경보가 흐려진다. (경보 -20)','g');
@@ -9216,7 +9344,7 @@ function flushBeacon(){if(!SESS)return;if(R)syncRun();if(!saveDirty&&!R)return;s
 window.addEventListener('beforeunload',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 window.addEventListener('pagehide',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SESS&&(saveDirty||R))flushBeacon()});
-window.__SC={get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskCutinHtml,eskPixelFx,clearEskPixelFx,ESK_FX,ESK_PIX_DUR,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES};
+window.__SC={get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskCutinHtml,eskPixelFx,clearEskPixelFx,clearP2Cutin,p2CutinShow,p2GimmickOf,P2_CUT_MS,P2_GIMMICK,ESK_FX,ESK_PIX_DUR,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,fxOverlayShow,clearFxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES};
 boot();
 
 // Netlify 배지 제거 (CSS 보조)
