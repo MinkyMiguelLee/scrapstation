@@ -5,6 +5,17 @@ const NICK = /^[가-힣A-Za-z0-9_]{2,12}$/;
 const LID = /^[A-Za-z0-9_]{4,20}$/;
 // Google 로그인: Google Cloud에서 발급한 웹 클라이언트 ID를 Netlify 환경변수 GOOGLE_CLIENT_ID 에 넣으면 활성화됩니다.
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
+/* ============================================================
+ * v2.1.0 Phase 7 — 관리자 판별 · 접속자 트래킹 · 유저 피드백
+ *  · ADMIN_EMAILS: Google 로그인이 검증한 이메일(email_verified=true)이 이 목록에 있을 때만 관리자(isAdmin=true).
+ *    환경변수 ADMIN_EMAIL(쉼표 구분)으로 추가 지정할 수 있다. ID/PW 계정은 이메일이 없으므로 항상 비관리자.
+ *  · 접속자: KST 오늘 날짜 키 `vis:{YYYY-MM-DD}` 에 게스트(익명 vid 중복 제거)와
+ *    회원(닉네임·최고층·심층·최근시각·접속횟수)을 기록한다.
+ *  · 피드백: Netlify Blobs `fb:list` 키에 최신순 배열(최대 200건)로 저장한다.
+ * ============================================================ */
+const ADMIN_EMAILS = ['zzon2004@gmail.com', 'lee.mk@gsretail.com']
+  .concat(String(process.env.ADMIN_EMAIL || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean));
+const isAdminUser = (u) => !!(u && u.email && ADMIN_EMAILS.includes(String(u.email).toLowerCase()));
 const nkey = (n) => 'n:' + n.toLowerCase();
 async function nickTaken(store, nick, myId) {
   const o = await store.get(nkey(nick), { type: 'json' });
@@ -13,7 +24,8 @@ async function nickTaken(store, nick, myId) {
   return !!(l && l.id !== myId && (l.id || l.nick).toLowerCase() !== (myId || '').toLowerCase());
 }
 const SEED = /^[\w가-힣\- ]{1,24}$/;
-const UP_CAP = { hp: 30, atk: 30, def: 30, cr: 20, dg: 15, en: 5, rg: 10, sc: 20, kit: 5 };
+/* v2.1.0 Phase 7: 전술 백팩(bag) 추가 — kit 은 구버전 호환용으로 남겨 둔다(클라이언트는 bag 사용) */
+const UP_CAP = { hp: 30, atk: 30, def: 30, cr: 20, dg: 15, en: 5, rg: 10, sc: 20, kit: 5, bag: 5 };
 const MAX_FLOOR = 99;
 const HARD_FLOOR = 1e6;
 const MOD_IDS = ['famine', 'glass', 'brute', 'scarce'];
@@ -169,15 +181,29 @@ function sanitize(d, prev) {
     .map((h) => ({ s: String(h.s), f: int(h.f, 1, HARD_FLOOR, 1), r: ['dead', 'win', 'quit'].includes(h.r) ? h.r : 'dead', k: int(h.k, 0, 99999), c: CLS_IDS.includes(h.c) ? h.c : '', g: int(h.g, 0, 99999), rk: int(h.rk, 0, 5) }));
   const newEntries = mhist.filter((h) => !prevSigs.has(sig(h))).slice(0, 1);
   const hist = [...newEntries, ...pHist].slice(0, 10);
-  // 파편: 새 hist 보상 + 일일 미션 상한 200 + 심층 신기록×30 + 함선 발진×300 (+ 신규 계정 게스트 승계)
+  /* v2.1.0 Phase 7 — 업적·도감 보상 수령 기록(achPaid·cdxPaid) 병합 및 파편 여유분
+   *  · 이전 저장(pm)에 있던 수령 기록은 항상 보존하고, 새로 추가된 항목만 보상으로 인정한다.
+   *  · 업적 보상은 1건당 최대 150 파편(ACH[].sc), 도감 보상은 1건당 최대 15 파편(cdxReward 규칙)이다.
+   *  · 이 여유분을 allowed 에 더하지 않으면 보상으로 받은 파편이 저장 시점에 서버에서 깎인다. */
+  const pAch = Array.isArray(pm.achPaid) ? pm.achPaid : [];
+  const achPaid = unionList(pAch, m.achPaid, 200, (x) => (typeof x === 'string' && /^[A-Za-z0-9_]{1,24}$/.test(x)) ? x : -1);
+  const pCdx = Array.isArray(pm.cdxPaid) ? pm.cdxPaid : [];
+  const cdxPaid = unionList(pCdx, m.cdxPaid, 400, (x) => (typeof x === 'string' && /^[mire]:.+$/.test(x)) ? str(x, 40) : -1);
+  const newAchCount = achPaid.filter((x) => !pAch.includes(x)).length;
+  const newCdxCount = cdxPaid.filter((x) => !pCdx.includes(x)).length;
+  // 파편: 새 hist 보상 + 일일 미션 상한 200 + 심층 신기록×30 + 함선 발진×300 + 업적/도감 보상 여유분 (+ 신규 계정 게스트 승계)
   const pLaunch = int(prev && prev.ship && prev.ship.launched, 0, 99);
   const nLaunch = Math.max(pLaunch, Math.min(pLaunch + 1, int(d.ship && d.ship.launched, 0, 1e6)));
   const sumG = newEntries.reduce((a, h) => a + (h.g | 0), 0);
-  const allowed = freshAcct ? 1e9 : (sumG + 200 + deepDelta * 30 + Math.max(0, nLaunch - pLaunch) * 300);
+  const allowed = freshAcct ? 1e9 : (sumG + 200 + deepDelta * 30 + Math.max(0, nLaunch - pLaunch) * 300 + newAchCount * 150 + newCdxCount * 15);
   const meta = {
     cls: Array.from(new Set(['scav', ...pc, ...nc])),
     shards: Math.max(0, Math.min(int(m.shards, 0, 1e9), pshards + allowed)),
     up,
+    /* v2.1.0 Phase 7: 신규 메타 화이트리스트 — 업적/도감 보상 수령 기록(합집합), 도크 튜토리얼 완료(0/1 최대값) */
+    achPaid,
+    cdxPaid,
+    dockTut: Math.max(int(pm.dockTut, 0, 1), int(m.dockTut, 0, 1)),
     best: nBest,
     runs: Math.max(int(pm.runs, 0, 1e6), int(m.runs, 0, 1e6)),
     tutDone: (pm.tutDone || m.tutDone) ? 1 : 0,   // v2.0.3: 튜토리얼 완료 표시(신규 로그인 프롤로그 1회 진입 판정)
@@ -195,8 +221,9 @@ function sanitize(d, prev) {
       for (const k of ks) p[k] = int(q.p && q.p[k], 0, 999);
       return { d: String(q.d), ks, p, c: (Array.isArray(q.c) ? q.c : []).filter((k) => ks.includes(k)).filter((k, i, a) => a.indexOf(k) === i) };
     })(),
-    logs: unionList(pm.logs, m.logs, 15, (x) => rng(x, 15) > 0 ? Number(x) : -1),
-    term: unionList(pm.term, m.term, 40, (x) => (typeof x === 'string' && /^(kai|sera|dock|sec)\d$/.test(x)) ? x : -1),
+    /* v2.1.0 Phase 7: 구역 기록 15편 + 심층 단편 12편 = 27편까지 보존, 연속 단말 시리즈 7종(kai·sera·dock·sec·mother·deep·chute) 60편까지 보존 */
+    logs: unionList(pm.logs, m.logs, 27, (x) => rng(x, 27) > 0 ? Number(x) : -1),
+    term: unionList(pm.term, m.term, 60, (x) => (typeof x === 'string' && /^(kai|sera|dock|sec|mother|deep|chute)\d$/.test(x)) ? x : -1),
     sprint: (() => { const q = m.sprint && typeof m.sprint === 'object' ? m.sprint : null; if (!q || !DATE.test(String(q.date)) || ![kstToday(), kstToday(-1)].includes(String(q.date))) return null; return { date: String(q.date), turns: int(q.turns, 0, 1e7), time: int(q.time, 0, 1e7) }; })(),
     codex: {
       m: unionList(pm.codex && pm.codex.m, m.codex && m.codex.m, 40, (x) => rng(x, 130)),
@@ -244,6 +271,43 @@ async function issue(store, u) {
   u.toks = [...(u.toks || []).filter((t) => t.exp > now), { h: sha(token), exp: now + TOKEN_TTL }].slice(-8);
   await store.setJSON(key(uid), u);
   return token;
+}
+
+/* ============================================================
+ * v2.1.0 Phase 7 — 오늘의 접속자 기록 (KST 날짜 키 vis:{YYYY-MM-DD})
+ *  구조: { date, guests: [익명 vid...], users: { [id]: { nick, best, deep, ts, count } } }
+ *  · count=true 는 접속 1회(핑)로 접속횟수를 올리고, load/save/login 자동 기록은 정보만 갱신한다.
+ *  · 기록 실패가 로그인·저장을 막지 않도록 모든 오류는 조용히 무시한다.
+ * ============================================================ */
+async function trackVisit(store, o) {
+  try {
+    const today = kstToday();
+    const k = 'vis:' + today;
+    const v = (await store.get(k, { type: 'json' })) || {};
+    if (!Array.isArray(v.guests)) v.guests = [];
+    if (!v.users || typeof v.users !== 'object') v.users = {};
+    v.date = today;
+    const now = Date.now();
+    if (o.u) {
+      const id = String(o.u.id || o.u.nick || '');
+      if (!id) return;
+      const m = (o.u.data && o.u.data.meta) || {};
+      const p = v.users[id] || { nick: '', best: 0, deep: 0, ts: 0, count: 0 };
+      v.users[id] = {
+        nick: o.u.nick || p.nick || '',
+        best: Math.max(int(p.best, 0, HARD_FLOOR), int(m.best, 0, HARD_FLOOR)),
+        deep: Math.max(int(p.deep, 0, HARD_FLOOR), int(m.deep, 0, HARD_FLOOR)),
+        ts: now,
+        count: int(p.count, 0, 1e6) + (o.count ? 1 : 0),
+      };
+    } else if (o.vid) {
+      const vid = str(o.vid, 64).replace(/[^A-Za-z0-9_-]/g, '');
+      if (!vid) return;
+      if (!v.guests.includes(vid)) v.guests.push(vid);
+      if (v.guests.length > 5000) v.guests = v.guests.slice(-5000);
+    } else return;
+    await store.setJSON(k, v);
+  } catch {}
 }
 
 export async function handle(req, store) {
@@ -298,7 +362,46 @@ export async function handle(req, store) {
     return json({ rows: out });
   }
   if (b.action === 'cfg') return json({ google: GOOGLE_CLIENT_ID });
-  const view = (u, token) => ({ token, id: u.id || u.nick, nick: u.nick || '', data: u.data });
+  const view = (u, token) => ({ token, id: u.id || u.nick, nick: u.nick || '', data: u.data, isAdmin: isAdminUser(u) });
+
+  /* ============================================================
+   * v2.1.0 Phase 7 — 유저 피드백 (게스트·로그인 모두 제출 가능)
+   *  · type: 'bug' | 'idea' | 'balance' | 'etc', text: 2~500자
+   *  · Blobs `fb:list` 에 최신순으로 쌓고 최대 200건만 보관한다.
+   * ============================================================ */
+  if (b.action === 'feedback') {
+    const type = ['bug', 'idea', 'balance', 'etc'].includes(b.type) ? b.type : '';
+    const text = String(b.text == null ? '' : b.text).trim();
+    if (!type) return json({ error: '제보 유형을 선택하세요.' }, 400);
+    if (text.length < 2 || text.length > 500) return json({ error: '내용은 2~500자로 입력하세요.' }, 400);
+    let uid = '';
+    let nick = str(b.nick, 12).trim();
+    if (b.id && b.token) {
+      try { const fu = await auth(store, String(b.id), b.token); if (fu) { uid = fu.id || fu.nick || ''; nick = fu.nick || nick; } } catch {}
+    }
+    const now = Date.now();
+    const item = {
+      id: now.toString(36) + crypto.randomBytes(3).toString('hex'),
+      ts: now, date: kstToday(), type, text,
+      nick: nick || '게스트', uid, ver: str(b.ver, 16),
+    };
+    const list = (await store.get('fb:list', { type: 'json' })) || [];
+    const next = [item, ...(Array.isArray(list) ? list : [])].slice(0, 200);
+    await store.setJSON('fb:list', next);
+    return json({ ok: true, id: item.id });
+  }
+
+  /* ============================================================
+   * v2.1.0 Phase 7 — 접속자 핑 (부팅·로그인 시 클라이언트가 1회 호출)
+   *  · id+token 이 유효하면 회원으로, 아니면 익명 vid 게스트로 오늘 접속에 기록한다.
+   * ============================================================ */
+  if (b.action === 'ping') {
+    let fu = null;
+    if (b.id && b.token) { try { fu = await auth(store, String(b.id), b.token); } catch {} }
+    if (fu) await trackVisit(store, { u: fu, count: true });
+    else if (b.vid) await trackVisit(store, { vid: String(b.vid), count: true });
+    return json({ ok: true });
+  }
 
   if (b.action === 'google') {
     if (!GOOGLE_CLIENT_ID) return json({ error: 'Google 로그인이 아직 설정되지 않았습니다.' }, 503);
@@ -312,7 +415,11 @@ export async function handle(req, store) {
     const id = 'g_' + String(info.sub).replace(/[^0-9A-Za-z]/g, '').slice(0, 40);
     let u = await store.get(key(id), { type: 'json' });
     if (!u) u = { id, nick: '', nickSet: false, google: true, toks: [], data: sanitize({}, null), created: Date.now() };
+    /* v2.1.0 Phase 7: Google 이 검증한 이메일(email_verified=true)만 저장 — 관리자 판별(isAdminUser)에 사용 */
+    const gEmail = (info.email_verified === true || info.email_verified === 'true') ? String(info.email || '').trim().toLowerCase() : '';
+    if (gEmail) u.email = gEmail;
     const token = await issue(store, u);
+    await trackVisit(store, { u, count: false });
     return json({ ...view(u, token), isNew: !u.nick });
   }
 
@@ -327,6 +434,7 @@ export async function handle(req, store) {
     const u = { id, nick, salt, it: ITER_NEW, ph: hashPin(pw, salt, ITER_NEW), fails: 0, lock: 0, toks: [], data: sanitize({}, null), created: Date.now() };
     await store.setJSON(nkey(nick), { id });
     const token = await issue(store, u);
+    await trackVisit(store, { u, count: false });
     return json(view(u, token));
   }
 
@@ -346,12 +454,37 @@ export async function handle(req, store) {
     if (uit < ITER_NEW) { u.it = ITER_NEW; u.ph = hashPin(String(b.pw || '').slice(0, 64), u.salt, ITER_NEW); }
     if (!u.id) { u.id = u.nick; u.legacyNick = true; }
     const token = await issue(store, u);
+    await trackVisit(store, { u, count: false });
     return json(view(u, token));
   }
 
   const u = await auth(store, String(b.id || ''), b.token);
   if (!u) return json({ error: '세션이 만료되었습니다. 다시 로그인하세요.' }, 401);
   const uid = u.id || u.nick;
+
+  /* ============================================================
+   * v2.1.0 Phase 7 — 관리자 전용 현황 대시보드 조회
+   *  · 서버에 저장된 u.email 이 ADMIN_EMAILS 에 없으면 403 Forbidden.
+   *  · 응답: 오늘 접속자 수(총·회원·게스트), 회원 접속 리스트(최근순), 최신 피드백 50건
+   * ============================================================ */
+  if (b.action === 'adminView') {
+    if (!isAdminUser(u)) return json({ error: 'Forbidden' }, 403);
+    const today = kstToday();
+    const vis = (await store.get('vis:' + today, { type: 'json' })) || { date: today, guests: [], users: {} };
+    const guests = Array.isArray(vis.guests) ? vis.guests : [];
+    const users = Object.entries(vis.users && typeof vis.users === 'object' ? vis.users : {})
+      .map(([id, v]) => ({
+        id, nick: (v && v.nick) || '',
+        best: int(v && v.best, 0, HARD_FLOOR), deep: int(v && v.deep, 0, HARD_FLOOR),
+        ts: int(v && v.ts, 0, 4e12), count: int(v && v.count, 0, 1e6),
+      }))
+      .sort((a, c) => c.ts - a.ts);
+    const fbs = (await store.get('fb:list', { type: 'json' })) || [];
+    return json({
+      today, guestCount: guests.length, userCount: users.length, totalCount: guests.length + users.length,
+      users, feedbacks: (Array.isArray(fbs) ? fbs : []).slice(0, 50),
+    });
+  }
 
   if (b.action === 'setNick') {
     const nick = String(b.nick || '').trim();
@@ -365,7 +498,7 @@ export async function handle(req, store) {
   }
   if (['submit', 'wsubmit', 'shipShow', 'sprintSubmit', 'deepSubmit'].includes(b.action) && !u.nick) return json({ error: '닉네임을 먼저 설정하세요.' }, 400);
 
-  if (b.action === 'load') return json({ data: u.data });
+  if (b.action === 'load') { await trackVisit(store, { u, count: false }); return json({ data: u.data, nick: u.nick || '', isAdmin: isAdminUser(u) }); }
   if (b.action === 'submit') {
     const date = String(b.date);
     if (!DATE.test(date) || ![kstToday(), kstToday(-1)].includes(date)) return json({ error: 'bad date' }, 400);
@@ -455,6 +588,7 @@ export async function handle(req, store) {
     if (JSON.stringify(b.data || {}).length > 30000) return json({ error: 'too large' }, 413);
     u.data = sanitize(b.data, u.data);
     await store.setJSON(key(uid), u);
+    await trackVisit(store, { u, count: false });
     return json({ ok: true, data: u.data });
   }
   return json({ error: 'unknown action' }, 400);
