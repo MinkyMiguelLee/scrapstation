@@ -270,7 +270,7 @@ body.cmb .ecard .stage>img{width:auto!important;height:100%!important;max-height
 .qbar button{min-height:28px!important;height:28px;padding:0 6px;font-size:11px;display:flex;align-items:center;justify-content:center;gap:4px;background:#0d131a}
 .qbar button i{font-style:normal;font-size:10.5px;color:var(--acc)}
 .qbar button.on{border-color:var(--acc);color:var(--acc)}
-.cact{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.cact button{padding:5px 2px;line-height:1.2;font-size:12.5px}.cact button small{display:block;font-size:9.5px;margin-top:1px}.cact .s2{grid-column:span 2}.cact .s3{grid-column:span 3}
+.cact{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.cact button{padding:5px 2px;line-height:1.2;font-size:12.5px}.cact button small{display:block;font-size:9.5px;margin-top:1px}/* v2.1.0 Phase 4: 예상 데미지 서브텍스트 — 한 줄 고정(버튼 2줄 유지) */.cact button small.est{font-size:9px;letter-spacing:0;white-space:nowrap}.cact .s2{grid-column:span 2}.cact .s3{grid-column:span 3}
 .cact.items{max-height:38vh;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.cact.items .full{grid-column:span 2}
 .ecard{padding:8px}.ecard .stage{padding:2px 0}.ecard .en-name{font-size:15px}
 .ctx{display:flex;flex-direction:column;gap:6px;margin:8px 0 18px}.ctx button{width:100%;min-height:46px}
@@ -301,8 +301,8 @@ body.cmb .mapcard .mapwrap{flex:1 1 0;min-height:0;height:auto}
 body.cmb .mapcard .mapleg{display:none}
 body.cmb .hint{order:1;font-size:10.5px;margin:3px 0;height:auto;max-height:3.2em;line-height:1.2;overflow:hidden;flex:0 0 auto}
 body.cmb .card.clr{order:2;padding:5px;font-size:11px;margin:4px 0 6px}
-body.cmb{--lgl:3;--mph:40dvh}
-body.cmb #log{height:calc(var(--lgl) * 1.35em + 10px)!important}
+body.cmb{--lgl:5;--mph:40dvh} /* v2.0.5 Phase1: 전투 로그 3줄 → 5줄 확대 */
+body.cmb #log{height:calc(var(--lgl) * 1.35em + 12px)!important} /* v2.0.5 Phase1: 패딩 10px + 테두리 2px 포함해 5줄이 꽉 차게 */
 body.ls1.cmb #log{flex:1 1 0!important;height:auto!important;min-height:0}
 body.ls1.cmb .mapcard,body.ls1.cmb .hint,body.ls1.cmb .ecard .stage{display:none!important}
 body.ls1.cmb .ecard{flex:0 0 auto}
@@ -1086,6 +1086,40 @@ input::placeholder,textarea::placeholder{color:#5a6675}
 @keyframes dfxBars{0%{opacity:.9;transform:translateY(0)}18%{transform:translateY(-26px)}34%{transform:translateY(18px);opacity:.7}50%{transform:translateY(-12px);opacity:.9}66%{transform:translateY(10px);opacity:.6}80%{transform:translateY(-4px);opacity:.25}90%,100%{opacity:0;transform:none}}
 @keyframes dfxGlitchTxt{0%{opacity:1;transform:translate(0) skewX(0)}7%{opacity:.35;transform:translate(-8px,2px) skewX(-10deg)}14%{opacity:1;transform:translate(6px,-2px) skewX(7deg)}22%{opacity:.5;transform:translate(-4px,1px)}30%{opacity:1;transform:none}38%{opacity:.3;transform:translate(5px,-1px) skewX(5deg)}46%{opacity:1;transform:none}55%{opacity:.55;transform:translate(-6px,1px) skewX(-4deg)}63%{opacity:1;transform:none}72%{opacity:.4;transform:none}80%{opacity:.8}88%{opacity:0}100%{opacity:0}}
 
+/* ===== v2.0.5 Phase2: 턴 배지 · 적 EN 게이지 · 인텐트 팁 · 출격 전 보급품 · 도크 튜토리얼 ===== */
+.turnbar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.tbadge{display:inline-block;font-family:'IBM Plex Mono','Limgul12',monospace;font-size:11px;letter-spacing:.08em;padding:1px 7px;border:1px solid var(--grn);color:var(--grn);background:rgba(76,212,128,.08);text-shadow:0 0 6px rgba(76,212,128,.5);white-space:nowrap}
+.tbadge.en{border-color:var(--red);color:var(--red);background:rgba(214,69,69,.1);text-shadow:0 0 6px rgba(214,69,69,.6);animation:blink .5s steps(2) infinite}
+.enk{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;margin-top:2px}
+.enk b{display:inline-block;width:14px;height:7px;border:1px solid #6c7fa0;background:#05070a}
+.enk b.on{background:#8fb3cc;border-color:#c6d0da;box-shadow:0 0 5px #8fb3cc}
+.enk .dim{margin-left:3px}
+.intent.tap{cursor:pointer;border:1px dashed #3a4c5e;border-radius:4px;padding:1px 4px}
+.itipbox{margin-top:3px;padding:3px 6px;border:1px solid var(--acc);border-radius:4px;background:rgba(212,155,58,.1);color:var(--tx);font-size:11.5px;line-height:1.4}
+body.cmb .itipbox{font-size:10.5px;padding:2px 5px;margin-top:2px}
+.selfd{color:var(--red);animation:blink .45s steps(2) infinite}
+/* v2.1.0 Phase 3: 출격 보급품 — 슬림 다크 SF 터미널 3열 그리드 */
+.prepc{padding:7px 8px}
+.prepc .prephd{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;margin-bottom:6px;font-family:'IBM Plex Mono','Limgul12',monospace;letter-spacing:.02em}
+.prepc .prephd .acc{font-weight:700}
+.prepc .prepgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.prepc .prepi{min-width:0;border:1px solid #2a3644;border-radius:3px;background:linear-gradient(180deg,#101821,#0a0f16);padding:5px 3px;text-align:center}
+.prepc .prepi.on{border-color:var(--acc);box-shadow:inset 0 0 10px rgba(212,155,58,.12)}
+.prepc .prepn{font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prepc .prepe{font-size:10px;line-height:1.3;color:var(--dim);margin-top:1px;white-space:nowrap}
+.prepc .prepctl{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:4px}
+.prepc .prepctl button{min-height:24px!important;width:26px;padding:0;font-size:14px;line-height:1;border-radius:2px}
+.prepc .pcnt{display:inline-block;min-width:16px;text-align:center;color:var(--dim);font-family:'IBM Plex Mono',monospace;font-size:12px}
+.prepc .pcnt.on{color:var(--acc)}
+/* v2.1.0 Phase 3: 수문장 · 보스 2페이즈 기믹 배지 */
+.p2badge{display:inline-block;font-family:'IBM Plex Mono','Limgul12',monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:1px 7px;border:1px solid var(--red);color:#ffb3b3;background:rgba(214,69,69,.18);text-shadow:0 0 8px rgba(214,69,69,.8);box-shadow:0 0 8px rgba(214,69,69,.35);white-space:nowrap;animation:p2glow 1.1s ease-in-out infinite}
+@keyframes p2glow{50%{box-shadow:0 0 14px rgba(214,69,69,.65);border-color:#ff6b6b}}
+.gmk{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:1.3;padding:1px 6px;margin-top:3px;border:1px solid #3a4c5e;border-radius:3px;background:rgba(10,16,24,.7);color:#c6d0da}
+.gmk.hot{border-color:var(--red);color:#ffb3b3;background:rgba(214,69,69,.12)}
+.gmk.acc{border-color:var(--acc);color:var(--acc);background:rgba(212,155,58,.1)}
+.gmkrow{display:flex;flex-wrap:wrap;gap:4px}
+/* v2.1.0 Phase 5: 전투 하단 보조 바는 가방을 제거하고 장비 | 도주 | 메뉴 3열(기본 .qbar 3열 그리드)로 배치 */
+.dtutc{border-color:var(--acc)!important}
 </style>
 
 </head>
@@ -1109,8 +1143,29 @@ input::placeholder,textarea::placeholder{color:#5a6675}
  *  · NOTICE_SEEN_KEY: 마지막으로 읽은 공지 버전을 기억하는 localStorage 키.
  *                     NOTICES[0].ver(최신 공지)와 다르면 타이틀 [공지사항] 버튼에 크림슨 [N] 배지를 띄운다.
  * ============================================================ */
-const APP_VER = 'v2.0.4';
+const APP_VER = 'v2.1.0';
 const NOTICES = [
+  {
+    ver: 'v2.1.0',
+    date: '2026-12-23',
+    title: 'Phase 3 — 수문장·보스 2페이즈 기믹 · 출격 보급품 3열 리디자인 · 지름길 이벤트',
+    items: [
+      '전투 턴 선후공 분리 — 플레이어 턴/적 턴을 구분하고 적 턴 동안 입력 잠금',
+      '적 EN 게이지·고유 스킬 추가, 기습 선공·자폭 모드 개체 등장',
+      '4·8·12층 수문장 전용 기믹 — 격벽 실드, 포탑 연격·집속포 충전, 반사 장갑·전술 교란',
+      '5·10·15층 보스 2페이즈(HP 50% 이하 각성) — 압착 카운트다운, 시스템 해킹·드론 방벽, 용광로 과열',
+      '3단계 전투 튜토리얼(방어 → 스킬 → 처치)과 도크 튜토리얼 추가',
+      '도감·업적 달성 시 파편 보상 지급, 전술 백팩 가방 칸 확장 영구 강화 추가',
+      '출격 전 보급품(수리킷·비상식량·물) — 도크 메인에서 제거하고 출격 화면 3열 컴팩트 UI로 이동',
+      '신규 이벤트 「비상 화물 슈트」 — 일반 층에서 +2층 강하 지름길(보스층은 건너뛰지 않음)',
+      '전투 액션 [회피] 추가 — EN 1로 이번 턴 회피율 +70%(상한 90%), 파쇄 강타·관통 공격도 회피 가능 · 도주 버튼은 전투 중 하단 보조 바(장비·도주·메뉴 3열)로 이동',
+      '무기 최소~최대 데미지 도입 — [안정]·[폭발]·[정밀] 특성별 편차와 "공격 N~M" 표기, 공격·스킬 버튼에 실시간 예상 데미지(예상 N~M) 표시',
+      '5·10·15층 보스 PHASE 2 각성 시 전용 2페이즈 외형(*_p2)으로 스프라이트 즉시 교체',
+      '심층 전용 보스 3종 — 20층 「네메시스」(중력 왜곡) · 25층 「아르콘」(절대 방벽) · 30층+ 「오메가 제로」(코어 침식), 각 2페이즈 고유 기믹',
+      '심층 방어력 스케일링 완화(15층까지 8%/층 · 이후 4%/층, 일반 14·보스 20 상한)로 심층에서도 평타·스킬 정상 작동',
+      '함선 갤러리에 심층 최고 도달 층(심층 F층수) 표시 · 전투 중 하단 보조 바 가방 버튼 제거(장비·도주·메뉴 3열)'
+    ]
+  },
   {
     ver: 'v2.0.4',
     date: '2026-12-22',
@@ -1230,20 +1285,21 @@ const UPS={
   en:{n:'보조 축전기',d:'최대 EN +1',base:60,cap:5},
   rg:{n:'나노 재생기',d:'턴당 HP 회수 +1',base:35,cap:10},
   sc:{n:'고철 탐지기',d:'시작 스크랩 +20',base:20,cap:20},
-  kit:{n:'비상 키트',d:'시작 수리킷 +1',base:20,cap:5}
+  /* v2.0.5 Phase2: 비상 키트(kit) 제거 → 가방 칸 확장(bag)으로 교체 (최대 +10칸) */
+  bag:{n:'전술 백팩',d:'가방 최대 칸 +2',base:30,cap:5}
 };
 const upCost=(u,l)=>{const lin=u.base*(1+l*0.6),ex=l>=10?u.base*Math.pow(1.22,l-9):0;return Math.round(lin+ex)};
 const ENEMIES=[
- {n:'고장난 청소 드론',hp:16,at:4,df:0,t:''},
- {n:'변이 쥐떼',hp:12,at:3,df:0,t:'swarm'},
+ {n:'고장난 청소 드론',hp:16,at:4,df:0,t:'',sd:1},   /* v2.0.5 Phase2: 자폭 모드 */
+ {n:'변이 쥐떼',hp:12,at:3,df:0,t:'swarm',amb:1},   /* v2.0.5 Phase2: 기습 선공 */
  {n:'경비 로봇',hp:26,at:5,df:2,t:''},
- {n:'진공 거미',hp:20,at:6,df:1,t:''},
+ {n:'진공 거미',hp:20,at:6,df:1,t:'',amb:1},   /* v2.0.5 Phase2: 기습 선공 */
  {n:'플라즈마 유령',hp:18,at:7,df:0,t:'evade'},
  {n:'폐기물 슬라임',hp:30,at:4,df:1,t:''},
  {n:'독침 말벌 군체',hp:15,at:4,df:0,t:'poison',mn:2},
  {n:'가시 갑각충',hp:28,at:5,df:3,t:'thorn',mn:3},
  {n:'재생 변이체',hp:34,at:5,df:1,t:'regen',mn:3},
- {n:'약탈자 드론',hp:22,at:4,df:1,t:'steal',mn:2},
+ {n:'약탈자 드론',hp:22,at:4,df:1,t:'steal',mn:2,sd:1},   /* v2.0.5 Phase2: 자폭 모드 */
  {n:'분열 슬라임',hp:26,at:4,df:1,t:'split',mn:4},
  {n:'충전 포대',hp:30,at:8,df:4,t:'charge',mn:5},
  {n:'광폭 작업기',hp:32,at:4,df:2,t:'berserk',mn:5},
@@ -1255,14 +1311,14 @@ const ENEMIES=[
  {n:'방벽 드론',hp:24,at:4,df:2,t:'bshield',mn:3},
  {n:'쌍두 사냥견',hp:26,at:4,df:1,t:'dual',mn:2},
  {n:'위상 포식자',hp:22,at:7,df:0,t:'phase',mn:6},
- {n:'자폭 드론',hp:14,at:3,df:0,t:'boom',mn:2},
+ {n:'자폭 드론',hp:14,at:3,df:0,t:'boom',mn:2,sd:1},   /* v2.0.5 Phase2: 자폭 모드 */
  {n:'정비 드론',hp:30,at:4,df:2,t:'heal',mn:5},
  {n:'부식 점액',hp:28,at:5,df:1,t:'rust',mn:4},
  {n:'저격 로봇',hp:20,at:10,df:1,t:'snipe',mn:7},
  {n:'철갑 거북',hp:40,at:4,df:6,t:'armor',mn:6},
  {n:'저주받은 인형',hp:26,at:5,df:1,t:'curse',mn:5},
  {n:'돌연변이 거수',hp:60,at:8,df:2,t:'giant',mn:9}];
-ENEMIES.push({n:'심연 추적자',hp:36,at:8,df:3,t:'phase',mn:16,sp:'위상 포식자'},{n:'균열 포식체',hp:44,at:8,df:4,t:'drain',mn:18,sp:'공허 포식자'},{n:'부식 거신',hp:70,at:7,df:6,t:'giant',mn:20,sp:'돌연변이 거수'});
+ENEMIES.push({n:'심연 추적자',hp:36,at:8,df:3,t:'phase',mn:16,sp:'위상 포식자',amb:1},{n:'균열 포식체',hp:44,at:8,df:4,t:'drain',mn:18,sp:'공허 포식자'},{n:'부식 거신',hp:70,at:7,df:6,t:'giant',mn:20,sp:'돌연변이 거수'});
 const TRAIT={poison:'☣ 독침: 맞으면 중독',thorn:'✱ 가시 외피: 공격 시 반사 피해',regen:'✚ 재생: 매 턴 최대 HP 5% 회복',steal:'⚠ 약탈: 소모품을 훔친다 (처치 시 회수)',split:'❖ 분열: 처음 쓰러지면 작게 부활',charge:'⚡ 충전 포: 충전 후 강력한 일격',berserk:'☠ 광폭: 턴마다 공격력 상승',jam:'≋ 교란: 과충전 샷 봉인',drain:'◈ 에너지 흡수',mimic:'▣ 미믹: 상자로 위장한 포식자',vamp:'♥ 흡혈: 준 피해의 절반을 회복',burn:'♨ 화염: 맞으면 화상(지속 피해)',bshield:'◇ 방벽: 첫 공격을 흡수 (폭발 피해는 관통)',dual:'⫴ 쌍두: 한 번에 2연속 공격',phase:'◌ 위상 이동: 35% 확률로 공격 회피',boom:'✹ 자폭: 쓰러질 때 폭발',heal:'✚ 자가 수리: 매 턴 HP 8% 회복',rust:'⚙ 부식: 맞을 때마다 방어력 감소',snipe:'⌖ 저격: 방어력의 절반을 무시',armor:'▦ 중장갑: 방어력이 매우 높다',curse:'☾ 저주: 맞으면 공격력 약화',giant:'▲ 거구: 강타가 잦다',guardian:'⛨ 수문장: 방어 태세와 파쇄 강타로 버틴다',sentinel:'◎ 센티넬: 연격과 집속포로 압박한다'};
 const BOSSES={5:{n:'해체 크레인 「스크래퍼」',hp:90,at:9,df:3,t:'boss'},10:{n:'궤도 유지보수 기체 「세라프」',hp:190,at:14,df:5,t:'boss'},15:{n:'심층 리바이어던',hp:320,at:19,df:7,t:'boss'}};
 const GATE={4:{n:'격벽 파수꾼',id:'gate_warden',hp:70,at:8,df:2,t:'guardian',d:'구역 간 밀수·무단 이동을 막던 자동 격벽 경비 유닛. 봉쇄 이후 통행 코드가 말소된 작업자를 차단한다. 방어 태세와 파쇄 강타로 버틴다.'},8:{n:'중장갑 센티넬',id:'gate_sentinel',hp:150,at:12,df:4,t:'sentinel',d:'중층 산업 보안층의 자동 격벽 경비 유닛. 궤도 포탑형으로 연격과 집속포로 압박한다. 무인 해체 모드에서 차단·회수 임무를 수행한다.'},12:{n:'코어 문지기',id:'gate_warden_x',hp:255,at:17,df:6,t:'guardian',d:'심층 코어 격벽 전용 대형 경비 유닛. 통행 코드가 말소된 작업자를 차단하며 방어 태세와 파쇄 강타가 잦다.'}};
@@ -1270,95 +1326,119 @@ const BOSS_VAR={
  5:[{n:'해체 크레인 「스크래퍼」',hp:90,at:9,df:3,t:'boss',img:'b05'},{n:'용접 크랩 「크라브」',hp:96,at:9,df:4,t:'boss',img:'boss_krab'}],
  10:[{n:'관리 노드 「M.O.T.H.E.R.」',hp:190,at:14,df:5,t:'boss',img:'b10'},{n:'궤도 유지보수 기체 「세라프」',hp:198,at:14,df:5,t:'boss',img:'boss_seraph'}],
  15:[{n:'용광로 관리 중기 「리바이어던」',hp:320,at:19,df:7,t:'boss',img:'b15'},{n:'심층 리바이어던',hp:328,at:19,df:7,t:'boss',img:'boss_leviathan'}]};
+/* v2.1.0 Phase 5 — 심층(20·25·30층+) 전용 보스 3종
+ *  · dk : 심층 보스 2페이즈 고유 기믹 식별자 ('nemesis' | 'archon' | 'omega')
+ *  · 20층 네메시스(중력 왜곡) · 25층 아르콘(절대 방벽) · 30층 오메가 제로 확정, 35층 이상은 오메가 제로 65% / 심층 리바이어던 35% */
 function bossOf(f){
   if(BOSS_VAR[f]){const a=BOSS_VAR[f];const r=rngFrom((R?R.seed:'')+'|B'+f);return a[Math.floor(r()*a.length)]}
-  if(f>15&&f%5===0){const r=rngFrom((R?R.seed:'')+'|B'+f);const hp=320+45*(f-15),at=19+Math.round((f-15)*1.1),df=7+Math.floor((f-15)/3);return r()<0.35?{n:'심층 리바이어던',hp,at,df,t:'boss',img:'boss_leviathan'}:{n:'심층 개체 「Ω-'+f+'」',hp,at,df,t:'boss',img:'b15'}}
+  if(f>15&&f%5===0){
+    const hp=320+45*(f-15),at=19+Math.round((f-15)*1.1),df=7+Math.floor((f-15)/3);
+    if(f===20)return {n:'공허 거신 「네메시스」',hp,at,df,t:'boss',img:'boss_nemesis',dk:'nemesis'};
+    if(f===25)return {n:'크로노스 코어 수호자 「아르콘」',hp,at,df,t:'boss',img:'boss_archon',dk:'archon'};
+    if(f===30)return {n:'심연의 군주 「오메가 제로」',hp,at,df,t:'boss',img:'boss_omega0',dk:'omega'};
+    const r=rngFrom((R?R.seed:'')+'|B'+f);
+    return r()<0.65?{n:'심연의 군주 「오메가 제로」',hp,at,df,t:'boss',img:'boss_omega0',dk:'omega'}:{n:'심층 리바이어던',hp,at,df,t:'boss',img:'boss_leviathan'};
+  }
   return null;
 }
 const MODS={famine:{n:'식량난',d:'시작 식량 없음 · 허기/갈증이 빨리 줄어든다',b:0.3},glass:{n:'유리 대포',d:'최대 HP -35% · 공격력 +30%',b:0.25},brute:{n:'거대 적',d:'적 HP +40% · 공격력 +15%',b:0.3},scarce:{n:'희소 보급',d:'적 드롭 확률 절반 · 시작 수리킷 -1',b:0.2}};
-const VARIANTS={v_burn:{n:'과열 구간',d:'적의 공격이 25% 확률로 화상을 입힌다 · 파편 +25%',b:0.25},v_bag:{n:'협소한 통로',d:'가방 15칸 · 파편 +30%',b:0.30},v_horde:{n:'대규모 출몰',d:'전투 승리 후 35% 확률로 추가 적 출현 · 파편 +50%',b:0.50}};
-const hasVar=k=>!!(R&&(R.vars||[]).includes(k));const invMax=()=>20-(hasVar('v_bag')?5:0);const varB=()=>((R&&R.vars)||[]).reduce((a,k)=>a+(VARIANTS[k]?VARIANTS[k].b:0),0);
+const VARIANTS={v_burn:{n:'과열 구간',d:'적의 공격이 25% 확률로 화상을 입힌다 · 파편 +25%',b:0.25},v_bag:{n:'협소한 통로',d:'가방 15칸 · 파편 +30%',b:0.30},v_horde:{n:'대규모 출몰',d:'전투 승리 후 방당 1회 35% 확률로 추가 적 출현 · 파편 +50%',b:0.50}};
+const hasVar=k=>!!(R&&(R.vars||[]).includes(k));/* v2.0.5 Phase2: 전술 백팩(bag) 영구 강화 — 최대 칸 +2/단계 */const invMax=()=>20-(hasVar('v_bag')?5:0)+((U&&U.meta&&U.meta.up?(U.meta.up.bag|0)*2:0));
+/* v2.0.5 Phase2: 출격 전 보급품 3종(수리킷·비상식량·물) — 개당 파편 8, 각 0~3개 */
+const PREP_ITEMS=[['kit','수리킷','HP+35%'],['ration','비상식량','허기+28'],['water','물','갈증+28']],PREP_COST=8;const varB=()=>((R&&R.vars)||[]).reduce((a,k)=>a+(VARIANTS[k]?VARIANTS[k].b:0),0);
 const PK={hp:'최대 HP +',at:'공격 +',df:'방어 +',cr:'치명 +',dg:'회피 +',en:'EN +',bar:'시작 에너지 바 +',water:'시작 정수 팩 +',shard:'파편 획득 +'};
+/* v2.0.5 Phase2: 모든 업적에 파편 보상(sc: 20~150)을 부여 — 달성 시 1회 지급(U.meta.achPaid) */
 const ACH=[
- {id:'r5',n:'유물 수집가',d:'유물 5종 도감 등록',ok:m=>(m.codex.r||[]).length>=5,p:{}},
- {id:'r10',n:'유물 사냥꾼',d:'유물 10종 도감 등록',ok:m=>(m.codex.r||[]).length>=10,p:{shard:0.05}},
- {id:'rall',n:'전시관 관장',d:'유물 전부 도감 등록',ok:m=>Object.keys(REL).every(k=>(m.codex.r||[]).includes(k)),p:{hp:3}},
- {id:'rleg',n:'전설을 쥐다',d:'전설 유물 3종 도감 등록',ok:m=>Object.keys(REL).filter(k=>REL[k].g===2&&(m.codex.r||[]).includes(k)).length>=3,p:{en:1}},
- {id:'k50',n:'폐기물 청소부',d:'누적 처치 50',ok:m=>m.kills>=50,p:{bar:1}},
- {id:'k300',n:'학살자',d:'누적 처치 300',ok:m=>m.kills>=300,p:{at:1}},
- {id:'f5',n:'5층 돌파',d:'최고 5층 도달',ok:m=>m.best>=5,p:{hp:4}},
- {id:'f10',n:'10층 돌파',d:'최고 10층 도달',ok:m=>m.best>=10,p:{df:1}},
- {id:'win',n:'정거장 정복',d:'15층 보스 격파',ok:m=>m.wins>=1,p:{at:1}},
- {id:'d20',n:'심연 탐사자',d:'심층 20층 도달',ok:m=>m.deep>=20,p:{cr:4}},
- {id:'d30',n:'끝없는 하강',d:'심층 30층 도달',ok:m=>m.deep>=30,p:{hp:8}},
- {id:'m10',n:'관찰자',d:'몬스터 10종 도감 등록',ok:m=>m.codex.m.length>=10,p:{en:1}},
- {id:'mall',n:'생태 도감 완성',d:'몬스터 전부 등록',ok:m=>m.codex.m.length>=ENEMIES.length+3,p:{dg:3}},
- {id:'i20',n:'수집가',d:'아이템 20종 도감 등록',ok:m=>m.codex.i.length>=20,p:{shard:0.05}},
- {id:'e10',n:'탐험가',d:'이벤트 10종 경험',ok:m=>m.codex.e.length>=10,p:{water:1}},
- {id:'r3',n:'위험 감수자',d:'위험도 3 해금',ok:m=>m.risk>=3,p:{shard:0.1}},
- {id:'risk5',n:'지옥 순례자',d:'위험도 5 해금',ok:m=>m.risk>=5,p:{at:1}},
- {id:'c3',n:'구조대원',d:'직업 3종 해금',ok:m=>m.cls.length>=3,p:{hp:4}},
- {id:'dl1',n:'오늘의 도전',d:'일일 던전 1회 도전',ok:m=>m.dn>=1,p:{water:1}},
- {id:'dl7',n:'단골 도전자',d:'일일 던전 7회 도전',ok:m=>m.dn>=7,p:{cr:3}},
- {id:'k10',n:'첫 사냥',d:'누적 처치 10',ok:m=>m.kills>=10,p:{}},
- {id:'k100',n:'폐기장의 사냥꾼',d:'누적 처치 100',ok:m=>m.kills>=100,p:{hp:3}},
- {id:'k1000',n:'궤도 묘지의 악몽',d:'누적 처치 1000',ok:m=>m.kills>=1000,p:{at:1,cr:2}},
- {id:'r1',n:'첫 출격',d:'1회 출격',ok:m=>m.runs>=1,p:{}},
- {id:'runs10',n:'단골 작업자',d:'10회 출격',ok:m=>m.runs>=10,p:{shard:0.03}},
- {id:'r30',n:'베테랑',d:'30회 출격',ok:m=>m.runs>=30,p:{hp:4}},
- {id:'r100',n:'정거장의 주민',d:'100회 출격',ok:m=>m.runs>=100,p:{shard:0.05}},
- {id:'f3',n:'첫 하강',d:'최고 3층 도달',ok:m=>m.best>=3,p:{}},
- {id:'f8',n:'깊은 곳으로',d:'최고 8층 도달',ok:m=>m.best>=8,p:{hp:3}},
- {id:'f13',n:'코어 인접',d:'최고 13층 도달',ok:m=>m.best>=13,p:{cr:2}},
- {id:'win3',n:'단골 정복자',d:'3회 정복',ok:m=>m.wins>=3,p:{hp:4}},
- {id:'win10',n:'정거장의 지배자',d:'10회 정복',ok:m=>m.wins>=10,p:{df:1}},
- {id:'d10',n:'심층 입문',d:'심층 10층 도달',ok:m=>m.deep>=10,p:{}},
- {id:'d40',n:'심연의 주민',d:'심층 40층 도달',ok:m=>m.deep>=40,p:{at:1}},
- {id:'d50',n:'바닥 없는 구멍',d:'심층 50층 도달',ok:m=>m.deep>=50,p:{en:1}},
- {id:'rk1',n:'위험 입문',d:'위험도 1 해금',ok:m=>m.risk>=1,p:{}},
- {id:'rk4',n:'위험 중독자',d:'위험도 4 해금',ok:m=>m.risk>=4,p:{shard:0.05}},
- {id:'c2',n:'첫 동료',d:'직업 2종 해금',ok:m=>m.cls.length>=2,p:{}},
- {id:'c5',n:'전원 집합',d:'직업 5종 모두 해금',ok:m=>m.cls.length>=5,p:{en:1}},
- {id:'dl3',n:'일일 작업자',d:'일일 던전 3회 도전',ok:m=>m.dn>=3,p:{}},
- {id:'dl14',n:'이주 노동자',d:'일일 던전 14회 도전',ok:m=>m.dn>=14,p:{shard:0.05}},
- {id:'dl30',n:'붙박이 작업자',d:'일일 던전 30회 도전',ok:m=>m.dn>=30,p:{hp:5}},
- {id:'m5',n:'생물 관찰',d:'몬스터 5종 도감 등록',ok:m=>m.codex.m.length>=5,p:{}},
- {id:'mn',n:'일반종 완전 조사',d:'일반 몬스터 전부 등록(보스 제외)',ok:m=>ENEMIES.every((_,i)=>m.codex.m.includes(i)),p:{dg:2}},
- {id:'mb',n:'보스 삼관왕',d:'보스 3종 모두 조우',ok:m=>[105,110,115].every(x=>m.codex.m.includes(x)),p:{cr:2}},
- {id:'i10',n:'주워 모으기',d:'아이템 10종 도감 등록',ok:m=>m.codex.i.length>=10,p:{}},
- {id:'i30',n:'만물상',d:'아이템 30종 도감 등록',ok:m=>m.codex.i.length>=30,p:{shard:0.05}},
- {id:'ic',n:'소모품 전문가',d:'소모품 전부 등록',ok:m=>Object.keys(CONS).every(k=>m.codex.i.includes(k)),p:{water:1}},
- {id:'iq',n:'장비 수집가',d:'장비 전부 등록',ok:m=>Object.values(BASE).every(a=>a.every(n=>m.codex.i.includes(n))),p:{dg:2}},
- {id:'e5',n:'호기심',d:'이벤트 5종 경험',ok:m=>m.codex.e.length>=5,p:{}},
- {id:'e15',n:'베테랑 탐험가',d:'이벤트 15종 경험',ok:m=>m.codex.e.length>=15,p:{bar:1}},
- {id:'eall',n:'모든 사연을 보다',d:'이벤트 전부 경험',ok:m=>EVENTS.every((_,i)=>m.codex.e.includes(i))&&m.codex.e.includes(99),p:{en:1}},
- {id:'up1',n:'첫 강화',d:'영구 강화 1회',ok:m=>(m.up.hp+m.up.atk+m.up.def+m.up.kit)>=1,p:{}},
- {id:'up20',n:'단련된 몸',d:'영구 강화 합계 20',ok:m=>(m.up.hp+m.up.atk+m.up.def+m.up.kit)>=20,p:{hp:4}},
- {id:'upall',n:'풀 개조',d:'영구 강화 전체 최대',ok:m=>Object.keys(UPS).every(k=>(m.up[k]|0)>=UPS[k].cap),p:{shard:0.1}},
- {id:'sh1',n:'조립 시작',d:'함선 부품 1개 보유',ok:()=>!!(U&&U.ship&&U.ship.owned.length>=1),p:{}},
- {id:'sh8',n:'부품 창고',d:'함선 부품 8개 보유',ok:()=>!!(U&&U.ship&&U.ship.owned.length>=8),p:{shard:0.03}},
- {id:'shl',n:'탈출선 발진',d:'함선을 발진시켰다',ok:()=>!!(U&&U.ship&&U.ship.launched),p:{shard:0.1}},
- {id:'m20',n:'표본 수집가',d:'몬스터 20종 도감 등록',ok:m=>m.codex.m.length>=20,p:{}},
- {id:'m26',n:'생태학자',d:'몬스터 26종 도감 등록',ok:m=>m.codex.m.length>=26,p:{hp:3}},
- {id:'i40',n:'보급 마스터',d:'아이템 40종 도감 등록',ok:m=>m.codex.i.length>=40,p:{}},
- {id:'i50',n:'전설의 수집가',d:'아이템 50종 도감 등록',ok:m=>m.codex.i.length>=50,p:{shard:0.05}},
- {id:'e20',n:'탐험가',d:'이벤트 20종 경험',ok:m=>m.codex.e.length>=20,p:{}},
- {id:'e25',n:'궤도 묘지 박사',d:'이벤트 25종 경험',ok:m=>m.codex.e.length>=25,p:{en:1}},
- {id:'k2500',n:'재앙의 청소부',d:'누적 처치 2500',ok:m=>m.kills>=2500,p:{at:1}},
- {id:'r200',n:'터줏대감',d:'200회 출격',ok:m=>m.runs>=200,p:{shard:0.05}},
- {id:'win20',n:'정거장의 주인',d:'20회 정복',ok:m=>m.wins>=20,p:{hp:5}},
- {id:'d60',n:'심연 탐사자',d:'심층 60층 도달',ok:m=>m.deep>=60,p:{}},
- {id:'cdx90',n:'도감 박사',d:'도감 총 90항목 등록',ok:m=>(m.codex.m.length+m.codex.i.length+m.codex.e.length)>=90,p:{shard:0.1}}
+ {id:'r5',sc:30,n:'유물 수집가',d:'유물 5종 도감 등록',ok:m=>(m.codex.r||[]).length>=5,p:{}},
+ {id:'r10',sc:50,n:'유물 사냥꾼',d:'유물 10종 도감 등록',ok:m=>(m.codex.r||[]).length>=10,p:{shard:0.05}},
+ {id:'rall',sc:120,n:'전시관 관장',d:'유물 전부 도감 등록',ok:m=>Object.keys(REL).every(k=>(m.codex.r||[]).includes(k)),p:{hp:3}},
+ {id:'rleg',sc:60,n:'전설을 쥐다',d:'전설 유물 3종 도감 등록',ok:m=>Object.keys(REL).filter(k=>REL[k].g===2&&(m.codex.r||[]).includes(k)).length>=3,p:{en:1}},
+ {id:'k50',sc:30,n:'폐기물 청소부',d:'누적 처치 50',ok:m=>m.kills>=50,p:{bar:1}},
+ {id:'k300',sc:80,n:'학살자',d:'누적 처치 300',ok:m=>m.kills>=300,p:{at:1}},
+ {id:'f5',sc:40,n:'5층 돌파',d:'최고 5층 도달',ok:m=>m.best>=5,p:{hp:4}},
+ {id:'f10',sc:60,n:'10층 돌파',d:'최고 10층 도달',ok:m=>m.best>=10,p:{df:1}},
+ {id:'win',sc:120,n:'정거장 정복',d:'15층 보스 격파',ok:m=>m.wins>=1,p:{at:1}},
+ {id:'d20',sc:80,n:'심연 탐사자',d:'심층 20층 도달',ok:m=>m.deep>=20,p:{cr:4}},
+ {id:'d30',sc:120,n:'끝없는 하강',d:'심층 30층 도달',ok:m=>m.deep>=30,p:{hp:8}},
+ {id:'m10',sc:40,n:'관찰자',d:'몬스터 10종 도감 등록',ok:m=>m.codex.m.length>=10,p:{en:1}},
+ {id:'mall',sc:150,n:'생태 도감 완성',d:'몬스터 전부 등록',ok:m=>m.codex.m.length>=ENEMIES.length+3,p:{dg:3}},
+ {id:'i20',sc:50,n:'수집가',d:'아이템 20종 도감 등록',ok:m=>m.codex.i.length>=20,p:{shard:0.05}},
+ {id:'e10',sc:40,n:'탐험가',d:'이벤트 10종 경험',ok:m=>m.codex.e.length>=10,p:{water:1}},
+ {id:'r3',sc:40,n:'위험 감수자',d:'위험도 3 해금',ok:m=>m.risk>=3,p:{shard:0.1}},
+ {id:'risk5',sc:100,n:'지옥 순례자',d:'위험도 5 해금',ok:m=>m.risk>=5,p:{at:1}},
+ {id:'c3',sc:60,n:'구조대원',d:'직업 3종 해금',ok:m=>m.cls.length>=3,p:{hp:4}},
+ {id:'dl1',sc:20,n:'오늘의 도전',d:'일일 던전 1회 도전',ok:m=>m.dn>=1,p:{water:1}},
+ {id:'dl7',sc:60,n:'단골 도전자',d:'일일 던전 7회 도전',ok:m=>m.dn>=7,p:{cr:3}},
+ {id:'k10',sc:20,n:'첫 사냥',d:'누적 처치 10',ok:m=>m.kills>=10,p:{}},
+ {id:'k100',sc:40,n:'폐기장의 사냥꾼',d:'누적 처치 100',ok:m=>m.kills>=100,p:{hp:3}},
+ {id:'k1000',sc:150,n:'궤도 묘지의 악몽',d:'누적 처치 1000',ok:m=>m.kills>=1000,p:{at:1,cr:2}},
+ {id:'r1',sc:20,n:'첫 출격',d:'1회 출격',ok:m=>m.runs>=1,p:{}},
+ {id:'runs10',sc:40,n:'단골 작업자',d:'10회 출격',ok:m=>m.runs>=10,p:{shard:0.03}},
+ {id:'r30',sc:80,n:'베테랑',d:'30회 출격',ok:m=>m.runs>=30,p:{hp:4}},
+ {id:'r100',sc:150,n:'정거장의 주민',d:'100회 출격',ok:m=>m.runs>=100,p:{shard:0.05}},
+ {id:'f3',sc:20,n:'첫 하강',d:'최고 3층 도달',ok:m=>m.best>=3,p:{}},
+ {id:'f8',sc:40,n:'깊은 곳으로',d:'최고 8층 도달',ok:m=>m.best>=8,p:{hp:3}},
+ {id:'f13',sc:60,n:'코어 인접',d:'최고 13층 도달',ok:m=>m.best>=13,p:{cr:2}},
+ {id:'win3',sc:80,n:'단골 정복자',d:'3회 정복',ok:m=>m.wins>=3,p:{hp:4}},
+ {id:'win10',sc:150,n:'정거장의 지배자',d:'10회 정복',ok:m=>m.wins>=10,p:{df:1}},
+ {id:'d10',sc:40,n:'심층 입문',d:'심층 10층 도달',ok:m=>m.deep>=10,p:{}},
+ {id:'d40',sc:100,n:'심연의 주민',d:'심층 40층 도달',ok:m=>m.deep>=40,p:{at:1}},
+ {id:'d50',sc:120,n:'바닥 없는 구멍',d:'심층 50층 도달',ok:m=>m.deep>=50,p:{en:1}},
+ {id:'rk1',sc:20,n:'위험 입문',d:'위험도 1 해금',ok:m=>m.risk>=1,p:{}},
+ {id:'rk4',sc:80,n:'위험 중독자',d:'위험도 4 해금',ok:m=>m.risk>=4,p:{shard:0.05}},
+ {id:'c2',sc:20,n:'첫 동료',d:'직업 2종 해금',ok:m=>m.cls.length>=2,p:{}},
+ {id:'c5',sc:100,n:'전원 집합',d:'직업 5종 모두 해금',ok:m=>m.cls.length>=5,p:{en:1}},
+ {id:'dl3',sc:30,n:'일일 작업자',d:'일일 던전 3회 도전',ok:m=>m.dn>=3,p:{}},
+ {id:'dl14',sc:80,n:'이주 노동자',d:'일일 던전 14회 도전',ok:m=>m.dn>=14,p:{shard:0.05}},
+ {id:'dl30',sc:120,n:'붙박이 작업자',d:'일일 던전 30회 도전',ok:m=>m.dn>=30,p:{hp:5}},
+ {id:'m5',sc:20,n:'생물 관찰',d:'몬스터 5종 도감 등록',ok:m=>m.codex.m.length>=5,p:{}},
+ {id:'mn',sc:100,n:'일반종 완전 조사',d:'일반 몬스터 전부 등록(보스 제외)',ok:m=>ENEMIES.every((_,i)=>m.codex.m.includes(i)),p:{dg:2}},
+ {id:'mb',sc:80,n:'보스 삼관왕',d:'보스 3종 모두 조우',ok:m=>[105,110,115].every(x=>m.codex.m.includes(x)),p:{cr:2}},
+ {id:'i10',sc:20,n:'주워 모으기',d:'아이템 10종 도감 등록',ok:m=>m.codex.i.length>=10,p:{}},
+ {id:'i30',sc:60,n:'만물상',d:'아이템 30종 도감 등록',ok:m=>m.codex.i.length>=30,p:{shard:0.05}},
+ {id:'ic',sc:80,n:'소모품 전문가',d:'소모품 전부 등록',ok:m=>Object.keys(CONS).every(k=>m.codex.i.includes(k)),p:{water:1}},
+ {id:'iq',sc:120,n:'장비 수집가',d:'장비 전부 등록',ok:m=>Object.values(BASE).every(a=>a.every(n=>m.codex.i.includes(n))),p:{dg:2}},
+ {id:'e5',sc:20,n:'호기심',d:'이벤트 5종 경험',ok:m=>m.codex.e.length>=5,p:{}},
+ {id:'e15',sc:60,n:'베테랑 탐험가',d:'이벤트 15종 경험',ok:m=>m.codex.e.length>=15,p:{bar:1}},
+ {id:'eall',sc:150,n:'모든 사연을 보다',d:'이벤트 전부 경험',ok:m=>EVENTS.every((_,i)=>m.codex.e.includes(i))&&m.codex.e.includes(99),p:{en:1}},
+ {id:'up1',sc:20,n:'첫 강화',d:'영구 강화 1회',ok:m=>Object.keys(UPS).reduce((a,k)=>a+(m.up[k]|0),0)>=1,p:{}},
+ {id:'up20',sc:60,n:'단련된 몸',d:'영구 강화 합계 20',ok:m=>Object.keys(UPS).reduce((a,k)=>a+(m.up[k]|0),0)>=20,p:{hp:4}},
+ {id:'upall',sc:150,n:'풀 개조',d:'영구 강화 전체 최대',ok:m=>Object.keys(UPS).every(k=>(m.up[k]|0)>=UPS[k].cap),p:{shard:0.1}},
+ {id:'sh1',sc:20,n:'조립 시작',d:'함선 부품 1개 보유',ok:()=>!!(U&&U.ship&&U.ship.owned.length>=1),p:{}},
+ {id:'sh8',sc:60,n:'부품 창고',d:'함선 부품 8개 보유',ok:()=>!!(U&&U.ship&&U.ship.owned.length>=8),p:{shard:0.03}},
+ {id:'shl',sc:100,n:'탈출선 발진',d:'함선을 발진시켰다',ok:()=>!!(U&&U.ship&&U.ship.launched),p:{shard:0.1}},
+ {id:'m20',sc:60,n:'표본 수집가',d:'몬스터 20종 도감 등록',ok:m=>m.codex.m.length>=20,p:{}},
+ {id:'m26',sc:80,n:'생태학자',d:'몬스터 26종 도감 등록',ok:m=>m.codex.m.length>=26,p:{hp:3}},
+ {id:'i40',sc:80,n:'보급 마스터',d:'아이템 40종 도감 등록',ok:m=>m.codex.i.length>=40,p:{}},
+ {id:'i50',sc:100,n:'전설의 수집가',d:'아이템 50종 도감 등록',ok:m=>m.codex.i.length>=50,p:{shard:0.05}},
+ {id:'e20',sc:80,n:'탐험가',d:'이벤트 20종 경험',ok:m=>m.codex.e.length>=20,p:{}},
+ {id:'e25',sc:100,n:'궤도 묘지 박사',d:'이벤트 25종 경험',ok:m=>m.codex.e.length>=25,p:{en:1}},
+ {id:'k2500',sc:150,n:'재앙의 청소부',d:'누적 처치 2500',ok:m=>m.kills>=2500,p:{at:1}},
+ {id:'r200',sc:150,n:'터줏대감',d:'200회 출격',ok:m=>m.runs>=200,p:{shard:0.05}},
+ {id:'win20',sc:150,n:'정거장의 주인',d:'20회 정복',ok:m=>m.wins>=20,p:{hp:5}},
+ {id:'d60',sc:120,n:'심연 탐사자',d:'심층 60층 도달',ok:m=>m.deep>=60,p:{}},
+ {id:'cdx90',sc:120,n:'도감 박사',d:'도감 총 90항목 등록',ok:m=>(m.codex.m.length+m.codex.i.length+m.codex.e.length)>=90,p:{shard:0.1}}
 ,
- {id:'t_kai',n:'정비사의 발자취',d:'정비사 카이의 일기 #1~#4 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('kai')).length>=4,p:{hp:4}},
- {id:'t_sera',n:'의무관의 소견',d:'의무관 세라의 소견서 #1~#4 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('sera')).length>=4,p:{rg:1}},
- {id:'t_dock',n:'13번 도크의 비밀',d:'13번 도크 블랙박스 #1~#4 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('dock')).length>=4,p:{en:1}},
- {id:'t_sec',n:'보안국 아카이브 열람',d:'보안국 아카이브 #1~#3 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('sec')).length>=3,p:{cr:4}},
- {id:'t_all',n:'단말 기록 정리자',d:'연속 단말 기록 전부 수집',ok:m=>(m.term||[]).length>=15,p:{shard:0.1}}];
+ {id:'t_kai',sc:60,n:'정비사의 발자취',d:'정비사 카이의 일기 #1~#4 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('kai')).length>=4,p:{hp:4}},
+ {id:'t_sera',sc:60,n:'의무관의 소견',d:'의무관 세라의 소견서 #1~#4 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('sera')).length>=4,p:{rg:1}},
+ {id:'t_dock',sc:60,n:'13번 도크의 비밀',d:'13번 도크 블랙박스 #1~#4 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('dock')).length>=4,p:{en:1}},
+ {id:'t_sec',sc:50,n:'보안국 아카이브 열람',d:'보안국 아카이브 #1~#3 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('sec')).length>=3,p:{cr:4}},
+ {id:'t_all',sc:120,n:'단말 기록 정리자',d:'연속 단말 기록 전부 수집',ok:m=>(m.term||[]).length>=15,p:{shard:0.1}}];
 const perk=k=>U?ACH.reduce((a,x)=>a+(x.ok(U.meta)?(x.p[k]||0):0),0):0;
 const achIds=()=>ACH.filter(x=>x.ok(U.meta)).map(x=>x.id);
 const hasMod=k=>!!(R&&R.mods&&R.mods.includes(k));
-const cdxAdd=(k,v)=>{const c=U&&U.meta.codex&&U.meta.codex[k];if(c&&!c.includes(v))c.push(v)};
+/* v2.0.5 Phase2 — 도감 첫 등록 파편 보상 (튜토리얼 제외):
+ *  · 장비(i)·이벤트(e) +5 / 일반 몬스터(m, key<100) +8 / 유물(r)·수문장·보스(m, key>=100) +15 */
+const cdxAdd=(k,v)=>{const c=U&&U.meta&&U.meta.codex&&U.meta.codex[k];if(!c||c.includes(v))return false;c.push(v);
+  if(!(R&&R.tut)&&U&&U.meta){let rw=0;if(k==='i'||k==='e')rw=5;else if(k==='m')rw=(v<100?8:15);else if(k==='r')rw=15;
+    if(rw){U.meta.shards=(U.meta.shards|0)+rw;if(R)say('[도감 신규 등록] 파편 +'+rw,'y')}}
+  return true};
+/* v2.0.5 Phase2 — 업적 파편 보상 1회 지급. U.meta.achPaid에 지급 id를 기록해 중복을 막는다.
+ *  · silent=true(로드/소급)면 로그 없이 파편만 지급. */
+function achPay(silent){if(!U||!U.meta)return 0;const m=U.meta,p=m.achPaid=(m.achPaid||[]);let tot=0;
+  for(const a of ACH){if(p.includes(a.id)||!a.ok(m))continue;const sc=a.sc||0;p.push(a.id);
+    if(sc){m.shards=(m.shards|0)+sc;tot+=sc;if(!silent&&R&&!R.tut)say('[업적 달성] 「'+a.n+'」 파편 +'+sc,'y')}}
+  return tot}
 const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 const RNAME={shop:['암시장 노점','떠돌이 상인 부스','밀매 컨테이너'],empty:['정비 통로','폐기된 격납고','먼지 쌓인 사무실','파손된 환기실','침수된 복도'],enemy:['오염 구역','경비 초소','폐기물 처리장','어두운 갱도'],treasure:['보급 창고'],rest:['재충전 스테이션'],event:['미확인 구역'],exit:['하강 승강기'],boss:['중앙 제어실'],start:['도킹 베이']};
 const DIR={N:[0,-1,'북','▲'],E:[1,0,'동','▶'],S:[0,1,'남','▼'],W:[-1,0,'서','◀']};
@@ -1394,11 +1474,14 @@ const EVENTS=[
  {n:'금 간 전신 거울',t:'금이 간 전신 거울이 작업자의 움직임을 한 박자 늦게 반사한다. 거울 배선에 구형 센서가 연결돼 있다.',ch:['들여다본다','깨뜨린다','지나친다']},
  {n:'정수 필터실',t:'낡은 정수 설비에서 물 떨어지는 소리가 난다. 필터는 막혔지만 탱크에는 물이 남아 있다.',ch:['필터를 청소한다 (허기 -10)','탱크 물을 바로 마신다','지나친다']},
  {n:'기록 보관소',t:'GRAVEYARD-09의 생물·기계 관측 기록이 보관된 서버실. 전원은 아직 살아 있다.',ch:['기록을 열람한다 (도감 등록)','지나친다']},
- {n:'끊어진 전력 선로',t:'뒤틀린 선로 블록이 제멋대로 놓여 있다. 블록을 돌려 전력을 모든 구간에 이으면 구역 전력망을 되살릴 수 있다.',ch:['선로를 복구한다 [미니게임]','지나친다']}];
+ {n:'끊어진 전력 선로',t:'뒤틀린 선로 블록이 제멋대로 놓여 있다. 블록을 돌려 전력을 모든 구간에 이으면 구역 전력망을 되살릴 수 있다.',ch:['선로를 복구한다 [미니게임]','지나친다']},
+ {n:'비상 화물 슈트',t:'벽면에 비상용 화물 슈트가 걸려 있다. 「비상 강하 전용 — 2개층 하강」 표식이 희미하게 깜빡인다.',ch:['슈트에 몸을 던진다 (+2층 강하 · HP 15% 피해)','위험하다. 계단을 찾는다']}];
+/* v2.1.0 Phase 3: 지름길 이벤트(비상 화물 슈트) 인덱스 — 일반 층에서만 등장, 보스층 제외 */
+const EV_SHORTCUT=EVENTS.length-1;
 const AMB=['어딘가에서 금속이 긁히는 소리가 들린다.','조명이 한 번 깜빡이고, 꺼졌다.','환기구에서 바람과 절연체 타는 냄새가 새어 나온다.','벽면 모니터에 회수 명단이 스쳐 지나갔다.','발밑의 격자 바닥이 미세하게 떨린다.','M.O.T.H.E.R. 산소 경보음이 멀리서 반복된다.','천장에서 냉각수가 떨어진다. 붉은 빛이다.','통신기에 잡음이 섞인다. 「…09구역… 교신 두절…」','방금 지나온 복도의 불이 꺼졌다.','먼지 위에 방금 생긴 듯한 발자국이 있다.'];
 const NEAR={enemy:'벽 너머에서 무언가 움직인다.',boss:'발밑의 진동이 점점 커진다. 거대한 무언가가 있다.',treasure:'희미한 전자음이 반짝인다.',rest:'낮은 허밍 소리, 충전기의 소리다.',event:'지직거리는 신호가 새어 나온다.',exit:'승강기의 모터음이 들린다.',empty:'',start:''};
 const EV_RESCUE={n:'구조 신호',ch:['정면 돌파 (정예 · 제한 11턴)','케이지 해킹 (성공률 낮음)','무시한다']};
-const CONS={medgel:{n:'메디 젤',d:'HP 25% 회복 (전투 중 가능)'},patch:{n:'나노 패치',d:'HP 15% 회복 + EN +2 (전투 중 가능)'},bloodpk:{n:'합성 혈액팩',d:'HP 50% 회복, 목마름 -10'},spray:{n:'응급 분무제',d:'HP 12% 회복 + 중독 해제 (전투 중 가능)'},jerky:{n:'건조육',d:'배고픔 +20, 목마름 -5'},tonic:{n:'전해질 음료',d:'목마름 +35'},syringe:{n:'응급 주사기',d:'HP 20% 회복 + 중독 해제 (전투 중 가능)'},smoke:{n:'연막탄',d:'전투 중 확정 도주 (보스 제외)'},chip:{n:'오버클럭 칩',d:'EN +3, 다음 2회 공격 피해 +50%'},panacea:{n:'만능약',d:'HP 25%, 허기·갈증 +10, 중독 해제'},trap:{n:'전기 트랩',d:'전투 중: 피해 + 적 1턴 마비'},kit:{n:'수리킷',d:'HP 35% 회복 (허기·갈증 시 감소)'},cell:{n:'에너지셀',d:'EN 가득 충전'},nade:{n:'파열탄',d:'방어 무시 피해'},beacon:{n:'스캔 비콘',d:'이 층 지도 전체 공개'},ration:{n:'합성 식량',d:'배고픔 +28'},water:{n:'정수 팩',d:'목마름 +28'},mre:{n:'전투 식량',d:'배고픔 +40 · 목마름 +5'},stim:{n:'전투 자극제',d:'전투: 다음 3회 공격 피해 +50%'},emp:{n:'EMP 탄',d:'전투: 적을 1턴 마비'},shield:{n:'방벽 전개기',d:'전투: 다음 피격 1회 완전 방어'},antidote:{n:'해독제',d:'중독 해제'},soda:{n:'탄산 음료',d:'목마름 +15 · EN +2'},bar:{n:'에너지 바',d:'배고픔 +15 · EN +3'},mod:{n:'개조 키트',d:'장착 무기 공격 +1 (영구)'},skchip:{n:'스킬 칩',d:'새 스킬을 익혀 2번째 슬롯을 채우거나 교체한다 (비전투)'},camp:{n:'야전 캠프',d:'HP 25% · 허기·목마름 +15 · EN +2 (경보 +10 · 층당 1회)'}};
+const CONS={medgel:{n:'메디 젤',d:'HP 25% 회복 (전투 중 가능)'},patch:{n:'나노 패치',d:'HP 15% 회복 + EN +2 (전투 중 가능)'},bloodpk:{n:'합성 혈액팩',d:'HP 50% 회복, 목마름 -10'},spray:{n:'응급 분무제',d:'HP 12% 회복 + 중독 해제 (전투 중 가능)'},jerky:{n:'건조육',d:'배고픔 +20, 목마름 -5'},tonic:{n:'전해질 음료',d:'목마름 +35'},syringe:{n:'응급 주사기',d:'HP 20% 회복 + 중독 해제 (전투 중 가능)'},smoke:{n:'연막탄',d:'비전투: 경보 -20 / 전투 중: 확정 도주 + 경보 -15 (보스 제외)'},chip:{n:'오버클럭 칩',d:'EN +3, 다음 2회 공격 피해 +50%'},panacea:{n:'만능약',d:'HP 25%, 허기·갈증 +10, 중독 해제'},trap:{n:'전기 트랩',d:'전투 중: 피해 + 적 1턴 마비'},kit:{n:'수리킷',d:'HP 35% 회복 (허기·갈증 시 감소)'},cell:{n:'에너지셀',d:'EN 가득 충전'},nade:{n:'파열탄',d:'방어 무시 피해'},beacon:{n:'스캔 비콘',d:'이 층 지도 전체 공개'},ration:{n:'합성 식량',d:'배고픔 +28'},water:{n:'정수 팩',d:'목마름 +28'},mre:{n:'전투 식량',d:'배고픔 +40 · 목마름 +5'},stim:{n:'전투 자극제',d:'전투: 다음 3회 공격 피해 +50%'},emp:{n:'EMP 탄',d:'전투: 적을 1턴 마비'},shield:{n:'방벽 전개기',d:'전투: 다음 피격 1회 완전 방어'},antidote:{n:'해독제',d:'중독 해제'},soda:{n:'탄산 음료',d:'목마름 +15 · EN +2'},bar:{n:'에너지 바',d:'배고픔 +15 · EN +3'},mod:{n:'개조 키트',d:'장착 무기 공격 +1 (영구)'},skchip:{n:'스킬 칩',d:'새 스킬을 익혀 2번째 슬롯을 채우거나 교체한다 (비전투)'},camp:{n:'야전 캠프',d:'HP 25% · 허기·목마름 +15 · EN +2 (경보 +10 · 층당 1회)'}};
 
 /*SPR-START*/
 /* ============ 픽셀 스프라이트 ============ */
@@ -1872,10 +1955,11 @@ MH[115]={o:[['g',[3,14,0,24,5,31,8,22],'b'],['g',[6,18,3,28,10,31,12,22],'b'],['
 /* 몬스터/보스 1:1 매핑
    ENEMIES[0..27] -> img/monsters/mNN.png
    ENEMIES[28..30] 심층 변종 -> img/bosses/m28|m29|m30.png
-   보스 5/10/15층 -> img/bosses/b05|b10|b15.png (그 외 심층 보스는 b15 재사용) */
+   보스 -> e.img 기준(5층 b05·boss_krab / 10층 b10·boss_seraph / 15층 b15·boss_leviathan /
+            심층 boss_nemesis·boss_archon·boss_omega0). v2.1.0 Phase 5: e.p2(각성)면 같은 이름의 *_p2.png로 즉시 교체 */
 function monSrc(e){
-  if(e&&e.img)return 'img/bosses/'+e.img+'.png';
-  if(e&&e.t==='boss'){const bf=[5,10,15].includes(e.fl)?e.fl:15;return 'img/bosses/b'+String(bf).padStart(2,'0')+'.png'}
+  if(e&&e.img)return 'img/bosses/'+e.img+(e.p2?'_p2':'')+'.png';
+  if(e&&e.t==='boss'){const bf=[5,10,15].includes(e.fl)?e.fl:15;return 'img/bosses/b'+String(bf).padStart(2,'0')+(e.p2?'_p2':'')+'.png'}
   const si=Math.max(0,Math.min(ENEMIES.length-1,(e&&e.si!=null?e.si:0)|0));
   const q=ENEMIES[si];
   if(q&&q.sp&&si>=28)return 'img/bosses/m'+String(si).padStart(2,'0')+'.png';
@@ -2018,15 +2102,20 @@ SP.herocls.smug=Object.assign({},SP.herocls.medic,{su:'#5a4a2a',v:['#e6c34c','#f
 
 /* ============ 상태 ============ */
 let U=null,R=null,F=null,C=null,SESS=null;
+let enemyTurnT=0;   /* v2.0.5 Phase2: 적 턴 지연 실행 타이머 id (cancelEnemyTurn으로 정리) */
 const G={screen:'title',mode:'room',ov:null,sel:null,slot:null,ev:null,msg:'',end:null,pend:null,fxSkill:0,acct:false,logBack:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function fixU(u){const m=u.meta=Object.assign(newUser().meta,u.meta||{});const up2={};for(const k of Object.keys(UPS))up2[k]=Math.max(0,Math.min(UPS[k].cap,(m.up&&m.up[k])|0));m.up=up2;m.codex=Object.assign({m:[],i:[],e:[],r:[]},m.codex||{});for(const k of['m','i','e','r'])if(!Array.isArray(m.codex[k]))m.codex[k]=[];m.term=Array.from(new Set((Array.isArray(m.term)?m.term:[]).filter(x=>TERM_FLAT[x])));m.deep|=0;{const db=m.deepBest;m.deepBest=(db&&typeof db==='object'&&(db.f|0)>15)?{f:Math.min(db.f|0,Math.max(15,m.deep|0)),k:Math.max(0,db.k|0),c:CLS[db.c]?db.c:'scav',rk:Math.max(0,Math.min(5,db.rk|0)),s:String(db.s||'').slice(0,24),t:Math.max(0,db.t|0),ts:db.ts|0}:null;if(!m.deepBest&&(m.deep|0)>15)m.deepBest={f:m.deep|0,k:m.kills|0,c:'scav',rk:0,s:'',t:0,ts:0}}m.risk|=0;m.dn|=0;m.cls=Array.from(new Set(['scav'].concat((m.cls||[]).filter(c=>CLS[c]))));
+function fixU(u){const m=u.meta=Object.assign(newUser().meta,u.meta||{});
+  /* v2.0.5 Phase2: UPS에서 제거된 비상 키트(kit) 정리 —
+   *  기존 세이브에 kit 레벨이 남아 있으면 누적 투자 파편을 환급하고 kit를 삭제한다. */
+  {const ok=(m.up&&m.up.kit)|0;if(ok>0){let rf=0;const ku={base:20,cap:5};for(let i=0;i<Math.min(ok,5);i++)rf+=upCost(ku,i);m.shards=(m.shards|0)+rf}}
+  const up2={};for(const k of Object.keys(UPS))up2[k]=Math.max(0,Math.min(UPS[k].cap,(m.up&&m.up[k])|0));m.up=up2;m.achPaid=Array.from(new Set(Array.isArray(m.achPaid)?m.achPaid:[]));m.dockTut=m.dockTut|0;m.codex=Object.assign({m:[],i:[],e:[],r:[]},m.codex||{});for(const k of['m','i','e','r'])if(!Array.isArray(m.codex[k]))m.codex[k]=[];m.term=Array.from(new Set((Array.isArray(m.term)?m.term:[]).filter(x=>TERM_FLAT[x])));m.deep|=0;{const db=m.deepBest;m.deepBest=(db&&typeof db==='object'&&(db.f|0)>15)?{f:Math.min(db.f|0,Math.max(15,m.deep|0)),k:Math.max(0,db.k|0),c:CLS[db.c]?db.c:'scav',rk:Math.max(0,Math.min(5,db.rk|0)),s:String(db.s||'').slice(0,24),t:Math.max(0,db.t|0),ts:db.ts|0}:null;if(!m.deepBest&&(m.deep|0)>15)m.deepBest={f:m.deep|0,k:m.kills|0,c:'scav',rk:0,s:'',t:0,ts:0}}m.risk|=0;m.dn|=0;m.cls=Array.from(new Set(['scav'].concat((m.cls||[]).filter(c=>CLS[c]))));
   const sh=u.ship=Object.assign({owned:[],eq:{},enh:{},alloy:0,launched:0},u.ship||{});
   sh.owned=Array.from(new Set((Array.isArray(sh.owned)?sh.owned:[]).filter(partOk)));const eq2={};for(const k of SLOTS){const id=sh.eq&&sh.eq[k];if(partOk(id)&&id[0]===k&&sh.owned.includes(id))eq2[k]=id}sh.eq=eq2;const en2={};for(const id of sh.owned)en2[id]=Math.max(0,Math.min(3,(sh.enh&&sh.enh[id])|0));sh.enh=en2;sh.alloy=Math.max(0,sh.alloy|0);sh.launched=sh.launched|0;
   return u}
-function newUser(){return{meta:{shards:0,up:{hp:0,atk:0,def:0,cr:0,dg:0,en:0,rg:0,sc:0,kit:0},best:0,runs:0,kills:0,wins:0,cls:['scav'],deep:0,risk:0,dn:0,codex:{m:[],i:[],e:[],r:[]},logs:[],term:[],deepBest:null},run:null,ship:{owned:[],eq:{},enh:{},alloy:0,launched:0},lastSeed:'',lastFloorSeed:'',bestSeed:'',hist:[]}}
+function newUser(){return{meta:{shards:0,up:{hp:0,atk:0,def:0,cr:0,dg:0,en:0,rg:0,sc:0,bag:0},best:0,runs:0,kills:0,wins:0,cls:['scav'],deep:0,risk:0,dn:0,codex:{m:[],i:[],e:[],r:[]},logs:[],term:[],deepBest:null,achPaid:[],dockTut:0},run:null,ship:{owned:[],eq:{},enh:{},alloy:0,launched:0},lastSeed:'',lastFloorSeed:'',bestSeed:'',hist:[]}}
 /* [SCRAP AUDIO ENGINE : START] */
 /* ============================================================
  * 🔊 GRAVEYARD-09 오디오 엔진 (2026-12-22 다크 산업 SF 전면 업그레이드)
@@ -3807,8 +3896,9 @@ async function api(action,body){
   if(!r.ok)throw Object.assign(new Error(j.error||('HTTP '+r.status)),{status:r.status});
   return j;
 }
-function syncRun(){U.run=R?{rk:R.rk|0,mods:R.mods||[],vars:R.vars||[],sprint:R.sprint||'',deep:!!R.deep,won:!!R.won,k15:R.k15|0,st0:R.st0|0||1,daily:R.daily||'',wk:R.wk||'',hu:R.hu,th:R.th,mv:R.mv,rel:R.rel||[],rt:R.rt||'',sc:R.sc|0,al:R.al|0,mb:R.mb||[],shs:R.shs||[],rkc:R.rkc|0,cls:R.cls,seed:R.seed,floor:R.floor,rc:R.rc,ev:G.ev,hp:R.hp,en:R.en,pos:R.pos,prev:R.prev,vis:R.vis,done:R.done,scan:R.scan,kills:R.kills,turns:R.turns,inv:R.inv,eq:R.eq,sk:R.sk,sk2:R.sk2||null,sf:R.sf,log:R.log.slice(-10).map(l=>l[0])}:null}
+function syncRun(){U.run=R?{rk:R.rk|0,mods:R.mods||[],vars:R.vars||[],sprint:R.sprint||'',deep:!!R.deep,won:!!R.won,k15:R.k15|0,st0:R.st0|0||1,daily:R.daily||'',wk:R.wk||'',hu:R.hu,th:R.th,mv:R.mv,rel:R.rel||[],rt:R.rt||'',sc:R.sc|0,al:R.al|0,mb:R.mb||[],shs:R.shs||[],rkc:R.rkc|0,cls:R.cls,seed:R.seed,floor:R.floor,rc:R.rc,ev:G.ev,hp:R.hp,en:R.en,pos:R.pos,prev:R.prev,vis:R.vis,done:R.done,scan:R.scan,kills:R.kills,turns:R.turns,inv:R.inv,eq:R.eq,sk:R.sk,sk2:R.sk2||null,sf:R.sf,log:R.log.slice(-10).map(l=>l[0]),hd:R.hd||[]}:null}
 function persist(now){
+  if(U&&U.meta)achPay();   /* v2.0.5 Phase2: 달성 업적 파편 보상(1회) */
   if(R)syncRun();
   if(!SESS){try{localStorage.setItem('sc_guest',JSON.stringify(U))}catch(e){}return}
   saveDirty=true;clearTimeout(saveT);
@@ -3830,6 +3920,9 @@ function mergeMetaServer(cur, srv) {
   /* 영구 강화(up)·직업 숙련도(mast)는 항목별 최대값 */
   out.up = Object.assign({}, cur.up || {});
   for (const k in (srv.up || {})) out.up[k] = Math.max(out.up[k] | 0, srv.up[k] | 0);
+  delete out.up.kit;   /* v2.0.5 Phase2: 서버 잔존 kit 레벨이 다시 섞여 환급이 중복되지 않게 삭제 */
+  out.achPaid = Array.from(new Set([...(cur.achPaid || []), ...(srv.achPaid || [])]));
+  out.dockTut = Math.max(cur.dockTut | 0, srv.dockTut | 0);
   out.mast = Object.assign({}, cur.mast || {});
   for (const k in (srv.mast || {})) out.mast[k] = Math.max(out.mast[k] | 0, srv.mast[k] | 0);
   /* 해금 직업·도감·단말 기록·층 기록은 합집합 */
@@ -3935,6 +4028,9 @@ function sellVal(it){return it.s==='c'?(it.k==='kit'?8:it.k==='nade'||it.k==='tr
 function disVal(it){if(!it||it.s==='c')return 0;return Math.max(4,Math.round(10+it.r*16+(it.z?4:0)+R.floor*2))}
 function gainRel(k,ref){
   if(R.rel.length<REL_MAX){R.rel.push(k);cdxAdd('r',k);sfx('unlock');say('유물 획득: 「'+REL[k].n+'」 — '+REL[k].d,'y');return true}
+  /* v2.0.5 Phase1: 보유 유물이 전부 저주 유물이면 버릴 수 있는 유물이 없으므로
+   * 교체 모달을 띄우지 않고 "새 유물 획득 불가"로 처리한다. */
+  if(!R.rel.some(x=>REL[x].g!==3)){sfx('bad');say('보유한 유물이 모두 저주 유물이라 「'+REL[k].n+'」'+jreul(REL[k].n)+' 교체할 수 없다.','r');return false}
   G.rsw={k,ref};G.ov='rswap';sfx('click');render();return false}
 function rswCancel(){const q=G.rsw;G.rsw=null;if(q)say('「'+REL[q.k].n+'」'+jreul(REL[q.k].n)+' 포기했다.')}
 function shopBuy(i){const L=shopStock(),x=L[i],key=R.floor+':'+i;if(!x||R.shs.includes(key))return;
@@ -3964,7 +4060,22 @@ const zOf=it=>it&&it.z?Math.min(12,Math.max(1,it.z|0)):0;
 function eqSets(){const c={};if(R&&R.eq)for(const k of ['w','a','h','m']){const it=R.eq[k];if(it&&it.z){const z=zOf(it),r=Math.min(3,Math.max(0,it.r|0));if(!c[z])c[z]={n:0,r};else c[z].r=Math.min(c[z].r,r);c[z].n++}}
   const o=[];for(const z in c){const{n,r:g}=c[z];if(n>=2&&ESET[z-1]){const f=setFx(+z,g,n>=4?1:0);o.push({n:GPRE[g]+' '+ESET[z-1].n,cnt:n,d:fxTxt(f),fx:f})}}return o}
 const GPRE=['일반','고급','희귀','영웅'],GMUL=[0.6,1,1.5,2.2],NPRE=['보급형 ','강화 ','전술 ','프로토타입 '];
-const UNI=[{n:'제0호 절단기',s:'w',z:1,c:'#ffb000',c2:'#ffffff',at:10,cr:10,tr:{df:-2},d:'치명타 시 적 방어 50% 무시 / 방어 -2'},{n:'용광로 외골격',s:'a',z:1,c:'#ff3b1f',c2:'#ffd23a',df:7,hp:30,tr:{dg:-12},d:'회피 -12%'},{n:'미아의 바이저',s:'h',z:3,c:'#3dff7a',c2:'#0b1a10',dg:25,cr:8,tr:{mhp:-15},d:'최대 HP -15'},{n:'소음 저격 레일',s:'w',z:3,c:'#c8ffd8',c2:'#2bff9a',at:8,cr:20,tr:{mhp:-10},d:'최대 HP -10'},{n:'제로 중력 코어',s:'m',z:2,c:'#a0b4ff',c2:'#ffffff',en:3,hp:15,tr:{df:-2},d:'방어 -2'},{n:'시간 지연 외피',s:'a',z:2,c:'#8a9bff',c2:'#7af0ff',df:4,dg:14,hp:20,tr:{at:-2},d:'공격 -2'},{n:'EOD 방폭 헬름',s:'h',z:4,c:'#e8c070',c2:'#ff2a2a',df:6,hp:25,tr:{dg:-8},d:'회피 -8%'},{n:'반응장갑 코어',s:'m',z:4,c:'#ff9a3c',c2:'#2a2f36',df:3,hp:30,rg:2,tr:{at:-1},d:'공격 -1'}];
+/* 유니크 장비 8종 — v2.0.5 Phase1 개편:
+ *  · 마이너스 패널티(tr)를 전부 제거하고, 대신 전투에서 체감되는 고유 패시브를 부여했다.
+ *  · 기본 스탯(at·df·hp)은 genItem에서 현재 층수에 비례해 스케일링된다.
+ *    (고정 스펙이던 유니크가 중후반 층 영웅 장비보다 약해지던 문제 수정) */
+const UNI=[
+ {n:'제0호 절단기',s:'w',z:1,c:'#ffb000',c2:'#ffffff',at:10,cr:10,d:'치명타 시 적 방어 100% 무시'},
+ {n:'용광로 외골격',s:'a',z:1,c:'#ff3b1f',c2:'#ffd23a',df:7,hp:30,d:'피격 시 적에게 화염 2턴 부여'},
+ {n:'미아의 바이저',s:'h',z:3,c:'#3dff7a',c2:'#0b1a10',dg:25,cr:8,d:'전투 시작 시 확정 치명 1회 충전'},
+ {n:'소음 저격 레일',s:'w',z:3,c:'#c8ffd8',c2:'#2bff9a',at:8,cr:20,d:'전투 첫 공격 피해 +60%'},
+ {n:'제로 중력 코어',s:'m',z:2,c:'#a0b4ff',c2:'#ffffff',en:3,hp:15,d:'스킬 EN 비용 -1 (최소 1)'},
+ {n:'시간 지연 외피',s:'a',z:2,c:'#8a9bff',c2:'#7af0ff',df:4,dg:14,hp:20,d:'회피 성공 시 적 브레이크 게이지 +1'},
+ {n:'EOD 방폭 헬름',s:'h',z:4,c:'#e8c070',c2:'#ff2a2a',df:6,hp:25,d:'강타·파쇄·집속포 피해 -25%'},
+ {n:'반응장갑 코어',s:'m',z:4,c:'#ff9a3c',c2:'#2a2f36',df:3,hp:30,rg:2,d:'피격 시 이번 전투 방어 +1 (최대 +5)'}
+];
+/* 특정 유니크(UNI 번호 u)를 장착 중인지 확인 — 고유 패시브 판정용 */
+function hasUni(u){if(!R||!R.eq)return false;for(const k of ['w','a','h','m']){const it=R.eq[k];if(it&&it.u===u)return true}return false}
 function setFx(z,g,t){const f=ESET[z-1].f[t],o={};for(const k in f)o[k]=Math.max(1,Math.round(f[k]*GMUL[g]));return o}
 const ZNM=[
  {
@@ -4040,9 +4151,72 @@ const ZNM=[
   m:['임시 스크랩 배낭','스크랩 보조 동력팩','스크랩 과급 발전기','스크랩 퍼페추얼 코어']
  }
 ];
+/* ============================================================
+ * 무기 데미지 편차 시스템 (v2.1.0 Phase 4)
+ *  · 무기마다 특성(아키타입)에 따라 최소~최대 공격력 폭이 다르다.
+ *    - 안정형 [안정] : at × 0.90 ~ 1.10  (나이프 · 블레이드 · 주사기 · 펄스 계열 균형 무기)
+ *    - 폭발형 [폭발] : at × 0.55 ~ 1.45  (플라즈마 커터 · 중해머 · 레일건 · 전기톱 · 캐논 계열)
+ *    - 정밀형 [정밀] : at × 0.78 ~ 1.25  (광선 · 레이저 · 저격 · 라이플 계열)
+ *    - 맨손(무기 미장착): 전체 공격력 × 0.85 ~ 1.15
+ *  · minAt/maxAt을 아이템에 따로 저장하지 않고 현재 at에서 매번 계산한다.
+ *    → 무기 개조(공격 +1/+2)나 기존 세이브의 무기 데이터에도 그대로 맞고, 세이브 호환 문제가 없다.
+ * ============================================================ */
+const WP_ARCH = {
+  stable:  { k:'stable',  n:'안정', lo:0.90, hi:1.10, c:'#7fd4ff', d:'안정형 — 피해 편차가 좁고 일정하다' },
+  burst:   { k:'burst',   n:'폭발', lo:0.55, hi:1.45, c:'#ff7a2a', d:'고저차 폭발형 — 한 방이 크게 오르내린다' },
+  precise: { k:'precise', n:'정밀', lo:0.78, hi:1.25, c:'#d9c47a', d:'정밀형 — 상단이 높고 하단도 받쳐 준다' },
+};
+/* 세트(z 1~12)별 무기 기본 특성 — 이름에 단서가 없는 세트 무기의 폴백 값 */
+const WP_SET_ARCH = ['burst','burst','precise','burst','burst','stable','burst','stable','precise','stable','burst','burst'];
+/* 무기 이름 키워드 → 특성 (배열 앞쪽 규칙이 우선한다) */
+const WP_NAME_ARCH = [
+  ['저격','precise'], ['차원 붕괴','precise'], ['정밀','precise'],
+  ['절단기','stable'], ['절단 토치','stable'],
+  ['블레이드','stable'], ['클로','stable'], ['갈퀴','stable'], ['나이프','stable'], ['펄스','stable'],
+  ['주사','stable'], ['주입','stable'], ['추출','stable'], ['파이프','stable'],
+  ['톱날','burst'], ['체인소','burst'], ['소우','burst'], ['리퍼','burst'],
+  ['레일 라이플','burst'], ['레일건','burst'], ['코일건','burst'], ['레일 피스톨','burst'],
+  ['플라즈마','burst'], ['토치','burst'], ['용접','burst'], ['해머','burst'],
+  ['샷건','burst'], ['펌프건','burst'], ['브리칭','burst'], ['어스퀘이크','burst'],
+  ['캐논','burst'], ['스타폴','burst'], ['충격기','burst'], ['중력','burst'], ['특이점','burst'],
+  ['붕괴','burst'], ['아크','burst'], ['라이트닝','burst'], ['해체포','burst'], ['과부하','burst'],
+  ['네일건','burst'], ['리벳건','burst'],
+  ['광선','precise'], ['레이저','precise'], ['사일런트','precise'], ['이클립스','precise'],
+  ['보이드','precise'], ['디스인테그레이터','precise'],
+  ['소음','precise'], ['카빈','precise'], ['라이플','precise'], ['소총','precise'],
+];
+/* 무기 아이템의 특성 객체 반환 — 무기가 아니면 null */
+function wpArch(it){
+  if(!it||it.s!=='w')return null;
+  const nm=String(it.n||'');
+  for(const [kw,k] of WP_NAME_ARCH)if(nm.indexOf(kw)>=0)return WP_ARCH[k];
+  const z=zOf(it);
+  if(z&&WP_SET_ARCH[z-1])return WP_ARCH[WP_SET_ARCH[z-1]];
+  return WP_ARCH.stable;
+}
+/* 무기의 최소/최대 공격력 { mn, mx, arch } — 현재 at 기준 정수 범위 (mn>=1, mx>=mn) */
+function wpRange(it){
+  const a=wpArch(it);
+  if(!a)return null;
+  const at=Math.max(0,it.at|0);
+  const mn=Math.max(1,Math.floor(at*a.lo));
+  const mx=Math.max(mn,Math.ceil(at*a.hi));
+  return {mn,mx,arch:a};
+}
 function genItem(r,f,minR){
   const s=pick(r,['w','w','a','a','h','m']);
-  {const uc=Math.min(0.12,(f>=4?0.003+(f-3)*0.0025:0)+((minR|0)>=2?0.04:0));if(r()<uc){const cd=UNI.map((q,i)=>[q,i]).filter(q=>q[0].s===s);if(cd.length){const[q,i]=cd[Math.floor(r()*cd.length)];const o={n:'「'+q.n+'」',s,r:4,u:i+1};for(const k of ['at','df','hp','en','cr','ls','dg','rg'])if(q[k])o[k]=q[k];return o}}}
+  {const uc=Math.min(0.12,(f>=4?0.003+(f-3)*0.0025:0)+((minR|0)>=2?0.04:0));if(r()<uc){const cd=UNI.map((q,i)=>[q,i]).filter(q=>q[0].s===s);if(cd.length){
+    const[q,i]=cd[Math.floor(r()*cd.length)];const o={n:'「'+q.n+'」',s,r:4,u:i+1};
+    /* 유니크 층수 스케일링 — 기본 스탯(at·df·hp)은 일반~영웅과 같은 흐름으로 완만하게 오르고,
+       비율 스탯(cr·dg)은 과도해지지 않게 낮은 계수(4%/층), 고정 특수 스탯(en·rg)은 그대로 둔다. */
+    const sf=1+0.11*(f-1),spf=1+0.04*(f-1);
+    for(const k of ['at','df','hp','en','cr','dg','rg'])if(q[k]){
+      if(k==='at'||k==='df'||k==='hp')o[k]=Math.round(q[k]*sf);
+      else if(k==='cr'||k==='dg')o[k]=Math.round(q[k]*spf);
+      else o[k]=q[k];
+    }
+    return o;
+  }}}
   const p3=f>=5?Math.min(0.32,(f-4)*0.022):0,p2=Math.min(0.68,p3+(f<=2?0.015:0.04+(f-2)*0.026)),p1=Math.min(0.92,p2+0.14+f*0.012);
   const x=r();let rar=x<p3?3:x<p2?2:x<p1?1:0;rar=Math.max(rar,minR||0);
   const sc=(1+0.14*(f-1))*(1+0.28*rar);
@@ -4068,7 +4242,10 @@ function genCons(r,f){const k=r()<0.13?pick(r,['ration','water','water','mre','s
 function itemDesc(it){
   if(it.s==='c')return CONS[it.k].d+(it.k==='nade'?' ('+it.v+')':'');
   const p=[];
-  if(it.at)p.push('공격+'+it.at);if(it.df)p.push('방어+'+it.df);if(it.hp)p.push('HP+'+it.hp);
+  /* v2.1.0 Phase 4: 무기는 기준 공격력 대신 "공격 최소~최대 [특성]"으로 보여 준다. */
+  if(it.s==='w'&&it.at){const rg=wpRange(it);if(rg)p.push('공격 '+rg.mn+'~'+rg.mx+' ['+rg.arch.n+']');}
+  else if(it.at)p.push('공격+'+it.at);
+  if(it.df)p.push('방어+'+it.df);if(it.hp)p.push('HP+'+it.hp);
   if(it.en)p.push('EN+'+it.en);if(it.cr)p.push('치명+'+it.cr+'%');if(it.ls)p.push('흡혈+'+it.ls+'%');if(it.dg)p.push('회피+'+it.dg+'%');if(it.rg)p.push('처치회복+'+it.rg);
   if(it.u&&UNI[it.u-1])p.push('[유니크: '+UNI[it.u-1].d+']');
   if(it.z){const z=zOf(it);p.push('['+GPRE[it.r|0]+' '+ESET[z-1].n+' 세트: 2개 '+fxTxt(setFx(z,it.r|0,0))+' / 4개 '+fxTxt(setFx(z,it.r|0,1))+']')}
@@ -4077,7 +4254,10 @@ function itemDesc(it){
 function itemDescHtml(it){
   if(it.s==='c')return esc(itemDesc(it));
   const p=[];
-  if(it.at)p.push('공격+'+it.at);if(it.df)p.push('방어+'+it.df);if(it.hp)p.push('HP+'+it.hp);
+  /* v2.1.0 Phase 4: 무기는 "공격 5~14 [폭발]" — 특성 태그는 특성 색으로 강조한다. */
+  if(it.s==='w'&&it.at){const rg=wpRange(it);if(rg)p.push('공격 '+rg.mn+'~'+rg.mx+' <span style="color:'+rg.arch.c+';font-weight:700">['+rg.arch.n+']</span>');}
+  else if(it.at)p.push('공격+'+it.at);
+  if(it.df)p.push('방어+'+it.df);if(it.hp)p.push('HP+'+it.hp);
   if(it.en)p.push('EN+'+it.en);if(it.cr)p.push('치명+'+it.cr+'%');if(it.ls)p.push('흡혈+'+it.ls+'%');if(it.dg)p.push('회피+'+it.dg+'%');if(it.rg)p.push('처치회복+'+it.rg);
   if(it.u&&UNI[it.u-1])p.push('<span style="color:'+UNI[it.u-1].c+';font-weight:700">[유니크: '+esc(UNI[it.u-1].d)+']</span>');
   if(it.z){const z=zOf(it),sc=ESET[z-1].c;p.push('<span style="color:'+sc+';font-weight:700">['+GPRE[it.r|0]+' '+ESET[z-1].n+' 세트:</span> 2개 '+esc(fxTxt(setFx(z,it.r|0,0)))+' / 4개 '+esc(fxTxt(setFx(z,it.r|0,1)))+'<span style="color:'+sc+';font-weight:700">]</span>')}
@@ -4087,7 +4267,10 @@ const iname=it=>'<span style="color:'+RARC[it.r||0]+'">'+esc(it.n)+'</span>';
 function stats(){
   const m=(U&&U.meta&&U.meta.up)||{};const s={mhp:40+(m.hp|0)*8,at:6+(m.atk|0),df:1+(m.def|0),cr:8+(m.cr|0)*2,ls:0,dg:(m.dg|0)*2,men:5+(m.en|0),rg:(m.rg|0)};
   for(const k of ['w','a','h','m']){const it=R.eq[k];if(!it)continue;s.mhp+=it.hp||0;s.at+=it.at||0;s.df+=it.df||0;s.cr+=it.cr||0;s.ls+=it.ls||0;s.dg+=it.dg||0;s.men+=it.en||0;s.rg+=it.rg||0}
+  /* 유니크 장비: v2.0.5 Phase1부터 마이너스 패널티(tr)는 제거되고 고유 패시브로 대체됐다.
+   *  · 반응장갑 코어(u8): 이번 전투에서 피격될 때마다 누적된 방어 보정(C.ra)을 더한다. */
   for(const k of ['w','a','h','m']){const it=R.eq[k];if(it&&it.u&&UNI[it.u-1]){const t=UNI[it.u-1].tr||{};s.mhp+=t.mhp|0;s.at+=t.at|0;s.df+=t.df|0;s.dg+=t.dg|0;s.cr+=t.cr|0}}
+  if(typeof C!=='undefined'&&C&&C.ra)s.df+=C.ra;
   s.upier=!!(R.eq.w&&R.eq.w.u===1);
   for(const q of eqSets()){const f=q.fx;s.mhp+=f.mhp|0;s.at+=f.at|0;s.df+=f.df|0;s.cr+=f.cr|0;s.ls+=f.ls|0;s.dg+=f.dg|0;s.men+=f.men|0;s.rg+=f.rg|0}
   const cm=CLS[R.cls||'scav'].st;s.mhp+=cm.hp||0;s.at+=cm.at||0;s.df+=cm.df||0;s.men+=cm.en||0;s.cr+=cm.cr||0;s.dg+=cm.dg||0;
@@ -4095,7 +4278,7 @@ function stats(){
   s.mhp+=perk('hp');s.at+=perk('at');s.df+=perk('df');s.cr+=perk('cr');s.dg+=perk('dg');s.men+=perk('en');
   {const sf=R.sf||{};s.mhp+=sf.hp|0;s.at+=sf.at|0;s.df+=sf.df|0;s.cr+=sf.cr|0;s.dg+=sf.dg|0;s.men+=sf.en|0;s.rg+=sf.rg|0}
   if(R.rel&&R.rel.length){const q=k=>R.rel.includes(k);
-    if(q('ammo'))s.men+=2;if(q('scope')){s.at+=1;s.cr+=5}if(q('hunter'))s.cr+=10;if(q('heart'))s.mhp+=25;if(q('contract'))s.at+=4;if(q('cursed')){s.df+=3;s.mhp-=15}if(q('siphon'))s.ls+=8;if(q('fang'))s.at+=2;if(q('bulwark'))s.df+=2;if(q('vein'))s.ls+=4;if(q('gyro'))s.dg+=8;if(q('lens'))s.cr+=8;if(q('cellx'))s.men+=1;if(q('reactor'))s.mhp+=15;if(q('talon')){s.at+=1;s.cr+=4}if(q('shell')){s.df+=1;s.mhp+=6}if(q('pulse')){s.men+=1;s.dg+=3}}
+    if(q('ammo'))s.men+=2;if(q('scope')){s.at+=1;s.cr+=5}if(q('hunter'))s.cr+=10;if(q('heart'))s.mhp+=25;if(q('contract')){s.at+=8;s.cr+=10}if(q('cursed')){s.df+=6;s.mhp-=15}if(q('siphon'))s.ls+=8;if(q('fang'))s.at+=2;if(q('bulwark'))s.df+=2;if(q('vein'))s.ls+=4;if(q('gyro'))s.dg+=8;if(q('lens'))s.cr+=8;if(q('cellx'))s.men+=1;if(q('reactor'))s.mhp+=15;if(q('talon')){s.at+=1;s.cr+=4}if(q('shell')){s.df+=1;s.mhp+=6}if(q('pulse')){s.men+=1;s.dg+=3}}
   for(const q of synList()){const f=q.fx;s.mhp+=f.mhp|0;s.at+=f.at|0;s.df+=f.df|0;s.cr+=f.cr|0;s.ls+=f.ls|0;s.dg+=f.dg|0;s.men+=f.men|0;s.rg+=f.rg|0}
   if(hasMod('glass')){s.mhp=Math.round(s.mhp*0.65);s.at=Math.round(s.at*1.3)}
   s.dg=Math.min(s.dg,50);s.cr=Math.min(s.cr,70);
@@ -4104,6 +4287,44 @@ function stats(){
   if(R.th!=null){const t=R.th;if(t<=50)s.dg-=5;if(t<=30){s.men-=1;s.df-=1}if(t<=10){s.men-=1;s.df-=1;s.dg-=5}s.men=Math.max(2,s.men);s.df=Math.max(0,s.df);s.dg=Math.max(0,s.dg)}
   if(R.hu>=70&&R.th>=70){s.df+=1;s.cr+=3}
   return s;
+}
+/* 현재 스탯(stats())과 무기(w)로 계산한 "실제 공격력 범위" { mn, mx, arch }
+ *  · 무기 장착 시 : (전체 공격력 − 무기 at) + 무기 최소~최대 at
+ *      → 장비 세트·유물·영구 강화·직업 보정처럼 무기 밖에서 오는 고정 공격력은 범위 양끝에 그대로 더한다.
+ *  · 맨손(무기 없음): 전체 공격력 × 0.85 ~ 1.15 (기본 편차)
+ *  · w를 생략하면 현재 장착 무기(R.eq.w)를 쓴다. 비교 미리보기에서는 바꿔 낀 무기를 직접 넘긴다. */
+function atkRange(st,w){
+  if(w===undefined)w=(R&&R.eq)?R.eq.w:null;
+  if(w&&(w.at|0)>0){
+    const rg=wpRange(w);
+    if((st.at|0)>=(w.at|0)){
+      const other=Math.max(0,(st.at|0)-(w.at|0));
+      return {mn:other+rg.mn,mx:other+rg.mx,arch:rg.arch};
+    }
+    /* 허기 페널티 등으로 전체 공격력이 무기 at보다 낮아진 경우: 전체 공격력에 특성 배율을 그대로 적용 */
+    const mn=Math.max(1,Math.floor(st.at*rg.arch.lo));
+    const mx=Math.max(mn,Math.ceil(st.at*rg.arch.hi));
+    return {mn,mx,arch:rg.arch};
+  }
+  const mn=Math.max(1,Math.floor(st.at*0.85));
+  const mx=Math.max(mn,Math.ceil(st.at*1.15));
+  return {mn,mx,arch:null};
+}
+/* 실제 공격 1회의 공격력 굴림 — 장착 무기의 최소~최대 at 정수 균등(맨손은 0.85~1.15배 연속)
+ *  기존 고정 ±15%([0.85, 1.15])를 대신하며, roll() 호출 횟수는 예전과 같이 1회다. */
+function rollAtk(st){
+  const w=(R&&R.eq)?R.eq.w:null;
+  if(w&&(w.at|0)>0){
+    const rg=wpRange(w);
+    if((st.at|0)>=(w.at|0)){
+      const other=Math.max(0,(st.at|0)-(w.at|0));
+      const span=rg.mx-rg.mn;
+      return other+rg.mn+Math.floor(roll()*(span+1));
+    }
+    /* 허기 페널티 등으로 전체 공격력이 무기 at보다 낮아진 경우에도 특성 배율을 일관되게 적용한다. */
+    return st.at*(rg.arch.lo+(rg.arch.hi-rg.arch.lo)*roll());
+  }
+  return st.at*(0.85+0.3*roll());
 }
 
 
@@ -4137,9 +4358,9 @@ const REL={
  heart:{n:'심장 이식체',g:2,d:'최대 HP +25, HP 30% 이하 시 공격 +30%',l:'누군가의 두 번째 심장. 궁지에 몰릴수록 박동이 거세진다.'},
  mkey:{n:'M.O.T.H.E.R. 권한 키',g:2,d:'보스 전투 시작 시 EN 최대',l:'M.O.T.H.E.R.의 하위 권한 키. 09구역 격벽과 도크 잠금 일부를 해제할 수 있다.'},
  phoenix:{n:'불사조 회로',g:2,d:'사망 시 1회 HP 40%로 부활',l:'꺼진 불씨가 한 번은 되살아난다. 두 번은 없다.'},
- contract:{n:'검은 계약서',g:3,d:'공격 +4 / 방 이동마다 HP -1',l:'서명은 이미 되어 있다. 누구의 이름인지는 읽히지 않는다.'},
- ring:{n:'허기의 반지',g:3,d:'회복 +50% / 배고픔·목마름 2배 소모',l:'끼면 끝없이 배가 고파진다. 대신 먹은 것은 모두 힘이 된다.'},
- cursed:{n:'깨진 방패',g:3,d:'방어 +3 / 최대 HP -15',l:'금이 간 방패. 막아 주지만, 그만큼 무너져 있다.'},
+ contract:{n:'검은 계약서',g:3,d:'공격 +8 · 치명 +10% / 방 이동마다 HP -1',l:'서명은 이미 되어 있다. 누구의 이름인지는 읽히지 않는다.'},
+ ring:{n:'허기의 반지',g:3,d:'회복 +80% · 처치 시 HP +4 / 배고픔·목마름 2배 소모',l:'끼면 끝없이 배가 고파진다. 대신 먹은 것은 모두 힘이 된다.'},
+ cursed:{n:'깨진 방패',g:3,d:'방어 +6 · 피격 피해 20% 반사 / 최대 HP -15',l:'금이 간 방패. 막아 주지만, 그만큼 무너져 있다.'},
 };
 const RELG=['일반','희귀','전설','저주'],RELC=['#9fb4bf','#8c98a6','#d49b3a','#d64545'];
 const ROUTES={safe:{n:'안전 정비로',d:'적이 약해지고 보급품 1개. 유물 없음.'},std:{n:'표준로',d:'변화 없음.'},risk:{n:'위험 구역',d:'적 +25%. 유물 선택(저주 유물 포함) + 파편 ×1.5.'},unk:{n:'미지 구역',d:'좋은 일 또는 나쁜 일이 벌어진다.'}};
@@ -4210,7 +4431,11 @@ function dropPart(){
 }
 function skNorm(o,def){o=o&&typeof o==='object'?o:{};return{id:SK[o.id]?o.id:def,pw:Math.max(0,Math.min(6,o.pw|0)),cd:Math.max(0,Math.min(3,o.cd|0))}}
 function ensureSk(){if(!R)return;R.sk=skNorm(R.sk,CLS[R.cls||'scav'].sk);if(R.sk2&&SK[R.sk2.id])R.sk2=skNorm(R.sk2);else R.sk2=null}
-function skillCost(i){ensureSk();const sk=(i===1?R.sk2:R.sk);if(!sk)return 99;const disc=(C&&C.gd?C.gd:0);return Math.max(1,SK[sk.id].c-(R.cls==='hack'?1:0)-Math.min(1,sk.cd)-Math.min(2,(R.sf&&R.sf.skc)|0)-disc)}
+function skillCost(i){ensureSk();const sk=(i===1?R.sk2:R.sk);if(!sk)return 99;const disc=(C&&C.gd?C.gd:0);
+  /* 제로 중력 코어(u5): 스킬 EN 비용 -1 (최소 1) */
+  /* v2.1.0 Phase 3: 12층 게이트 워든 X 짝수 턴 '전술 교란' — 스킬 EN 코스트 +1 */
+  const tac=(C&&C.e&&C.e.tac==='jam')?1:0;
+  return Math.max(1,SK[sk.id].c-(R.cls==='hack'?1:0)-(hasUni(5)?1:0)-Math.min(1,sk.cd)-Math.min(2,(R.sf&&R.sf.skc)|0)-disc+tac)}
 function swapOffers(){ensureSk();const r=rngFrom(R.seed+'|F'+R.floor+'|K'+R.pos),own=[R.sk.id,R.sk2?R.sk2.id:''];const pool=Object.keys(SK).filter(k=>!own.includes(k));const a=pick(r,pool);const b=pick(r,pool.filter(k=>k!==a));return[a,b]}
 function evCh(g){const e=g===99?EV_RESCUE:EVENTS[g];return e.dyn?e.dyn():e.ch}
 function evImg(id){return '<img class="evimg" src="img/events/ev'+String(id).padStart(2,'0')+'.png" alt="">'}
@@ -4390,7 +4615,7 @@ function galCard(){
   if(g.busy)h+='<div class="dim">불러오는 중…</div>';
   else if(g.err)h+='<div class="dim">갤러리를 불러올 수 없습니다.</div>';
   else if(!g.rows.length)h+='<div class="dim" style="font-size:13px">아직 등록된 함선이 없습니다. 첫 번째가 되어 보세요.</div>';
-  else h+=g.rows.map(x=>'<div class="prow"><div>'+shipSvg(x.eq,x.enh,Math.min(240,innerWidth-80))+'</div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><b>'+esc(x.n)+(x.l?' <span class="grn">항해자</span>':'')+'</b><span class="dim">'+shipScore(x.eq,x.enh)+'점 · 최고 '+(x.b|0)+'층 · 클리어 '+(x.w|0)+'</span></div></div>').join('');
+  else h+=g.rows.map(x=>'<div class="prow"><div>'+shipSvg(x.eq,x.enh,Math.min(240,innerWidth-80))+'</div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><b>'+esc(x.n)+(x.l?' <span class="grn">항해자</span>':'')+'</b><span class="dim">'+shipScore(x.eq,x.enh)+'점 · 최고 '+(x.b|0)+'층 · 클리어 '+(x.w|0)+((x.d|0)>15?' · <span style="color:#7ff3ff;font-weight:700">심층 F'+(x.d|0)+'</span>':'')+'</span></div></div>').join('');
   return h+'</div>'}
 function loadGal(sort){
   G.gal={rows:(G.gal&&G.gal.rows)||[],sort:sort||'t',busy:true};
@@ -4431,7 +4656,7 @@ function makePng(){
 }
 
 /* ============ 런 진행 ============ */
-function say(t,c){R.log.push([t,c||'']);if(R.log.length>40)R.log.shift()}
+function say(t,c){if(!R)return;R.log.push([t,c||'']);if(R.log.length>40)R.log.shift()}
 function dailyCls(d){return CLS_IDS[Math.floor(rngFrom('DC'+d)()*CLS_IDS.length)]}
 function chkUnlock(){if(!U)return;for(const c of NEWCLS)if(!U.meta.cls.includes(c)&&CLS[c].ok(U.meta)){U.meta.cls.push(c);G.newCls=(G.newCls||[]).concat(c);sfx("unlock")}}
 const monday=()=>{const d=new Date(Date.now()+9*3600e3);const dw=(d.getUTCDay()+6)%7;return new Date(d.getTime()-dw*864e5).toISOString().slice(0,10)};
@@ -4448,13 +4673,24 @@ function startRun(seedIn,cid,opt){
   if(opt.wk)R.cls=cid=weekCls(opt.wk);
   if(opt.sprint){R.cls=cid=dailyCls(opt.sprint);R.rk=0;R.mods=[]}
   R.sf=opt.daily||opt.wk||opt.sprint?{}:fxCompute(U.ship);ensureSk();
-  const kit=Math.max(0,1+((U.meta.up&&U.meta.up.kit)|0)+(R.sf.kit|0)-(hasMod('scarce')?1:0));
+  /* v2.0.5 Phase2: kit 영구 강화 제거 — 기본 수리킷 1개 + 함선 효과만 반영 */
+  const kit=Math.max(0,1+((R.sf.kit|0))-(hasMod('scarce')?1:0));
   for(let i=0;i<kit;i++)R.inv.push({n:CONS.kit.n,s:'c',r:0,k:'kit',v:0});
   if(!(hasMod('famine')||R.rk>=3))R.inv.push({n:CONS.ration.n,s:'c',r:0,k:'ration',v:0},{n:CONS.water.n,s:'c',r:0,k:'water',v:0});
   for(let i=0;i<perk('water');i++)R.inv.push({n:CONS.water.n,s:'c',r:0,k:'water',v:0});
   for(let i=0;i<perk('bar');i++)R.inv.push({n:CONS.bar.n,s:'c',r:0,k:'bar',v:0});
   for(let i=0;i<(R.sf.food|0);i++)R.inv.push(i%2?{n:CONS.water.n,s:'c',r:0,k:'water',v:0}:{n:CONS.ration.n,s:'c',r:0,k:'ration',v:0});
   for(let i=0;i<(R.sf.scan|0);i++)R.inv.push({n:CONS.beacon.n,s:'c',r:0,k:'beacon',v:0});
+  /* v2.0.5 Phase2 — 출격 전 보급품 구매(수리킷·비상식량·물 각 0~3개, 개당 파편 8):
+   *  · 일반 출격(opt.prep)에서만 적용하고, 튜토리얼(startTutorial)은 opt.prep 없이 호출되므로 제외된다.
+   *  · 여기서 파편을 차감하고 선택 수량만큼 가방(R.inv)에 넣은 채로 시작한다. */
+  if(opt.prep&&!opt.daily&&!opt.wk&&!opt.sprint){
+    const p=opt.prep;let total=0;const add=[];
+    for(const k of['kit','ration','water']){const n=Math.max(0,Math.min(3,p[k]|0));for(let i=0;i<n;i++)add.push({n:CONS[k].n,s:'c',r:0,k,v:0});total+=n}
+    total*=PREP_COST;
+    if(total>0&&(U.meta.shards|0)>=total){U.meta.shards-=total;for(const it of add)R.inv.push(it);say('출격 전 보급품 구매: '+add.map(x=>x.n).join(', ')+' (파편 -'+total+')','y')}
+    G.prep=null;
+  }
   G.pk=null;G.achPrev=achIds();G.clear=false;G.pq=[];G.parts=[];G.multi=false;G.msel=[];
   const r0=rngFrom(seed+'|S');
   const cd=CLS[cid];R.eq.w=Object.assign({},cd.w);if(cd.a)R.eq.a=Object.assign({},cd.a);
@@ -4489,7 +4725,8 @@ function loadFloor(f){
   if(hasRel('floorfix')&&f>1){const m=stats().mhp;R.hp=Math.min(m,R.hp+6)}
 }
 function resumeRun(){
-  R=U.run;R.cls=CLS[R.cls]?R.cls:'scav';if(R.hu==null)R.hu=100;if(R.th==null)R.th=100;R.mv=R.mv|0;R.rk=R.rk|0;R.mods=(R.mods||[]).filter(k=>MODS[k]);R.deep=!!R.deep;R.won=!!R.won;R.k15=R.k15|0;R.st0=R.st0>0?R.st0|0:1;R.rel=(R.rel||[]).filter(k=>REL[k]);R.rt=R.rt||'';R.rkc=R.rkc|0;R.sc=R.sc|0;R.al=R.al|0;R.mb=R.mb||[];R.shs=R.shs||[];R.daily=R.daily||'';R.wk=R.wk||'';R.sf=R.sf||{};R.vars=(R.vars||[]).filter(k=>VARIANTS[k]);R.pgC=R.pgC|0;R.skD=R.skD||{};R.hurtBy=R.hurtBy||{};R.sprint=R.sprint||'';ensureSk();G.achPrev=achIds();R.log=(R.log||[]).map(t=>[t,'']);F=genFloor(R.seed,R.floor);C=null;
+  cancelEnemyTurn();
+  R=U.run;R.cls=CLS[R.cls]?R.cls:'scav';if(R.hu==null)R.hu=100;if(R.th==null)R.th=100;R.mv=R.mv|0;R.rk=R.rk|0;R.mods=(R.mods||[]).filter(k=>MODS[k]);R.deep=!!R.deep;R.won=!!R.won;R.k15=R.k15|0;R.st0=R.st0>0?R.st0|0:1;R.rel=(R.rel||[]).filter(k=>REL[k]);R.rt=R.rt||'';R.rkc=R.rkc|0;R.sc=R.sc|0;R.al=R.al|0;R.mb=R.mb||[];R.shs=R.shs||[];R.daily=R.daily||'';R.wk=R.wk||'';R.sf=R.sf||{};R.vars=(R.vars||[]).filter(k=>VARIANTS[k]);R.pgC=R.pgC|0;R.skD=R.skD||{};R.hurtBy=R.hurtBy||{};R.sprint=R.sprint||'';R.hd=R.hd||[];ensureSk();G.achPrev=achIds();R.log=(R.log||[]).map(t=>[t,'']);F=genFloor(R.seed,R.floor);C=null;
   say('— 이어하기 —','c');G.screen='game';G.mode='room';const savedEv=U.run.ev,savedRc=U.run.rc;arrive(R.pos,true);if(savedEv!=null&&pending(R.pos)){G.ev=savedEv;G.rc=savedRc||0}persist(true);render();
 }
 function room(){return F.rooms[R.pos]}
@@ -4505,7 +4742,9 @@ function arrive(id,resume){
   if(o.type==='shop'){say(o.name+' — 낡은 상인 드로이드가 신호를 보낸다. "스크랩 있나? 물건 있다."','y');return}
   if(o.type==='treasure')say(o.name+' — 잠긴 보급 상자가 있다.','y');
   if(o.type==='rest')say(o.name+' — 아직 가동 중인 충전기가 있다.','g');
-  if(o.type==='event'){const rr=rngFrom(R.seed+'|F'+R.floor+'|E'+id);G.ev=Math.floor(rr()*EVENTS.length);
+  if(o.type==='event'){const rr=rngFrom(R.seed+'|F'+R.floor+'|E'+id);
+    /* v2.1.0 Phase 3: 지름길 이벤트(비상 화물 슈트)는 보스층(5·10·15…)에서는 등장하지 않는다 */
+    const evn=bossOf(R.floor)?EVENTS.length-1:EVENTS.length;G.ev=Math.floor(rr()*evn);
     const rc=pick(rngFrom(R.seed+'|F'+R.floor+'|Q'+id),CLS_IDS.filter(c=>c!=='scav'&&!NEWCLS.includes(c)));
     const first=F.rooms.find(q=>q.type==='event');
     if(R.floor>=5&&first&&first.id===id&&rngFrom(R.seed+'|F'+R.floor+'|QF')()<0.04&&!U.meta.cls.includes(rc)){G.ev=99;G.rc=rc;say('구조 신호 — 폐기 구역에 갇힌 「'+CLS[rc].n+'」의 생명 신호가 약해지고 있다. 정예 경비 유닛이 감시 중이다.','y')}
@@ -4515,7 +4754,11 @@ function arrive(id,resume){
 }
 const MIDF=[4,8,12],ALN=['평온','경계','수색','비상'];
 function alSt(){const a=R.al|0;return a>=75?3:a>=50?2:a>=25?1:0}
-function alAdd(n){const o=alSt();R.al=Math.max(0,Math.min(100,(R.al||0)+n));const s=alSt();if(s>o){sfx('bad');say('경보 상승 — ['+ALN[s]+'] '+(s===1?'적이 날카로워진다.':s===2?'순찰대가 이미 지나온 구역을 되돌아온다.':'정예 개체가 몰려온다!'),'r')}else if(s<o)say('경보 하락 — ['+ALN[o]+']→['+ALN[s]+']','g')}
+function alAdd(n){const o=alSt();R.al=Math.max(0,Math.min(100,(R.al||0)+n));const s=alSt();
+  /* v2.0.5 Phase1 경보 개편: 정복 방 재출몰(순찰대 매복)을 없앤 대신 경보는 미정복 방 적 강화·정예 확률·
+   * 승리 시 파편 보너스(+15%/단계)의 리스크-리턴으로만 작용한다. 단계 상승 문구도 새 규칙에 맞게 다듬었다. */
+  if(s>o){sfx('bad');say('경보 상승 — ['+ALN[s]+'] '+(s===1?'적이 날카로워진다. (적 HP·AT +5%)':s===2?'적이 더 단단해지고 정예가 늘어난다. (HP·AT +10%)':'정예 개체가 몰려온다! (HP·AT +15%, 정예 35%)'),'r')}
+  else if(s<o)say('경보 하락 — ['+ALN[o]+']→['+ALN[s]+']','g')}
 /* move(id, silentStep): silentStep=true 면 이번 이동은 step 사운드를 내지 않는다.
  *  autoTravel(여러 방 한 번에 이동)에서 첫 이동에만 소리를 내기 위해 사용(v2.0.4). */
 function move(id,silentStep){
@@ -4524,17 +4767,19 @@ function move(id,silentStep){
   R.prev=R.pos;R.turns++;
   if(drain())return;
   alAdd(1.5);
-  const was=pending(id);if(!silentStep)sfx('step');arrive(id);
-  if(!was&&G.mode==='room'&&alSt()>=2&&room().type!=='exit'&&roll()<0.09*(alSt()-1)){say('순찰대와 마주쳤다!','r');startCombat(id,null,true)}
+  /* v2.0.5 Phase1: 이미 정복한 방(!was)에 경보 수색 이상으로 재진입할 때 순찰대가 랜덤 출몰하던
+   * 로직을 제거했다. 경보는 이제 미정복 방 적 스펙·정예 확률·승리 파편 보너스로만 작동한다. */
+  if(!silentStep)sfx('step');arrive(id);
   persist();render();
 }
-function healMul(){const m=Math.min(R.hu,R.th);return(m<=10?0.5:m<=30?0.7:1)*(hasRel('glove')?1.3:1)*(hasRel('ring')?1.5:1)}
+function healMul(){const m=Math.min(R.hu,R.th);return(m<=10?0.5:m<=30?0.7:1)*(hasRel('glove')?1.3:1)*(hasRel('ring')?1.8:1)} /* 허기의 반지: 회복 +80% */
 function drain(){
   const h0=R.hu,t0=R.th;R.mv=(R.mv|0)+1;
-  R.hu=Math.max(0,R.hu-1-(R.mv%4===0?1:0));
-  R.th=Math.max(0,R.th-1-(R.mv%3===0?1:0));
+  /* 허기의 반지: 배고픔·목마름 소모를 기본 소모량의 정확히 2배로 만든다 */
+  const rmul=hasRel('ring')?2:1;
+  R.hu=Math.max(0,R.hu-(1+(R.mv%4===0?1:0))*rmul);
+  R.th=Math.max(0,R.th-(1+(R.mv%3===0?1:0))*rmul);
   if(hasMod('famine')){if(R.mv%2===0){R.hu=Math.max(0,R.hu-1);R.th=Math.max(0,R.th-1)}}else if((R.rk|0)>=2&&R.mv%4===0){R.hu=Math.max(0,R.hu-1);R.th=Math.max(0,R.th-1)}
-  if(hasRel('ring')){R.hu=Math.max(0,R.hu-1);R.th=Math.max(0,R.th-1)}
   if(hasRel('contract')&&R.hp>1)R.hp-=1;
   if(hasRel('dronem')&&R.mv%5===0){const m=stats().mhp;if(R.hp<m){R.hp=Math.min(m,R.hp+3);say('구급 드론이 상처를 봉합했다. (HP +3)','g')}}
   const cross=(a,b,lim)=>a>lim&&b<=lim;
@@ -4569,17 +4814,42 @@ function giveItem(it){
 
 /* ============ 전투 ============ */
 function bossStatAt(f,rk){const bb=bossOf(f);if(!bb)return null;const br=hasMod('brute');return{hp:Math.round(bb.hp*1.15*(1+0.12*(rk|0))*(br?1.2:1)),at:Math.round(bb.at*1.08*(1+0.08*(rk|0))*(br?1.1:1))}}
+/* v2.1.0 Phase 5 — 방어력(df0) 스케일링 완화
+ *  · 기존 12%/층 배율은 15~30층에서 방어력 20~35+로 폭등해 평타가 박히지 않았다.
+ *  · 15층까지는 8%/층, 16층 이상은 4%/층으로 완만하게 올리고 상한을 둔다(일반 14 · 수문장 18 · 보스 20). */
+function dfScaleAt(df,f,t){
+  const mul=f<=15?1+0.08*(f-1):1+0.08*14+0.04*(f-15);
+  const cap=t==='boss'?20:(t==='guardian'||t==='sentinel'?18:14);
+  return Math.min(cap,Math.max(0,Math.round(df*mul)));
+}
 function startCombat(id,forced,wander,mid){
   cancelWinDelay();   // v2.0.2: 이전 전투의 지연 승리 타이머가 새 전투에 적용되지 않게 정리
-  if(R&&R.tut&&!mid&&!wander&&forced==null&&F.rooms[id]&&F.rooms[id].id===1){const hp=11;C={e:{mid:0,n:'훈련용 경비 드론',hp,mhp:hp,at:2,at0:2,df:0,t:'',si:0,fl:1,el:0,img:'',gate:'',bk:0,bkM:3,tut:1},id,sub:null,pg:false,eg:false,intent:'heavy',w:0};G.tutStep=1;G.mode='combat';cry(C.e);say('훈련용 경비 드론'+jiga('훈련용 경비 드론')+' 나타났다! 강타를 준비한다 — [방어]를 눌러 막아보자.','r');return}
-  const o=F.rooms[id],r=rngFrom(R.seed+'|F'+R.floor+'|R'+id),f=R.floor;
+  cancelEnemyTurn();  // v2.0.5 Phase2: 이전 전투의 지연 적 턴 타이머 정리
+  /* v2.0.5 Phase2 — 1층 전투 튜토리얼 (3턴 실습):
+   *  · 1턴: 강타 ⚠ → [방어] 완벽 방어 체험
+   *  · 2턴: 방어 태세 ⛨ → [스킬] 브레이크 & 행동 불가 체험
+   *  · 3턴: 파쇄 강타 [방어 파괴] → 공격/스킬로 끊어 처치
+   *  · 3턴 전에는 HP가 내려가지 않게(1 고정) 막아(dealToEnemy) 실습 순서를 보장한다. */
+  if(R&&R.tut&&!mid&&!wander&&forced==null&&F.rooms[id]&&F.rooms[id].id===1){
+    cancelEnemyTurn();   /* 이전 전투의 지연 적 턴 타이머 정리 */
+    const hp=30;
+    C={e:{mid:0,n:'훈련용 경비 드론',hp,mhp:hp,at:2,at0:2,df:0,t:'',si:0,fl:1,el:0,img:'',gate:'',bk:0,bkM:3,tut:1,en:0,men:3,amb:0,sd:0},id,sub:null,pg:false,eg:false,intent:'heavy',w:0,turn:1,busy:false,phase:'player'};
+    G.tutStep=1;G.tutNext=null;G.itip=null;G.mode='combat';cry(C.e);
+    say('훈련용 경비 드론'+jiga('훈련용 경비 드론')+' 나타났다! [강타 ⚠]를 준비한다 — 하단 [방어]를 눌러 완벽 방어해 보자.','r');
+    return;
+  }
+  /* v2.0.5 Phase1: 적 시드에 처치 카운터(|K+)를 섞어 같은 방에서 대규모 출몰·추가 전투가 이어져도
+   * 매 전투가 고유한 적/보상 시퀀스로 생성되게 한다(중복 드랍·중복 적 버그 수정). */
+  const o=F.rooms[id],r=rngFrom(R.seed+'|F'+R.floor+'|R'+id+'|K'+(R.kills|0)),f=R.floor;
   const pool=[];ENEMIES.forEach((q,i)=>{if((q.mn||1)<=f)pool.push(i)});
   const pi=Math.floor(r()*pool.length);const si=forced!=null?forced:pool[pi];
   const rk=R.rk|0,br=hasMod('brute');
   const rtm=R.rt==='risk'?1.25:R.rt==='safe'?0.85:1,rta=R.rt==='risk'?1.15:R.rt==='safe'?0.9:1;
   const asm=1+0.05*alSt(),hm=asm*(1+0.31*(f-1))*(1+0.15*rk)*(br?1.4:1)*rtm,am=asm*(1+0.23*(f-1))*(1+0.12*rk)*(br?1.15:1)*rta;
   const bhm=1.15*(1+0.12*rk)*(br?1.2:1),bam=1.08*(1+0.08*rk)*(br?1.1:1);
-  const el=!mid&&(o.type!=='boss'&&!wander&&f>=3&&r()<(alSt()>=3?0.35:0.12));
+  /* 경보 단계가 높을수록 정예 출현 확률이 올라간다 (평온 12% → 비상 35%) */
+  const elc=[0.12,0.16,0.22,0.35][alSt()];
+  const el=!mid&&(o.type!=='boss'&&!wander&&f>=3&&r()<elc);
   let b,hp,at0,df0,img='',gt='';
   if(mid&&GATE[f]){
     b=GATE[f];gt=b.id;
@@ -4587,21 +4857,69 @@ function startCombat(id,forced,wander,mid){
     at0=Math.round(b.at*1.08*(1+0.08*rk)*(br?1.1:1)*rta);
     const nb=bossStatAt(f+1,rk);
     if(nb){hp=Math.min(hp,Math.round(0.85*nb.hp));at0=Math.min(at0,Math.max(1,nb.at));}
-    df0=Math.round(b.df*(1+0.12*(f-1)));img=b.id;
+    df0=dfScaleAt(b.df,f,b.t);img=b.id;   /* v2.1.0 Phase 5: 방어력 스케일링 완화 */
   }else{
     b=o.type==='boss'?bossOf(f):ENEMIES[si];
     hp=Math.round(b.hp*(b.t==='boss'?bhm:hm)*(el?1.5:1));
     at0=Math.round(b.at*(b.t==='boss'?bam:am)*(el?1.25:1));
-    df0=Math.round(b.df*(1+0.12*(f-1)));img=b.img||'';
+    df0=dfScaleAt(b.df,f,b.t);img=b.img||'';   /* v2.1.0 Phase 5: 방어력 스케일링 완화 */
   }
-  C={e:{mid:mid?1:0,n:(mid?'수문장 ':el?'정예 ':'')+b.n,hp,mhp:hp,at:at0,at0,df:df0,t:b.t,si,fl:f,el:el?1:0,img,gate:gt,bk:0,bkM:b.t==='boss'?5:3},id,sub:null,pg:false,eg:false,intent:'attack',w:wander?1:0};
+  /* v2.0.5 Phase2: 턴제 분리(turn/busy/phase) · 적 EN(en/men) · 기습(amb) · 자폭(sd) 필드 */
+  C={e:{mid:mid?1:0,n:(mid?'수문장 ':el?'정예 ':'')+b.n,hp,mhp:hp,at:at0,at0,df:df0,t:b.t,si,fl:f,el:el?1:0,img,gate:gt,dk:b.dk||'',bk:0,bkM:b.t==='boss'?5:3,en:0,men:(b.t==='boss'||b.t==='guardian'||b.t==='sentinel')?4:(b.men||3),amb:b.amb?1:0,sd:b.sd?1:0},id,sub:null,pg:false,eg:false,intent:'attack',w:wander?1:0,ct0:R.turns|0,turn:1,busy:false,phase:'player'};G.itip=null;
+  /* v2.1.0 Phase 3: 수문장·보스 기믹 초기 필드 — 8층 센티넬은 고유 EN 대신 3박자 사이클을 사용하므로 EN 게이지를 숨긴다 */
+  if(mid&&f===8){C.e.men=0;C.e.en=0;C.e.g8step=0;C.e.charge=0}
+  if(mid&&f===12){C.e.tac=''}
+  /* v2.0.5 Phase1 — 전투 시작 시 유니크 패시브 충전
+   *  · 미아의 바이저(u3): 확정 치명 1회 충전(C.scn)
+   *  · 소음 저격 레일(u4): 첫 공격 피해 +60% 플래그(C.amb) */
+  if(hasUni(3))C.scn=Math.max(C.scn||0,1);
+  if(hasUni(4))C.amb=1;
   R.weak=0;if(o.type==='boss'&&hasRel('mkey'))R.en=stats().men;cdxAdd('m',o.type==='boss'?100+Math.min(f,15):si);
-  alAdd(3);G.mode='combat';cry(C.e);say((mid?'수문장 ':el?'정예 ':'')+b.n+jiga(b.n)+' 나타났다!'+(el?' (강화 개체)':''),'r');newIntent();
+  alAdd(3);G.mode='combat';cry(C.e);say((mid?'수문장 ':el?'정예 ':'')+b.n+jiga(b.n)+' 나타났다!'+(el?' (강화 개체)':''),'r');newIntent();gateTurnStart();
+  /* v2.0.5 Phase2 — 기습 선공(ambush): 기습 성향 적과 조우하면 플레이어 턴 전에 적이 1회 먼저 덮친다. */
+  if(C.e.amb){
+    say('[기습 선공!] '+C.e.n+jiga(C.e.n)+' 먼저 덮쳤다!','r');
+    C.phase='enemy';C.busy=true;render();
+    cancelEnemyTurn();
+    enemyTurnT=setTimeout(()=>{enemyTurnT=0;if(C&&G.mode==='combat'&&C.e&&C.e.hp>0&&!C.winPend)enemyTurn();},rmDelay());
+  }
 }
 function newIntent(){
   const x=roll(),e=C.e;
   if(e.tut&&R&&R.tut){C.intent=C.tutNext||'attack';C.tutNext=null;C.eg=false;return}
+  /* v2.1.0 Phase 3 — 8층 수문장(게이트 센티넬): 포탑 연격 → 집속포 충전(charge=1) → 방어 60% 무시 초강타 3박자 사이클
+   *  · g8step: 0=포탑 연격(volley) / 1=집속포 충전(charge) / 2=집속포 발사(blast)
+   *  · 충전 턴에 브레이크(행동 불가)로 끊으면 e.charge=0 · 사이클 초기화 */
+  if(isG8(e)){
+    const s=e.g8step|0;
+    if(s===0){e.g8step=1;e.charge=0;C.intent='volley';C.eg=false;return}
+    if(s===1){e.g8step=2;e.charge=1;C.intent='charge';C.eg=false;sfx('charge');say(e.n+jiga(e.n)+' 집속포를 충전하기 시작했다! (브레이크로 끊어라)','y');return}
+    e.g8step=0;e.charge=1;C.intent='blast';C.eg=false;return;
+  }
+  /* v2.1.0 Phase 3 — 5층 보스 2페이즈: 압착 카운트다운 감소, 1이 되면 방어 무시 압착 강타 예고 */
+  if(e.t==='boss'&&e.p2&&e.fl===5){
+    if(e.crushArm)e.crushArm=0;
+    else if((e.crushCd|0)>0)e.crushCd=(e.crushCd|0)-1;
+    if((e.crushCd|0)<=1){C.intent='crush';C.eg=false;return}
+  }
+  /* v2.1.0 Phase 5 — 20층 네메시스 2페이즈: 2턴마다 중력 강타 (방어 50% 무시) 예고 */
+  if(e.t==='boss'&&e.p2&&e.dk==='nemesis'){
+    if(e.gravArm)e.gravArm=0;
+    else if((e.gravCd|0)>1)e.gravCd=(e.gravCd|0)-1;
+    if((e.gravCd|0)<=1){C.intent='gcrush';C.eg=false;return}
+  }
   if(e.t==='charge'){const q=['attack','charge','blast'];C.cc=C.cc||0;C.intent=q[C.cc%3];C.cc++;C.eg=false;return}
+  /* 자폭 모드: 한 번 점화되면 처치/행동 불가로 끊기 전까지 자폭 인텐트를 유지한다. */
+  if(e.sd&&C.sdArmed){C.intent='selfdest';C.eg=false;return}
+  if(e.sd&&!C.sdArmed&&e.hp>0&&e.hp<=e.mhp*0.35){checkSelfDest();C.intent='selfdest';C.eg=false;return}
+  /* v2.0.5 Phase2 — 적 EN 최대치 도달: EN을 전량 소모하고 개체별 고유 스킬 인텐트를 사용한다. */
+  if(e.men&&(e.en||0)>=e.men){
+    e.en=0;
+    const st=UINT[e.t]||((e.t==='swarm'||e.t==='dual'||e.t==='evade')?'double':'over');
+    C.intent=st;C.eg=(st==='thorns');
+    sfx('charge');if(C.eg)sfx('shield');
+    return;
+  }
   let it=x<0.45?'attack':x<0.67?'heavy':x<0.79?'crush':x<0.90?'guard':((e.t==='boss'||e.t==='drain')?'drain':'attack');
   if(e.t==='steal'&&x<0.35)it='steal';
   if(e.t==='jam'&&x<0.3&&!(C.jam>0))it='jam';
@@ -4613,53 +4931,246 @@ function newIntent(){
   C.intent=it;C.eg=(it==='guard');
   if(C.eg)sfx('shield');
 }
-const INTENT={attack:'공격 준비',heavy:'강타 준비 ⚠',crush:'파쇄 강타 ⚠',volley:'연격 준비',enrage:'광폭화',guard:'방어 태세 ⛨',drain:'에너지 흡수 ⚠',charge:'에너지 충전 중...',blast:'집속포 발사 ⚠⚠',steal:'약탈 시도 ⚠',jam:'교란 전파 송출'};
+/* v2.0.5 Phase2: INTENT.crush는 '파쇄 강타 [방어 파괴]'로 강타 ⚠와 명확히 구분한다. */
+const INTENT={attack:'공격 준비',heavy:'강타 준비 ⚠',crush:'파쇄 강타 [방어 파괴]',volley:'연격 준비',enrage:'광폭화',guard:'방어 태세 ⛨',drain:'에너지 흡수 ⚠',charge:'에너지 충전 중...',blast:'집속포 발사 ⚠⚠',steal:'약탈 시도 ⚠',jam:'교란 전파 송출',
+  gcrush:'중력 강타 ⚠⚠',toxic:'맹독 분사 ☠',thorns:'강화 가시 방벽 ✱',cell:'세포 폭주 ✚',flame:'화염 방사 ♨',acid:'산성 용액 분사 ⚙',absorb:'생체 흡수 난사 ♥',jamwide:'광역 교란 전파 ≋',aim:'약점 조준 사격 ⌖',over:'과부하 돌진 ⚠',double:'연속 타격',selfdest:'자폭 시퀀스 가동 ⚠⚠'};
+/* v2.0.5 Phase2 — 적 EN 고유 스킬 매핑(개체 특성 e.t → 인텐트 키). 나머지 일반 적은 과부하 돌진/연속 타격 */
+const UINT={poison:'toxic',thorn:'thorns',regen:'cell',heal:'cell',burn:'flame',rust:'acid',vamp:'absorb',drain:'absorb',jam:'jamwide',snipe:'aim'};
+/* v2.0.5 Phase2 — 인텐트 영역 탭 시 보여 주는 1줄 대응 팁 */
+const ITIP={attack:'공격: [방어]로 60% 경감하거나 회피·반격으로 대응하자.',heavy:'강타: [방어] 완벽 방어 성공 시 피해 0 + 반격 + 다음 공격 +15%.',crush:'파쇄 강타: 방어로 못 막음! 브레이크로 끊거나 공격·회피 권장',gcrush:'중력 강타: 방어 50% 무시! [방어]로 경감하거나 브레이크로 끊어라.',volley:'연격: 3연타(×0.6). [방어]로 60% 경감, 완벽 방어는 불가.',blast:'집속포: [방어] 완벽 방어로 막거나 브레이크·마비로 끊어라.',drain:'에너지 흡수: EN -2. 브레이크로 끊거나 [방어]로 경감.',charge:'에너지 충전: 다음 턴 집속포. 지금 브레이크로 끊어라.',enrage:'광폭화: 적 공격 +20%. 다음 턴부터 강해진다.',guard:'방어 태세: 적이 받는 피해 50%. 스킬로 브레이크를 쌓자.',steal:'약탈: 소모품을 훔친다. 처치하면 되찾는다.',jam:'교란 전파: 2턴 스킬 봉인. 평타·방어로 버티자.',toxic:'맹독 분사: 피해 + 확정 중독. [방어]·회피로 대응.',thorns:'강화 가시 방벽: 방어 태세 + 반사 강화. 파열탄은 관통한다.',cell:'세포 폭주: 최대 HP 15% 회복 + 공격 +1. 지금 처치에 집중.',flame:'화염 방사: 피해 + 확정 화상. [방어]·회피로 대응.',acid:'산성 용액: 피해 + 방어구 부식 +2. 빠르게 끊어라.',absorb:'생체 흡수 난사: 피해량 100% 흡혈. [방어]로 피해를 줄여라.',jamwide:'광역 교란 전파: 소량 피해 + 2턴 스킬 봉인.',aim:'약점 조준 사격: 방어 70% 무시 + 치명. 회피로 대응하라.',over:'과부하 돌진: 1.6배 강공격. [방어]로 경감하라.',double:'연속 타격: 2연타. [방어]로 경감하라.',selfdest:'자폭 시퀀스: 이번 턴에 처치하거나 브레이크(행동 불가)로 끊어라!'};
 function applyPoison(){R.po={t:4,d:2+Math.floor(R.floor/4)};say('독에 중독되었다! (매 턴 '+R.po.d+' 피해)','r')}
 
 /* ============ 상태이상 (스킬 전용 — 무기 속성 시스템 없음) ============ */
 const STC={T:'#ff8a4c',E:'#8fb3cc',C:'#9be564',B:'#d64545',K:'#d49b3a'};
 function statusLine(){if(!C)return'';const e=C.e,st=[];
   if(C.sb)st.push('<span style="color:'+STC.T+'">화염 '+C.sb+'</span>');if(C.sh>0)st.push('<span style="color:'+STC.E+'">감전 '+C.sh+'</span>');if(C.bl)st.push('<span style="color:'+STC.B+'">출혈 x'+C.bl+'</span>');if(C.cr)st.push('<span style="color:'+STC.C+'">부식 x'+C.cr+'</span>');
-  if(C.scn>0)st.push('<span style="color:var(--acc)">확정 치명 '+C.scn+'</span>');if(C.chg)st.push('<span style="color:var(--acc)">예열 x'+C.chg+'</span>');if(C.ev)st.push('<span style="color:var(--grn)">회피 +20%</span>');if(C.rip)st.push('<span style="color:var(--cy)">반격 대기</span>');
+  if(C.scn>0)st.push('<span style="color:var(--acc)">확정 치명 '+C.scn+'</span>');if(C.chg)st.push('<span style="color:var(--acc)">예열 x'+C.chg+'</span>');if(C.ev)st.push('<span style="color:var(--grn)">회피 +20%</span>');if(C.eva)st.push('<span style="color:var(--grn)">회피 태세 +'+C.eva+'%</span>');if(C.rip)st.push('<span style="color:var(--cy)">반격 대기</span>');
   return st.length?'<div style="font-size:12px;margin-top:3px">'+st.join(' · ')+'</div>':''}
-function addBurn(t){C.sb=Math.max(C.sb||0,t||3);say(C.e.n+jiga(C.e.n)+' 불타기 시작한다!','y')}
-function addShock(t){C.sh=Math.max(C.sh||0,t||3);say(C.e.n+jiga(C.e.n)+' 감전되었다.','c')}
+function addBurn(t){C.sb=Math.max(C.sb||0,t||3);say(C.e.n+jiga(C.e.n)+' 불타기 시작한다!','y');overloadCheck()}
+function addShock(t){C.sh=Math.max(C.sh||0,t||3);say(C.e.n+jiga(C.e.n)+' 감전되었다.','c');overloadCheck()}
+/* v2.0.5 Phase2 — 상태이상 시너지 '과부하 폭발':
+ *  · 화염(C.sb)과 감전(C.sh)이 동시에 걸려 있으면 1회 발동(즉시 추가 피해 + 브레이크 +1 + 로그).
+ *  · 둘 중 하나라도 풀리면(C.ovl 해제) 다시 발동할 수 있다. */
+function overloadCheck(){if(!C||!C.e)return;const e=C.e;if(!(C.sh>0)||!(C.sb>0)){C.ovl=0;return}if(C.ovl||e.hp<=0)return;C.ovl=1;const d=Math.max(3,Math.round(e.mhp*0.12));e.hp=Math.max(0,e.hp-d);C.hit=true;sfx('crit');playFx('crit');say('과부하 폭발! 화염과 감전이 반응해 '+d+' 추가 피해.','y');if(e.hp>0)checkBossPhase2();if(e.hp>0&&e.bkM&&!C.stun)addBreak(1,'ovl')}
 function addBleed(n){C.bl=Math.min(3,(C.bl||0)+n);C.blt=3;say(C.e.n+jiga(C.e.n)+' 출혈한다. (x'+C.bl+')','r')}
 function corrode(n){let c=0;for(let i=0;i<n;i++){if(C.e.df>0){C.e.df--;C.cr=(C.cr||0)+1;c++}}if(c)say(C.e.n+'의 장갑이 부식된다. (방어 -'+(C.cr||0)+')','g');return c}
 function fxOverlay(cls){if(document.documentElement.classList.contains('rm'))return;try{const d=document.createElement('div');d.className='fxov '+cls;document.body.appendChild(d);setTimeout(()=>d.remove(),520)}catch(e){}}
 function hitStop(){if(document.documentElement.classList.contains('rm'))return;try{const g=document.querySelector('.stage');if(!g)return;g.classList.add('hstop');setTimeout(()=>g.classList.remove('hstop'),180)}catch(e){}}
-function addBreak(n){if(!C||!C.e||!C.e.bkM)return;const e=C.e;if(e.hp<=0||C.stun)return;e.bk=Math.min(e.bkM,(e.bk||0)+n);if(e.bk>=e.bkM){e.bk=0;C.stun=1;C.stagger=1;playFx('stagger');sfx('crit');sfx('break');say('약점 브레이크! 스태거 — '+e.n+jiga(e.n)+' 1턴 기절한다!','y')}}
+function addBreak(n){if(!C||!C.e||!C.e.bkM)return;const e=C.e;if(e.hp<=0||C.stun)return;e.bk=Math.min(e.bkM,(e.bk||0)+n);if(e.bk>=e.bkM){e.bk=0;C.stun=1;C.stagger=1;playFx('stagger');sfx('crit');sfx('break');say('약점 브레이크! 행동 불가 — '+e.n+jiga(e.n)+' 1턴 행동을 건너뛴다!','y');if(e.gshield){e.gshield=0;say('브레이크 충격으로 격벽 실드가 파쇄되었다!','y')}if(e.awall){e.awall=0;say('브레이크 충격으로 절대 방벽이 파쇄되었다!','y')}}}
 function breakBar(){const e=C&&C.e;if(!e||!e.bkM)return'';let h='<div class="bkg" title="약점 브레이크 게이지 — 스킬·완벽 방어·상태이상으로 채운다">';for(let i=0;i<e.bkM;i++)h+='<b class="'+(i<(e.bk||0)?'on':'')+'"></b>';return h+'<span class="dim">브레이크 '+(e.bk||0)+'/'+e.bkM+'</span></div>'}
+/* v2.0.5 Phase2 — 적 EN 게이지 렌더(HP 바 아래): 턴이 끝날 때마다 +1, 가득 차면 고유 스킬 사용 */
+function enemyEnBar(){const e=C&&C.e;if(!e||!e.men)return'';let h='<div class="enk" title="적 EN 게이지 — 턴 종료마다 +1, 가득 차면 고유 스킬">';for(let i=0;i<e.men;i++)h+='<b class="'+(i<(e.en||0)?'on':'')+'"></b>';return h+'<span class="dim">EN '+(e.en||0)+'/'+e.men+'</span></div>'}
+/* v2.0.5 Phase2 — 자폭 모드(selfdest): HP 35% 이하가 되면 즉시 자폭 인텐트로 전환한다. */
+/* ============================================================
+ * v2.1.0 Phase 3 — 수문장(4·8·12층) · 보스 2페이즈(5·10·15층) 전용 기믹
+ *  · 수문장: e.mid && e.fl (4층 격벽 파수꾼 / 8층 게이트 센티넬 / 12층 게이트 워든 X)
+ *  · 보스  : e.t==='boss' && e.fl (HP 50% 이하에서 1회 각성 → e.p2=1)
+ * ============================================================ */
+const isG4=e=>!!(e&&e.mid&&e.fl===4);
+const isG8=e=>!!(e&&e.mid&&e.fl===8);
+const isG12=e=>!!(e&&e.mid&&e.fl===12);
+/* 보스 2페이즈 진입 — HP 50% 이하가 되면 1회만 발동하고, 보스층별 전용 기믹을 전개한다. */
+function checkBossPhase2(){
+  if(!C||!C.e)return;
+  const e=C.e;
+  if(e.t!=='boss'||e.p2||e.hp<=0||e.hp>e.mhp*0.5)return;
+  e.p2=1;
+  sfx('bad');fxOverlay('hurtflash');shakeScreen();
+  let extra='';
+  if(e.fl===5){
+    /* 5층 보스(스크래퍼 / 크라브): 압착 카운트다운 — 3턴 뒤 방어 무시 강타, 브레이크로 초기화 */
+    e.crushCd=3;e.crushArm=1;
+    extra=' 압착 카운트다운 시작 — 3턴 뒤 방어 무시 강타 (브레이크로 초기화)';
+  }else if(e.fl===10){
+    /* 10층 보스(M.O.T.H.E.R. / 세라프): 시스템 해킹(2턴 스킬 봉인) + 드론 방벽(받는 피해 40% 경감) */
+    e.dwall=1;C.jam=Math.max(C.jam||0,2);C.jamFresh=1;sfx('jam');
+    extra=' 시스템 해킹 — 2턴 스킬 봉인 · 드론 방벽 전개 (받는 피해 40% 경감)';
+  }else if(e.fl===15){
+    /* 15층 최종 보스(리바이어던): 용광로 과열 — 매 턴 화상 누적, [방어]로 열기 해제 */
+    C.heat=Math.max(C.heat||0,1);e.overheat=1;
+    extra=' 용광로 과열 — 매 턴 화상 누적 ([방어]로 열기 해제)';
+  }else if(e.dk==='nemesis'){
+    /* v2.1.0 Phase 5 — 20층 네메시스: 중력 왜곡 — 플레이어 회피율 -25% + 2턴마다 방어 50% 무시 중력 강타 */
+    e.gravCd=2;e.gravArm=1;C.grav=1;
+    extra=' 중력 왜곡 — 회피율 -25% · 2턴마다 중력 강타 (방어 50% 무시)';
+  }else if(e.dk==='archon'){
+    /* v2.1.0 Phase 5 — 25층 아르콘: 절대 방벽 — 받는 피해 45% 경감, 브레이크로 파쇄, 3턴마다 재충전 */
+    e.awall=1;e.awallTurn=C.turn|0;
+    extra=' 절대 방벽 전개 — 받는 피해 45% 경감 (브레이크로 파쇄 · 3턴마다 재충전)';
+  }else if(e.dk==='omega'){
+    /* v2.1.0 Phase 5 — 30층+ 오메가 제로: 코어 침식 — 매 턴 공격력 +1 누적 + 고열/감전 혼합 압박 */
+    e.erosion=0;
+    extra=' 코어 침식 — 매 턴 공격력 +1 누적 · 고열/감전 압박';
+  }
+  say('[ PHASE 2 · 각성 ] '+e.n+jiga(e.n)+' 각성했다!'+extra,'r');
+}
+/* 수문장 턴 시작 기믹 — startCombat 직후와 endEnemyTurn(턴 증가) 때마다 호출된다. */
+function gateTurnStart(){
+  if(!C||!C.e)return;
+  const e=C.e,t=C.turn|0;
+  /* 4층 격벽 파수꾼: 2턴마다 격벽 실드 전개 (받는 피해 65% 경감 · 브레이크 시 즉시 파쇄) */
+  if(isG4(e)&&t%2===0&&!e.gshield&&e.gsTurn!==t){e.gshield=1;e.gsTurn=t;sfx('shield');say(e.n+jiga(e.n)+' 격벽 실드를 전개했다! (받는 피해 65% 경감 · 브레이크로 파쇄)','c')}
+  /* v2.1.0 Phase 5 — 25층 아르콘 2페이즈: 3턴마다 절대 방벽 재충전 (받는 피해 45% 경감 · 브레이크로 파쇄) */
+  if(e.t==='boss'&&e.p2&&e.dk==='archon'&&t%3===0&&!e.awall&&e.awallTurn!==t){e.awall=1;e.awallTurn=t;sfx('shield');say(e.n+jiga(e.n)+' 절대 방벽을 재충전했다! (받는 피해 45% 경감 · 브레이크로 파쇄)','c')}
+  /* 12층 게이트 워든 X: 매 턴 교대 전술 제약 (홀수 반사 장갑 / 짝수 전술 교란) */
+  if(isG12(e)){
+    const nt=t%2===1?'reflect':'jam';
+    if(e.tac!==nt){e.tac=nt;say(nt==='reflect'?e.n+' 반사 장갑 전개 — 이번 턴 평타 피해 35% 반사':e.n+' 전술 교란 전개 — 이번 턴 스킬 EN 코스트 +1',nt==='reflect'?'y':'c')}
+  }
+}
+/* 적 카드에 표시할 수문장·보스 2페이즈 기믹 상태 배지 */
+function gateGimmickHtml(){
+  if(!C||!C.e)return '';
+  const e=C.e;let g='';
+  if(isG4(e))g+=e.gshield?'<div class="gmk acc">⛨ 격벽 실드 전개 — 받는 피해 65% 경감 · 브레이크로 파쇄</div>':'<div class="gmk">⛨ 격벽 실드 — 2턴마다 전개</div>';
+  if(isG8(e)){
+    if(e.charge===1&&C.intent==='charge')g+='<div class="gmk acc">⚡ 집속포 충전 중 — 이번 턴 브레이크로 끊지 못하면 방어 60% 무시 초강타</div>';
+    else if(e.charge===1&&C.intent==='blast')g+='<div class="gmk hot">⚠⚠ 집속포 발사 임박 — 방어 60% 무시 초강타</div>';
+    else g+='<div class="gmk">◎ 포탑 연격 → 집속포 충전 → 초강타 사이클</div>';
+  }
+  if(isG12(e))g+=e.tac==='reflect'?'<div class="gmk acc">🛡 반사 장갑 — 이번 턴 평타 피해 35% 반사</div>':'<div class="gmk acc">≋ 전술 교란 — 이번 턴 스킬 EN 코스트 +1</div>';
+  if(e.t==='boss'&&e.p2){
+    if(e.fl===5)g+='<div class="gmk hot">⏱ 압착 카운트다운 '+(e.crushCd|0)+'턴 — 0이 되면 방어 무시 강타 (브레이크로 초기화)</div>';
+    if(e.fl===10){g+='<div class="gmk acc">🖧 드론 방벽 — 받는 피해 40% 경감</div>';if(C.jam>0)g+='<div class="gmk hot">🖧 시스템 해킹 — 스킬 봉인 '+C.jam+'턴</div>';}
+    if(e.fl===15)g+='<div class="gmk hot">🔥 용광로 과열 — 화상 '+((C.heat||0))+'중첩 ([방어]로 열기 해제)</div>';
+    /* v2.1.0 Phase 5 — 심층 전용 보스 2페이즈 기믹 배지 */
+    if(e.dk==='nemesis')g+='<div class="gmk hot">◈ 중력 왜곡 — 회피율 -25% · 중력 강타 '+(e.gravCd|0)+'턴 (방어 50% 무시)</div>';
+    if(e.dk==='archon')g+=e.awall?'<div class="gmk acc">⛨ 절대 방벽 전개 — 받는 피해 45% 경감 · 브레이크로 파쇄</div>':'<div class="gmk">⛨ 절대 방벽 — 3턴마다 재충전</div>';
+    if(e.dk==='omega')g+='<div class="gmk hot">◈ 코어 침식 — 적 공격 +1/턴 누적'+((e.erosion||0)?' ('+(e.erosion|0)+'중첩)':'')+' · 고열/감전 압박</div>';
+  }
+  return g?'<div class="gmkrow">'+g+'</div>':'';
+}
+/* 수문장 전용 인텐트 표기 — 필요할 때만 INTENT 라벨을 덮어쓴다. */
+function intentLabel(){
+  if(!C||!C.e)return'';
+  const e=C.e,it=C.intent;
+  if(isG8(e)){if(it==='volley')return '포탑 연격';if(it==='charge')return '집속포 충전 (브레이크로 끊어라)';if(it==='blast')return '집속포 발사 ⚠⚠ [방어 60% 무시]'}
+  if(e.t==='boss'&&e.p2&&e.fl===5&&it==='crush'&&(e.crushCd|0)<=1)return '압착 강타 ⚠⚠ [방어 무시]';
+  if(e.t==='boss'&&e.p2&&e.dk==='nemesis'&&it==='gcrush')return '중력 강타 ⚠⚠ [방어 50% 무시]';
+  return INTENT[it]||it;
+}
+function checkSelfDest(){if(!C||!C.e)return;const e=C.e;if(!e.sd||C.sdArmed||e.hp<=0)return;if(e.hp<=e.mhp*0.35){C.sdArmed=1;C.intent='selfdest';C.eg=false;sfx('bad');say('⚠⚠ '+e.n+jiga(e.n)+' 자폭 시퀀스 가동 ⚠⚠ — 다음 적 턴까지 처치하거나 행동 불가로 끊어라!','r')}}
 function previewIncoming(){
   if(!C||!C.e)return'';const e=C.e,st=stats(),it=C.intent;
-  const mults={attack:[1],heavy:[1.8],crush:[1.5],blast:[3.2],volley:[0.6,0.6,0.6],steal:[0.7],drain:[1.2]};
+  const g5c=!!(e.t==='boss'&&e.p2&&e.fl===5&&it==='crush'&&(e.crushCd|0)<=1),g8b=!!(isG8(e)&&it==='blast'&&e.charge===1),gNc=!!(e.t==='boss'&&e.p2&&e.dk==='nemesis'&&it==='gcrush');
+  const mults={attack:[1],heavy:[1.8],crush:[g5c?2.4:1.5],gcrush:[1.9],blast:[3.2],volley:[0.6,0.6,0.6],steal:[0.7],drain:[1.2],toxic:[1.2],flame:[1.2],acid:[1.2],absorb:[1.3],aim:[1.5],over:[1.6],double:[0.9,0.9],jamwide:[0.5]};
   if((e.t==='swarm'||e.t==='dual')&&it==='attack')mults.attack=[0.6,0.6];
   const ms=mults[it];if(!ms)return'';
-  const calc=(guard)=>{const dfx=e.t==='snipe'?Math.floor(st.df*0.5):Math.max(0,st.df-(C.rust|0));let lo=0,hi=0;
+  const calc=(guard)=>{const dfx=g5c?0:gNc?Math.floor(st.df*0.5):g8b?Math.floor(st.df*0.4):it==='aim'?Math.floor(st.df*0.3):e.t==='snipe'?Math.floor(st.df*0.5):Math.max(0,st.df-(C.rust|0));let lo=0,hi=0;
     for(const m of ms){const a=e.at*m*0.85,b=e.at*m*1.15;let da=Math.max(Math.ceil(a*0.3),Math.round(a-dfx)),db=Math.max(Math.ceil(b*0.3),Math.round(b-dfx));
       if(guard){const g=it==='crush'?0.6:0.4;da=Math.max(1,Math.round(da*g));db=Math.max(1,Math.round(db*g));if(hasRel('plate')){da=Math.max(1,da-2);db=Math.max(1,db-2)}}
       lo+=da;hi+=db}
     return[lo,hi]};
-  const[lo,hi]=calc(false),[gl,gh]=calc(true);const dodge=Math.round(st.dg+(C.ev?20:0));
+  const[lo,hi]=calc(false),[gl,gh]=calc(true);const dodge=Math.min(90,Math.max(0,Math.round(st.dg+(C.ev?20:0)+(C.eva||0)-(C.grav?25:0))));   /* v2.1.0 Phase 5: 중력 왜곡 -25% */
   return '<span class="pdmg">예상 피해 '+lo+'~'+hi+' · '+(it==='crush'?'방어 시(파쇄) ':'방어 시 ')+gl+'~'+gh+' <span class="dim">(회피 '+dodge+'%)</span></span>';
 }
 function tickEnemyStat(){const e=C.e;let d=0;
   if(C.sb>0){let x=Math.max(2,Math.round(e.mhp*0.05));if(R.cls==='pyro')x=Math.round(x*1.2);d+=x;C.sb--;say('화염 '+x+' 피해.','y')}
   if(C.bl&&C.blt>0){const x=2*C.bl+Math.round(R.floor/3);d+=x;C.blt--;say('출혈 '+x+' 피해.','r');if(C.blt<=0)C.bl=0}
-  if(d){e.hp=Math.max(0,e.hp-d);if(e.hp>0&&e.bkM&&!C.stun)addBreak(1,'dot')}}
+  if(d){e.hp=Math.max(0,e.hp-d);if(e.hp>0)checkBossPhase2();if(e.hp>0&&e.bkM&&!C.stun)addBreak(1,'dot')}
+  if((C.sh||0)<=0||(C.sb||0)<=0)C.ovl=0;   /* 과부하 폭발 재발동 조건 해제 */
+  if(e.hp>0)checkSelfDest();}
 function pdmg(mult,pierce,fc){
   const st=stats(),e=C.e;
-  let raw=st.at*mult*(0.85+0.3*roll());
+  /* v2.1.0 Phase 4: 고정 ±15% 대신 장착 무기의 최소~최대 at 범위에서 공격력을 굴린다(맨손 0.85~1.15배). */
+  let raw=rollAtk(st)*mult;
   let crit=!!fc;if(!crit&&C.scn>0){crit=true;C.scn--}if(!crit)crit=roll()<st.cr/100;
   if(crit)raw*=R.cls==='blade'?2.2:1.8;
+  if(C.amb){raw*=1.6;C.amb=0}   /* 소음 저격 레일(u4): 전투 첫 공격 피해 +60% */
   if(C.st>0){raw*=1.5;C.st--}
   if(C.chain){raw*=1.5;C.chain=0}
   if(C.eg)raw*=0.5;
   if(C.pfb){raw*=1.15;C.pfb=0}
   if(R.weak>0)raw*=0.75;
-  const df=pierce==='full'?0:(pierce||(crit&&st.upier))?e.df*0.5:e.df;
+  /* 제0호 절단기(u1): 치명타 시 적 방어를 100% 무시한다 (기존 50% → 100%) */
+  const df=pierce==='full'?0:pierce?e.df*0.5:(crit&&st.upier)?0:e.df;
   const d=Math.max(Math.ceil(raw*0.2),Math.round(raw-df));
   return[d,crit];
+}
+/* ============================================================
+ * 전투 버튼 "예상 데미지" 계산 (v2.1.0 Phase 4)
+ *  · SK_EST : 스킬별 타격 명세 — castSkill()의 switch와 1:1로 맞춘다.
+ *      hits : [배율, 방어 관통(false|'half'|'full'), 확정 치명(1/0)]의 배열 — 타수 순서대로 합산한다.
+ *      shock: bolt(연쇄 번개)가 감전된 적(C.sh>0)에게 받는 추가 배율
+ *      alt  : 도박 사격처럼 확률로 갈리는 배율 [실패, 대성공]
+ *    표에 없는 스킬(반격 태세·예열·약점 간파·EMP 파동·응급 처치)은 비공격 스킬이라 기존 설명을 유지한다.
+ * ============================================================ */
+const SK_EST = {
+  over:    { hits:[[2.2,'half',0]] },
+  bash:    { hits:[[1.6,false,0]] },
+  hijack:  { hits:[[1.0,'half',0]] },
+  pulse:   { hits:[[1.3,false,0]] },
+  slash:   { hits:[[1.3,false,1],[0.9,false,0]] },
+  chain:   { hits:[[1.7,'full',0]] },
+  bomb:    { hits:[[0.8,false,0]] },
+  phase:   { hits:[[1.2,false,0]] },
+  fort:    { hits:[[1.0,false,0]] },
+  inferno: { hits:[[1.3,false,0]] },
+  gamble:  { alt:[0.7,2.8] },
+  arc:     { hits:[[1.4,false,0]] },
+  melt:    { hits:[[1.8,false,0]] },
+  acid:    { hits:[[1.2,false,0]] },
+  burst:   { hits:[[0.7,false,0],[0.7,false,0],[0.7,false,0]] },
+  blink:   { hits:[[1.5,false,0]] },
+  bolt:    { hits:[[1.2,false,0],[1.2,false,0]], shock:1.5 },
+  shatter: { hits:[[1.0,'full',0]] },
+};
+/* calcEstDmg(kind, skillObj) — 공격/스킬 버튼에 표시할 "실제 적용될 피해 범위" { lo, hi }
+ *  · kind     : 'atk'(평타) 또는 'skill'
+ *  · skillObj : R.sk / R.sk2 같은 { id, pw, cd } 객체 (스킬 id 문자열도 허용)
+ *  · 실제 pdmg() + dealToEnemy()와 같은 순서·같은 반올림으로 최소(무기 min)~최대(무기 max)를 계산한다.
+ *      - 반영: 장착 무기 min~max, 스킬 배율·예열(C.chg)·파이로 화염 보정·스킬 강화(R.sf.skp),
+ *              자극제(C.st +50%) · 소음 저격 레일(C.amb +60%) · 연쇄 회로(C.chain +50%) ·
+ *              완벽 방어 후 다음 공격(C.pfb +15%) · 적 방어 태세(C.eg 50%) · 약점(R.weak 25%↓) ·
+ *              적 방어력(e.df, 관통 half/full) · 확정 치명(slash 1타 · 약점 간파 C.scn)
+ *              · 4층 격벽 실드(-65%, e.gshield) · 10층 드론 방벽(-40%, e.dwall)
+ *      - 제외: 확률 치명타, 회피/빗나감 확률, 1회용 방벽(bshield) 흡수 — 피해 수치가 아니라 명중·확률 판정이다.
+ *  · 비공격 스킬이면 null을 반환한다.
+ *  · C의 상태는 읽기만 한다(버프 소모는 지역 복사본에서만 일어난다). */
+function calcEstDmg(kind,skillObj){
+  if(!C||!C.e||!R)return null;
+  const st=stats(),e=C.e,ar=atkRange(st);
+  let pm=1,spec;
+  if(kind==='atk'){
+    spec={hits:[[1,false,0]]};
+  }else{
+    const sk=(typeof skillObj==='string')?{id:skillObj}:skillObj;
+    if(!sk||!SK[sk.id])return null;
+    spec=SK_EST[sk.id];
+    if(!spec)return null;                     /* 비공격 스킬(회복·방어·버프)은 기존 설명 유지 */
+    /* castSkill()과 같은 스킬 위력 배율 */
+    pm=1+0.15*(sk.pw|0)+((R.sf&&R.sf.skp)||0);
+    if(sk.id!=='charge'&&C.chg)pm*=1+0.4*C.chg;
+    if((sk.id==='melt'||sk.id==='inferno')&&R.cls==='pyro')pm*=1.2;
+    if(sk.id==='bolt'&&(C.sh|0)>0)pm*=spec.shock||1;
+  }
+  /* 피해 1회 계산 — pdmg()의 배율·버프·방어식과 dealToEnemy()의 실드 경감을 그대로 재현한다.
+   * b: 이번 행동 안에서 타수마다 소모되는 1회성 버프(자극제·소음 저격·연쇄 회로·확정 치명) 상태. */
+  const hit=(a,mult,pierce,fc,b)=>{
+    let raw=a*mult*pm;
+    let crit=!!fc;
+    if(!crit&&b.scn>0){crit=true;b.scn--;}
+    if(crit)raw*=R.cls==='blade'?2.2:1.8;
+    if(b.amb){raw*=1.6;b.amb=false;}
+    if(b.st>0){raw*=1.5;b.st--;}
+    if(b.chain){raw*=1.5;b.chain=false;}
+    if(C.eg)raw*=0.5;
+    if(b.pfb){raw*=1.15;b.pfb=false;}
+    if((R.weak|0)>0)raw*=0.75;
+    const df=pierce==='full'?0:pierce?e.df*0.5:(crit&&st.upier)?0:e.df;
+    let d=Math.max(Math.ceil(raw*0.2),Math.round(raw-df));
+    if(e.gshield)d=Math.max(1,Math.round(d*0.35));   /* 4층 격벽 실드 -65% */
+    if(e.dwall)d=Math.max(1,Math.round(d*0.6));      /* 10층 드론 방벽 -40% */
+    if(e.awall)d=Math.max(1,Math.round(d*0.55));     /* v2.1.0 Phase 5 — 25층 아르콘 절대 방벽 -45% */
+    return d;
+  };
+  const mkBuf=()=>({st:C.st|0,amb:!!C.amb,chain:!!C.chain,pfb:!!C.pfb,scn:C.scn|0});
+  const seq=(a,hits)=>{const b=mkBuf();let s=0;for(const [mult,pierce,fc] of hits)s+=hit(a,mult,pierce,fc,b);return s;};
+  if(spec.alt){
+    /* 도박 사격: 실패(낮은 배율) 최소 ~ 대성공(높은 배율) 최대 */
+    return {lo:hit(ar.mn,spec.alt[0],false,0,mkBuf()),hi:hit(ar.mx,spec.alt[1],false,0,mkBuf())};
+  }
+  return {lo:seq(ar.mn,spec.hits),hi:seq(ar.mx,spec.hits)};
 }
 function dealToEnemy(d, crit, label) {
   label = label || '';
@@ -4671,7 +5182,16 @@ function dealToEnemy(d, crit, label) {
     say(C.e.n + jiga(C.e.n) + '의 방벽이 공격을 흡수했다!', 'c');
     return;
   }
-  C.e.hp = Math.max(0, C.e.hp - d);
+  /* v2.1.0 Phase 3 — 받는 피해 경감 기믹: 4층 격벽 실드(-65%) · 10층 보스 드론 방벽(-40%) */
+  /* v2.1.0 Phase 5 — 25층 아르콘 절대 방벽(-45%, 브레이크로 파쇄) */
+  let gnote = '';
+  if (C.e.gshield) { d = Math.max(1, Math.round(d * 0.35)); gnote = ' (격벽 실드 -65%)'; }
+  if (C.e.dwall) { d = Math.max(1, Math.round(d * 0.6)); gnote += ' (드론 방벽 -40%)'; }
+  if (C.e.awall) { d = Math.max(1, Math.round(d * 0.55)); gnote += ' (절대 방벽 -45%)'; }
+  /* v2.0.5 Phase2: 1층 전투 튜토리얼은 3턴 실습 순서를 보장하기 위해 3턴 전(파쇄 강타 단계 이전)에는
+   * 피해로 적 HP가 1 밑으로 내려가지 않게 막는다. */
+  if (C.e.tut && R && R.tut && (G.tutStep | 0) < 3) C.e.hp = Math.max(1, C.e.hp - d);
+  else C.e.hp = Math.max(0, C.e.hp - d);
   C.hit = true;
   sfx(crit ? 'crit' : 'hit');
   if (C.lastSk) {
@@ -4694,20 +5214,29 @@ function dealToEnemy(d, crit, label) {
     say('적을 분석했다 — 스킬·완벽 방어·상태이상으로 브레이크 게이지를 깎는다.', 'c');
   }
   const st = stats();
-  say(label + ' ' + d + ' 피해' + (crit ? ' (치명타!)' : '') + (C.eg ? ' (방어로 50%)' : '') + '.', crit ? 'y' : '');
+  say(label + ' ' + d + ' 피해' + (crit ? ' (치명타!)' : '') + gnote + (C.eg ? ' (방어로 50%)' : '') + '.', crit ? 'y' : '');
+  /* v2.1.0 Phase 3 — 12층 게이트 워든 X: 홀수 턴 '반사 장갑' — 평타 피해의 35%를 반사한다. */
+  if (C.e.tac === 'reflect' && C.tb) {
+    const rf = Math.max(1, Math.round(d * 0.35));
+    R.hp -= rf; G.hurt = true;
+    say('반사 장갑! 평타 피해의 35%가 반사되었다. (' + rf + ' 피해)', 'r');
+  }
   if (st.ls) {
     const h = Math.max(1, Math.round(d * st.ls / 100));
     R.hp = Math.min(st.mhp, R.hp + h);
   }
   if (C.e.t === 'thorn' && label.indexOf('파열탄') < 0) {
-    const rf = Math.max(1, Math.round(d * 0.25));
+    /* v2.0.5 Phase2: 강화 가시 방벽(C.thb) 중에는 반사 피해가 25% → 45%로 강화된다. */
+    const rf = Math.max(1, Math.round(d * (C.thb ? 0.45 : 0.25)));
     R.hp -= rf;
     G.hurt = true;
-    say('가시 반사! ' + rf + ' 피해.', 'r');
+    say('가시 반사' + (C.thb ? ' (강화)' : '') + '! ' + rf + ' 피해.', 'r');
   }
+  checkBossPhase2();
+  checkSelfDest();
 }
 function playerAct(a,idx,slot){
-  if(G.mode!=='combat'||!C||C.winPend)return;   // 2026-12-22 v2.0.2: 승리 지연 처리 중 버튼 연타 차단
+  if(G.mode!=='combat'||!C||C.winPend||C.busy)return;   /* v2.0.5 Phase2: 적 턴(C.busy) 동안 입력 잠금 · 승리 지연 중 연타 차단 */
   const e=C.e,st=stats();R.turns++;
   C.sub=null;
   if(a==='atk'){
@@ -4716,13 +5245,18 @@ function playerAct(a,idx,slot){
      *  이제 평타는 이펙트 GIF 없이 타격만 한다. (치명타가 터지면 dealToEnemy에서
      *  crit.gif·화면 플래시가 따로 재생되고, 스킬·방어·완벽 방어·브레이크 연출은 그대로다.) */
     if(((e.t==='evade'&&roll()<0.2)||(e.t==='phase'&&roll()<0.35)))say('공격이 빗나갔다!');
-    else{const[d,c]=pdmg(1,false);dealToEnemy(d,c,'공격!')}
+    else{C.tb=1;const[d,c]=pdmg(1,false);dealToEnemy(d,c,'공격!');C.tb=0}
     R.en=Math.min(st.men,R.en+1);
   }else if(a==='skill'){
     const which=slot===1?1:0,sk=which===1?R.sk2:R.sk;if(!sk){sfx('bad');return}
     const scost=skillCost(which);if(R.en<scost||C.jam>0){sfx('bad');return}
     R.en-=scost;if(C.gd)C.gd=0;sfx('skill');castSkill(which);if(hasRel('chain')&&C)C.chain=1;
-  }else if(a==='guard'){sfx('shield');C.pg=true;C.gd=Math.max(C.gd||0,R.cls==='iron'||R.cls==='vang'?2:1);playFx('guard');say('방어 자세를 취했다. (다음 스킬 EN -'+C.gd+')')}
+  }else if(a==='guard'){sfx('shield');C.pg=true;C.gd=Math.max(C.gd||0,R.cls==='iron'||R.cls==='vang'?2:1);playFx('guard');R.en=Math.min(st.men,R.en+1);say('방어 자세를 취했다. (다음 스킬 EN -'+C.gd+' · EN +1)');if(C.heat>0){C.heat=0;say('방어 자세로 용광로 열기를 식혔다. (과열 화상 해제)','g')}}   /* v2.0.5 Phase2: [방어] 실행 시 EN +1 회복 · v2.1.0 Phase 3: 15층 보스 과열 열기 해제 */
+  else if(a==='evade'){
+    /* v2.1.0 Phase 3 — [회피] 액션: EN 1 소모, 이번 턴 회피율 +70% (상한 90% · 브레이크 추가 효과 없음) */
+    if((R.en|0)<1){sfx('bad');return}
+    R.en-=1;C.eva=70;sfx('step');say('[회피 태세] EN -1 · 이번 턴 회피율 +70% (상한 90%)','c');
+  }
   else if(a==='use'){if(!useItem(idx,true))return;if(!C){persist();render();return}}
   else if(a==='flee'){
     if(e.t==='boss'){sfx('bad');say('보스에게서는 도망칠 수 없다!','r')}
@@ -4733,75 +5267,196 @@ function playerAct(a,idx,slot){
   C.eg=false;if(R.weak>0)R.weak--;
   if(R.tut&&a==='guard'&&C.e.tut&&G.tutStep===1)G.tutStep=2;
   if(R.hp<=0){die();return}
-  if(C.jam>0)C.jam--;
+  if(C.jam>0&&!C.jamFresh)C.jam--;C.jamFresh=0;
   if(e.hp<=0){
     if(e.t==='split'&&!C.sp){C.sp=1;e.hp=e.mhp=Math.max(6,Math.round(e.mhp*0.5));e.at=Math.max(2,Math.round(e.at*0.8));e.n='분열체 '+e.n;say('슬라임이 둘로 갈라졌다! 작은 개체가 다시 일어선다.','y')}
     else{if(e.t==='boom'){const d=Math.max(3,Math.round(e.at*1.4*(0.85+0.3*roll())-st.df*0.5));R.hp-=d;G.hurt=true;R.lastBy=e.n;sfx('blast');say(e.n+jiga(e.n)+' 폭발했다! '+d+' 피해.','r');if(R.hp<=0){die();return}}winCombat();return}
   }
   if(C.tm!=null&&R.rescue){C.tm--;if(C.tm<=0){say('생명 신호가 끊겼다... 「'+CLS[R.rescue.cls].n+'」'+jreul(CLS[R.rescue.cls].n)+' 구하지 못했다.','r');R.rescue=null;C.tm=null}else if(C.tm<=3)say('생명 신호 약화 — 남은 '+C.tm+'턴','y')}
-  enemyTurn();
+  /* v2.0.5 Phase2 — 턴 선후공 분리: 적이 살아 있으면 enemyTurn()을 즉시 호출하지 않고
+   * C.busy=true / C.phase='enemy'로 버튼을 잠근 뒤 템포를 끊어(rm 80ms · 일반 400ms) 적 턴을 실행한다. */
+  queueEnemyTurn();
+}
+/* 적 턴 지연 실행 헬퍼 — 템포 분리(rm 모드 80ms / 일반 400ms)와 타이머 정리 */
+function rmDelay(){return document.documentElement.classList.contains('rm')?80:400}
+function cancelEnemyTurn(){if(enemyTurnT){clearTimeout(enemyTurnT);enemyTurnT=0}}
+function queueEnemyTurn(){
+  if(!C||G.mode!=='combat'||C.winPend)return;
+  C.busy=true;C.phase='enemy';render();
+  cancelEnemyTurn();
+  enemyTurnT=setTimeout(()=>{enemyTurnT=0;if(C&&G.mode==='combat'&&C.e&&C.e.hp>0&&!C.winPend)enemyTurn();},rmDelay());
 }
 function tickPoisonC(){
   if(!R.po)return;R.hp-=R.po.d;G.hurt=true;say('독 피해 '+R.po.d+'.','r');R.po.t--;if(R.po.t<=0){R.po=null;say('독이 빠졌다.','g')}
 }
+/* 1층 튜토리얼: 다음 턴 인텐트를 단계에 맞춰 고정한다 (1턴 강타 → 2턴 방어 태세 → 3턴 파쇄 강타) */
+function tutNextIntent(){
+  if(!C||!C.e||!C.e.tut||!R||!R.tut)return;
+  const s=G.tutStep|0;
+  C.tutNext=s===1?'heavy':s===2?'guard':s===3?'crush':null;
+}
+/* 적 턴 종료 처리 — 턴 증가 · 플레이어 페이즈 복귀 · 버튼 잠금 해제 */
+function endEnemyTurn(){
+  if(!C)return;
+  C.turn=(C.turn|0)+1;C.phase='player';C.busy=false;
+  gateTurnStart();   /* v2.1.0 Phase 3: 수문장 턴 시작 기믹(격벽 실드 · 반사 장갑/전술 교란) */
+  render();
+}
+/* v2.0.5 Phase2 — 자폭 모드(selfdest) 폭발 처리:
+ *  · 적 at×2.2의 큰 피해 → 적 자신은 소멸(전리품 드랍 없음, 처치로 기록). */
+function selfDestruct(){
+  if(!C||!C.e)return;
+  const e=C.e,st=stats(),id=C.id;
+  const d=Math.max(3,Math.round(e.at*2.2*(0.85+0.3*roll())-st.df*0.4));
+  R.hp-=d;G.hurt=true;R.lastBy=e.n;sfx('blast');playFx('blast');fxOverlay('hurtflash');
+  say(e.n+jiga(e.n)+' 폭발했다! '+d+' 피해. (자폭 — 전리품 없음)','r');
+  R.kills++;if(U&&U.meta)U.meta.kills++;if(!R.done.includes(id))R.done.push(id);
+  if(R.hp<=0){die();return}
+  C=null;G.mode='room';
+  if(R.tut&&(G.tutStep|0)<4)G.tutStep=4;
+  persist();render();
+}
 function enemyTurn(){
+  if(!C||G.mode!=='combat')return;
+  C.busy=true;C.phase='enemy';
   const e=C.e,st=stats(),it=C.intent;let fresh=false;
+  /* v2.1.0 Phase 3 — 수문장·보스 기믹 스킬 판정 플래그 */
+  const g5crush=!!(e.t==='boss'&&e.p2&&e.fl===5&&it==='crush'&&(e.crushCd|0)<=1);
+  const g8blast=!!(isG8(e)&&it==='blast'&&e.charge===1);
+  const gNcrush=!!(e.t==='boss'&&e.p2&&e.dk==='nemesis'&&it==='gcrush');   /* v2.1.0 Phase 5: 중력 강타(방어 50% 무시) */
+  if(C.thb&&it!=='thorns')C.thb=0;   /* 강화 가시 방벽 반사 강화는 다음 적 턴 시작까지 유지 */
   tickEnemyStat();if(e.hp<=0){winCombat();return}
   if(C.sh>0){C.sh--;if(!C.stun&&roll()<0.25){C.stun=1;say(e.n+'의 회로가 합선되었다!','c')}}
   if(C.stun){
-    const brk=C.stagger;C.stun=0;C.stagger=0;say(e.n+jiga(e.n)+(brk?' 스태거로 이번 턴 행동을 건너뛰었다! (기절 해제)':' 마비로 이번 턴 행동을 건너뛰었다! (마비 해제)'),brk?'y':'c');if(e.t==='charge')C.cc=0;
-    C.pg=false;tickPoisonC();if(R.hp<=0){die();return}
+    const brk=C.stagger;C.stun=0;C.stagger=0;say(e.n+jiga(e.n)+(brk?' 행동 불가로 이번 턴을 건너뛰었다! (행동 불가 해제)':' 마비로 이번 턴을 건너뛰었다! (마비 해제)'),brk?'y':'c');if(e.t==='charge')C.cc=0;
+    /* v2.1.0 Phase 3 — 브레이크(행동 불가) 시 수문장·보스 기믹 해제/초기화 */
+    if(isG4(e)&&e.gshield){e.gshield=0;say('격벽 실드가 파쇄되었다!','y')}
+    if(isG8(e)&&e.charge){e.charge=0;e.g8step=0;say('집속포 충전이 중단되었다! (사이클 초기화)','y')}
+    if(e.t==='boss'&&e.p2&&e.fl===5){e.crushCd=3;e.crushArm=1;say('압착 카운트다운이 초기화되었다. (3턴)','y')}
+    /* v2.1.0 Phase 5 — 심층 보스 브레이크 시 기믹 초기화/파쇄 */
+    if(e.t==='boss'&&e.p2&&e.dk==='nemesis'){e.gravCd=2;e.gravArm=1;say('중력 왜곡이 잠시 풀렸다. (2턴)','y')}
+    if(e.awall){e.awall=0;say('절대 방벽이 파쇄되었다!','y')}
+    /* v2.0.5 Phase2: 행동 불가로 스킵된 턴은 적 EN이 충전되지 않는다. */
+    C.pg=false;C.ev=0;C.eva=0;tickPoisonC();if(R.hp<=0){die();return}
     if(C.dfb>0){C.dfb--;if(C.dfb===0&&C.dfn){e.df+=C.dfn;C.dfn=0;say(e.n+'의 방어력이 회복되었다.')}}
-    newIntent();persist();render();return;
+    /* 튜토리얼 2턴(방어 태세 → 스킬 브레이크)을 행동 불가로 끊으면 3턴 파쇄 강타로 진행 */
+    if(e.tut&&R&&R.tut&&(G.tutStep|0)===2)G.tutStep=3;
+    tutNextIntent();newIntent();endEnemyTurn();persist();return;
   }
   if(e.t==='berserk'){e.at+=Math.max(1,Math.round(e.at0*0.1));say(e.n+'의 출력이 치솟는다! (공격 '+e.at+')','y')}
   /* 2026-12-22 v2.0.3: 전투 중 공격·방어 등 액션마다 울음소리를 내던 호출을 제거.
    * 몬스터 울음소리는 전투 진입(등장) 1회와 사망 1회에만 난다. */
+  if(it==='selfdest'){C.eg=false;selfDestruct();return}   /* 자폭 모드: 폭발 + 자신 소멸(전리품 없음, 처치 처리) */
   if(it==='guard'){sfx('shield');say(e.n+jiga(e.n)+' 방어 태세를 갖췄다.')}
-  else if(it==='charge'){sfx('charge');say(e.n+jiga(e.n)+' 에너지를 모으고 있다...','y')}
+  else if(it==='thorns'){sfx('shield');C.thb=1;C.eg=true;say(e.n+jiga(e.n)+' 강화 가시 방벽을 펼쳤다! (방어 태세 · 반사 강화)','c')}
+  else if(it==='cell'){const h=Math.max(1,Math.round(e.mhp*0.15));e.hp=Math.min(e.mhp,e.hp+h);e.at+=1;sfx('heal');say(e.n+jiga(e.n)+' 세포 폭주! HP +'+h+' · 공격 +1 (공격 '+e.at+')','y')}
+  else if(it==='charge'){sfx('charge');say(e.n+jiga(e.n)+(isG8(e)&&e.charge?' 집속포를 충전하고 있다... (다음 턴 발사)':' 에너지를 모으고 있다...'),'y')}
   else if(it==='jam'){sfx('jam');C.jam=2;say(e.n+jiga(e.n)+' 교란 전파를 쏜다! 과충전 샷을 쓸 수 없다.','r')}
   else if(it==='enrage'){C.enr=1;e.at=Math.round(e.at*1.2);e.at0=Math.max(e.at0,e.at);sfx('bad');say(e.n+jiga(e.n)+' 광폭화했다! 공격 +20% (공격 '+e.at+')','r')}
   else{
-    const hits=it==='volley'?[0.6,0.6,0.6]:((e.t==='swarm'||e.t==='dual')&&it==='attack'?[0.6,0.6]:[it==='heavy'?1.8:it==='crush'?1.5:it==='drain'?1.2:it==='blast'?3.2:it==='steal'?0.7:1]);
-    let attacked=false;
+    /* v2.0.5 Phase2: 적 EN 고유 스킬·일반 고유 스킬의 배율/타수 */
+    const hits=it==='volley'?[0.6,0.6,0.6]
+      :it==='double'?[0.9,0.9]
+      :((e.t==='swarm'||e.t==='dual')&&it==='attack'?[0.6,0.6]
+      :[it==='gcrush'?1.9:it==='heavy'?1.8:it==='crush'?(g5crush?2.4:1.5):it==='drain'?1.2:it==='blast'?3.2:it==='steal'?0.7
+        :it==='over'?1.6:(it==='toxic'||it==='flame'||it==='acid')?1.2:it==='absorb'?1.3:it==='aim'?1.5:it==='jamwide'?0.5:1]);
+    const INM={attack:'공격',heavy:'강타',crush:'파쇄 강타',gcrush:'중력 강타',volley:'연격',blast:'집속포',steal:'약탈',drain:'에너지 흡수',over:'과부하 돌진',double:'연속 타격',toxic:'맹독 분사',flame:'화염 방사',acid:'산성 용액',absorb:'생체 흡수',aim:'약점 조준 사격',jamwide:'광역 교란 전파'};
+    let attacked=false,dealt=0;
     for(const m of hits){
       if(C.pg&&(it==='heavy'||it==='blast')){
         sfx('perfect');C.pfb=1;R.pgC=(R.pgC||0)+1;playFx('perfect');fxOverlay('guardring');
-        if(e.bkM&&e.hp>0)addBreak(1,'pg');
-        if(e.hp>0){const cdmg=Math.max(1,Math.round(st.at*0.5*(0.85+0.3*roll())-e.df*0.4));e.hp=Math.max(0,e.hp-cdmg);say('완벽 방어! 피해 없음. 반격 '+cdmg+', 다음 공격 +15%.','g');if(e.hp<=0){winCombat();return}}
+        /* v2.0.5 Phase2: 완벽 방어 성공 시 EN +2 + 브레이크 +2 */
+        R.en=Math.min(st.men,R.en+2);
+        if(e.bkM&&e.hp>0)addBreak(2,'pg');
+        if(e.hp>0){/* v2.1.0 Phase 4: 반격 피해도 장착 무기의 최소~최대 공격력 범위에서 굴린다. */const cdmg=Math.max(1,Math.round(rollAtk(st)*0.5-e.df*0.4));e.hp=Math.max(0,e.hp-cdmg);say('완벽 방어! 피해 없음. EN +2 · 브레이크 +2. 반격 '+cdmg+', 다음 공격 +15%.','g');checkBossPhase2();checkSelfDest();if(e.hp<=0){winCombat();return}}
         continue;
       }
-      if(roll()<(st.dg+(C.ev?20:0))/100){say('공격을 피했다!','g');attacked=true;continue}
+      /* v2.1.0 Phase 3: [회피] 태세 보너스(C.eva) 합산 · 회피율 상한 90% — 파쇄 강타·관통 공격도 회피 판정을 거친다 */
+      if(roll()<Math.min(0.9,Math.max(0,st.dg+(C.ev?20:0)+(C.eva||0)-(C.grav?25:0))/100)){   /* v2.1.0 Phase 5: 중력 왜곡 -25% */
+        /* 시간 지연 외피(u6): 회피 성공 시 적 브레이크 게이지 +1 */
+        if(hasUni(6)&&e.hp>0)addBreak(1);
+        say('공격을 피했다!','g');attacked=true;continue}
       if(hasRel('phase')&&!C.ph){C.ph=1;sfx('shield');say('위상 변환기가 첫 피해를 흘려보냈다!','c');attacked=true;continue}
       if(C.bs){C.bs=false;say('방벽이 공격을 막아냈다!','c');attacked=true;continue}
       let raw=e.at*m*(0.85+0.3*roll());
-      const dfx=e.t==='snipe'?Math.floor(st.df*0.5):Math.max(0,st.df-(C.rust|0));let d=Math.max(Math.ceil(raw*0.3),Math.round(raw-dfx));
+      /* 약점 조준 사격(aim): 방어 70% 무시 + 치명(×1.5) */
+      if(it==='aim')raw*=1.5;
+      /* v2.1.0 Phase 3: 압착 강타(g5crush)는 방어 무시, 8층 집속포(g8blast)는 방어 60% 무시 */
+      /* v2.1.0 Phase 5: 중력 강타(gNcrush)는 방어 50% 무시 */
+      const dfx=g5crush?0:gNcrush?Math.floor(st.df*0.5):g8blast?Math.floor(st.df*0.4):it==='aim'?Math.floor(st.df*0.3):(e.t==='snipe'?Math.floor(st.df*0.5):Math.max(0,st.df-(C.rust|0)));let d=Math.max(Math.ceil(raw*0.3),Math.round(raw-dfx));
       const cg=C.pg&&it==='crush';
       if(C.pg){d=Math.max(1,Math.round(d*(it==='crush'?0.6:0.4)));if(hasRel('plate'))d=Math.max(1,d-2);if(cg)C.gd=0}
-      R.hp-=d;G.hurt=true;attacked=true;if(!R.hurtBy)R.hurtBy={};R.hurtBy[e.n]=(R.hurtBy[e.n]||0)+d;R.lastBy=e.n;if(C.pg)playFx('guard');fxOverlay('hurtflash');
-      sfx(it==='blast'?'blast':'hurt');say(e.n+'의 '+(it==='blast'?'집속포':it==='crush'?'파쇄 강타':it==='heavy'?'강타':it==='volley'?'연격':'공격')+'! '+d+' 피해'+(cg?' (파쇄 — 방어 40% 경감)':C.pg?' (방어)':'')+'.','r');
+      /* EOD 방폭 헬름(u7): 강타·파쇄 강타·집속포 피해 25% 경감 */
+      if(hasUni(7)&&(it==='heavy'||it==='crush'||it==='blast'))d=Math.max(1,Math.round(d*0.75));
+      R.hp-=d;dealt+=d;G.hurt=true;attacked=true;if(!R.hurtBy)R.hurtBy={};R.hurtBy[e.n]=(R.hurtBy[e.n]||0)+d;R.lastBy=e.n;if(C.pg)playFx('guard');fxOverlay('hurtflash');
+      sfx(it==='blast'?'blast':'hurt');say(e.n+'의 '+(g5crush?'압착 강타':(INM[it]||'공격'))+'! '+d+' 피해'+(g5crush?' (방어 무시!)':gNcrush?' (방어 50% 무시!)':g8blast?' (집속포 — 방어 60% 무시!)':'')+(cg?' (파쇄 — 방어 40% 경감)':C.pg?' (방어)':'')+'.','r');
       if(cg)say('방어 자세가 무너졌다. (다음 스킬 EN 할인 소실)','r');
       if(hasRel('valve')){const rf=Math.max(1,Math.round(d*0.4));e.hp=Math.max(1,e.hp-rf);say('역류 밸브가 '+rf+' 피해를 되돌렸다.','c')}
+      /* 깨진 방패(저주 유물): 피격 피해의 20%를 적에게 반사한다 */
+      if(hasRel('cursed')){const rf=Math.max(1,Math.round(d*0.2));e.hp=Math.max(0,e.hp-rf);say('깨진 방패가 '+rf+' 피해를 되돌렸다.','c');if(e.hp<=0){winCombat();return}}
+      /* 용광로 외골격(u2): 피격 시 적에게 화염 2턴 부여 */
+      if(hasUni(2)&&e.hp>0){if(!(C.sb>0))addBurn(2);else C.sb=Math.max(C.sb,2)}
+      /* 반응장갑 코어(u8): 피격 시 이번 전투 방어 +1 누적 (최대 +5) */
+      if(hasUni(8)&&e.hp>0&&(C.ra|0)<5){C.ra=(C.ra|0)+1;say('반응장갑 코어: 방어 +'+C.ra+' (이번 전투 누적)','c')}
       if(e.t==='poison'&&!R.po&&roll()<0.6){sfx('poison');applyPoison();fresh=true}
-      if(e.t==='vamp'){const h=Math.max(1,Math.round(d*0.5));e.hp=Math.min(e.mhp,e.hp+h);say(e.n+jiga(e.n)+' 피를 빨았다. (+'+h+')','y')}
+      if(e.t==='vamp'&&it!=='absorb'){const h=Math.max(1,Math.round(d*0.5));e.hp=Math.min(e.mhp,e.hp+h);say(e.n+jiga(e.n)+' 피를 빨았다. (+'+h+')','y')}
       if(e.t==='burn'&&!R.po&&!hasRel('heatr')&&roll()<0.5){R.po={t:3,d:3+Math.floor(R.floor/4)};fresh=true;sfx('poison');say('화상을 입었다! (매 턴 '+R.po.d+' 피해)','r')}
       if(hasVar('v_burn')&&!R.po&&!hasRel('heatr')&&roll()<0.25){R.po={t:3,d:3+Math.floor(R.floor/4)};fresh=true;sfx('poison');say('과열 구간: 화상을 입었다! (매 턴 '+R.po.d+' 피해)','r')}
       if(e.t==='rust'&&(C.rust|0)<4){C.rust=(C.rust|0)+1;say('부식액이 장비를 녹인다! (방어 -'+C.rust+')','r')}
       if(e.t==='curse'&&roll()<0.5){R.weak=2;say('저주가 몸을 짓누른다. 공격력이 약해졌다.','r')}
+      /* ── v2.0.5 Phase2: 적 EN 고유 스킬의 추가 효과 ── */
+      if(it==='toxic'){sfx('poison');if(!R.po)applyPoison();else{R.po.t=Math.max(R.po.t,4);say('맹독이 다시 번진다!','r')}fresh=true}
+      if(it==='flame'&&!hasRel('heatr')){R.po={t:3,d:3+Math.floor(R.floor/4)};fresh=true;sfx('poison');say('화염 방사 — 확정 화상! (매 턴 '+R.po.d+' 피해)','r')}
+      if(it==='acid'){C.rust=Math.min(6,(C.rust|0)+2);say('산성 용액이 장비를 부식시킨다! (방어 -'+C.rust+')','r')}
       if(it==='steal'){
         const idx=R.inv.map((q,i)=>q.s==='c'&&!C.stolen?i:-1).filter(i=>i>=0);
         if(idx.length){const k=idx[Math.floor(roll()*idx.length)];C.stolen=R.inv.splice(k,1)[0];sfx('steal');say('약탈! '+C.stolen.n+jreul(C.stolen.n)+' 빼앗겼다. 처치하면 되찾는다.','r')}
       }
     }
+    /* 생체 흡수 난사(absorb): 준 피해량의 100%를 회복 */
+    /* v2.1.0 Phase 3: 8층 집속포 발사 완료 → 충전 상태 해제 */
+    if(g8blast){e.charge=0;say(e.n+' 집속포 발사 완료 — 과열되어 냉각된다.','y')}
+    if(it==='absorb'&&dealt>0){const h=Math.max(1,Math.round(dealt));e.hp=Math.min(e.mhp,e.hp+h);say(e.n+jiga(e.n)+' 생체 흡수! 피해 '+dealt+' → HP +'+h,'y')}
+    /* 광역 교란 전파(jamwide): 소량 피해 + 2턴 스킬 봉인 */
+    if(it==='jamwide'){C.jam=Math.max(C.jam||0,2);sfx('jam');say(e.n+jiga(e.n)+' 광역 교란 전파! 스킬이 2턴 봉인된다.','r')}
     if(it==='drain'){sfx('emp');R.en=Math.max(0,R.en-2);say('에너지를 빼앗겼다!','r')}
-    if(attacked&&C.rip&&e.hp>0){C.rip=0;const cd=Math.max(1,Math.round(st.at*1.2*(0.85+0.3*roll())-e.df*0.5));e.hp=Math.max(0,e.hp-cd);sfx('hit');playFx('slash');say('반격! '+cd+' 피해.','c');if(e.hp<=0){winCombat();return}}
+    if(attacked&&C.rip&&e.hp>0){C.rip=0;/* v2.1.0 Phase 4: 반격 피해도 장착 무기의 최소~최대 공격력 범위에서 굴린다. */const cd=Math.max(1,Math.round(rollAtk(st)*1.2-e.df*0.5));e.hp=Math.max(0,e.hp-cd);sfx('hit');playFx('slash');say('반격! '+cd+' 피해.','c');checkBossPhase2();checkSelfDest();if(e.hp<=0){winCombat();return}}
   }
-  C.pg=false;C.ev=0;
+  /* v2.1.0 Phase 3 — 5층 보스 2페이즈: 압착 강타 발동 후 카운트다운 재시작 */
+  if(g5crush){e.crushCd=3;e.crushArm=1;say(e.n+' 압착 강타 발동! (다음 카운트다운 3턴)','r')}
+  /* v2.1.0 Phase 5 — 20층 네메시스 2페이즈: 중력 강타 발동 후 카운트다운 재시작 (2턴) */
+  if(gNcrush){e.gravCd=2;e.gravArm=1;say(e.n+' 중력 강타 발동! (다음 중력 강타까지 2턴)','r')}
+  /* v2.1.0 Phase 3 — 15층 최종 보스 2페이즈: 용광로 과열 — 매 턴 화상 누적 ([방어]로 열기 해제) */
+  if(e.t==='boss'&&e.p2&&e.fl===15&&e.hp>0){
+    C.heat=Math.min(5,(C.heat||0)+1);
+    const hd=Math.max(1,Math.round(st.mhp*0.025*(C.heat|0)));
+    R.hp-=hd;G.hurt=true;say('용광로 과열 — 화상 '+(C.heat|0)+'중첩! '+hd+' 피해. ([방어]로 열기 해제)','r');
+    if(R.hp<=0){die();return}
+  }
+  /* v2.1.0 Phase 5 — 30층+ 오메가 제로 2페이즈: 코어 침식 — 매 턴 공격력 +1 누적 + 고열/감전 혼합 압박 */
+  if(e.t==='boss'&&e.p2&&e.dk==='omega'&&e.hp>0){
+    e.at+=1;e.erosion=(e.erosion||0)+1;
+    if((C.turn|0)%2===1){
+      /* 홀수 턴: 고열 — 화상 부여 */
+      const hd=3+Math.floor(R.floor/4);
+      if(!hasRel('heatr')){R.po={t:3,d:hd};say('코어 침식 · 고열 분출 — 화상 (매 턴 '+hd+' 피해) · 적 공격 +1 (공격 '+e.at+')','r')}
+      else say('코어 침식 — 적 공격 +1 (공격 '+e.at+')','r');
+    }else{
+      /* 짝수 턴: 감전 — EN -1 + 소량 충격 피해 */
+      R.en=Math.max(0,(R.en|0)-1);
+      const sd=Math.max(1,Math.round(e.at*0.35));
+      R.hp-=sd;G.hurt=true;say('코어 침식 · 감전 압박 — EN -1, '+sd+' 피해 · 적 공격 +1 (공격 '+e.at+')','r');
+      if(R.hp<=0){die();return}
+    }
+  }
+  C.pg=false;C.ev=0;C.eva=0;
   if(C.dfb>0){C.dfb--;if(C.dfb===0&&C.dfn){e.df+=C.dfn;C.dfn=0;say(e.n+'의 방어력이 회복되었다.')}}
   if(!fresh)tickPoisonC();
   if((e.t==='regen'||e.t==='heal')&&e.hp>0&&e.hp<e.mhp){const h=Math.ceil(e.mhp*(e.t==='heal'?0.08:0.05));e.hp=Math.min(e.mhp,e.hp+h);say(e.n+'의 상처가 재생된다. (+'+h+')','y')}
   if(R.hp<=0){die();return}
-  newIntent();persist();render();
+  /* 적 턴 종료: 행동을 마친 턴에만 적 EN +1 충전(튜토리얼 제외). 가득 차면 다음 newIntent에서 고유 스킬 사용 */
+  if(!e.tut&&e.men&&e.hp>0)e.en=Math.min(e.men,(e.en||0)+1);
+  tutNextIntent();newIntent();endEnemyTurn();persist();
 }
 /* 2026-12-22 v2.0.2 QA P2 수정 — 처치 일격(막타)의 스킬·브레이크 이펙트 GIF 유지 */
 const WIN_FX_DELAY_MS = 420;   // GIF를 최소 380ms 이상 보여 주기 위한 안전 지연(ms)
@@ -4819,7 +5474,7 @@ function winCombat() {
   if (C.winPend) return;                       // 이미 지연 승리 처리가 예약돼 있으면 중복 호출 무시
   const gifFx = !!(G.fx && FXGIF[G.fx]) && !document.documentElement.classList.contains('rm');
   if (gifFx) {
-    C.winPend = 1;
+    C.winPend = 1; C.busy = true; C.phase = 'player';   /* v2.0.5 Phase2: 지연 중 버튼 잠금 */
     if (G.mode === 'combat') render();         // 처치 일격 이펙트를 먼저 화면에 반영
     cancelWinDelay();
     winDelayT = setTimeout(() => {
@@ -4833,22 +5488,46 @@ function winCombat() {
 /* 실제 전투 승리 처리 (기존 winCombat 본문 유지 + 지연 타이머 정리) */
 function winCombatNow() {
   cancelWinDelay();
-  const e=C.e,id=C.id,boss=e.t==='boss',r=rngFrom(R.seed+'|F'+R.floor+'|D'+id);cry(e,true);
-  say(e.n+jreul(e.n)+' 처치했다!','g');R.kills++;dmAdd('kill');{const g=boss?30+R.floor*3:Math.round((3+R.floor*0.8+(e.el?8:0))*(0.8+rngFrom(R.seed+'|F'+R.floor+'|G'+id)()*0.5));const g2=Math.round(g*(R.cls==='smug'?1.4:1));R.sc=(R.sc|0)+g2;say('◈ +'+g2,'y')}if(hasRel('coil')){R.en=Math.min(stats().men,R.en+1)}U.meta.kills++;if(!R.done.includes(id))R.done.push(id);
-  if(boss&&R.sprint&&R.floor===5){say('5층 보스 격파 — 일일 스프린트 완료!','y');if(R.tut&&e.tut&&(G.tutStep|0)<3)G.tutStep=3;C=null;G.mode='room';finishSprint();return}
+  cancelEnemyTurn();
+  const e=C.e,id=C.id,boss=e.t==='boss';
+  /* v2.0.5 Phase1 — 처치 카운터(|K)를 시드에 섞는다.
+   *  같은 방에서 대규모 출몰·추가 전투가 이어져도 드랍·골드가 매 전투 고유하게 생성된다(중복 드랍 수정). */
+  const kc=(R.kills|0),sk=R.seed+'|F'+R.floor+'|K'+kc;
+  const r=rngFrom(sk+'|D'+id);cry(e,true);
+  say(e.n+jreul(e.n)+' 처치했다!','g');
+  /* 경보 단계 비례 파편 보너스: 경보가 높아 적이 강해진 만큼 승리 보상도 커진다 (+15%/단계) */
+  const alMul=1+0.15*alSt();
+  R.kills++;dmAdd('kill');
+  {const g=boss?30+R.floor*3:Math.round((3+R.floor*0.8+(e.el?8:0))*(0.8+rngFrom(sk+'|G'+id)()*0.5));
+   const g2=Math.round(g*(R.cls==='smug'?1.4:1)*alMul);R.sc=(R.sc|0)+g2;
+   say('◈ +'+g2+(alSt()>0?' (경보 ['+ALN[alSt()]+'] 보너스 +'+Math.round(alSt()*15)+'%)':''),'y')}
+  /* 3턴 이내 빠른 처치: 전투 시작 때 올라간 경보(+3)를 되돌려준다 */
+  if(!e.tut&&C.ct0!=null&&((R.turns|0)-(C.ct0|0))<=3){alAdd(-3);say('신속 처치 — 경보가 가라앉는다. (-3)','g')}
+  if(hasRel('coil')){R.en=Math.min(stats().men,R.en+1)}U.meta.kills++;if(!R.done.includes(id))R.done.push(id);
+  if(boss&&R.sprint&&R.floor===5){say('5층 보스 격파 — 일일 스프린트 완료!','y');if(R.tut&&e.tut)G.tutStep=4;C=null;G.mode='room';finishSprint();return}
   if(boss&&R.floor>=MAX_FLOOR)dropPart();
   if(boss){giveItem(genItem(r,R.floor,2));giveItem(genCons(r,R.floor));giveItem({n:CONS.ration.n,s:'c',r:0,k:'ration',v:0});if(R.floor===5)unlockTerm('sec1');if(R.floor===10)unlockTerm('dock4')}
   else{const sc=(hasMod('scarce')?0.5:1)*(C.w?0.5:1);if(R.tut&&e.tut){giveItem({n:'강습 체인소',s:'w',r:1,z:1,at:6})}else{if(r()<0.25*sc)giveItem(genItem(r,R.floor,0));if(r()<(R.cls==='scav'?0.24:0.14)*sc)giveItem(genCons(r,R.floor))}}
   if(e.mid){R.mb=(R.mb||[]).concat(R.floor);R.sc=(R.sc|0)+25;giveItem(genItem(r,R.floor,2));const pl=Object.keys(REL).filter(k=>REL[k].g>=1&&REL[k].g<3&&!hasRel(k));if(pl.length&&R.rel.length<REL_MAX){const k=pl[Math.floor(r()*pl.length)];R.rel.push(k);cdxAdd('r',k);say('수문장의 잔해에서 유물 「'+REL[k].n+'」 회수!','y')}}if(e.mid){if(R.floor===4)unlockTerm('kai2');if(R.floor===8)unlockTerm('dock3');if(R.floor===12)unlockTerm('sec2')}
   if(e.el){giveItem(genItem(r,R.floor,1));say('정예 개체가 장비를 떨어뜨렸다.','y');if(r()<0.2)giveItem({n:CONS.skchip.n,s:'c',r:0,k:'skchip',v:0})}
   if(R.cls==='medic'){const st=stats(),h=Math.max(2,Math.round(st.mhp*0.03));R.hp=Math.min(st.mhp,R.hp+h)}
+  /* 허기의 반지: 처치 시 HP +4 */
+  if(hasRel('ring')){const st=stats();if(R.hp<st.mhp){R.hp=Math.min(st.mhp,R.hp+4);say('허기의 반지: HP +4','g')}}
   {const st=stats();if(st.rg){R.hp=Math.min(st.mhp,R.hp+st.rg);say('회수 모듈: HP +'+st.rg,'g')}}
   if(e.t==='mimic'){giveItem(genItem(r,R.floor,2));say('미믹의 뱃속에서 물건이 쏟아졌다!','y')}
   if(C.stolen){giveItem(C.stolen);say('빼앗겼던 물건을 되찾았다.','g')}
   if(R.rescue&&R.rescue.id===id){const c=R.rescue.cls;R.rescue=null;if(!U.meta.cls.includes(c)){sfx('unlock');U.meta.cls.push(c);G.newCls=(G.newCls||[]).concat(c)}say('구출 성공! 「'+CLS[c].n+'」 해금 — 다음 런부터 선택할 수 있다.','y')}
-  if(R.tut&&e.tut&&(G.tutStep|0)<3)G.tutStep=3;
+  /* v2.0.5 Phase2: 1층 튜토리얼 3턴(파쇄 강타)을 끊어 처치하면 보급 창고 단계(4)로 진행 */
+  if(R.tut&&e.tut)G.tutStep=4;
   C=null;G.mode='room';
-  if(hasVar('v_horde')&&!e.tut&&e.t!=='boss'&&R&&R.floor&&roll()<0.35){say('대규모 출몰 — 추가 적이 몰려온다!','r');startCombat(id,null,false,false);persist();render();return}
+  /* 대규모 출몰: 방당 최대 1회. 이미 출몰한 방(R.hd)이나 추가 출몰 전투(C.horde)에서는 다시 발동하지 않는다. */
+  if(hasVar('v_horde')&&!e.tut&&e.t!=='boss'&&R&&R.floor&&!(R.hd||[]).includes(id)&&roll()<0.35){
+    (R.hd=R.hd||[]).push(id);
+    say('대규모 출몰 — 추가 적이 몰려온다!','r');
+    startCombat(id,null,false,false);
+    if(C)C.horde=1;
+    persist();render();return;
+  }
   persist();render();
 }
 function histPush(res,g){U.hist.unshift({s:R.seed,f:R.floor,r:res,k:R.kills,c:R.cls,g:g|0,rk:R.rk|0});U.hist=U.hist.slice(0,10);
@@ -4915,6 +5594,7 @@ function runSummary(){if(!R)return null;const skd=R.skD||{},hurt=R.hurtBy||{};le
 function sumCard(s){if(!s)return'';const sk=s.sk&&SK[s.sk]?SK[s.sk].n:s.sk;let h='<div class="card" style="border-color:#34404f"><b class="cy">런 요약</b><div style="font-size:13px;line-height:1.7;margin-top:4px">완벽 방어 <b>'+(s.pg|0)+'회</b> · 총 턴 <b>'+(s.turns|0)+'</b> · 처치 <b>'+(s.kills|0)+'</b><br>';h+=s.sk?('최다 딜 스킬: <b class="acc">「'+esc(sk)+'」</b> ('+(s.skD|0)+' 피해)<br>'):'스킬 피해 기록 없음<br>';h+=s.enemy?('가장 아팠던 적: <b class="red">'+esc(s.enemy)+'</b> ('+(s.hurt|0)+' 피해)'):'피격 기록 없음';return h+'</div></div>'}
 function die(){
   cancelWinDelay();   // v2.0.2: 사망 처리 시 승리 지연 타이머 정리
+  cancelEnemyTurn();  // v2.0.5 Phase2: 적 턴 지연 타이머 정리
   if(hasRel('phoenix')&&!R.phx){R.phx=1;R.rel=R.rel.filter(k=>k!=='phoenix');const m=stats().mhp;R.hp=Math.round(m*0.4);G.hurt=false;C=null;G.mode='room';say('불사조 회로가 점화했다! HP '+R.hp+'로 되살아났다.','y');persist(true);render();return}
   const gain=calcGain('dead');
   U.meta.shards+=gain;histPush('dead',gain);
@@ -4958,6 +5638,7 @@ function goDeep(){
 }
 function abandon(){
   cancelWinDelay();   // v2.0.2: 승리 지연 중 포기해도 타이머가 남지 않게 정리
+  cancelEnemyTurn();  // v2.0.5 Phase2: 적 턴 지연 타이머 정리
   const gain=calcGain('quit');
   U.meta.shards+=gain;histPush('quit',gain);
   finishDaily(false);
@@ -5015,8 +5696,14 @@ function useItem(i,inCombat){sfx('heal');
     dealToEnemy(it.v||8+2*R.floor,false,'전기 트랩 폭발!');C.stun=1;say(C.e.n+jiga(C.e.n)+' 감전되어 멈췄다.','c');
   }
   else if(it.k==='smoke'){
-    if(!inCombat||C.e.t==='boss'){say(inCombat?'보스에게서는 도망칠 수 없다!':'전투 중에만 사용할 수 있다.');return false}
-    R.inv.splice(i,1);sfx('flee');say('연막 속으로 사라졌다. 도주 성공!','g');R.rescue=null;C=null;G.mode='room';R.pos=R.prev;R.vis.includes(R.prev)||R.vis.push(R.prev);return true;
+    if(inCombat){
+      if(C.e.t==='boss'){say('보스에게서는 도망칠 수 없다!','r');return false}
+      /* 전투 중 사용: 기존 확정 도주 + 경보 -15 (v2.0.5 Phase1 경보 감소 수단 추가) */
+      R.inv.splice(i,1);sfx('flee');alAdd(-15);say('연막 속으로 사라졌다. 도주 성공! (경보 -15)','g');R.rescue=null;C=null;G.mode='room';R.pos=R.prev;R.vis.includes(R.prev)||R.vis.push(R.prev);return true;
+    }
+    /* 비전투(방) 중 사용: 자리를 피해 경보를 -20 낮춘다 */
+    R.inv.splice(i,1);sfx('flee');alAdd(-20);say('연막탄을 피웠다. 연기 너머로 경보가 흐려진다. (경보 -20)','g');
+    return true;
   }
   if((hu0<70||th0<70)&&R.hu>=70&&R.th>=70)say('컨디션 양호: 방어 +1 · 치명 +3%','g');
   R.inv.splice(i,1);return true;
@@ -5026,7 +5713,16 @@ function equip(i){sfx('equip');
   const old=R.eq[it.s];R.eq[it.s]=it;R.inv.splice(i,1);if(old)R.inv.push(old);
   const st=stats();R.hp=Math.min(R.hp,st.mhp);R.en=Math.min(R.en,st.men);
   G.sel=null;G.cand=null;
-  if(R&&R.tut&&(G.tutStep|0)===3){G.tutStep=4;R.tut=0;U.meta.tutDone=1;try{localStorage.setItem('sc_onboard','1')}catch(e){}say('튜토리얼 완료! 자유롭게 탐험하거나 출구로 내려가자.','y');sfx('unlock')}
+  /* v2.0.5 Phase2 — 1층 튜토리얼 완료: 상자 + 장비 장착까지 마치면 파편 +15를 지급하고 도크로 자동 복귀,
+   * 도크 튜토리얼(U.meta.dockTut=0)을 이어서 시작한다. */
+  if(R&&R.tut&&(G.tutStep|0)>=4){
+    G.tutStep=5;R.tut=0;U.meta.tutDone=1;U.meta.dockTut=0;U.meta.shards=(U.meta.shards|0)+15;
+    try{localStorage.setItem('sc_onboard','1')}catch(e){}
+    say('1층 튜토리얼 완료! 도크로 복귀합니다. (파편 +15)','y');sfx('unlock');
+    cancelEnemyTurn();G.dockMsg=1;G.ov=null;G.sel=null;G.cand=null;G.slot=null;G.ev=null;
+    R=null;C=null;U.run=null;G.screen='hub';G.hv='dock';G.mode='room';G.dtut=0;
+    persist(true);render();return;
+  }
   persist();
 }
 function unequip(s){
@@ -5042,7 +5738,7 @@ function roomAction(a,arg){
     if(R.tut&&o.id===2){giveItem({n:'강습 체인소',s:'w',r:1,z:1,at:6});giveItem({n:'강습 방열복',s:'a',r:1,z:1,df:4,hp:8});}
     else{giveItem(genItem(r,R.floor,1));if(r()<(R.cls==='scav'?0.6:0.33))giveItem(genCons(r,R.floor));if(r()<0.15)giveItem(r()<0.5?{n:CONS.ration.n,s:'c',r:0,k:'ration',v:0}:{n:CONS.water.n,s:'c',r:0,k:'water',v:0});}
   }else if(a==='rest'&&o.type==='rest'){
-    sfx('heal');R.done.push(id);alAdd(-10);const st=stats(),h=Math.round(st.mhp*0.35*healMul());R.hp=Math.min(st.mhp,R.hp+h);R.en=st.men;R.hu=Math.min(100,R.hu+8);R.th=Math.min(100,R.th+18);say('충전 스테이션 가동: HP +'+h+', EN 충전. 정수기에서 물을 마셨다. (배고픔 +8, 목마름 +18)','g');
+    sfx('heal');R.done.push(id);alAdd(-15);const st=stats(),h=Math.round(st.mhp*0.35*healMul());R.hp=Math.min(st.mhp,R.hp+h);R.en=st.men;R.hu=Math.min(100,R.hu+8);R.th=Math.min(100,R.th+18);say('충전 스테이션 가동: HP +'+h+', EN 충전. 정수기에서 물을 마셨다. (배고픔 +8, 목마름 +18 · 경보 -15)','g');
   }else if(a==='ev'&&o.type==='event'){eventChoice(arg)}
   persist();render();
 }
@@ -5159,14 +5855,46 @@ function evNew(c,r,id,f,st){
     if(!un.length){giveItem(cons('beacon'));say('기록은 이미 모두 알고 있는 것뿐이었다. 비콘 하나를 챙겼다.')}
     else{const k=pick(r,un);cdxAdd('m',k);R.en=Math.min(st.men,R.en+1);say('기록 열람: 「'+ENEMIES[k].n+'」의 정보가 도감에 등록되었다.','c')}
     fin()}
-  else if(g===EVENTS.length-1){mgStart('link',ms,(w,t)=>{
-    if(w){R.scan=true;alAdd(-20);R.sc=(R.sc|0)+10+f*3;say('전력 복구 성공: 지도 공개, 경보 하락, 스크랩 획득.','c');giveItem(genItem(r,f,R.cls==='hack'?2:1));giveItem(genCons(r,f))}
+  else if(g===EV_SHORTCUT-1){mgStart('link',ms,(w,t)=>{
+    if(w){R.scan=true;alAdd(-25);R.sc=(R.sc|0)+10+f*3;say('전력 복구 성공: 지도 공개, 경보 -25, 스크랩 획득.','c');giveItem(genItem(r,f,R.cls==='hack'?2:1));giveItem(genCons(r,f))}
     else{alAdd(15);hurt(3+f,'역류 전류가 튀었다! 경보가 올랐다.')}
     fin()})}
+}
+/* v2.1.0 Phase 3 — 「비상 화물 슈트」 이벤트 처리 (지름길)
+ *  · c=0: HP 15% 피해를 감수하고 현재 층 +2층으로 강하(최대 14층 상한).
+ *         도약 결과가 다음 보스층(5·10·15…)을 넘어가게 되면 보스층을 건너뛰지 않도록 그 보스층에 착지.
+ *  · c=1: 위험을 피해 현재 층을 유지하고 스크랩 +6. */
+function shortcutEvent(c){
+  const f=R.floor,st=stats();
+  if(c===1){
+    G.ev=null;R.sc=(R.sc|0)+6;
+    say('위험한 슈트는 버리고 계단을 찾기로 했다. 구석에서 쓸 만한 스크랩을 챙겼다. ◈ +6','g');
+    sfx('pickup');persist();render();return;
+  }
+  if(c!==0)return;
+  /* 도약 목표: 현재 층 +2 (최대 14층 상한). 다음 보스층을 넘어가면 보스층에 안전 착지. */
+  const nb=(Math.floor(f/5)+1)*5,cap=14;
+  let target=Math.min(cap,f+2);
+  if(nb>f&&target>nb)target=nb;
+  G.ev=null;
+  if(target<=f){
+    say('이미 최하부에 가까워 슈트가 강하하지 못했다. 잠시 숨을 돌렸다.','y');
+    persist();render();return;
+  }
+  const d=Math.max(1,Math.round(st.mhp*0.15));
+  R.hp-=d;G.hurt=true;
+  say('비상 화물 슈트에 몸을 던졌다! 강하 충격으로 '+d+' 피해.','r');
+  if(R.hp<=0){die();return}
+  sfx('stairs');alAdd(2);
+  say('비상 화물 슈트 강하 — '+f+'층 → '+target+'층','c');
+  loadFloor(target);
+  persist(true);render();
 }
 function eventChoice(c){
   const id=room().id,f=R.floor,st=stats();R.done.push(id);
   const r=rngFrom(R.seed+'|F'+f+'|X'+id);
+  /* v2.1.0 Phase 3: 지름길 이벤트는 마지막 선택지도 '지나친다'가 아니라 스크랩 +6 처리이므로 먼저 분기한다. */
+  if(G.ev===EV_SHORTCUT){shortcutEvent(c);return}
   if(c===evCh(G.ev).length-1){say('조용히 자리를 떴다.');G.ev=null;return}
   if(R&&G.ev!=null&&TERM_EV[G.ev])unlockTerm(TERM_EV[G.ev]);
   if(G.ev>=7&&G.ev<99){evNew(c,r,id,f,st);return}
@@ -5233,6 +5961,7 @@ function pkPick(i){
 function svBar(n,v,c){const low=v<=30;return'<div class="svi'+(low?' low':'')+(v<=0?' zero':'')+'"><span>'+n+' '+Math.round(v)+'</span><div class="svb"><i style="width:'+v+'%;background:'+(low?'#d64545':c)+'"></i></div></div>'}
 function bar(v,m,cls){return'<div class="bar '+(cls||'')+'"><i style="width:'+Math.max(0,Math.min(100,v/m*100))+'%"></i></div>'}
 function render(){
+  if(U&&U.meta)achPay(true);   /* v2.0.5 Phase2: 기존 달성 업적 1회 소급 지급 + 신규 달성분 누락 방지 */
   if(G.screen!=='title')ttTitleStop();   // 타이틀을 벗어나면 REC 타임코드·로그 스트림 타이머 정리
   for(const s of['title','hub','game'])$('#s-'+s).hidden=G.screen!==s;
   // v2.0.4 사망 화면: 암전(black) 단계에서만 완전 검은 고정 패널(#s-game.dscreen) — 글리치 중에는 마지막 게임 화면 유지
@@ -5248,7 +5977,7 @@ function render(){
   renderOv();
   updateMusic();
 }
-function formulaCard(){return'<div class="card" style="font-size:12.5px;line-height:1.65"><b class="acc">전투 공식</b><br>내 피해 = (공격 × 배율 × 0.85~1.15 − 적 방어), 치명 ×1.8(블레이드 ×2.2), 최소 피해는 원피해의 20%.<br>받는 피해 = 적 공격 × 의도 배율(공격 1.0 · 강타 1.8 · 파쇄 강타 1.5 · 집속포 3.2 · 연격 0.6×3) × 0.85~1.15 − 방어, 최소 30%.<br>방어 자세: 받는 피해 60% 감소 · 다음 스킬 EN −1 · 완벽 방어(강타·집속포)는 피해 0 + 반격 + 다음 공격 +15%.<br>파쇄 강타: 방어해도 피해가 40%만 경감되고 방어 할인이 풀린다.<br>약점 브레이크: 스킬 · 완벽 방어 · 상태이상으로 게이지(일반 3 · 보스 5)를 채우면 1턴 스태거.</div>'}
+function formulaCard(){return'<div class="card" style="font-size:12.5px;line-height:1.65"><b class="acc">전투 공식</b><br>내 피해 = (공격력 범위 × 배율 − 적 방어), 치명 ×1.8(블레이드 ×2.2), 최소 피해는 원피해의 20%. 공격력 범위 = 무기 최소~최대 공격 [안정 0.90~1.10 · 정밀 0.78~1.25 · 폭발 0.55~1.45 × 기준 공격력, 맨손 0.85~1.15].<br>받는 피해 = 적 공격 × 의도 배율(공격 1.0 · 강타 1.8 · 파쇄 강타 1.5 · 집속포 3.2 · 연격 0.6×3) × 0.85~1.15 − 방어, 최소 30%.<br>방어 자세: 받는 피해 60% 감소 · 다음 스킬 EN −1 · 완벽 방어(강타·집속포)는 피해 0 + 반격 + 다음 공격 +15%.<br>파쇄 강타: 방어해도 피해가 40%만 경감되고 방어 할인이 풀린다.<br>약점 브레이크: 스킬 · 완벽 방어 · 상태이상으로 게이지(일반 3 · 보스 5)를 채우면 1턴 행동 불가.</div>'}
 function helpCard(){
   const b=(t,c)=>'<div style="margin-top:9px"><b class="'+(c||'acc')+'">'+t+'</b><br>',e='</div>';
   return'<div class="card" style="font-size:13px;line-height:1.65"><div class="row" style="justify-content:space-between;align-items:center"><b class="acc" style="font-size:15px">HOW TO PLAY</b><button data-act="help" style="padding:4px 10px">닫기</button></div>'
@@ -5257,7 +5986,7 @@ function helpCard(){
    +b('전투')+'턴제입니다. 공격, 스킬, 방어, 아이템, 도주 중에서 고릅니다. 적 머리 위의 의도 표시를 보고 방어나 반격 타이밍을 정하세요. 적마다 독, 반사, 재생, 훔치기, 분열 같은 특성이 있습니다.'+e
    +b('생존')+'이동할 때마다 배고픔과 목마름이 줄어듭니다. 50 이하면 약한 패널티, 30 이하면 공격·방어·EN이 크게 떨어지고 회복 효율이 70%로 줄며, 10 이하에서는 매 이동 체력이 깎이고, 0이면 큰 피해를 입습니다. 둘 다 70 이상이면 방어와 치명 보너스를 받습니다. 식량, 물, 음료, 에너지 바나 이벤트로 채우세요.'+e
    +b('장비와 가방')+'가방은 텍스트 목록이며 장비를 누르면 현재 장비와 비교해 줍니다. 장비 화면에서는 슬롯을 눌러 장착 가능한 목록을 볼 수 있습니다. 옵션이 붙은 장비일수록 강합니다.'+e
-   +b('전투 공식')+'내 피해는 (공격 × 배율 × 0.85~1.15 − 적 방어)이고 치명타는 ×1.8(블레이드 ×2.2), 최소 피해는 원피해의 20%입니다. 받는 피해는 적 공격 × 의도 배율(공격 1.0 · 강타 1.8 · 파쇄 강타 1.5 · 집속포 3.2 · 연격 0.6×3) × 0.85~1.15 − 방어, 최소 30%입니다. 방어 자세는 피해 60% 감소 + 다음 스킬 EN −1, 완벽 방어(강타·집속포)는 피해 0 + 반격 + 다음 공격 +15%입니다. 파쇄 강타는 방어해도 피해가 40%만 경감됩니다. 스킬·완벽 방어·상태이상으로 적의 브레이크 게이지(일반 3 · 보스 5)를 모두 채우면 1턴 스태거입니다.'+e
+   +b('전투 공식')+'내 피해는 (공격력 범위 × 배율 − 적 방어)이고 치명타는 ×1.8(블레이드 ×2.2), 최소 피해는 원피해의 20%입니다. 공격력 범위는 장착 무기의 특성에 따라 최소~최대가 달라집니다 — [안정] 0.90~1.10배(나이프·블레이드·펄스 계열), [정밀] 0.78~1.25배(광선·레이저·저격·라이플 계열), [폭발] 0.55~1.45배(플라즈마 커터·중해머·레일건·전기톱 계열), 맨손 0.85~1.15배. 받는 피해는 적 공격 × 의도 배율(공격 1.0 · 강타 1.8 · 파쇄 강타 1.5 · 집속포 3.2 · 연격 0.6×3) × 0.85~1.15 − 방어, 최소 30%입니다. 방어 자세는 피해 60% 감소 + 다음 스킬 EN −1, 완벽 방어(강타·집속포)는 피해 0 + 반격 + 다음 공격 +15%입니다. 파쇄 강타는 방어해도 피해가 40%만 경감됩니다. 스킬·완벽 방어·상태이상으로 적의 브레이크 게이지(일반 3 · 보스 5)를 모두 채우면 1턴 행동 불가입니다.'+e
    +b('이벤트와 미니게임')+'금고, 반응로, 보안 포트, 화물칸은 미니게임으로 풀립니다. 상인, 용병, 작업대, 수상한 상자는 선택에 따라 이득이나 위험이 생깁니다.'+e
    +b('직업')+'처음에는 기본 직업만 쓸 수 있습니다. 던전에서 드물게 나오는 「구조 신호」 이벤트에서 생존자를 구출하면 그 직업이 영구 해금됩니다. 시간 안에 끝내야 합니다.'+e
    +b('심층과 위험도')+'15층 보스를 쓰러뜨리면 귀환해 정복 보상을 받거나, 더 깊은 심층으로 내려갈 수 있습니다. 심층은 끝이 없고 5층마다 강한 보스가 나옵니다. 정복하면 다음 위험도가 열리며, 위험도가 높을수록 적이 강해지고 파편 보상이 늘어납니다.'+e
@@ -5496,7 +6225,7 @@ const ULORE={
  8:'피격 순간 역폭발을 일으키는 반응장갑 모듈. 방어와 재생이 뛰어나지만 무거운 반동이 공격 흐름을 깎는다.'
 };
 const CLORE={"medgel": "상처에 바르면 굳어 살처럼 붙는 젤. 군용 의무대에서 흘러나온 물건이라 값어치가 높다.", "patch": "피부에 붙이면 천천히 약물과 전류를 흘려 주는 패치. 몸도 장비도 한 번에 깨운다.", "bloodpk": "합성 혈장을 채운 팩. 맛은 최악이지만 쓰러지기 직전의 사람을 일으켜 세운다.", "spray": "소독과 지혈을 한 번에 해결하는 스프레이. 독이 번지기 전에 뿌려야 한다.", "kit": "작업자라면 누구나 한두 개는 챙기는 응급 수리 키트. 상처와 기계 부품을 같은 도구로 봉합한다.", "cell": "휴대용 고밀도 에너지셀. 충전 중이던 장비들이 이 한 개로 한꺼번에 되살아난다.", "nade": "파열 충격파를 쏘아 방어를 무시하는 소형 탄. 갑각이 단단한 적에게 특히 효과적이다.", "beacon": "작동시키면 층 전체 구조를 한 번에 스캔하는 비콘. 어둠 속에서 길을 찾는 가장 쉬운 방법이다.", "ration": "대량 생산되던 합성 식량 블록. 맛은 없지만 칼로리는 정직하다.", "water": "정수 필터를 거친 깨끗한 물 팩. 이 구역에서 가장 비싼 것은 물이다.", "mre": "군용 규격 전투 식량. 먹으면 배도 목도 어느 정도 채워지는 고급 조합이다.", "stim": "전투 중 반응 속도를 폭발적으로 끌어올리는 자극제. 효과가 끝나면 반드시 손이 떨린다.", "emp": "적의 전자 회로를 순간적으로 마비시키는 탄. 기계 계열에 특효지만 생물에도 충격은 준다.", "shield": "한 번의 피격을 완전히 막아 주는 일회용 방벽 전개기. 아슬아슬할 때 쓰는 것이 아니라 아슬아슬해지기 전에 쓰는 것이다.", "antidote": "중독을 해제하는 해독제. 독침 말벌이 많은 층에서는 금값이 된다.", "soda": "폐기 구역 자판기에 남아 있던 탄산 음료. 거품이 사라진 뒤에도 약간의 활력은 남는다.", "bar": "에너지 바. 한 입 베어 물면 빠른 칼로리와 EN이 동시에 올라온다.", "mod": "장착 중인 무기에 영구적으로 덧붙이는 개조 키트. 한 번 쓰면 돌이킬 수 없다.", "jerky": "GRAVEYARD-09에서 가장 오래 보관되는 식량. 질기고 짜지만 허기는 확실히 잡아 준다.", "tonic": "땀과 피로로 잃은 염분을 채워 주는 음료. 맛은 바닷물에 가깝지만 갈증엔 최고다.", "syringe": "한 손으로 놓을 수 있는 응급 주사기. 상처를 막고 독까지 한 번에 중화한다.", "smoke": "작업자가 최후에 쥐는 도주 수단. 연기가 걷힐 때쯤엔 이미 두 방 너머에 있다.", "chip": "장비 회로를 잠시 과열시키는 불법 칩. 한 번 켜면 잠깐 동안 무엇이든 부술 수 있을 것 같은 기분이 든다.", "panacea": "GRAVEYARD-09 의무실의 마지막 재고. 상처, 독, 허기, 갈증까지 한 알에 눌러 담은 만능약이다.", "trap": "문틈에 설치하는 전기 트랩. 쓰러뜨리진 못해도 한 박자 멈추게 하는 데는 충분하다.", "skchip": "구형 스킬 모듈을 복제한 칩. 아직 읽히지 않은 스킬 데이터가 두 갈래로 깜빡인다.", "camp": "접이식 단열 텐트와 소형 난로를 묶은 키트. 불빛과 연기가 순찰 드론을 불러들이지만 단시간 휴식은 확실하다."};
-const ELORE=["철수 때 급히 두고 간 냉동 캡슐이 09구역 복도 곳곳에 남아 있다. 대부분 전원이 끊겼지만 일부는 비상 전원으로 아직 저온을 유지한다. 안에 남은 보급품은 회수 대상으로 분류된다.", "M.O.T.H.E.R.의 명령을 받지 못해 정비 루틴만 반복하는 로봇. 부품 재고가 부족해 보수 절차를 자체 판단으로 바꾼다. 부탁하면 장비를 손봐 주지만, 작업 복구에 사용할 부품을 대가로 받아 간다.", "방사선이 새는 구역. 경고등은 오래전에 빛이 바랬지만, 안쪽 컨테이너의 물자는 그만큼 오래 남아 있다.", "전원이 살아 있는 보안 터미널. 암호는 허술하지만 M.O.T.H.E.R. 감시망에 연결돼 있을 수 있다.", "자동 보급기의 전면 유리가 깨진 채 방치되어 있다. 안에는 유통기한이 지난 식량이 아직 포장된 채 남아 있다.", "녹슨 탱크에서 물방울 떨어지는 소리가 들린다. 폐기 구역에서 정수는 가장 비싼 자원이다. 문제는 그 물이 안전한가 하는 것이다.", "작업자들이 모여 식사를 하던 간이 조리실. 서랍에는 조리 도구와 이름 모를 향신료가 남아 있다.", "숫자 버튼 6개가 달린 구식 금고. M.O.T.H.E.R.가 암호를 바꾸지 않았다면, 그 패턴을 읽을 수 있다.", "냉각 밸브가 고장난 반응로. 제어봉을 정확한 타이밍에 내리면 폭주를 막을 수 있다. 서두르면 곧바로 무너진다.", "M.O.T.H.E.R. 보안망에 직접 접속할 수 있는 침투 포트. 패턴을 뚫으면 비용 감사 로그 일부를 열람할 수 있다.", "붕괴된 화물칸 안에 무너진 고철과 물자가 뒤엉켜 있다. 욕심이 깊을수록 더미는 더 불안정해진다.", "낡은 카트를 끄는 떠돌이 상인. 돈 대신 몸으로 값을 받는 이상한 거래로 유명하다. 그가 어디서 물건을 구하는지는 아무도 모른다.", "복도에 쓰러진 용병. 마지막 정기 셔틀에서 제외된 보안국 인원의 생존자다. 도움을 받은 자는 반드시 대가를 갚는다고 한다.", "전원이 아직 살아 있는 개조 작업대. 공구와 부품이 그대로 놓여 있어 장비를 손볼 수 있다.", "따뜻한 온기가 새어 나오는 보급 상자. 정말 상자일 수도, 생체 포트 오작동 출력물이 외피를 흡착해 위장한 것일 수도 있다.", "라벨이 지워진 앰플로 가득한 보관함. 약효는 믿을 수 없지만, 절박한 이들은 어쨌든 주사한다.", "스킬 모듈을 조정하는 낡은 개조 단말. 제작자의 낙서가 화면 구석에 남아 있다.", "스킬 칩을 파는 오래된 자판기. 동전 투입구 옆에는 \"교환 불가\"라고 적혀 있었지만 누군가 지워 버렸다.", "전투 시뮬레이터가 붉게 깜빡이고 있다. 성공하면 스킬이 강해지지만 실패하면 반동이 크다.", "정거장의 마지막 통신을 중계하던 탑. 아직 전원이 남아 있어 오르면 이 구역의 신호를 읽을 수 있다.", "봉쇄 당시 의무실에 남은 환자는 12명. 산소 배급이 끊긴 뒤 생체 포트로 옮겨진 기록만 남아 있다. 침대는 그대로다.", "누가 만들었는지도 모를 도박기계. 이기면 장비가 나오고 지면 먹이를 삼킨다. 기계의 취향은 알 수 없다.", "한 작업자가 마지막으로 남긴 일지. 문장 사이사이 공포보다 담담한 체념이 먼저 읽힌다.", "압력이 새는 에어락 너머에 물자가 쌓여 있다. 힘으로 열지, 머리로 열지는 작업자의 몫이다.", "하층 배양 배관에서 떨어진 슬러지 응어리. 작업자 유전 데이터와 폐 냉각수가 섞여 있다. 영양 덩어리일 수도, 포식자로 출력된 개체일 수도 있다.", "궤도에서 추락한 정찰선. 생존자는 없지만 비상 장비 상자는 대개 멀쩡하다.", "금이 간 전신 거울. 배선이 콘센트에 연결돼 있고, 거울 속 반사가 한 박자 늦다. 구형 센서가 움직임을 감지해 재생 중인 화면일 수 있다.", "정수 설비 안쪽에는 아직 마실 수 있는 물이 남아 있다. 모두가 조심하지만, 목마르면 조심도 흔들린다.", "GRAVEYARD-09가 수십 년간 축적한 생물·기계 관측 자료 서버. 열람하면 아직 만나지 못한 존재의 정보까지 도감에 등록된다.", "뒤틀린 선로 블록이 제멋대로 놓여 있다. 블록을 돌려 전력을 모든 구간에 이으면 구역 전력망과 M.O.T.H.E.R. 보안망 일부를 되살릴 수 있다."];
+const ELORE=["철수 때 급히 두고 간 냉동 캡슐이 09구역 복도 곳곳에 남아 있다. 대부분 전원이 끊겼지만 일부는 비상 전원으로 아직 저온을 유지한다. 안에 남은 보급품은 회수 대상으로 분류된다.", "M.O.T.H.E.R.의 명령을 받지 못해 정비 루틴만 반복하는 로봇. 부품 재고가 부족해 보수 절차를 자체 판단으로 바꾼다. 부탁하면 장비를 손봐 주지만, 작업 복구에 사용할 부품을 대가로 받아 간다.", "방사선이 새는 구역. 경고등은 오래전에 빛이 바랬지만, 안쪽 컨테이너의 물자는 그만큼 오래 남아 있다.", "전원이 살아 있는 보안 터미널. 암호는 허술하지만 M.O.T.H.E.R. 감시망에 연결돼 있을 수 있다.", "자동 보급기의 전면 유리가 깨진 채 방치되어 있다. 안에는 유통기한이 지난 식량이 아직 포장된 채 남아 있다.", "녹슨 탱크에서 물방울 떨어지는 소리가 들린다. 폐기 구역에서 정수는 가장 비싼 자원이다. 문제는 그 물이 안전한가 하는 것이다.", "작업자들이 모여 식사를 하던 간이 조리실. 서랍에는 조리 도구와 이름 모를 향신료가 남아 있다.", "숫자 버튼 6개가 달린 구식 금고. M.O.T.H.E.R.가 암호를 바꾸지 않았다면, 그 패턴을 읽을 수 있다.", "냉각 밸브가 고장난 반응로. 제어봉을 정확한 타이밍에 내리면 폭주를 막을 수 있다. 서두르면 곧바로 무너진다.", "M.O.T.H.E.R. 보안망에 직접 접속할 수 있는 침투 포트. 패턴을 뚫으면 비용 감사 로그 일부를 열람할 수 있다.", "붕괴된 화물칸 안에 무너진 고철과 물자가 뒤엉켜 있다. 욕심이 깊을수록 더미는 더 불안정해진다.", "낡은 카트를 끄는 떠돌이 상인. 돈 대신 몸으로 값을 받는 이상한 거래로 유명하다. 그가 어디서 물건을 구하는지는 아무도 모른다.", "복도에 쓰러진 용병. 마지막 정기 셔틀에서 제외된 보안국 인원의 생존자다. 도움을 받은 자는 반드시 대가를 갚는다고 한다.", "전원이 아직 살아 있는 개조 작업대. 공구와 부품이 그대로 놓여 있어 장비를 손볼 수 있다.", "따뜻한 온기가 새어 나오는 보급 상자. 정말 상자일 수도, 생체 포트 오작동 출력물이 외피를 흡착해 위장한 것일 수도 있다.", "라벨이 지워진 앰플로 가득한 보관함. 약효는 믿을 수 없지만, 절박한 이들은 어쨌든 주사한다.", "스킬 모듈을 조정하는 낡은 개조 단말. 제작자의 낙서가 화면 구석에 남아 있다.", "스킬 칩을 파는 오래된 자판기. 동전 투입구 옆에는 \"교환 불가\"라고 적혀 있었지만 누군가 지워 버렸다.", "전투 시뮬레이터가 붉게 깜빡이고 있다. 성공하면 스킬이 강해지지만 실패하면 반동이 크다.", "정거장의 마지막 통신을 중계하던 탑. 아직 전원이 남아 있어 오르면 이 구역의 신호를 읽을 수 있다.", "봉쇄 당시 의무실에 남은 환자는 12명. 산소 배급이 끊긴 뒤 생체 포트로 옮겨진 기록만 남아 있다. 침대는 그대로다.", "누가 만들었는지도 모를 도박기계. 이기면 장비가 나오고 지면 먹이를 삼킨다. 기계의 취향은 알 수 없다.", "한 작업자가 마지막으로 남긴 일지. 문장 사이사이 공포보다 담담한 체념이 먼저 읽힌다.", "압력이 새는 에어락 너머에 물자가 쌓여 있다. 힘으로 열지, 머리로 열지는 작업자의 몫이다.", "하층 배양 배관에서 떨어진 슬러지 응어리. 작업자 유전 데이터와 폐 냉각수가 섞여 있다. 영양 덩어리일 수도, 포식자로 출력된 개체일 수도 있다.", "궤도에서 추락한 정찰선. 생존자는 없지만 비상 장비 상자는 대개 멀쩡하다.", "금이 간 전신 거울. 배선이 콘센트에 연결돼 있고, 거울 속 반사가 한 박자 늦다. 구형 센서가 움직임을 감지해 재생 중인 화면일 수 있다.", "정수 설비 안쪽에는 아직 마실 수 있는 물이 남아 있다. 모두가 조심하지만, 목마르면 조심도 흔들린다.", "GRAVEYARD-09가 수십 년간 축적한 생물·기계 관측 자료 서버. 열람하면 아직 만나지 못한 존재의 정보까지 도감에 등록된다.", "뒤틀린 선로 블록이 제멋대로 놓여 있다. 블록을 돌려 전력을 모든 구간에 이으면 구역 전력망과 M.O.T.H.E.R. 보안망 일부를 되살릴 수 있다.", "격벽 비상구 옆에 걸린 노란 화물 슈트. 고장 난 승강기를 대신해 아래층으로 통하는 비상 강하용이지만, 착지 충격을 버티려면 몸을 사려야 한다. 보스가 배치된 층은 안전 장치가 작동해 건너뛸 수 없다."];
 const RLORE='폐기 구역 깊은 곳에서 잡히는 구조 신호. 마지막 정기 셔틀에서 제외된 생존자가 격리실에 갇혀 있다. 구출에 성공하면 새로운 직업이 해금된다.';
 function cdPop(){
   let el=document.getElementById('cdp');
@@ -5565,7 +6294,7 @@ function codexHtml(){
   }else if(T==='t'){
     h+=termCodexHtml();
   }else{
-    h+='<div class="card"><div class="dim" style="font-size:11px">달성하면 영구 보너스</div>'+ACH.slice().sort((a,b)=>(b.ok(m)?1:0)-(a.ok(m)?1:0)).map(a=>{const on=a.ok(m),pk=Object.keys(a.p);return'<div class="ach'+(on?' on':'')+'"><span class="ck">'+(on?'✔':'□')+'</span><div><b style="font-weight:400">'+a.n+'</b> <span class="dim">'+a.d+'</span><br><span class="'+(on?'grn':'dim')+'">'+(pk.length?pk.map(k=>PK[k]+(k==='shard'?Math.round(a.p[k]*100)+'%':a.p[k])).join(', '):'칭호')+'</span></div></div>'}).join('')+'</div>';
+    h+='<div class="card"><div class="dim" style="font-size:11px">달성하면 영구 보너스 + 파편(1회)</div>'+ACH.slice().sort((a,b)=>(b.ok(m)?1:0)-(a.ok(m)?1:0)).map(a=>{const on=a.ok(m),pk=Object.keys(a.p);return'<div class="ach'+(on?' on':'')+'"><span class="ck">'+(on?'✔':'□')+'</span><div><b style="font-weight:400">'+a.n+'</b> <span class="dim">'+a.d+'<span class="'+(on?'grn':'dim')+'">'+(pk.length?pk.map(k=>PK[k]+(k==='shard'?Math.round(a.p[k]*100)+'%':a.p[k])).join(', '):'칭호')+(a.sc?' · 파편 +'+a.sc:'')+'</span></div></div>'}).join('')+'</div>';
   }
   return h;
 }
@@ -6541,6 +7270,32 @@ const TUT=[
 function pagedHtml(arr,i,ttl,nl,sk){
   const o=arr[i],last=i>=arr.length-1,sc=arr===INTRO;
   return'<h1>'+ttl+'</h1><div class="card">'+(sc?o.v():'')+'<b class="acc">'+o.t+'</b>'+(sc&&o.l?'<div class="ilog">'+o.l+'</div>':'')+'<div class="endtx'+(sc?' itx':'')+'"'+(sc?' id="itxt"':'')+' style="margin-top:8px">'+(sc?'':o.x)+'</div>'+(!sc&&o.v?o.v():'')+'<div class="dim" style="text-align:center;font-size:12px;margin:8px 0">'+(i+1)+' / '+arr.length+'</div><div class="row"><button class="pri" data-act="'+nl+'" style="flex:2">'+(last?'시작하기':'다음')+'</button>'+'<button data-act="'+sk+'" style="flex:1">건너뛰기</button>'+'</div></div>'}
+/* v2.0.5 Phase2 — 출격 전 보급품 구매 UI (수리킷·비상식량·물 3종, 각 0~3개, 개당 파편 8) */
+function prepCounts(){const p=G.prep||(G.prep={kit:0,ration:0,water:0});for(const k of['kit','ration','water'])p[k]=Math.max(0,Math.min(3,p[k]|0));return p}
+function prepTotal(){const p=prepCounts();return (p.kit+p.ration+p.water)*PREP_COST}
+/* v2.1.0 Phase 3 — 출격 전 보급품: 슬림 다크 SF 터미널 3열 그리드 (도크 메인 제거, 출격 화면 전용)
+ *  · 헤더 1줄: 출격 보급품 + 우측 차감 ◈N / 보유 ◈M
+ *  · 각 칸: 이름 · 효과 1줄(HP+35% / 허기+28 / 갈증+28) · 컴팩트 − [0] + 조절
+ *  · 개당 파편 8, 각 0~3개 제한, 출격 시 차감/지급 로직(prepCounts/prepTotal/startRun)은 기존 그대로 유지 */
+function prepCard(){
+  if(!U||!U.meta)return'';
+  const p=prepCounts(),tot=prepTotal(),sh=U.meta.shards|0;
+  let h='<div class="card prepc"><div class="prephd"><b class="acc">출격 보급품</b><span class="dim">차감 <b class="'+(tot>sh?'red':'acc')+'">◈'+tot+'</b> / 보유 ◈'+sh+'</span></div><div class="prepgrid">';
+  for(const [k,nm,ds] of PREP_ITEMS){const c=p[k],canAdd=c<3&&sh>=tot+PREP_COST;
+    h+='<div class="prepi'+(c>0?' on':'')+'"><div class="prepn">'+nm+'</div><div class="prepe">'+ds+'</div><div class="prepctl"><button data-act="prep" data-k="'+k+'" data-d="-1" '+(c<=0?'disabled':'')+' aria-label="'+nm+' 감소">−</button><b class="pcnt'+(c>0?' on':'')+'">'+c+'</b><button data-act="prep" data-k="'+k+'" data-d="1" '+(canAdd?'':'disabled')+' aria-label="'+nm+' 증가">＋</button></div></div>'}
+  return h+'</div></div>';
+}
+/* v2.0.5 Phase2 — 도크 튜토리얼: 영구 강화 → 탈출선 도크 → 도감/업적 (단계별 다음/건너뛰기) */
+const DTUT=[
+ {t:'영구 강화',x:'파편으로 영구 강화를 사면 다음 출격이 더 강해집니다. [영구 강화] 탭에서 최대 HP·공격·방어·가방 칸(전술 백팩)을 올려 보세요.',tab:'upg',btn:'영구 강화 보기'},
+ {t:'탈출선 도크',x:'[함선 정비]에서 탈출선 부품 5개를 장착하고 합금으로 강화합니다. 부품은 15층 이상 보스에게서 회수합니다.',tab:'ship',btn:'탈출선 도크 보기'},
+ {t:'도감 / 업적',x:'[도감] 탭에서 만난 적·장비를 확인하세요. 업적을 달성하면 파편과 영구 보너스를 받습니다.',tab:'codex',btn:'도감/업적 보기'}];
+function dockTutOn(){return !!(U&&U.meta&&U.meta.tutDone&&!U.meta.dockTut)}
+function dockTutHtml(){
+  if(!dockTutOn())return'';
+  const i=Math.max(0,Math.min(DTUT.length-1,G.dtut|0)),o=DTUT[i],last=i>=DTUT.length-1;
+  return'<div class="card dtutc"><b class="acc">도크 튜토리얼 '+(i+1)+'/'+DTUT.length+' · '+o.t+'</b><div style="font-size:12.5px;line-height:1.55;margin:4px 0 8px">'+o.x+'</div><div class="row"><button data-act="dtnext" class="pri" style="flex:2">'+(last?'완료':'다음 ▶')+'</button><button data-act="dtskip" style="flex:1">건너뛰기</button></div><div class="row" style="margin-top:6px"><button data-act="dtgo" data-t="'+o.tab+'" style="width:100%">'+o.btn+'</button></div></div>';
+}
 function renderHub(){
   const m=U.meta,nick=SESS?esc(SESS.nick):'게스트';
   if(SESS&&(!SESS.nick||G.nickAsk)){$('#s-hub').innerHTML='<h1>CALLSIGN</h1><div class="card"><div class="endtx">랭킹과 갤러리에 표시될 닉네임을 정하세요.</div><input id="nk2" placeholder="닉네임 (2~12자)" maxlength="12" value="'+esc(SESS.nick)+'" style="margin-top:8px"><div class="red" style="font-size:13px;margin:6px 0">'+esc(G.msg)+'</div><div class="row"><button class="pri" data-act="setnick">확인</button>'+(SESS.nick?'<button data-act="nickcancel">취소</button>':'')+'</div></div>';return}
@@ -6555,11 +7310,14 @@ function renderHub(){
   const resume=U.run?'<div class="card"><div>진행 중인 런: <span class="seed">'+esc(U.run.seed)+'</span> · '+U.run.floor+'층</div><div class="row" style="margin-top:8px"><button class="pri" data-act="resume">이어하기</button></div></div>':'';
   let h;
   if(pg==='dock'){
-    h='<h1 class="h1s">GRAVEYARD-09</h1>'+sub+resume+pngCard()+dockMini();
+    h='<h1 class="h1s">GRAVEYARD-09</h1>'+sub+(G.dockMsg?'<div class="card" style="border-color:var(--grn)"><b class="grn">1층 튜토리얼 완료! 도크로 복귀합니다.</b> <span class="dim">파편 +15 지급</span></div>':'')+dockTutHtml();
     const rdy=SLOTS.every(k=>U.ship.eq[k]);
+    /* v2.0.5 Phase2: 출격 전 보급품 구매 UI — 도크 튜토리얼 배너 바로 아래(출격 버튼 위)에 배치해 한 화면에 함께 보이게 한다 */
+    /* v2.1.0 Phase 3: 출격 전 보급품 카드는 도크 메인에서 제거하고 출격(sortie) 화면으로 이동했다. */
+    h+=resume+pngCard()+dockMini();
     h+='<button class="pri big" data-act="tab" data-t="sortie">출격</button><div class="grid3"><button data-act="tab" data-t="daily">일일 던전</button><button data-act="tab" data-t="ship">함선 정비'+(rdy?' <b class="grn">●</b>':'')+'</button><button data-act="tab" data-t="codex">도감<small>'+ACH.filter(x=>x.ok(m)).length+'/'+ACH.length+'</small></button><button data-act="tab" data-t="gal">갤러리</button><button data-act="tab" data-t="upg">영구 강화</button><button data-act="tab" data-t="rec">기록 · 설정</button></div>';
   }else{
-    h='<h1>'+TT[pg]+'</h1>'+sub+'<button data-act="tab" data-t="dock" style="width:100%;margin-bottom:8px">← 함선 도크로</button>';
+    h='<h1>'+TT[pg]+'</h1>'+sub+dockTutHtml()+'<button data-act="tab" data-t="dock" style="width:100%;margin-bottom:8px">← 함선 도크로</button>';
     if(pg==='ship'){h+=shipCard()}
     else if(pg==='sortie'){
       h+=resume;
@@ -6575,6 +7333,7 @@ function renderHub(){
     h+='<div class="card"><b>엘리베이터</b> <span class="dim" style="font-size:12px">최고 도달층 +2 이상 층부터 해금 · 파편 소모</span><div class="modrow" style="margin-top:6px"><button class="mod'+(G.st===1?' sel':'')+'" data-act="stf" data-k="1">1층 <small>무료</small></button>'
      +ELEV.map(c=>op.includes(c)?'<button class="mod'+(G.st===c?' sel':'')+'" data-act="stf" data-k="'+c+'" '+(m.shards<ELEV_COST(c)?'style="opacity:.45"':'')+'>'+c+'층 <small>-'+ELEV_COST(c)+'</small></button>':'<button class="mod" disabled style="opacity:.35">'+c+'층 <small>'+(c+2)+'층 도달</small></button>').join('')+'</div>'
      +(G.st>1?'<div class="dim" style="font-size:12px;margin-top:6px">'+G.st+'층 시작: 장비 2종 · 소모품 2개 · 스크랩 '+G.st*6+' 지급. 건너뛴 층의 파편 보상은 없음. 일일/주간 불가.</div>':'')+'</div>'}
+  h+=prepCard();   /* v2.1.0 Phase 3: 출격 전 보급품 — 출격 화면(엘리베이터 아래 · 출격 버튼 위) 전용 3열 컴팩트 UI */
   h+='<div class="card"><div class="dim" style="font-size:13px;margin-bottom:6px">새 런 시작 (시드 비우면 무작위 · 같은 시드 = 같은 던전)</div><input id="seedin" maxlength="24" placeholder="시드 입력 (선택)" value="'+esc(G.sv||'')+'">'
    +'<button class="pri" data-act="newrun" style="width:100%">'+(U.run?'새 런 (기존 런은 포기 처리)':'출격')+'</button></div>';
     }else if(pg==='daily'){
@@ -6843,27 +7602,42 @@ function renderGame(){
   const st=stats(),o=room();
   applyLsz();{const cm=G.mode!=='end';if(cm!==document.body.classList.contains('cmb')){document.body.classList.toggle('cmb',cm);window.scrollTo(0,0)}}
   document.body.classList.toggle('danger',R.hp<=st.mhp*0.3);
-  const hot=G.mode==='combat'&&(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='blast');
+  const hot=G.mode==='combat'&&(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='blast'||C.intent==='selfdest');
   document.body.classList.toggle('alert',hot&&G.lastHot!==C.id+':'+R.turns);if(hot)G.lastHot=C.id+':'+R.turns;
   const sv=(n,v,c)=>{const low=v<=30,tg=v<=0?' !!':v<=10?' ▼▼▼':v<=30?' ▼▼':v<=50?' ▼':v>=70?' ▲':'';return'<div class="svi'+(low?' low':'')+(v<=0?' zero':'')+'"><span>'+n+' '+Math.round(v)+tg+'</span><div class="svb"><i style="width:'+v+'%;background:'+(low?'#d64545':c)+'"></i></div></div>'};
-  let h='<div id="hud" class="'+(G.hurt?'hurt':'')+'"><div class="hr1"><span class="loc"><b>F'+R.floor+(R.floor>MAX_FLOOR?' DEEP':'/'+MAX_FLOOR)+'</b>'+(R.rk?' R'+R.rk:'')+' <span class="chip">◈'+(R.sc|0)+'</span><span class="chip" data-act="alinfo" title="경계: 적 HP·AT +5% · 수색: +10%·순찰 매복 · 비상: +15%·정예 35%·매복↑" style="cursor:pointer;color:'+['#6f7a88','#d49b3a','#c9784a','#d64545'][alSt()]+'">경보 '+'▮'.repeat(alSt()+1)+'▯'.repeat(3-alSt())+'</span> · <em>'+esc(o.name)+'</em> '+ICON[o.type]+(R.po?'<span class="chip">☣ 중독 '+R.po.t+'</span>':'')+'</span></div>'
+  /* v2.1.0 Phase 4: HUD 공격력도 장착 무기의 최소~최대 범위로 표시한다. */
+  const ar=atkRange(st);
+  let h='<div id="hud" class="'+(G.hurt?'hurt':'')+'"><div class="hr1"><span class="loc"><b>F'+R.floor+(R.floor>MAX_FLOOR?' DEEP':'/'+MAX_FLOOR)+'</b>'+(R.rk?' R'+R.rk:'')+' <span class="chip">◈'+(R.sc|0)+'</span><span class="chip" data-act="alinfo" title="경계: 적 HP·AT +5% · 수색: +10%·정예↑ · 비상: +15%·정예 35% · 승리 시 경보 단계마다 파편 +15%" style="cursor:pointer;color:'+['#6f7a88','#d49b3a','#c9784a','#d64545'][alSt()]+'">경보 '+'▮'.repeat(alSt()+1)+'▯'.repeat(3-alSt())+'</span> · <em>'+esc(o.name)+'</em> '+ICON[o.type]+(R.po?'<span class="chip">☣ 중독 '+R.po.t+'</span>':'')+'</span></div>'
    +(R.hu>=70&&R.th>=70?'<div class="chip good" style="margin:0 0 3px 0">컨디션 양호 ▲ 방어 +1 · 치명 +3%</div>':'')
-   +'<div class="hpb"><i style="width:'+Math.max(0,Math.min(100,R.hp/st.mhp*100))+'%"></i><span><b>HP '+R.hp+'/'+st.mhp+'</b><small>공격 '+st.at+' · 방어 '+st.df+'</small></span></div>'
+   +'<div class="hpb"><i style="width:'+Math.max(0,Math.min(100,R.hp/st.mhp*100))+'%"></i><span><b>HP '+R.hp+'/'+st.mhp+'</b><small>공격 '+ar.mn+'~'+ar.mx+' · 방어 '+st.df+'</small></span></div>'
    +'<div class="hr3"><div><div class="dim" style="font-size:10px">EN '+R.en+'/'+st.men+'</div><div class="pips">'+Array.from({length:st.men},(_,i)=>'<b class="'+(i<R.en?'on':'')+'"></b>').join('')+'</div></div>'+sv('배고픔',R.hu,'#d49b3a')+sv('목마름',R.th,'#6c9fbe')+'</div></div>';
   h+='<div id="main">'+(R&&R.tut?tutCard():'')+'<div class="card" id="log">'+logHtml()+'</div><div class="lsz"><span class="rch">'+(R.rel||[]).map(k=>'<b data-act="relinfo" data-id="'+k+'">'+relIcon(k,22)+'</b>').join('')+synList().map(q=>'<small class="grn" style="margin-left:4px">★'+q.n+q.cnt+'</small>').join('')+eqSets().map(q=>'<small class="acc" style="margin-left:4px">◆'+q.n+q.cnt+'</small>').join('')+'</span><button data-act="lsz">'+(LSZ?'텍스트 창 축소 ▾':'텍스트 창 확대 ▴')+'</button></div>';
   let dock='';
   if(G.mode==='combat'){
     const e=C.e;
-    h+='<div class="card ecard"><div class="stage'+(C.hit?' hit':'')+(C.eg?' guard':'')+(G.fx?' fx-'+G.fx:'')+(G.fxSkill?' skcast':'')+'">'+monSpr(e,e.t==='boss'?9:11)+fxLayer()+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="en-name">'+esc(e.n)+'</span><span class="dim" style="font-size:12px;white-space:nowrap">공격 '+e.at+' · 방어 '+e.df+'</span></div>'+bar(e.hp,e.mhp)+'<div class="dim" style="font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>HP '+e.hp+'/'+e.mhp+'</span><span style="display:flex;align-items:center;gap:4px">'+breakBar()+'<button data-act="cinfo" style="padding:1px 7px;min-height:22px;font-size:11px">ⓘ</button></span></div>'+statusLine()+(TRAIT[e.t]?'<div class="hint" style="margin:4px 0 0">'+TRAIT[e.t]+'</div>':'')+(C.jam>0?'<div class="intent hot">과충전 샷 봉인 '+C.jam+'턴</div>':'')+(C.eg?'<div class="intent acc">⛨ 방어 중 — 내 공격 피해 50%</div>':'')+(C.bs?'<div class="intent acc">방벽 전개 중</div>':'')+(C.st>0?'<div class="intent acc">자극제 효과 '+C.st+'회</div>':'')
-     +(C.tm!=null&&R.rescue?'<div class="intent hot">구조 대상 생명 신호: '+C.tm+'턴</div>':'')+(C.stun>0?'<div class="intent acc">⚡ 마비 상태 — 다음 턴 행동 불가</div>':'<div class="intent '+(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='blast'?'hot':'acc')+'">▶ '+INTENT[C.intent]+' '+previewIncoming()+'</div>')+'</div>';
+    /* v2.0.5 Phase2: 적 카드 상단 턴 배지([ TURN N · MY TURN ] ↔ [ ENEMY TURN ]) + 적 EN 게이지 */
+    const isEn=(C.phase==='enemy'||C.busy);
+    /* v2.1.0 Phase 3: 턴 배지 우측에 보스 2페이즈 크림슨 [PHASE 2] 배지 표시 */
+    h+='<div class="card ecard"><div class="turnbar"><span class="tbadge'+(isEn?' en':'')+'">'+(isEn?'[ ENEMY TURN ]':'[ TURN '+(C.turn||1)+' · MY TURN ]')+'</span>'+(e.p2?'<span class="p2badge">PHASE 2</span>':'')+'</div><div class="stage'+(C.hit?' hit':'')+(C.eg?' guard':'')+(G.fx?' fx-'+G.fx:'')+(G.fxSkill?' skcast':'')+'">'+monSpr(e,e.t==='boss'?9:11)+fxLayer()+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="en-name">'+esc(e.n)+'</span><span class="dim" style="font-size:12px;white-space:nowrap">공격 '+e.at+' · 방어 '+e.df+'</span></div>'+bar(e.hp,e.mhp)+'<div class="dim" style="font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>HP '+e.hp+'/'+e.mhp+'</span><span style="display:flex;align-items:center;gap:4px">'+breakBar()+'<button data-act="cinfo" style="padding:1px 7px;min-height:22px;font-size:11px">ⓘ</button></span></div>'+enemyEnBar()+statusLine()+gateGimmickHtml()+(TRAIT[e.t]?'<div class="hint" style="margin:4px 0 0">'+TRAIT[e.t]+'</div>':'')+(e.sd?'<div class="hint" style="margin:2px 0 0;color:var(--red)">⚠ 자폭 개체 — HP 35% 이하에서 자폭 시퀀스 가동</div>':'')+(e.amb?'<div class="hint" style="margin:2px 0 0;color:var(--acc)">⚡ 기습 개체 — 조우 시 선공한다</div>':'')+(C.jam>0?'<div class="intent hot">스킬 봉인 '+C.jam+'턴</div>':'')+(C.eg?'<div class="intent acc">⛨ 방어 중 — 내 공격 피해 50%</div>':'')+(C.bs?'<div class="intent acc">방벽 전개 중</div>':'')+(C.st>0?'<div class="intent acc">자극제 효과 '+C.st+'회</div>':'')
+     +(C.tm!=null&&R.rescue?'<div class="intent hot">구조 대상 생명 신호: '+C.tm+'턴</div>':'')+(C.stun>0?'<div class="intent acc">⚡ 마비 상태 — 다음 턴 행동 불가</div>':'<div class="intent tap '+(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='gcrush'||C.intent==='blast'||C.intent==='selfdest'?'hot':'acc')+'" data-act="itip">▶ '+intentLabel()+' '+previewIncoming()+(C.intent==='selfdest'?' <span class="selfd">[자폭 임박]</span>':'')+'</div>'+(G.itip===C.intent?'<div class="itipbox">💡 '+(ITIP[C.intent]||'')+'</div>':''))+'</div>';
     if(C.sub==='item'){
       const items=R.inv.map((it,i)=>[it,i]).filter(x=>x[0].s==='c'&&['kit','medgel','patch','bloodpk','spray','cell','nade','stim','emp','shield','antidote','syringe','smoke','chip','panacea','trap'].includes(x[0].k));
-      dock='<div class="cact items">'+(items.map(([it,i])=>'<button data-act="cuse" data-i="'+i+'">'+esc(it.n)+'<small class="dim">'+esc(itemDesc(it))+'</small></button>').join('')||'<div class="dim full">사용할 아이템이 없다.</div>')+'<button class="full" data-act="csub" data-s="">취소</button></div>';
+      dock='<div class="cact items">'+(items.map(([it,i])=>'<button data-act="cuse" data-i="'+i+'" '+(C.busy?'disabled':'')+'>'+esc(it.n)+'<small class="dim">'+esc(itemDesc(it))+'</small></button>').join('')||'<div class="dim full">사용할 아이템이 없다.</div>')+'<button class="full" data-act="csub" data-s="">취소</button></div>';
     }else{
       const skillBtn=(sk,idx)=>{if(!sk)return'<button class="s2" disabled>스킬 슬롯 '+(idx+1)+'<small class="dim">스킬 칩으로 해금</small></button>';
-        const c=skillCost(idx),dis=R.en<c||C.jam>0;
-        return'<button class="pri s2 skb" data-act="c" data-a="skill" data-s="'+idx+'" '+(dis?'disabled':'')+'><img class="skico" src="img/skills/'+sk.id+'.png" alt="" onerror="this.hidden=1"/>'+SK[sk.id].n+'<small class="dim">EN '+c+' · '+SK[sk.id].s+'</small></button>'};
-      dock='<div class="cact"><button class="pri s2" data-act="c" data-a="atk">공격<small class="dim">EN +1</small></button>'+skillBtn(R.sk,0)+skillBtn(R.sk2,1)+'<button class="s2" data-act="c" data-a="guard">방어<small class="dim">피해 60%↓ · 다음 스킬 -1</small></button><button class="s2" data-act="csub" data-s="item">아이템</button><button class="s2" data-act="c" data-a="flee" '+(e.t==='boss'?'disabled':'')+'>도주</button></div>';
+        const c=skillCost(idx),dis=R.en<c||C.jam>0||C.busy;
+        /* v2.1.0 Phase 4: 공격형 스킬은 "EN N · 예상 lo~hi", 비공격(회복·방어·버프) 스킬은 기존 설명 유지 */
+        const es=calcEstDmg('skill',sk);
+        const sub='EN '+c+(es?' · 예상 '+es.lo+'~'+es.hi:' · '+SK[sk.id].s);
+        return'<button class="pri s2 skb" data-act="c" data-a="skill" data-s="'+idx+'" '+(dis?'disabled':'')+'><img class="skico" src="img/skills/'+sk.id+'.png" alt="" onerror="this.hidden=1"/>'+SK[sk.id].n+'<small class="dim'+(es?' est':'')+'">'+sub+'</small></button>'};
+      /* v2.0.5 Phase2: 적 턴(C.busy) 동안 공격·방어·스킬·아이템·도주 버튼을 disabled 처리 */
+      const bz=C.busy?'disabled':'';
+      /* v2.1.0 Phase 4: 공격 버튼 서브텍스트 — 현재 무기 최소~최대·버프·적 방어/실드를 반영한 실시간 예상 피해 */
+      const atkEs=calcEstDmg('atk');
+      const atkSub=(atkEs?'예상 '+atkEs.lo+'~'+atkEs.hi+' · ':'')+'EN +1';
+      /* v2.1.0 Phase 5: 2행 = 방어 | 회피(EN 1) | 아이템 · 도주는 전투 중 하단 보조 바(장비·도주·메뉴 3열)로 이동 */
+      const evDis=(C.busy||(R.en|0)<1)?'disabled':'';
+      dock='<div class="cact"><button class="pri s2" data-act="c" data-a="atk" '+bz+'>공격<small class="dim'+(atkEs?' est':'')+'">'+atkSub+'</small></button>'+skillBtn(R.sk,0)+skillBtn(R.sk2,1)+'<button class="s2" data-act="c" data-a="guard" '+bz+'>방어<small class="dim">피해 60%↓ · EN +1</small></button><button class="s2" data-act="c" data-a="evade" '+evDis+'>회피<small class="dim">EN 1 · 회피 +70%</small></button><button class="s2" data-act="csub" data-s="item" '+bz+'>아이템</button></div>';
     }
   }else if(G.pk&&G.pk.cur){
     const pc=G.pk.cur;
@@ -6877,7 +7651,7 @@ function renderGame(){
     if(pending(o.id)){
       if(o.type==='shop')ctx+='<button class="pri" data-act="ov" data-o="shop">상점 이용 <small class="dim">◈ '+(R.sc|0)+'</small></button>';
       if(o.type==='treasure')ctx+='<button class="pri" data-act="chest">상자를 연다</button>';
-      if(o.type==='rest')ctx+='<button class="pri" data-act="rest">충전 스테이션 사용<br><small class="dim">HP 35% · EN · 물 보급</small></button>';
+      if(o.type==='rest')ctx+='<button class="pri" data-act="rest">충전 스테이션 사용<br><small class="dim">HP 35% · EN · 물 보급 · 경보 -15</small></button>';
       if(o.type==='event'&&G.ev===99)h+='<div class="card" style="text-align:center">'+heroSpr(4,G.rc)+'<div class="acc">「'+CLS[G.rc].n+'」</div><div class="dim" style="font-size:12px">'+CLS[G.rc].d+'</div></div>';
       if(o.type==='event'&&G.ev!=null)ctx+=evCh(G.ev).map((c,i)=>'<button class="pri" data-act="evc" data-i="'+i+'">'+c+'</button>').join('');
     }
@@ -6892,7 +7666,12 @@ function renderGame(){
       return'<button data-act="move" data-id="'+t.id+'">'+DIR[k][3]+' '+DIR[k][2]+'<small class="dim">'+(seen||R.scan?esc(t.name):'알 수 없는 방')+'</small></button>'};
     dock='<div class="cross"><div></div>'+cell('N')+'<div></div>'+cell('W')+'<div class="c">●</div>'+cell('E')+'<div></div>'+cell('S')+'<div></div></div>';
   }
-  const qbar='<div class="qbar"><button class="'+(G.ov==='bag'?'on':'')+'" data-act="ov" data-o="bag">가방<i>'+R.inv.length+'</i></button><button class="'+(G.ov==='eq'?'on':'')+'" data-act="ov" data-o="eq">장비</button><button class="'+(G.ov==='menu'?'on':'')+'" data-act="ov" data-o="menu">메뉴 ☰</button></div>';
+/* v2.1.0 Phase 5: 전투 중 하단 보조 바는 가방 제거 → 장비 | 도주 | 메뉴 3열 (전투 중 아이템은 [아이템] 버튼 사용)
+ *  · 탐험 중에는 기존대로 가방 | 장비 | 메뉴 3열 */
+  const inCombat=(G.mode==='combat'&&C);
+  const bagQ=inCombat?'':'<button class="'+(G.ov==='bag'?'on':'')+'" data-act="ov" data-o="bag">가방<i>'+R.inv.length+'</i></button>';
+  const fleeQ=inCombat?'<button data-act="c" data-a="flee" '+((C.e.t==='boss'||C.busy)?'disabled':'')+'>도주</button>':'';
+  const qbar='<div class="qbar">'+bagQ+'<button class="'+(G.ov==='eq'?'on':'')+'" data-act="ov" data-o="eq">장비</button>'+fleeQ+'<button class="'+(G.ov==='menu'?'on':'')+'" data-act="ov" data-o="menu">메뉴 ☰</button></div>';
   h+='</div><div id="dock">'+dock+qbar+'</div>';
   $('#s-game').innerHTML=h;
   setDock();{const lg=document.getElementById('log');if(lg)lg.scrollTop=lg.scrollHeight;initMapPan()}
@@ -6977,14 +7756,24 @@ function cmpSetLine(pv){if(!pv)return'';const d=setDelta(pv.sa,pv.sb);if(!d.leng
 function cmpHtml(it,cur,btn){
   const col=(x,t)=>'<div class="cmpc"><div class="dim" style="font-size:10px;letter-spacing:.15em">'+t+'</div>'+(x?'<div style="height:44px;display:flex;align-items:center;justify-content:center">'+itemSpr(x,3)+'</div><div style="color:'+RARC[x.r|0]+';font-size:12px;line-height:1.2">'+esc(x.n)+'</div><small class="dim">'+RAR[x.r|0]+'</small>':'<div class="dim" style="height:70px;display:flex;align-items:center;justify-content:center">비어 있음</div>')+'</div>';
   const pv=previewStats(it.s,it);const a=pv?pv.a:null,b=pv?pv.b:null;let rows='';
-  for(const [k,n,u] of CMPK){const av=a?Math.round(a[k]||0):0,bv=b?Math.round(b[k]||0):0;if(!av&&!bv)continue;const d=bv-av;
-    rows+='<div class="cmpr"><span class="dim">'+n+'</span><span>'+av+u+'</span><span class="dim">→</span><span>'+bv+u+'</span><b class="'+(d>0?'up':d<0?'dn':'eq')+'">'+(d>0?'▲ +'+d:d<0?'▼ '+d:'=')+u+'</b></div>'}
+  /* v2.1.0 Phase 4: 무기 비교 시 공격력은 최소~최대 범위로, 특성 태그 변화도 함께 보여 준다. */
+  const ra=(a&&it.s==='w')?atkRange(a,cur||null):null,rb=(b&&it.s==='w')?atkRange(b,it):null;
+  for(const [k,n,u] of CMPK){const av=a?Math.round(a[k]||0):0,bv=b?Math.round(b[k]||0):0;if(!av&&!bv)continue;const d=bv-av;const dc=d>0?'up':d<0?'dn':'eq';
+    if(k==='at'&&rb){
+      rows+='<div class="cmpr"><span class="dim">공격</span><span>'+ra.mn+'~'+ra.mx+'</span><span class="dim">→</span><span>'+rb.mn+'~'+rb.mx+'</span><b class="'+dc+'">'+(d>0?'▲ +'+d:d<0?'▼ '+d:'=')+'</b></div>'
+        +'<div class="cmpr"><span class="dim">특성</span><span style="color:'+(ra.arch?ra.arch.c:'var(--dim)')+'">'+(ra.arch?'['+ra.arch.n+']':'맨손')+'</span><span class="dim">→</span><span style="color:'+rb.arch.c+'">['+rb.arch.n+']</span><b class="eq">'+(ra.arch&&ra.arch.k===rb.arch.k?'유지':'변경')+'</b></div>';
+    }else{
+      rows+='<div class="cmpr"><span class="dim">'+n+'</span><span>'+av+u+'</span><span class="dim">→</span><span>'+bv+u+'</span><b class="'+dc+'">'+(d>0?'▲ +'+d:d<0?'▼ '+d:'=')+u+'</b></div>'}}
   return'<div class="card" style="margin-top:8px"><div class="cmp">'+col(cur,'현재 장착')+'<div class="dim" style="align-self:center">▶</div>'+col(it,'선택')+'</div>'+rows+cmpSetLine(pv)+(btn||'')+'</div>'}
 function slotBox(k,pos,y){const it=R.eq[k];return'<div class="slot'+(G.slot===k?' sel':'')+'" data-act="slot" data-k="'+k+'" style="'+pos+':2px;top:'+y+'px"><div class="t">'+SLOTN[k]+'</div>'+(it?'<div style="height:44px;display:flex;align-items:center">'+itemSpr(it,3)+'</div><div style="color:'+RARC[it.r|0]+';line-height:1.2;font-size:11px">'+esc(it.n)+'</div>':'<div class="dim" style="margin-top:22px">비어 있음</div>')+'</div>'}
 function cmpMini(it,cur){
   const pv=previewStats(it.s,it);const a=pv?pv.a:null,b=pv?pv.b:null;let rows='';
-  for(const [k,n,u] of CMPK){const av=a?Math.round(a[k]||0):0,bv=b?Math.round(b[k]||0):0;if(!av&&!bv)continue;const d=bv-av;
-    rows+='<span class="chip '+(d>0?'up':d<0?'dn':'eq')+'">'+n+' '+av+u+'→'+bv+u+' '+(d>0?'▲'+d:d<0?'▼'+(-d):'=')+'</span>'}
+  /* v2.1.0 Phase 4: 무기 비교 시 공격력은 최소~최대 범위 + 특성 태그(안정/폭발/정밀)로 보여 준다. */
+  const ra=(a&&it.s==='w')?atkRange(a,cur||null):null,rb=(b&&it.s==='w')?atkRange(b,it):null;
+  for(const [k,n,u] of CMPK){const av=a?Math.round(a[k]||0):0,bv=b?Math.round(b[k]||0):0;if(!av&&!bv)continue;const d=bv-av;const dc=d>0?'up':d<0?'dn':'eq';
+    if(k==='at'&&rb)rows+='<span class="chip '+dc+'">공격 '+ra.mn+'~'+ra.mx+'→'+rb.mn+'~'+rb.mx+' '+(d>0?'▲'+d:d<0?'▼'+(-d):'=')+'</span>';
+    else rows+='<span class="chip '+dc+'">'+n+' '+av+u+'→'+bv+u+' '+(d>0?'▲'+d:d<0?'▼'+(-d):'=')+'</span>'}
+  if(rb)rows+='<span class="chip" style="color:'+rb.arch.c+'">['+(ra.arch?ra.arch.n+'→':'')+rb.arch.n+']</span>';
   return'<div class="mini"><div class="mrow"><i class="ico">'+itemSpr(it,3)+'</i><div><div>'+iname(it)+' <small class="dim">'+RAR[it.r|0]+'</small></div><div class="dim" style="font-size:12px">'+(cur?'장착 중: '+iname(cur):'장착 중: 비어 있음')+'</div></div></div><div class="chips">'+rows+'</div>'+cmpSetLine(pv)+'</div>'}
 function consMini(it){return'<div class="mini"><div class="mrow"><i class="ico">'+itemSpr(it,3)+'</i><div><div>'+iname(it)+' <small class="dim">소모품</small></div><div class="dim" style="font-size:12px">'+itemDescHtml(it)+'</div></div></div></div>'}
 function consMiniEq(it){return'<div class="mini"><div class="mrow"><i class="ico">'+itemSpr(it,3)+'</i><div><div>'+iname(it)+' <small class="dim">'+RAR[it.r|0]+'</small></div><div class="dim" style="font-size:12px">'+itemDescHtml(it)+'</div></div></div></div>'}
@@ -7042,8 +7831,10 @@ function renderOv(){
     h+='</div>';
   }else if(G.ov==='eq'){
     const st=stats();
+    /* v2.1.0 Phase 4: 장비창 공격력도 장착 무기의 최소~최대 범위로 표시한다. */
+    const ar=atkRange(st);
     h+='<h2>장비 · '+CLS[R.cls].n+close+'</h2><div class="eqtop">'+heroSpr(4,R.cls)+'<div class="sgrid">'+slotBox2('h')+slotBox2('m')+slotBox2('w')+slotBox2('a')+'</div></div>';
-    h+='<div class="stat s6"><div>HP<br><b>'+st.mhp+'</b></div><div>공격<br><b>'+st.at+'</b></div><div>방어<br><b>'+st.df+'</b></div><div>EN<br><b>'+st.men+'</b></div><div>치명<br><b>'+st.cr+'%</b></div><div>회피<br><b>'+st.dg+'%</b></div></div>';
+    h+='<div class="stat s6"><div>HP<br><b>'+st.mhp+'</b></div><div>공격<br><b>'+ar.mn+'~'+ar.mx+'</b></div><div>방어<br><b>'+st.df+'</b></div><div>EN<br><b>'+st.men+'</b></div><div>치명<br><b>'+st.cr+'%</b></div><div>회피<br><b>'+st.dg+'%</b></div></div>';
     h+='<div class="sbody" style="margin-top:6px">';
     const it=G.slot&&R.eq[G.slot];
     if(G.slot){
@@ -7066,9 +7857,14 @@ function renderOv(){
     o.forEach(k=>{h+='<div class="mini"><div class="mrow"><div style="flex:1;min-width:0"><div><b class="acc">'+SK[k].n+'</b> <small class="dim">EN '+SK[k].c+'</small></div><div class="dim" style="font-size:12px">'+SK[k].d+'</div></div>'+(R.sk2?'<button data-act="skpick" data-k="'+k+'" data-slot="0">1번 교체</button>':'')+'<button class="pri" data-act="skpick" data-k="'+k+'" data-slot="1">'+(R.sk2?'2번 교체':'2번 슬롯 습득')+'</button></div></div>'});
     h+='<button data-act="close" style="width:100%;margin-top:6px">취소</button>';
   }else if(G.ov==='rswap'&&G.rsw){
-    const nk=G.rsw.k;h+='<h2>유물 교체</h2><div class="card"><div class="dim" style="font-size:12px">유물은 '+REL_MAX+'개까지. 새 유물을 얻으려면 하나를 버려야 한다.</div><div style="margin:8px 0"><b style="color:'+RELC[REL[nk].g]+'">NEW · '+REL[nk].n+'</b><br><small>'+REL[nk].d+'</small></div>'
-      +R.rel.map((k,i)=>'<button data-act="rsw" data-i="'+i+'" style="width:100%;margin-top:6px;text-align:left"><b style="color:'+RELC[REL[k].g]+'">'+REL[k].n+'</b> <small class="dim">'+REL[k].d+'</small><br><small class="acc">이 유물을 버리고 교체</small></button>').join('')
-      +'<button data-act="rswx" style="width:100%;margin-top:8px">'+(G.rsw.ref?'새 유물 포기':'새 유물 포기')+'</button></div>';
+    const nk=G.rsw.k;
+    /* v2.0.5 Phase1: 저주 유물(g===3)은 교체(버리기) 불가 — 버튼 disabled + [저주·교체 불가] 표시.
+     *  방어: 버릴 수 있는 유물이 하나도 없으면 안내 문구를 띄운다. */
+    const canDiscard=R.rel.some(k=>REL[k].g!==3);
+    h+='<h2>유물 교체</h2><div class="card"><div class="dim" style="font-size:12px">유물은 '+REL_MAX+'개까지. 새 유물을 얻으려면 하나를 버려야 한다.<br>저주 유물은 버릴 수 없다.</div><div style="margin:8px 0"><b style="color:'+RELC[REL[nk].g]+'">NEW · '+REL[nk].n+'</b><br><small>'+REL[nk].d+'</small></div>'
+      +(canDiscard?'':'<div class="dim" style="font-size:12px;margin-bottom:4px;color:'+RELC[3]+'">보유한 유물이 모두 저주 유물이라 교체할 수 없다.</div>')
+      +R.rel.map((k,i)=>{const lk=REL[k].g===3;return '<button data-act="rsw" data-i="'+i+'" '+(lk?'disabled':'')+' style="width:100%;margin-top:6px;text-align:left"><b style="color:'+RELC[REL[k].g]+'">'+REL[k].n+'</b> <small class="dim">'+REL[k].d+'</small><br><small class="'+(lk?'':'acc')+'"'+(lk?' style="color:'+RELC[3]+'"':'')+'>'+(lk?'[저주·교체 불가]':'이 유물을 버리고 교체')+'</small></button>'}).join('')
+      +'<button data-act="rswx" style="width:100%;margin-top:8px">새 유물 포기</button></div>';
   }else if(G.ov==='shop'){
     h+='<h2>'+esc(room().name)+close+'</h2>'+shopHtml();
   }else if(G.ov==='map'){
@@ -7230,10 +8026,10 @@ function startTutorial(){
 }
 function tutCard(){if(!R||!R.tut)return'';const s=G.tutStep|0;const msg=[
  '북쪽 방(▲)으로 이동해 적을 만나 보세요.',
- '적이 강타를 준비했습니다. 하단의 [방어]를 눌러 막아 보세요.',
- '이제 하단의 스킬 버튼으로 적을 처치하세요.',
- '동쪽 보급 창고(▶)에서 상자를 열고, 가방에서 장비를 장착해 보세요.',
- '튜토리얼 완료! 서쪽 승강기(◀)로 내려가거나 계속 탐험해도 됩니다.'][Math.min(s,4)];
+ '1/3 — 적이 [강타 ⚠]를 준비합니다. 하단 [방어]를 눌러 완벽 방어해 보세요.',
+ '2/3 — 적이 [방어 태세 ⛨]입니다. [스킬]로 브레이크를 채워 [행동 불가]로 끊어 보세요.',
+ '3/3 — [파쇄 강타]는 방어로 막을 수 없습니다! [공격] 또는 [스킬]로 끊어 처치하세요.',
+ '보급 창고(▶)에서 상자를 열고, 가방에서 장비를 장착하면 1층 튜토리얼 완료 · 도크로 복귀합니다.'][Math.min(s,4)];
  return'<div class="card tutc" style="border-color:var(--acc)"><b class="acc">TUTORIAL</b> <span style="font-size:12px;margin-left:6px">'+msg+'</span><div style="text-align:right;margin-top:4px"><button data-act="tutskip" style="padding:2px 8px;min-height:26px;font-size:11px">튜토리얼 건너뛰기</button></div></div>'}
 function mergeGuestOnLogin(){let g=null;try{g=JSON.parse(localStorage.getItem('sc_guest')||'null')}catch(e){}if(!g||!g.meta)return false;g=fixU(g);const a=U.meta,b=g.meta;
   a.shards=Math.max(a.shards|0,b.shards|0);for(const k of Object.keys(UPS))a.up[k]=Math.max(a.up[k]|0,(b.up&&b.up[k])|0);
@@ -7436,9 +8232,17 @@ document.addEventListener('click',e=>{
     case'ctab':G.ct=d.t;break;
     case'dtab':G.dperiod=d.p||'all';loadDeepBoard(G.dperiod);return;
     case'cinfo':G.ov='formula';break;
+    /* v2.0.5 Phase2: 인텐트 영역 탭 → 1줄 대응 팁 박스 토글 + 로그 */
+    case'itip':{if(C){G.itip=G.itip===C.intent?null:C.intent;if(G.itip)say('대응 팁 — '+(ITIP[C.intent]||''),'c')}break}
+    /* v2.0.5 Phase2: 출격 전 보급품 수량 조절(0~3) — 파편 보유량 초과 불가 */
+    case'prep':{const p=prepCounts(),k=d.k,dv=+d.d;if(['kit','ration','water'].indexOf(k)<0)break;const tot=prepTotal(),sh=U.meta.shards|0;if(dv>0){if(p[k]<3&&sh>=tot+PREP_COST)p[k]++}else if(dv<0&&p[k]>0)p[k]--;break}
+    /* 도크 튜토리얼: 안내 대상 탭으로 이동 / 다음 단계 / 건너뛰기 */
+    case'dtgo':{G.hv=d.t;G.tab=null;if(G.hv!=='dock')G.dockMsg=0;window.scrollTo(0,0);break}
+    case'dtnext':{const i=Math.max(0,Math.min(DTUT.length-1,G.dtut|0));if(i>=DTUT.length-1){U.meta.dockTut=1;G.dtut=0;sfx('unlock');persist(true)}else G.dtut=i+1;break}
+    case'dtskip':{U.meta.dockTut=1;G.dtut=0;persist(true);break}
     case'skpick':{const k=d.k;if(!SK[k])break;if(!R.sk2||d.slot!=='0'){R.sk2={id:k,pw:0,cd:0};say('스킬 습득: 「'+SK[k].n+'」 — '+SK[k].d,'y')}else{const pw=R.sk.pw,cd=R.sk.cd;R.sk={id:k,pw,cd};say('스킬 교체: 「'+SK[k].n+'」 — '+SK[k].d,'y')}
       if(G.skSel!=null&&R.inv[G.skSel]&&R.inv[G.skSel].k==='skchip')R.inv.splice(G.skSel,1);sfx('unlock');G.skPick=null;G.skSel=null;G.ov=null;persist();render();return}
-    case'alinfo':{const s=alSt();say('경보 ['+ALN[s]+'] — 평온: 효과 없음 · 경계: 적 HP·AT +5% · 수색: +10% 및 순찰대 매복 9% · 비상: +15% 및 정예 35%·매복 18%','c');render();return}
+    case'alinfo':{const s=alSt();say('경보 ['+ALN[s]+'] — 평온: 효과 없음 · 경계: 적 HP·AT +5%·정예 16% · 수색: +10%·정예 22% · 비상: +15%·정예 35% · 승리 시 경보 단계마다 파편 +15% 보너스','c');render();return}
     case'cdx':G.cd=null;cdPop();return;
     case'help':{const n=$('#lid');if(n)localStorage.setItem('sc_id',n.value);const s=$('#seedin');if(s)G.sv=s.value;G.help=!G.help;break}
     case'login':case'register':auth(a);return;
@@ -7493,7 +8297,7 @@ document.addEventListener('click',e=>{
     case'tutskip':{if(R&&R.tut){R.tut=0;if(U&&U.meta)U.meta.tutDone=1;try{localStorage.setItem('sc_onboard','1')}catch(e){}say('튜토리얼을 건너뛰었다.','c');persist();render()}return}
     case'logout':logout();return;
     case'buy':{const u=UPS[d.k];if(!u)break;const l=(U.meta.up[d.k]|0),c=upCost(u,l);if(l<u.cap&&U.meta.shards>=c){U.meta.shards-=c;U.meta.up[d.k]=l+1;sfx('buy');persist(true)}break}
-    case'newrun':{const s=$('#seedin').value;if(U.run){R=U.run;R.log=[];F=genFloor(R.seed,R.floor);abandonSilent()}startRun(s,G.cls,{risk:G.rk|0,mods:G.mods||[],start:G.st|0});G.st=1;return}
+    case'newrun':{const s=$('#seedin').value;if(U.run){R=U.run;R.log=[];F=genFloor(R.seed,R.floor);abandonSilent()}startRun(s,G.cls,{risk:G.rk|0,mods:G.mods||[],start:G.st|0,prep:G.prep});G.dockMsg=0;G.st=1;return}
     case'weekly':{if(U.run){R=U.run;R.log=[];F=genFloor(R.seed,R.floor);abandonSilent()}const w=monday();startRun('W'+w.replace(/-/g,''),weekCls(w),{wk:w});return}
     case'bexp':{const code=btoa(unescape(encodeURIComponent(JSON.stringify({meta:U.meta,ship:U.ship}))));try{navigator.clipboard.writeText(code).then(()=>uiAlert('백업 코드가 복사되었습니다.'),()=>uiPrompt('아래 코드를 복사하세요',code,1))}catch(e){uiPrompt('아래 코드를 복사하세요',code,1)}return}
     case'bimp':{uiPrompt('백업 코드를 붙여넣으세요').then(c=>{if(!c)return;try{const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(!o.meta)throw 0;U=fixU(Object.assign(U,{meta:o.meta,ship:o.ship||U.ship}));persist(true);render();uiAlert('불러왔습니다. (서버 검증 후 일부 값이 조정될 수 있습니다)')}catch(e){uiAlert('코드가 올바르지 않습니다.')}});return}
@@ -7505,7 +8309,7 @@ document.addEventListener('click',e=>{
     case'pre':{const k=+d.k,rm=U.meta.risk|0;G.sv=$('#seedin')?$('#seedin').value:G.sv;G.rk=k===0?0:k===1?Math.min(2,rm):rm;G.mods=k===0?[]:k===1?['scarce']:['brute','glass'];break}
     case'acc':{if(d.k==='z')ACC.z=+d.v;else ACC[d.k]=ACC[d.k]?0:1;try{localStorage.setItem('sc_acc',JSON.stringify(ACC))}catch(e){}applyAcc();break}
     case'mod':{G.sv=$('#seedin')?$('#seedin').value:G.sv;const a2=G.mods||[],i2=a2.indexOf(d.k);if(i2>=0)a2.splice(i2,1);else a2.push(d.k);G.mods=a2;break}
-    case'tab':G.hv=d.t;G.tab=null;window.scrollTo(0,0);break;
+    case'tab':G.hv=d.t;G.tab=null;if(G.hv!=='dock')G.dockMsg=0;window.scrollTo(0,0);break;
     case'finish':if(clearReady())victory();return;
     case'deepgo':goDeep();return;
     case'resume':resumeRun();return;
@@ -7588,7 +8392,10 @@ document.addEventListener('click',e=>{
     case'sell':shopSell(+d.i);break;
     case'next':nextFloor();return;
     case'pick':pkPick(+d.i);return;
-    case'rsw':{const q=G.rsw,i=+d.i;if(q&&R.rel[i]){const o=R.rel[i];R.rel[i]=q.k;cdxAdd('r',q.k);sfx('unlock');say('「'+REL[o].n+'」'+jreul(REL[o].n)+' 버리고 「'+REL[q.k].n+'」 획득.','y');G.rsw=null;G.ov=null;persist(true);render()}return}
+    case'rsw':{const q=G.rsw,i=+d.i;if(q&&R.rel[i]){const o=R.rel[i];
+      /* 저주 유물(REL.g===3)은 교체 불가 — 모달 버튼 disabled와 이중으로 핸들러에서도 차단 */
+      if(REL[o].g===3){say('저주 유물 「'+REL[o].n+'」'+jreul(REL[o].n)+' 교체할 수 없다.','r');sfx('bad');return}
+      R.rel[i]=q.k;cdxAdd('r',q.k);sfx('unlock');say('「'+REL[o].n+'」'+jreul(REL[o].n)+' 버리고 「'+REL[q.k].n+'」 획득.','y');G.rsw=null;G.ov=null;persist(true);render()}return}
     case'rswx':G.ov=null;render();return;
     case'relinfo':{const k=d.id;if(REL[k]){say('「'+REL[k].n+'」 ['+RELG[REL[k].g]+' · '+SYN.filter(g=>g.m.includes(k)).map(g=>g.n).join('/')+' 세트] '+REL[k].d+' — '+REL[k].l,'c');render()}return}
     case'c':playerAct(d.a,undefined,d.s!=null?+d.s:0);return;
@@ -7619,7 +8426,7 @@ function flushBeacon(){if(!SESS)return;if(R)syncRun();if(!saveDirty&&!R)return;s
 window.addEventListener('beforeunload',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 window.addEventListener('pagehide',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SESS&&(saveDirty||R))flushBeacon()});
-window.__SC={deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer};
+window.__SC={checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml};
 boot();
 
 // Netlify 배지 제거 (CSS 보조)

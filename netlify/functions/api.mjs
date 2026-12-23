@@ -280,7 +280,22 @@ export async function handle(req, store) {
     if (so === 'p') rows.sort((a, c) => pw(c) - pw(a) || c.t - a.t);
     else if (so === 'b') rows.sort((a, c) => c.b - a.b || pw(c) - pw(a));
     else rows.sort((a, c) => c.t - a.t);
-    return json({ rows: rows.slice(0, 30) });
+    /* v2.1.0 Phase 5: 심층 최고 도달 층 표시용 — 각 row 에 그 유저의 최신 meta.deep|0 을 d 필드로 포함한다.
+     *  · 저장된 row.d(등록 시점 스냅샷)를 기본으로 두고, 유저 레코드를 조회할 수 있으면 최신 meta.deep 로 갱신.
+     *  · 조회 실패(탈퇴·데이터 없음)해도 갤러리 응답 자체는 실패하지 않게 row.d 로 폴백한다. */
+    const top = rows.slice(0, 30);
+    const out = await Promise.all(top.map(async (r) => {
+      let d = int(r.d, 0, HARD_FLOOR);
+      try {
+        const nk = await store.get(nkey(String(r.n || '')), { type: 'json' });
+        const uid = (nk && nk.id) || r.n;
+        const uu = await store.get(key(String(uid).toLowerCase()), { type: 'json' });
+        const dd = uu && uu.data && uu.data.meta && uu.data.meta.deep;
+        if (dd != null) d = int(dd, 0, HARD_FLOOR);
+      } catch {}
+      return { ...r, d };
+    }));
+    return json({ rows: out });
   }
   if (b.action === 'cfg') return json({ google: GOOGLE_CLIENT_ID });
   const view = (u, token) => ({ token, id: u.id || u.nick, nick: u.nick || '', data: u.data });
@@ -426,7 +441,8 @@ export async function handle(req, store) {
     const enh = {};
     for (const k of Object.keys(eq)) enh[eq[k]] = int(sh.enh && sh.enh[eq[k]], 0, 3);
     const m = (u.data && u.data.meta) || {};
-    const row = { n: u.nick, eq, enh, l: int(sh.launched, 0, 99), b: int(m.best, 0, HARD_FLOOR), w: int(m.wins, 0, 1e6), t: Date.now() };
+    /* v2.1.0 Phase 5: 갤러리 row 에 심층 최고 도달 층(d)도 함께 저장한다. */
+    const row = { n: u.nick, eq, enh, l: int(sh.launched, 0, 99), b: int(m.best, 0, HARD_FLOOR), w: int(m.wins, 0, 1e6), d: int(m.deep, 0, HARD_FLOOR), t: Date.now() };
     const rec = (await store.get('g:ships', { type: 'json' })) || { rows: [] };
     rec.rows = rec.rows.filter((x) => x.n.toLowerCase() !== u.nick.toLowerCase());
     rec.rows.push(row);
