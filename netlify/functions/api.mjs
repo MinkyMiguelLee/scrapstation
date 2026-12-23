@@ -30,13 +30,13 @@ const MAX_FLOOR = 99;
 const HARD_FLOOR = 1e6;
 const MOD_IDS = ['famine', 'glass', 'brute', 'scarce'];
 const VAR_IDS = ['v_burn', 'v_bag', 'v_horde'];
-/* v2.1.0 Phase 16 — 암시장 코스메틱 26종 · 잡동사니 20종 화이트리스트
+/* v2.1.0 Phase 16 — 암시장 코스메틱 26종 · 폐기물 20종 화이트리스트 (v2.6.0: 폐기물 30종)
  * v2.1.0 Phase 20 — 신규 SSR 5종(av_anime·av_miguel·shp_itasha·고양이 스킨·shp_flesh) 추가 = 코스메틱 31종
  * v2.4.0 — 화면 테마 5종·고양이 크루저 스킨 제거 = 25종(운영자 전용 av_miguel 포함) */
 const COS_IDS = ['av_scav','av_ghost','av_blade','av_kronos','av_drone','av_boss','av_cat','av_skull','av_anime','av_miguel','tit_scrap','tit_deep','tit_kronos','tit_neon','tit_steel','tit_omega','tit_ghost','tit_king','shp_stealth','shp_crimson','shp_gold','shp_neon','shp_rust','shp_itasha','shp_flesh'];
 const COS_PREFIX = { av: 'av_', tit: 'tit_', shp: 'shp_' };
-const JUNK_IDS = ['j_bolt','j_can','j_pcb','j_glove','j_lens','j_floppy','j_wrench','j_beacon','j_tin','j_scan','j_cable','j_mask','j_key','j_coil','j_tape','j_tag','j_fuse','j_manual','j_mug','j_photo'];
-/* v2.1.0 Phase 20 — 업적 7종(꽝손 I·II·III·꽝손 중의 꽝손·암시장 단골·희귀 콜렉터·전설의 수집가) 파편 보상표.
+const JUNK_IDS = ['j_bolt','j_can','j_pcb','j_glove','j_lens','j_floppy','j_wrench','j_beacon','j_tin','j_scan','j_cable','j_mask','j_key','j_coil','j_tape','j_tag','j_fuse','j_manual','j_mug','j_photo','j_idcard','j_dosimeter','j_o2cart','j_slag','j_rotor','j_receipt','j_scrip','j_stamp','j_hardhat','j_injector'];
+/* v2.1.0 Phase 20 — 업적 7종(폐기물 I·II·III·폐기물 중의 폐기물·암시장 단골·희귀 콜렉터·전설의 수집가) 파편 보상표.
  *  · 나머지 업적은 기존 상한 150 파편으로 계산한다. 새 업적 보상이 상한 검증에 걸리지 않도록
  *    새로 수령한 achPaid 항목의 실제 보상 합계를 allowed 에 더한다. */
 const ACH_SC = { junk1: 150, junk10: 300, junk50: 600, junk100: 1200, cos5: 80, cos_sr3: 150, cos_ssr1: 250 };
@@ -224,7 +224,7 @@ function sanitize(d, prev) {
     if (v > 0) junkCnt[id] = v;
   }
   for (const id of junk) if (!junkCnt[id]) junkCnt[id] = 1;
-  const junkBonus = (junkDone && junk.length >= JUNK_IDS.length && !(pm.junkDone | 0)) ? 400 : 0;   /* 20종 완주 1회성 파편 +400 여유분 */
+  const junkBonus = (junkDone && junk.length >= JUNK_IDS.length && !(pm.junkDone | 0)) ? 400 : 0;   /* 30종 완주 1회성 파편 +400 여유분 */
   // 파편: 새 hist 보상 + 일일 미션 상한 200 + 심층 신기록×30 + 함선 발진×300 + 업적/도감 보상 여유분 + 잡동사니 완주 보너스 (+ 신규 계정 게스트 승계)
   const pLaunch = int(prev && prev.ship && prev.ship.launched, 0, 99);
   const nLaunch = Math.max(pLaunch, Math.min(pLaunch + 1, int(d.ship && d.ship.launched, 0, 1e6)));
