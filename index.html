@@ -2960,10 +2960,12 @@ function cosBagHtml() {
  * p28 — 암시장 9:16 도트 GIF 시네마틱 (아이폰 세로 비율 · 풀스크린)
  *  · idle : img/fx/bm_idle_916.gif (288×512 · 48프레임 · 5.33초 · 무한 루프)
  *  · deal : img/fx/bm_deal_916.gif (288×512 · 100프레임 · 10.0초 · 1회 재생)
- *           bmCineStart()에서 사전 프리로드하고, 터치 시 기존 <img>를 새 노드로 교체해
- *           캐시를 재사용한 채 매번 0프레임부터 재생(?t= 캐시 버스팅 없음).
- *           1.3초 일자 안광 플래시(scanAt) · 4.8초 상자 착지(dropAt) · 9.75초에 정지 화면 전환.
- *           88~99프레임이 모두 정지 상태라 9.75초 전환에서도 시각 차이가 없고,
+ *           bmCineStart()에서 사전 프리로드하고, 터치 시 idle <img>는 그대로 표시한 채 새 deal <img>를
+ *           opacity:0으로 겹쳐 두고 onload(=begin) 시점에 교체한다(검은 화면 0ms · 캐시 재사용 · ?t= 없음).
+ *           begin()에서 oldGif 제거 + opacity 1 + 사운드(bmcAmbDeal) + 자막 타이머 + 9.5초 봉인 타이머를
+ *           한 번에 0.0초로 동기화해 시작한다.
+ *           1.3초 일자 안광 플래시(scanAt) · 4.8초 상자 착지(dropAt) · 9.5초에 정지 화면 전환.
+ *           8.8~9.9초(88~99프레임)가 모두 정지 상태라 9.5초 전환에서도 시각 차이가 없고,
  *           10.0초 GIF 종료 직전 0프레임 되감김을 원천 차단한다.
  *  · seal : img/fx/bm_seal_916.png(deal 마지막 프레임 = 정면 박스 정지) —
  *           downloads/scrap/p26_bm_916_coords.json(p28 갱신) 실측 좌표(중앙 주황 래치 x 0.4983 · y 0.7080)에
@@ -3005,14 +3007,14 @@ const BMC_PAL = {
  *  · latch     : 중앙 주황 래치 중심 (0.4983, 0.7080)
  *  · latch_glow: 래치 발광 코어 영역 (xr .4479 · yr .6797 · wr .1042 · hr .0586)
  *  · seal bar  : 래치 중심에 정렬 — left 9.83% · width 80%(중심 x 49.83%) · top 67.3% · height 7%(중심 y 70.8%)
- *  · 타이밍    : scanAt 1.3초(일자 안광 플래시) · dropAt 4.8초(상자 착지) · dealMs 9.75초(정지 전환 — 88~99프레임 정지 구간이라 시각 차이 없이 되감김 방지)
+ *  · 타이밍    : scanAt 1.3초(일자 안광 플래시) · dropAt 4.8초(상자 착지) · dealMs 9.5초(정지 전환 — 8.8~9.9초/88~99프레임 정지 구간이라 시각 차이 없이 되감김 방지)
  *                → 소리는 sfx_bm_deal_seq.mp3 안에 같은 타이밍으로 내장되어 별도 sfx() 호출을 하지 않는다. */
 const BMC916 = {
   box:        { xr: 0.059, yr: 0.5508, wr: 0.833, hr: 0.328 },
   latch:      { x: 0.4983, y: 0.7080 },
   latch_glow: { xr: 0.4479, yr: 0.6797, wr: 0.1042, hr: 0.0586 },
   seal:       { left: 9.83, width: 80, top: 67.3, height: 7 },
-  dealMs: 9750, scanAt: 1300, dropAt: 4800
+  dealMs: 9500, scanAt: 1300, dropAt: 4800
 };
 /* 시네마틱 런타임 상태 — 열려 있을 때만 채워진다 */
 const BMC = { stage:'idle', n:1, els:null, raf:0, t0:0, lastNow:0, boomT0:-1e9,
@@ -3063,7 +3065,16 @@ const BMCA = {
   node: { idle: null, deal: null },   /* { src, gain } 현재 살아 있는 오디오 인스턴스 */
   want: null,      /* 'idle' | 'deal' | null — 지금 울려야 하는 소리(로드 완료 시 이 값으로 자동 시작) */
   log: [],         /* 검증용 이벤트 로그 — __SC.BMCA.log */
-  dealDone: false
+  dealDone: false,
+  /* p28v3: 터치 제스처 안에서 호출 — AudioContext를 즉시 생성/resume 해 두고 idle·deal 버퍼를 준비한다.
+   *   onload 콜백(begin)에서 bmcAmbDeal()을 호출해도 iOS Safari가 재생을 막지 않도록 잠금을 미리 풀어 둔다. */
+  preload: function () {
+    const a = AC || (typeof audio === 'function' ? audio() : null);
+    if (!a) return null;
+    if (a.state !== 'running') { try { resumeAudio(); } catch (e) {} }
+    bmcaEnsure('idle'); bmcaEnsure('deal');
+    return a;
+  }
 };
 function bmcaLog(ev, extra) {
   try {
@@ -3376,7 +3387,7 @@ function bmCineStart(n) {
   const cost = n === 10 ? BM_COST10 : BM_COST1;
   if ((U.meta.shards | 0) < cost) { G.bmMsg = '파편이 부족합니다. (' + cost + ' 파편 필요 · 보유 ' + (U.meta.shards | 0) + ')'; sfx('bad'); render(); return; }
   /* p28v2: deal GIF·seal PNG 사전 프리로드 — 대기(터치 전) 동안 미리 받아 둔다.
-   *   → 터치 즉시 0프레임부터 재생되고, 9.75초 정지 전환도 로딩 지연 없이 이뤄진다.
+   *   → 터치 즉시 0프레임부터 재생되고, 9.5초 정지 전환도 로딩 지연 없이 이뤄진다.
    *   BMC.preload 가 Image 객체 참조를 쥐고 있어 GC로 사라지지 않는다. */
   BMC.preload = [new Image(), new Image()];
   BMC.preload[0].src = 'img/fx/bm_deal_916.gif';
@@ -3475,51 +3486,71 @@ function bmcOnSealMove(cx) {
   if (dx >= maxW * 0.86) { BMC.drag = false; bmcTriggerExplosion(); }
 }
 
-/* ============================ 1) 거래 시작: deal GIF 1회 재생(10.0초 · 9.75초에 정지 전환) + 랜덤 대사 콘솔 타자 ============================ */
+/* ============================ 1) 거래 시작: deal GIF 1회 재생(10.0초 · 9.5초에 정지 전환) + 랜덤 대사 콘솔 타자 ============================ */
 function bmcStartDeal() {
   if (BMC.stage !== 'idle' || !BMC.els) return;
   const e = BMC.els;
+  /* p28v3: 터치 제스처 안에서 WebAudio를 즉시 unlock/resume 해 둔다.
+   *   → deal GIF의 onload 콜백(begin)에서 bmcAmbDeal()을 시작해도 iOS Safari가 재생을 막지 않는다.
+   *   · AudioContext 생성/재개 + BMCA.preload()(idle·deal 버퍼 준비)까지 제스처 안에서 처리 */
+  if (typeof ensureAudio === 'function') ensureAudio();
   bmcSetStage('deal');
   e.tapHint.style.display = 'none';
-  /* p28v2: 캐시 버스팅(?t=) 대신 기존 <img>를 새 노드로 교체하고 같은 src를 다시 할당한다.
-   *   → 사전 프리로드/캐시된 GIF를 재다운로드 없이 0프레임부터 재생하고, 노드 교체로 재생이 확실히 리셋된다.
-   *   BMC.els.gif 와 로컬 e.gif 모두 새 노드를 가리키게 갱신한다. */
+  /* p28v3: 검은 화면 0ms + onload 동시 개시 —
+   *   oldGif(idle GIF)는 바로 지우지 않고 그대로 표시해 둔 채,
+   *   새 deal <img>를 opacity:0 으로 같은 자리에 겹쳐 두고 onload(=begin)되는 순간 교체한다.
+   *   · 사전 프리로드(BMC.preload[0]) 캐시를 재사용하므로 ?t= 캐시 버스팅 없음.
+   *   · begin()에서 oldGif 제거 + opacity 1 + bmcAmbDeal() + 자막 타이머 + 9.5초 타이머를 0.0초로 동시 시작. */
   const oldGif = e.gif;
   const newGif = document.createElement('img');
   newGif.className = 'gif916'; newGif.id = 'gif916'; newGif.alt = ''; newGif.draggable = false;
-  if (oldGif && oldGif.parentNode) oldGif.parentNode.replaceChild(newGif, oldGif);
-  e.gif = newGif; BMC.els.gif = newGif;
+  newGif.style.cssText = 'position:absolute;inset:0;opacity:0;pointer-events:none;';
+  if (oldGif && oldGif.parentNode) oldGif.parentNode.insertBefore(newGif, oldGif.nextSibling);
+  else if (e.stage) e.stage.appendChild(newGif);
+  let started = false;
+  const begin = () => {
+    if (started || BMC.stage !== 'deal' || !BMC.els || BMC.els !== e) return;
+    started = true;
+    /* 1) oldGif 제거 + deal GIF 표시 (BMC.els.gif = newGif) */
+    if (oldGif && oldGif.parentNode) oldGif.parentNode.removeChild(oldGif);
+    newGif.style.opacity = '1';
+    e.gif = newGif; BMC.els.gif = newGif;
+    /* 2) 사운드: idle 루프 정지 → sfx_bm_deal_seq.mp3(10.0초 1회) 0.0초 시작.
+     *    스캔(1.3초)·서보·상자 착지(4.8초) 음이 이 파일에 이미 들어 있어 scanAt/dropAt 의 별도 sfx() 호출은 없다. */
+    bmcAmbDeal();
+    /* 3) 암상인 대사 — 박스 없는 하단 투명 오버레이에 한 글자씩 타자(커서 ▌ 는 CSS ::after 가 깜빡인다) */
+    const line = BMC_LINES[Math.floor(Math.random() * BMC_LINES.length)];
+    e.subOv.textContent = ''; e.subOv.classList.add('on');
+    let idx = 0;
+    bmcT(() => {
+      if (BMC.stage !== 'deal') return;
+      BMC.typeIv = setInterval(() => {
+        if (BMC.stage !== 'deal') { clearInterval(BMC.typeIv); BMC.typeIv = 0; return; }
+        idx++;
+        e.subOv.textContent = line.slice(0, idx);
+        if (idx % 4 === 1) bmcPlaySfx('click');   /* 타이핑 비프(사각파) → sfx_click */
+        if (idx >= line.length) {
+          clearInterval(BMC.typeIv); BMC.typeIv = 0;
+          bmcT(() => { if (BMC.stage === 'deal' && BMC.els && BMC.els.subOv) BMC.els.subOv.classList.remove('on'); }, 1400);
+        }
+      }, 55);
+    }, 380);
+    /* 4) 9.5초 뒤 deal GIF의 정지 구간(8.8~9.9초 · 88~99프레임)에서 마지막 프레임(bm_seal_916.png)으로 전환 → 보안 봉인 슬라이드
+     *    · 10.0초 GIF 종료 직전에 일어나는 0프레임 되감김을 원천 차단한다. */
+    bmcT(() => { if (BMC.stage === 'deal') bmcEnterSeal(); }, BMC916.dealMs);
+  };
+  newGif.onload = begin;
+  newGif.onerror = begin;      /* 로드 실패 시에도 안전 타임아웃과 함께 무한 대기 방지 */
   newGif.src = 'img/fx/bm_deal_916.gif';
-  /* 사운드: idle 루프 정지 → sfx_bm_deal_seq.mp3(10.0초 1회) 시작.
-   * 스캔(1.3초)·서보·상자 착지(4.8초) 음이 이 파일에 이미 들어 있어 scanAt/dropAt 의 별도 sfx() 호출은 제거했다. */
-  bmcAmbDeal();
-  /* 암상인 대사 — 박스 없는 하단 투명 오버레이에 한 글자씩 타자(커서 ▌ 는 CSS ::after 가 깜빡인다) */
-  const line = BMC_LINES[Math.floor(Math.random() * BMC_LINES.length)];
-  e.subOv.textContent = ''; e.subOv.classList.add('on');
-  let idx = 0;
-  bmcT(() => {
-    if (BMC.stage !== 'deal') return;
-    BMC.typeIv = setInterval(() => {
-      if (BMC.stage !== 'deal') { clearInterval(BMC.typeIv); BMC.typeIv = 0; return; }
-      idx++;
-      e.subOv.textContent = line.slice(0, idx);
-      if (idx % 4 === 1) bmcPlaySfx('click');   /* 타이핑 비프(사각파) → sfx_click */
-      if (idx >= line.length) {
-        clearInterval(BMC.typeIv); BMC.typeIv = 0;
-        bmcT(() => { if (BMC.stage === 'deal' && BMC.els && BMC.els.subOv) BMC.els.subOv.classList.remove('on'); }, 1400);
-      }
-    }, 55);
-  }, 380);
-  /* 9.75초 뒤 deal GIF의 정지 구간(88~99프레임)에서 마지막 프레임(bm_seal_916.png)으로 전환 → 보안 봉인 슬라이드
-   *   · 10.0초 GIF 종료 직전에 일어나는 0프레임 되감김을 원천 차단한다. */
-  bmcT(() => { if (BMC.stage === 'deal') bmcEnterSeal(); }, BMC916.dealMs);
+  if (newGif.complete) begin();   /* 캐시 완료(preload) 시 onload가 안 올 수 있는 경우 대비 */
+  bmcT(begin, 3000);              /* 안전 타임아웃 — onload 누락 시에도 검은 화면에 머물지 않음 */
 }
 /* ============================ 2) 정지 프레임(bm_seal_916.png) + 보안 봉인 슬라이드 ============================ */
 function bmcEnterSeal() {
   if (!(BMC.stage === 'deal' || BMC.stage === 'idle')) return;
   bmcClearTimers();
   bmcSetStage('seal');
-  bmcAmbStop();   /* deal 시퀀스(또는 idle 루프)를 즉시 정지·해제 — 9.75초 정지 시점에 확실히 끊는다 */
+  bmcAmbStop();   /* deal 시퀀스(또는 idle 루프)를 즉시 정지·해제 — 9.5초 정지 시점에 확실히 끊는다 */
   const e = BMC.els; if (!e) return;
   e.gif.src = 'img/fx/bm_seal_916.png';   /* deal 마지막 프레임 = 정면 박스 정지 화면 */   /* deal 마지막 프레임 = 정면 박스 정지 화면 */
   e.subOv.classList.remove('on'); e.subOv.textContent = '';
@@ -3764,6 +3795,25 @@ function wake() {
 }
 // iOS Safari는 touchend/click 에서만 오디오 잠금이 풀린다 (pointerdown/touchstart 는 불가)
 ['touchend', 'pointerup', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, wake, { passive: true, capture: true }));
+/* p28v3: 터치 제스처 안에서 AudioContext를 즉시 unlock/resume — iOS Safari는 onload 콜백처럼
+ * 제스처 밖에서 시작한 재생을 막으므로, 제스처 안에서 잠금을 풀고 BMCA.preload()로 버퍼까지 준비한다. */
+function ensureAudio() {
+  if (muted) return null;
+  const a = audio();
+  if (!a) return null;
+  if (a.state !== 'running') {
+    try { const p = a.resume(); if (p && typeof p.then === 'function') p.catch(() => {}); } catch (e) {}
+  }
+  if (a.state === 'running' && !AUNL) {
+    try {
+      const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource();
+      s.buffer = b; s.connect(a.destination); s.start(0);
+    } catch (e) {}
+    AUNL = true;
+  }
+  try { if (BMCA && typeof BMCA.preload === 'function') BMCA.preload(); } catch (e) {}
+  return a;
+}
 
 /* iOS Safari/PWA 백그라운드 복귀 무음 수정 (2026-12-22):
  *  · 앱을 떠났다 돌아오면 AudioContext.state가 'suspended' 또는 'interrupted'(iOS 전용)가 된다.
