@@ -30,6 +30,17 @@ const MAX_FLOOR = 99;
 const HARD_FLOOR = 1e6;
 const MOD_IDS = ['famine', 'glass', 'brute', 'scarce'];
 const VAR_IDS = ['v_burn', 'v_bag', 'v_horde'];
+/* v2.1.0 Phase 16 — 암시장 코스메틱 26종 · 잡동사니 20종 화이트리스트
+ * v2.1.0 Phase 20 — 신규 SSR 5종(av_anime·av_miguel·shp_itasha·고양이 스킨·shp_flesh) 추가 = 코스메틱 31종
+ * v2.4.0 — 화면 테마 5종·고양이 크루저 스킨 제거 = 25종(운영자 전용 av_miguel 포함) */
+const COS_IDS = ['av_scav','av_ghost','av_blade','av_kronos','av_drone','av_boss','av_cat','av_skull','av_anime','av_miguel','tit_scrap','tit_deep','tit_kronos','tit_neon','tit_steel','tit_omega','tit_ghost','tit_king','shp_stealth','shp_crimson','shp_gold','shp_neon','shp_rust','shp_itasha','shp_flesh'];
+const COS_PREFIX = { av: 'av_', tit: 'tit_', shp: 'shp_' };
+const JUNK_IDS = ['j_bolt','j_can','j_pcb','j_glove','j_lens','j_floppy','j_wrench','j_beacon','j_tin','j_scan','j_cable','j_mask','j_key','j_coil','j_tape','j_tag','j_fuse','j_manual','j_mug','j_photo'];
+/* v2.1.0 Phase 20 — 업적 7종(꽝손 I·II·III·꽝손 중의 꽝손·암시장 단골·희귀 콜렉터·전설의 수집가) 파편 보상표.
+ *  · 나머지 업적은 기존 상한 150 파편으로 계산한다. 새 업적 보상이 상한 검증에 걸리지 않도록
+ *    새로 수령한 achPaid 항목의 실제 보상 합계를 allowed 에 더한다. */
+const ACH_SC = { junk1: 150, junk10: 300, junk50: 600, junk100: 1200, cos5: 80, cos_sr3: 150, cos_ssr1: 250 };
+const ACH_SC_DEF = 150;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const kstToday = (off = 0) => new Date(Date.now() + 9 * 3600e3 + off * 864e5).toISOString().slice(0, 10);
 const TOKEN_TTL = 1000 * 60 * 60 * 24 * 30;
@@ -183,19 +194,42 @@ function sanitize(d, prev) {
   const hist = [...newEntries, ...pHist].slice(0, 10);
   /* v2.1.0 Phase 7 — 업적·도감 보상 수령 기록(achPaid·cdxPaid) 병합 및 파편 여유분
    *  · 이전 저장(pm)에 있던 수령 기록은 항상 보존하고, 새로 추가된 항목만 보상으로 인정한다.
-   *  · 업적 보상은 1건당 최대 150 파편(ACH[].sc), 도감 보상은 1건당 최대 15 파편(cdxReward 규칙)이다.
+   *  · 업적 보상은 기존 업적 1건당 최대 150 파편(ACH[].sc), Phase 20 신규 업적 7종은 ACH_SC 표의 보상(최대 1,200)을 합산한다. 도감 보상은 1건당 최대 30 파편(cdxReward 규칙)이다.
    *  · 이 여유분을 allowed 에 더하지 않으면 보상으로 받은 파편이 저장 시점에 서버에서 깎인다. */
   const pAch = Array.isArray(pm.achPaid) ? pm.achPaid : [];
   const achPaid = unionList(pAch, m.achPaid, 200, (x) => (typeof x === 'string' && /^[A-Za-z0-9_]{1,24}$/.test(x)) ? x : -1);
   const pCdx = Array.isArray(pm.cdxPaid) ? pm.cdxPaid : [];
   const cdxPaid = unionList(pCdx, m.cdxPaid, 400, (x) => (typeof x === 'string' && /^[mire]:.+$/.test(x)) ? str(x, 40) : -1);
-  const newAchCount = achPaid.filter((x) => !pAch.includes(x)).length;
-  const newCdxCount = cdxPaid.filter((x) => !pCdx.includes(x)).length;
-  // 파편: 새 hist 보상 + 일일 미션 상한 200 + 심층 신기록×30 + 함선 발진×300 + 업적/도감 보상 여유분 (+ 신규 계정 게스트 승계)
+  const newAchKeys = achPaid.filter((x) => !pAch.includes(x));
+  /* v2.1.0 Phase 20: 업적 보상 합계 — 새 업적 7종(junk1~junk100·cos5·cos_sr3·cos_ssr1)의 실제 보상까지 자연스럽게 허용 */
+  const newAchReward = newAchKeys.reduce((t, id) => t + (Object.prototype.hasOwnProperty.call(ACH_SC, id) ? ACH_SC[id] : ACH_SC_DEF), 0);
+  const newCdxKeys = cdxPaid.filter((x) => !pCdx.includes(x));
+  /* v2.1.0 Phase 16: 도감 보상 2배 상향에 맞춰 새 항목 보상 합계를 정확히 반영 (i·e 10 / m<100 15 / m>=100 30 / r 25) */
+  const cdxRewardOf = (key) => { const p2 = String(key).split(':'); const k = p2[0], v = p2[1]; if (k === 'i' || k === 'e') return 10; if (k === 'm') return (+v < 100 ? 15 : 30); if (k === 'r') return 25; return 0; };
+  const newCdxReward = newCdxKeys.reduce((t, k) => t + cdxRewardOf(k), 0);
+  /* v2.1.0 Phase 16: 코스메틱(cos·cosEq) · 잡동사니 도감(junk·junkDone) — 보유/도감은 합집합, 장착은 보유분 중 같은 카테고리만, 완주는 최대값 */
+  const cos = unionList(pm.cos, m.cos, 100, (x) => (typeof x === 'string' && COS_IDS.includes(x)) ? x : -1);
+  const cosEq = {};
+  for (const k of ['av', 'tit', 'shp']) {
+    const pre = COS_PREFIX[k];
+    const pick = [m.cosEq && m.cosEq[k], pm.cosEq && pm.cosEq[k]].find((v) => typeof v === 'string' && v.startsWith(pre) && COS_IDS.includes(v) && cos.includes(v));
+    cosEq[k] = pick || '';
+  }
+  const junk = unionList(pm.junk, m.junk, JUNK_IDS.length, (x) => (typeof x === 'string' && JUNK_IDS.includes(x)) ? x : -1);
+  const junkDone = Math.max(int(pm.junkDone, 0, 1), int(m.junkDone, 0, 1));
+  /* v2.1.0 Phase 20: 잡동사니 중복 누적 카운트(junkCnt) — 화이트리스트 키만, 이전 저장과 항목별 최대값, 도감에 있으면 최소 1 */
+  const junkCnt = {};
+  for (const id of JUNK_IDS) {
+    const v = Math.max(int(pm.junkCnt && pm.junkCnt[id], 0, 1e9), int(m.junkCnt && m.junkCnt[id], 0, 1e9));
+    if (v > 0) junkCnt[id] = v;
+  }
+  for (const id of junk) if (!junkCnt[id]) junkCnt[id] = 1;
+  const junkBonus = (junkDone && junk.length >= JUNK_IDS.length && !(pm.junkDone | 0)) ? 400 : 0;   /* 20종 완주 1회성 파편 +400 여유분 */
+  // 파편: 새 hist 보상 + 일일 미션 상한 200 + 심층 신기록×30 + 함선 발진×300 + 업적/도감 보상 여유분 + 잡동사니 완주 보너스 (+ 신규 계정 게스트 승계)
   const pLaunch = int(prev && prev.ship && prev.ship.launched, 0, 99);
   const nLaunch = Math.max(pLaunch, Math.min(pLaunch + 1, int(d.ship && d.ship.launched, 0, 1e6)));
   const sumG = newEntries.reduce((a, h) => a + (h.g | 0), 0);
-  const allowed = freshAcct ? 1e9 : (sumG + 200 + deepDelta * 30 + Math.max(0, nLaunch - pLaunch) * 300 + newAchCount * 150 + newCdxCount * 15);
+  const allowed = freshAcct ? 1e9 : (sumG + 200 + deepDelta * 30 + Math.max(0, nLaunch - pLaunch) * 300 + newAchReward + newCdxReward + junkBonus);
   const meta = {
     cls: Array.from(new Set(['scav', ...pc, ...nc])),
     shards: Math.max(0, Math.min(int(m.shards, 0, 1e9), pshards + allowed)),
@@ -204,6 +238,12 @@ function sanitize(d, prev) {
     achPaid,
     cdxPaid,
     dockTut: Math.max(int(pm.dockTut, 0, 1), int(m.dockTut, 0, 1)),
+    /* v2.1.0 Phase 16: 암시장 코스메틱(보유·장착) · 잡동사니 도감 */
+    cos,
+    cosEq,
+    junk,
+    junkDone,
+    junkCnt,
     best: nBest,
     runs: Math.max(int(pm.runs, 0, 1e6), int(m.runs, 0, 1e6)),
     tutDone: (pm.tutDone || m.tutDone) ? 1 : 0,   // v2.0.3: 튜토리얼 완료 표시(신규 로그인 프롤로그 1회 진입 판정)

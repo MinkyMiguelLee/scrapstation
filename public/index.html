@@ -143,6 +143,13 @@ input{font:inherit;font-size:16px;background:#05070a;color:var(--grn);border:1px
 .sheet .notice.latest .notice-ver{color:#fff;background:rgba(201,52,68,.38)}
 .sheet .notice-date{font-size:10px;letter-spacing:.08em;color:var(--dim)}
 .sheet .notice-new{font-size:9px;font-weight:700;letter-spacing:.1em;color:#fff;background:#c93444;padding:1px 5px;border-radius:2px;text-shadow:none}
+/* v2.1.0 Phase 21: 공지사항 각 카드 상단 운영자 보고 헤더(av_miguel.png 26×26 + 운영자 말풍선 배지) */
+.sheet .notice-op{display:flex;align-items:center;gap:7px;margin-bottom:6px;position:relative;z-index:1}
+.sheet .notice-op-av{width:26px;height:26px;flex:0 0 26px;image-rendering:pixelated;object-fit:contain;display:block;background:#05070a;border:1px solid #34404f;border-radius:2px;box-shadow:0 0 6px rgba(201,74,74,.25)}
+.sheet .notice-op-badge{position:relative;display:inline-block;padding:2px 9px;font-size:10.5px;line-height:1.45;letter-spacing:.08em;color:#dce3ec;background:#151c26;border:1px solid #34404f;border-radius:4px;word-break:keep-all}
+.sheet .notice-op-badge::before{content:"";position:absolute;left:-5px;top:50%;width:7px;height:7px;background:#151c26;border-left:1px solid #34404f;border-bottom:1px solid #34404f;transform:translateY(-50%) rotate(45deg)}
+.sheet .notice.latest .notice-op-badge{color:#fff;background:#1e1216;border-color:rgba(201,74,74,.6)}
+.sheet .notice.latest .notice-op-badge::before{background:#1e1216;border-color:rgba(201,74,74,.6)}
 .sheet .notice-title{font-size:13px;line-height:1.45;color:var(--acc);margin-bottom:5px;text-shadow:0 0 8px rgba(212,155,58,.35);word-break:keep-all}
 .sheet .notice-items{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.6;color:var(--tx)}
 .sheet .notice-items li{position:relative;padding-left:12px;margin-top:3px;word-break:keep-all}
@@ -444,8 +451,8 @@ body.cmb .cact button{min-height:40px;padding:3px}
 .intent.esk{color:#ffe3a3;border:1px solid #b86cff;background:linear-gradient(90deg,rgba(184,108,255,.18),rgba(212,155,58,.14));box-shadow:0 0 10px rgba(184,108,255,.55),inset 0 0 8px rgba(212,155,58,.3);padding:3px 6px;animation:eskPulse .7s steps(2) infinite;word-break:keep-all}
 @keyframes eskPulse{50%{box-shadow:0 0 15px rgba(184,108,255,.9),inset 0 0 10px rgba(212,155,58,.5);filter:brightness(1.16)}}
 .esk-badge{display:inline-block;margin-right:4px;padding:0 5px;font-size:10px;line-height:16px;font-weight:700;letter-spacing:.01em;color:#0a0612;background:linear-gradient(90deg,#b86cff,#ffd166);border-radius:2px;text-shadow:none;vertical-align:1px}
-/* 컷인 배너 — 적 스테이지 위에 750ms 큼직하게 */
-.esk-cutin{position:fixed;left:50%;top:32%;transform:translate(-50%,-50%);width:min(94vw,430px);z-index:78;pointer-events:none;text-align:center;padding:10px 10px 8px;border-top:2px solid #b86cff;border-bottom:2px solid #ffd166;background:linear-gradient(90deg,rgba(10,4,22,0),rgba(13,6,26,.94) 10% 90%,rgba(10,4,22,0));box-shadow:0 0 34px rgba(184,108,255,.5);animation:eskCutin .75s ease-out forwards}
+/* 컷인 배너 — 적 스테이지 위에 850ms 큼직하게 (v2.1.0 Phase 15: 750 → 850ms, 2박자 적중 뒤까지 유지) */
+.esk-cutin{position:fixed;left:50%;top:32%;transform:translate(-50%,-50%);width:min(94vw,430px);z-index:78;pointer-events:none;text-align:center;padding:10px 10px 8px;border-top:2px solid #b86cff;border-bottom:2px solid #ffd166;background:linear-gradient(90deg,rgba(10,4,22,0),rgba(13,6,26,.94) 10% 90%,rgba(10,4,22,0));box-shadow:0 0 34px rgba(184,108,255,.5);animation:eskCutin .85s ease-out forwards}
 .esk-cutin::before,.esk-cutin::after{content:"";position:absolute;left:7%;right:7%;height:1px;background:linear-gradient(90deg,transparent,#ffd166,transparent)}
 .esk-cutin::before{top:3px}.esk-cutin::after{bottom:3px}
 .esk-kicker{font-size:10.5px;letter-spacing:.14em;color:#ffd166;text-shadow:0 0 8px rgba(212,155,58,.85)}
@@ -476,11 +483,24 @@ body.cmb .cact button{min-height:40px;padding:3px}
 .p2-gimmick{margin-top:5px;font-size:12px;color:#ffe9b8;letter-spacing:.02em;line-height:1.45;word-break:keep-all;text-shadow:0 0 8px rgba(255,90,60,.6)}
 .p2-gimmick b{color:#fff;font-weight:700;text-shadow:0 0 10px #ff4d3a,0 0 20px rgba(255,209,102,.7)}
 @keyframes p2Cutin{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.3) scaleY(1.6)}8%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}12%{transform:translate(-50%,-52%) translateX(-5px)}16%{transform:translate(-50%,-50%) translateX(5px)}20%,82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.16)}}
-/* 적 턴 준비 모션 — 피해 적용 450ms 전 짧게 웅크렸다가 치는 동작 */
+/* 적 턴 준비 모션 — 피해 적용 전 짧게 웅크렸다가 치는 동작
+ * v2.1.0 Phase 15: 스프라이트 크기가 커졌다 작아졌다 하지 않도록 scale()을 완전히 제거하고
+ * translateY(2px → -2px) + drop-shadow + brightness 발광만 남긴다. */
 .stage.en-wind{animation:enWind .45s ease-in forwards}
-@keyframes enWind{0%{transform:scale(1);filter:drop-shadow(0 0 10px rgba(214,69,69,.35))}60%{transform:scale(.94) translateY(3px);filter:drop-shadow(0 0 16px rgba(214,69,69,.85)) brightness(1.15)}100%{transform:scale(1.04) translateY(-3px);filter:drop-shadow(0 0 20px rgba(255,90,90,.9)) brightness(1.3)}}
+@keyframes enWind{0%{transform:translateY(0);filter:drop-shadow(0 0 10px rgba(214,69,69,.35))}60%{transform:translateY(2px);filter:drop-shadow(0 0 16px rgba(214,69,69,.85)) brightness(1.15)}100%{transform:translateY(-2px);filter:drop-shadow(0 0 20px rgba(255,90,90,.9)) brightness(1.3)}}
 /* 발동 순간 스테이지 강조 */
 .stage.esk-cast{filter:drop-shadow(0 0 18px rgba(184,108,255,.75)) brightness(1.22)}
+/* =====================================================================
+ * v2.1.0 Phase 15 — 치명타 CRITICAL! 텍스트 팝업 (#critpop.crit-pop)
+ *  · crit.gif 대신 .stage 위 중앙 상단(z-index:77)에 노란 굵은 픽셀풍 "CRITICAL!" 텍스트를
+ *    700ms 동안 톡 튀어올라 사라지게 한다. (critPopShow() 가 document.body 에 직접 붙인다)
+ *  · #s-game 재렌더에도 끊기지 않고, 스킬 GIF(#pfx=75)·적 고유 스킬 이펙트(#eskfx=76)보다 위,
+ *    적 스킬 컷인(.esk-cutin=78)·보스 각성(.p2-cutin=79) 아래 층에 뜬다.
+ *  · rm(움직임 줄임) 모드에서는 표시하지 않는다.
+ * ===================================================================== */
+.crit-pop{position:fixed;left:50%;top:22%;z-index:77;pointer-events:none;transform:translate(-50%,-50%);font-family:'Limgul12','IBM Plex Mono',monospace;font-weight:700;font-size:34px;line-height:1;letter-spacing:.05em;color:#ffe14d;text-shadow:0 0 8px rgba(255,214,64,.95),0 0 20px rgba(255,140,20,.8),2px 2px 0 #7a2c00,-2px -2px 0 #7a2c00,2px -2px 0 #7a2c00,-2px 2px 0 #7a2c00;white-space:nowrap;animation:critPop 700ms cubic-bezier(.18,1.5,.42,1) forwards}
+@keyframes critPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}16%{opacity:1;transform:translate(-50%,-62%) scale(1.28)}30%{transform:translate(-50%,-66%) scale(1)}72%{opacity:1;transform:translate(-50%,-72%) scale(1)}100%{opacity:0;transform:translate(-50%,-118%) scale(1.04)}}
+:root.rm .crit-pop{display:none!important}
 /* 적 고유 스킬 픽셀 GIF 오버레이 (v2.1.0 Phase 10)
  *  · 발동 때마다 스테이지 위에 160×160 · 16프레임(0.80s) GIF를 크게 한 번 재생한다.
  *  · document.body 에 직접 붙는 고정 레이어라 #s-game 재렌더에도 끊기지 않는다. */
@@ -1234,6 +1254,248 @@ body.cmb .itipbox{font-size:10.5px;padding:2px 5px;margin-top:2px}
 .selfd-banner{margin:2px 0 4px;padding:3px 6px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#ffd7d7;background:rgba(214,69,69,.22);border:1px solid var(--red);text-shadow:0 0 8px rgba(214,69,69,.85);animation:blink .55s steps(2) infinite;word-break:keep-all}
 .fx-boom .impactr{transform-origin:50px 50px;animation:impRing .55s ease-out forwards;opacity:0;filter:drop-shadow(0 0 10px #ff6a3d)}
 .fx-boom .boomtxt{position:absolute;left:0;right:0;top:38%;text-align:center;font-weight:900;font-size:30px;letter-spacing:.18em;color:#ffd166;text-shadow:0 0 16px #ff6a3d,0 0 34px #d64545,2px 2px 0 #6a2424;animation:brkTxt .7s steps(5) forwards}
+/* =====================================================================
+ * v2.1.0 Phase 14 — 적 처치(막타) 사망 연출 .enemy-dead
+ *  · 막타 이펙트가 끝나갈 무렵 적 스프라이트에 붙어 붉은/백색 히트 플래시 → 흔들림 → 붕괴·소멸.
+ *  · 550ms(animation-fill-mode: forwards) 로 끝나야 950/1350ms 승리 전환 전에 붕괴가 완결된다.
+ *  · 클래스는 renderGame() 이 스프라이트 <img> 노드 재사용 시에만 갱신해 애니메이션이 끊기지 않는다.
+ * ===================================================================== */
+.mspr.enemy-dead{transform-origin:50% 85%;animation:enemyDie .55s ease-out forwards!important}
+@keyframes enemyDie{
+  0%{filter:brightness(3.6) saturate(0) drop-shadow(0 0 16px #fff);transform:translate(0,0) scale(1.06);opacity:1}
+  12%{filter:brightness(2.8) sepia(1) hue-rotate(-45deg) saturate(9) drop-shadow(0 0 14px #ff2a55);transform:translate(-7px,2px) rotate(-2.5deg) scale(1.04);opacity:1}
+  26%{filter:brightness(2.1) sepia(1) hue-rotate(-45deg) saturate(7) drop-shadow(0 0 10px #ff5a5a);transform:translate(7px,-2px) rotate(2deg) scale(1.02);opacity:1}
+  40%{filter:brightness(1.5) sepia(.9) hue-rotate(-45deg) saturate(5);transform:translate(-5px,1px) rotate(-1deg);opacity:.95}
+  55%{filter:brightness(1.1) saturate(2.5);transform:translate(3px,3px) rotate(1.5deg) scaleY(.88) skewX(-4deg);opacity:.82}
+  72%{filter:brightness(.8) saturate(1.5);transform:translate(0,7px) scaleY(.62) skewX(7deg);opacity:.5}
+  88%{filter:brightness(.55);transform:translate(-2px,11px) scaleY(.34) skewX(11deg);opacity:.2}
+  100%{filter:brightness(.3);transform:translate(0,15px) scaleY(.12) skewX(14deg);opacity:0}
+}
+:root.rm .mspr.enemy-dead,body.rm .mspr.enemy-dead{animation:none!important}
+
+/* =====================================================================
+ * v2.1.0 Phase 16 — 암시장 뽑기 · 코스메틱(프로필/칭호/UI 테마/함선 도색) · 잡동사니 도감
+ * ===================================================================== */
+/* 도크 상단 프로필 아바타(24×24) + 장착 칭호 */
+.cav{width:24px;height:24px;image-rendering:pixelated;vertical-align:-7px;margin-right:5px;border:1px solid var(--line);background:#05070a;box-shadow:0 0 6px rgba(220,227,236,.18)}
+.cotit{font-weight:400;letter-spacing:.02em;margin-right:3px}
+/* 영구 강화 / 암시장 서브탭 */
+.uptabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+/* 암시장 카드 */
+.bmtop .bmstat{display:flex;justify-content:space-between;gap:6px;font-size:12px}
+.bmprob{display:inline-block;margin:2px 0 4px;padding:2px 8px;border:1px solid var(--line);background:#05070a;font-size:11px;letter-spacing:.04em;color:var(--acc)}
+.bmmsg{font-size:12px;margin-top:6px;color:var(--acc)}
+.bmres{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.bmrhd{font-size:12px;line-height:1.5}
+.bmr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}
+.bmr-grid.one{grid-template-columns:1fr}
+.bmr{border:1px solid var(--line);background:var(--card,#10151d);padding:5px 6px;font-size:11px;line-height:1.35;display:flex;flex-direction:column;gap:2px;position:relative}
+.bmr.rar-SSR{border-color:#ffd24a;box-shadow:0 0 8px rgba(255,210,74,.28)}
+.bmr.rar-SR{border-color:#b98cff;box-shadow:0 0 8px rgba(185,140,255,.24)}
+.bmr.rar-R{border-color:#6fd6e6}
+.bmr.jk{border-color:#2a3440;opacity:.92}
+.bmr-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.bmr-b{font-size:10.5px;letter-spacing:.04em}
+.bmr-s{font-size:10px;padding:0 4px;border:1px solid var(--line);white-space:nowrap}
+.bmr-s.new{color:#05070a;background:var(--grn);border-color:var(--grn);font-weight:700}
+.bmr-s.refund{color:var(--acc);border-color:var(--acc)}
+.bmr-mid{display:flex;align-items:center;min-height:36px}
+.bmr-av{width:36px;height:36px;image-rendering:pixelated;border:1px solid var(--line);background:#05070a}
+.bmr-sw{display:block;width:100%;height:12px;border:1px solid var(--line)}
+.bmr-ic{font-size:22px;line-height:1}
+.bmr-big{font-size:12px}
+.bmr-nm{color:var(--tx);font-size:11px;line-height:1.3}
+.bmr-d{color:var(--dim);font-size:10px;line-height:1.35}
+.bmrsum{margin-top:6px;font-size:11.5px;line-height:1.5;border-top:1px dashed var(--line);padding-top:5px}
+/* 코스메틱 장착 목록 */
+.coshd{font-size:11.5px;margin:10px 0 4px;letter-spacing:.03em}
+.cosg{display:grid;gap:5px}
+.cosg-av{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cosg-tit{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cosg-shp{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cosi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 3px;min-height:0;line-height:1.25;background:linear-gradient(180deg,#141c26,#0d131a)}
+.cosi:disabled{opacity:.42;filter:grayscale(1);pointer-events:none}
+.cosi.eq{border-color:var(--acc);box-shadow:0 0 8px rgba(212,155,58,.35);background:linear-gradient(180deg,rgba(212,155,58,.18),#0d131a)}
+.cosi .costh{width:40px;height:40px;image-rendering:pixelated;border:1px solid var(--line);background:#05070a;display:flex;align-items:center;justify-content:center;font-size:16px}
+.cosi .cossw{width:100%;height:20px;border:1px solid var(--line);display:block}
+.cosi .cosname{font-size:10.5px;text-align:center;color:var(--cy);display:block}
+.cosi .cosrar{font-size:9.5px;letter-spacing:.03em;display:block}
+.cosi .costag{font-size:9.5px;color:var(--dim);display:block}
+.cosi.eq .costag{color:var(--acc)}
+/* 잡동사니 도감 */
+.jkg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.jkg .cdx .sp.jkic{font-size:24px;line-height:1}
+.jkg .cdx.on{cursor:pointer;border-color:#3a4c5e}
+/* 함선 도색 스킨 — .enh(강화) 필터보다 뒤에 와서 덮어쓴다 */
+.shipbox.shp_stealth img.sl,.shipbox.shp_stealth img.sl.enh{filter:brightness(.5) contrast(1.2) saturate(.3) drop-shadow(0 0 6px rgba(110,130,150,.55))}
+.shipbox.shp_crimson img.sl,.shipbox.shp_crimson img.sl.enh{filter:sepia(1) hue-rotate(-48deg) saturate(4.2) brightness(.95) drop-shadow(0 0 8px rgba(214,69,69,.7))}
+.shipbox.shp_gold img.sl,.shipbox.shp_gold img.sl.enh{filter:sepia(1) saturate(2.8) hue-rotate(4deg) brightness(1.18) drop-shadow(0 0 10px rgba(212,155,58,.8))}
+.shipbox.shp_neon img.sl,.shipbox.shp_neon img.sl.enh{filter:saturate(2.6) hue-rotate(115deg) brightness(1.12) drop-shadow(0 0 10px rgba(76,212,128,.8))}
+.shipbox.shp_rust img.sl,.shipbox.shp_rust img.sl.enh{filter:sepia(.85) hue-rotate(-18deg) saturate(1.7) brightness(.82) drop-shadow(0 0 6px rgba(138,74,42,.7))}
+/* 도감 탭 7열(잡동사니 추가) */
+.ctabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+.ctabs button{font-size:10.5px;padding:6px 0}
+.ctabs small{font-size:9px}
+/* =====================================================================
+ * v2.1.0 Phase 20 — 암상인 드래그 시네마틱(#bmcine) · 풀 함선 스킨 · 🎒 보관함 · 꽝 ×N · .bm-btn
+ * ===================================================================== */
+/* 도크 암시장/보관함 버튼 — 보라·금빛 네온 테두리와 은은하게 반짝이는 애니메이션(bmGlow) */
+.bm-btn{display:block;width:100%;min-height:40px;font-size:13px;letter-spacing:.04em;color:#e6d4ff;border:1px solid rgba(168,112,255,.6);background:linear-gradient(180deg,#1b1230,#110b1e);box-shadow:inset 0 0 12px rgba(168,112,255,.12)}
+.bag-btn{display:block;width:100%;min-height:40px;font-size:13px;letter-spacing:.04em}
+html.rm .bm-btn,html.rm .bag-btn{animation:none}
+.dockbmrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+/* 잡동사니 중복 누적 카운트(×N) 배지 */
+.jkg .cdx{position:relative}
+.jkg .cdx .jkx{position:absolute;top:2px;right:4px;font-size:10px;line-height:1.2;color:var(--acc);text-shadow:0 0 6px rgba(212,155,58,.55)}
+/* 보관함 함선 스킨 썸네일 */
+.cosi .costh.shipth{width:100%;height:40px;object-fit:contain}
+.bmr-ship{display:block;width:100%;height:36px;object-fit:contain;image-rendering:pixelated;background:#05070a;border:1px solid var(--line)}
+/* 결과 카드 등급별 네온 글로우 — .bm-r-SSR / .bm-r-SR / .bm-r-R */
+@keyframes bmResIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bmGlowSSR{0%{box-shadow:0 0 0 rgba(255,210,74,0)}28%{box-shadow:0 0 30px rgba(255,210,74,.9),inset 0 0 20px rgba(255,210,74,.35);border-color:#ffd24a}100%{box-shadow:0 0 10px rgba(255,210,74,.25)}}
+@keyframes bmGlowSR{0%{box-shadow:0 0 0 rgba(185,140,255,0)}28%{box-shadow:0 0 26px rgba(185,140,255,.85),inset 0 0 18px rgba(185,140,255,.3);border-color:#b98cff}100%{box-shadow:0 0 8px rgba(185,140,255,.22)}}
+@keyframes bmGlowR{0%{box-shadow:0 0 0 rgba(111,214,230,0)}28%{box-shadow:0 0 22px rgba(111,214,230,.75),inset 0 0 14px rgba(111,214,230,.25);border-color:#6fd6e6}100%{box-shadow:0 0 6px rgba(111,214,230,.18)}}
+.bmres{animation:bmResIn .32s ease-out}
+.bmres.bm-r-SSR{border:1px solid #ffd24a;padding:8px 6px 6px;animation:bmResIn .32s ease-out,bmGlowSSR 1.4s ease-out}
+.bmres.bm-r-SR{border:1px solid #b98cff;padding:8px 6px 6px;animation:bmResIn .32s ease-out,bmGlowSR 1.4s ease-out}
+.bmres.bm-r-R{border:1px solid #6fd6e6;padding:8px 6px 6px;animation:bmResIn .32s ease-out,bmGlowR 1.4s ease-out}
+.bmres.bm-r-junk{border:1px solid #3a4654;padding:8px 6px 6px}
+html.rm .bmres,html.rm .bmres.bm-r-SSR,html.rm .bmres.bm-r-SR,html.rm .bmres.bm-r-R{animation:bmResIn .02s linear}
+/* 풀 함선 스킨(이타샤 순양함·생체 융합선) — v2.4.0: 5부위 분할 레이어(skin_{skin}_{slot}.png)를
+ * 장착한 부위만 순서대로(e→h→c→w→n) 겹쳐 그린다. 기존 실루엣 마스킹(Canvas 합성)은 제거했다. */
+.shipbox.shp_full{background:#05070a}
+.shipbox.shp_full img.sl{object-fit:contain}
+
+/* ============================================================
+     암시장 도크 시네마틱 v24 — 풀스크린 세로 씬 (3:2 박스 프레임 없음)
+     - bg_idle.png: cover + 상·하단 mask 페이드 (하나의 도크 공간)
+     - fx-cv: 저해상도(216px 폭) 도트 캔버스 — 앰비언트·빔·파티클 전부 픽셀 블록
+     - ct-wrap: 256x232 도트 캔버스 — 메탈 밀수 컨테이너(뚜껑 개방 연출)
+     ============================================================ */
+  #bmcine{position:fixed;inset:0;background:#020509;z-index:99;display:none;justify-content:center;align-items:stretch;overscroll-behavior:contain}
+  #bmcine.on{display:flex}
+  .scene{position:relative;width:100%;max-width:440px;height:100vh;height:100dvh;overflow:hidden;background:#03070c;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .scene[data-st="idle"]{cursor:pointer}
+  .scene.shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translate(0,0)}18%{transform:translate(-6px,4px)}36%{transform:translate(6px,-4px)}54%{transform:translate(-4px,-3px)}72%{transform:translate(4px,3px)}86%{transform:translate(-2px,1px)}}
+
+  .bg-idle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;image-rendering:pixelated;-webkit-user-drag:none;pointer-events:none;z-index:1;will-change:transform;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 87%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 87%,transparent 100%)}
+  .scene::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+    background:
+      radial-gradient(110% 46% at 50% 66%,rgba(255,170,60,.05) 0%,transparent 60%),
+      linear-gradient(180deg,#020509 0%,rgba(2,5,9,0) 15%,rgba(2,5,9,0) 84%,#020509 100%)}
+  .bg-scan{position:absolute;inset:-4px 0 0 0;z-index:4;pointer-events:none;opacity:.55;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px);
+    animation:scanMove 1.6s linear infinite}
+  @keyframes scanMove{from{transform:translateY(0)}to{transform:translateY(4px)}}
+  #fx-cv{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;image-rendering:pixelated}
+
+  .ct-wrap{position:absolute;left:50%;bottom:11.5%;width:64%;min-width:216px;max-width:286px;z-index:6;transform:translate(-50%,0);pointer-events:none;display:none;will-change:transform}
+  .ct-wrap.show{display:block}
+  .ct-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+  .ct-wrap.dropping{animation:ctDrop .52s cubic-bezier(.45,.05,.85,.5) both}
+  @keyframes ctDrop{0%{transform:translate(-50%,-118vh)}100%{transform:translate(-50%,0)}}
+  .ct-wrap.landed{animation:ctLand .42s ease-out both}
+  @keyframes ctLand{0%{transform:translate(-50%,0) scale(1.05,.91)}42%{transform:translate(-50%,-4px) scale(.975,1.045)}100%{transform:translate(-50%,0) scale(1)}}
+
+  .hud-top{position:absolute;left:0;right:0;top:0;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 0;pointer-events:none}
+  .hud-tag{font-size:10px;letter-spacing:.14em;color:#8fa5b8;font-weight:700;display:flex;align-items:center;gap:6px;text-shadow:0 1px 2px #000}
+  .hud-tag i{width:6px;height:6px;background:#ffbe3a;box-shadow:0 0 8px #ffbe3a;display:inline-block;animation:ledBlink 1.8s ease-in-out infinite}
+  @keyframes ledBlink{0%,100%{opacity:.3}50%{opacity:1}}
+  .hud-x{pointer-events:auto;width:34px;height:34px;border-radius:2px;border:1px solid #33465b;background:rgba(8,13,20,.82);color:#c9d8e8;font-size:13px;font-weight:800;cursor:pointer;line-height:1}
+
+  .hud-bot{position:absolute;left:0;right:0;bottom:0;z-index:12;padding:0 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none}
+  .cine-cap{font-size:11.5px;color:#9fb4c8;text-align:center;min-height:16px;text-shadow:0 1px 2px #000;line-height:1.4;word-break:keep-all}
+  .hud-act{display:flex;gap:8px;pointer-events:auto}
+  .scene[data-st="boom"] .hud-bot,.scene[data-st="result"] .hud-bot{display:none}
+
+  .tap-hint{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);z-index:18;background:rgba(6,10,16,.88);border:1px solid var(--acc);color:var(--cy);padding:7px 15px;border-radius:2px;font-size:11.5px;font-weight:700;pointer-events:none;white-space:nowrap;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:.82;box-shadow:0 0 6px rgba(111,214,230,.25)}50%{opacity:1;box-shadow:0 0 14px rgba(111,214,230,.65)}}
+
+  .sub-ov{position:absolute;left:7%;right:7%;top:43%;z-index:16;background:rgba(3,6,11,.9);border:1px solid rgba(255,201,74,.7);border-radius:2px;padding:9px 10px;text-align:center;font-size:12.5px;font-weight:700;color:#ffe69a;text-shadow:0 1px 2px #000;pointer-events:none;display:none;min-height:36px;box-shadow:0 0 18px rgba(0,0,0,.65);letter-spacing:.01em}
+  .sub-ov.on{display:block}
+
+  .seal-ov{position:absolute;left:11%;right:11%;top:72.5%;display:none;flex-direction:column;align-items:center;gap:5px;z-index:20;animation:fadeUp .28s ease}
+  .seal-ov.on{display:flex}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .seal-track{position:relative;width:100%;height:44px;border-radius:2px;background:repeating-linear-gradient(-45deg,rgba(20,17,8,.94),rgba(20,17,8,.94) 10px,rgba(255,196,36,.3) 10px,rgba(255,196,36,.3) 20px);border:2px solid #ffc424;box-shadow:0 4px 18px rgba(0,0,0,.85),0 0 14px rgba(255,196,36,.25);overflow:hidden;touch-action:none}
+  .seal-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,196,36,.44);pointer-events:none}
+  .seal-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#ffe694;text-shadow:0 1px 3px #000;pointer-events:none;letter-spacing:.04em}
+  .seal-knob{position:absolute;left:3px;top:3px;width:46px;height:34px;border-radius:2px;background:linear-gradient(180deg,#ffd54f,#d4980c);color:#141004;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.6),inset 0 -2px 0 rgba(120,80,0,.55)}
+  .seal-knob:active{cursor:grabbing}
+
+  #flash-ov{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .45s ease;mix-blend-mode:screen}
+
+  /* ---------- 시네마틱 내부 결과 카드 ---------- */
+  .result-ov{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
+    background:radial-gradient(130% 76% at 50% 42%,var(--rj,rgba(255,210,74,.26)) 0%,rgba(2,4,8,.8) 56%,rgba(2,4,8,.94) 100%)}
+  .result-ov.on{display:flex;animation:resFade .22s ease both}
+  @keyframes resFade{from{opacity:0}to{opacity:1}}
+  .rtitle{font-size:11px;letter-spacing:.16em;color:#b9cadb;font-weight:700;text-shadow:0 1px 2px #000}
+  .rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;width:100%;max-width:336px}
+  .rsingle{width:100%;display:flex;justify-content:center}
+
+  .rcard{--gc:#8794a1;--gcr:135,148,161;perspective:900px}
+  .g-SSR{--gc:#ffd24a;--gcr:255,210,74}
+  .g-SR{--gc:#b98cff;--gcr:185,140,255}
+  .g-R{--gc:#5ad8f0;--gcr:90,216,240}
+  .g-JUNK{--gc:#8794a1;--gcr:135,148,161}
+  .rcard-in{position:relative;transform-style:preserve-3d;animation:flipIn .62s cubic-bezier(.2,.85,.3,1.12) both;animation-delay:var(--fd,0ms)}
+  @keyframes flipIn{0%{transform:rotateY(180deg) scale(.66);opacity:0}28%{opacity:1}70%{transform:rotateY(-10deg) scale(1.06)}100%{transform:rotateY(0) scale(1);opacity:1}}
+  .rcard-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px;border:2px solid var(--gc);background:linear-gradient(180deg,var(--cardA),var(--cardB))}
+  .rcard-back{position:absolute;inset:0;transform:rotateY(180deg);background:repeating-linear-gradient(-45deg,#131a24 0 8px,#0a0f16 8px 16px);border-color:#3a4c5e;display:flex;align-items:center;justify-content:center;color:#ffc424;font-weight:900;letter-spacing:.1em}
+  .rcard-front{position:relative;transform:rotateY(0deg)}
+
+  .rcard.big{width:min(78%,290px)}
+  .rcard.big .rcard-in{width:100%}
+  .rcard.big .rcard-face{padding:12px 12px 14px}
+  .rcard.big .rcard-back{font-size:30px}
+  .rcard.big .rcard-front{box-shadow:0 0 30px rgba(var(--gcr),.55),0 0 80px rgba(var(--gcr),.28),inset 0 0 26px rgba(var(--gcr),.16);animation:auraPulse 1.4s ease-in-out infinite alternate}
+  .rcard.sm .rcard-face{padding:6px 7px 7px}
+  .rcard.sm .rcard-back{font-size:16px}
+  .rcard.sm .rcard-front{box-shadow:0 0 12px rgba(var(--gcr),.4),inset 0 0 10px rgba(var(--gcr),.14)}
+
+  .rhead{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+  .rgrade{font-size:11px;font-weight:900;letter-spacing:.12em;color:#081018;background:var(--gc);padding:2px 6px;border-radius:2px;box-shadow:0 0 12px rgba(var(--gcr),.55)}
+  .rlab{font-size:10px;color:var(--gc);font-weight:700;letter-spacing:.06em}
+  .rstars{margin-left:auto;color:var(--gc);font-size:11px;letter-spacing:1px;text-shadow:0 0 8px rgba(var(--gcr),.7)}
+  .rimg{display:flex;align-items:center;justify-content:center;height:134px;margin-bottom:8px;border-radius:2px;background:radial-gradient(circle at 50% 50%,rgba(var(--gcr),.18) 0%,transparent 68%)}
+  .rimg img{height:128px;width:auto;max-width:230px;max-height:134px;image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 0 10px rgba(var(--gcr),.5))}
+  .rname{font-size:14px;font-weight:800;color:var(--cy);text-align:center;margin-bottom:4px;word-break:keep-all}
+  .rdesc{font-size:11px;color:var(--dim);text-align:center;line-height:1.45;word-break:keep-all}
+  .rcard.sm .rhead{margin-bottom:4px;gap:4px}
+  .rcard.sm .rgrade{font-size:9px;padding:1px 4px}
+  .rcard.sm .rlab{font-size:9px}
+  .rcard.sm .rstars{font-size:9px;letter-spacing:0}
+  .rcard.sm .rimg{height:44px;margin-bottom:4px}
+  .rcard.sm .rimg img{height:40px;width:auto;max-width:68px;max-height:44px}
+  .rcard.sm .rname{font-size:10.5px;margin-bottom:0}
+  @keyframes auraPulse{from{box-shadow:0 0 22px rgba(var(--gcr),.45),0 0 64px rgba(var(--gcr),.2),inset 0 0 22px rgba(var(--gcr),.12)}to{box-shadow:0 0 40px rgba(var(--gcr),.78),0 0 104px rgba(var(--gcr),.42),inset 0 0 30px rgba(var(--gcr),.26)}}
+  .btn.result-ok{padding:11px 36px;font-size:13px;border-color:var(--gc);color:#fff;background:linear-gradient(180deg,rgba(var(--gcr),.3),rgba(var(--gcr),.1));box-shadow:0 0 16px rgba(var(--gcr),.35)}
+  .btn.result-ok.lock{visibility:hidden}
+  /* v2.4.0 — 게임 버튼/카드 스타일과 맞춘 시네마틱 내부 보조 스타일 */
+  #bmcine .btn{padding:10px 12px;border:1px solid #33465b;background:linear-gradient(180deg,#131f2e,#0b121c);color:#d6e2ef;border-radius:2px;font-weight:700;cursor:pointer;font-size:12px;pointer-events:auto}
+  #bmcine .btn.sm{padding:7px 16px;font-size:11px}
+  #bmcine .btn.pri{border-color:var(--acc);background:linear-gradient(180deg,rgba(212,155,58,.3),rgba(90,22,28,.38));color:#fff}
+  #bmcine .btn.result-ok{padding:11px 36px;font-size:13px;border-color:var(--gc);color:#fff;background:linear-gradient(180deg,rgba(var(--gcr),.3),rgba(var(--gcr),.1));box-shadow:0 0 16px rgba(var(--gcr),.35)}
+  #bmcine .rtxt{font-size:22px;font-weight:800;text-align:center;word-break:keep-all;text-shadow:0 0 10px rgba(var(--gcr),.6)}
+  #bmcine .rsw{display:block;width:150px;height:54px;border:1px solid rgba(var(--gcr),.65);border-radius:2px;box-shadow:0 0 14px rgba(var(--gcr),.35)}
+  #bmcine .rtag{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;padding:1px 6px;border:1px solid var(--line);color:var(--dim);letter-spacing:.02em}
+  #bmcine .rtag.new{color:#05070a;background:var(--grn);border-color:var(--grn)}
+  #bmcine .rcard.sm .rtag{font-size:8px;margin-top:2px;padding:0 3px}
+  #bmcine .rsum{font-size:11px;color:var(--dim);text-align:center;line-height:1.55;max-width:336px;word-break:keep-all}
+  #bmcine .rsum b{color:var(--acc);font-weight:700}
+  html.rm #bmcine,html.rm #bmcine *,html.rm #bmcine *:before,html.rm #bmcine *:after{animation:none!important}
+
+/* ── 잡동사니 16-bit 픽셀 아이콘(img/junk/{id}.png 64×64) — v2.1.0 Phase 22 ── */
+.jkimg{display:block;image-rendering:pixelated;object-fit:contain}
+.bmr-mid .jkimg{width:40px;height:40px}
+.jkg .cdx .sp.jkic{height:48px}
+.jkg .cdx .jkimg{width:44px;height:44px;margin:0 auto}
+.uish .jkimg.jkmimg{width:64px;height:64px;margin:6px auto 8px}
 </style>
 
 </head>
@@ -1521,6 +1783,9 @@ const hasVar=k=>!!(R&&(R.vars||[]).includes(k));/* v2.0.5 Phase2: 전술 백팩(
 const PREP_ITEMS=[['kit','수리킷','HP+35%'],['ration','비상식량','허기+28'],['water','물','갈증+28']],PREP_COST=8;const varB=()=>((R&&R.vars)||[]).reduce((a,k)=>a+(VARIANTS[k]?VARIANTS[k].b:0),0);
 const PK={hp:'최대 HP +',at:'공격 +',df:'방어 +',cr:'치명 +',dg:'회피 +',en:'EN +',bar:'시작 에너지 바 +',water:'시작 정수 팩 +',shard:'파편 획득 +'};
 /* v2.0.5 Phase2: 모든 업적에 파편 보상(sc: 20~150)을 부여 — 달성 시 1회 지급(U.meta.achPaid) */
+/* v2.1.0 Phase 20 — 꽝손·수집가 업적용 헬퍼: 잡동사니 누적 카운트(junkCnt, 기존 junk 항목은 최소 1) */
+const junkCntOf=(m,id)=>Math.max((m&&m.junkCnt&&Number(m.junkCnt[id])|0)||0,(m&&Array.isArray(m.junk)&&m.junk.includes(id))?1:0);
+const junkAllAtLeast=(m,n)=>JUNK_POOL.every(j=>junkCntOf(m,j.id)>=n);
 const ACH=[
  {id:'r5',sc:30,n:'유물 수집가',d:'유물 5종 도감 등록',ok:m=>(m.codex.r||[]).length>=5,p:{}},
  {id:'r10',sc:50,n:'유물 사냥꾼',d:'유물 10종 도감 등록',ok:m=>(m.codex.r||[]).length>=10,p:{shard:0.05}},
@@ -1596,7 +1861,15 @@ const ACH=[
  {id:'t_sera',sc:60,n:'의무관의 소견',d:'의무관 세라의 소견서 #1~#4 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('sera')).length>=4,p:{rg:1}},
  {id:'t_dock',sc:60,n:'13번 도크의 비밀',d:'13번 도크 블랙박스 #1~#4 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('dock')).length>=4,p:{en:1}},
  {id:'t_sec',sc:50,n:'보안국 아카이브 열람',d:'보안국 아카이브 #1~#3 수집',ok:m=>(m.term||[]).filter(x=>x.startsWith('sec')).length>=3,p:{cr:4}},
- {id:'t_all',sc:120,n:'단말 기록 정리자',d:'연속 단말 기록 전부 수집',ok:m=>(m.term||[]).length>=15,p:{shard:0.1}}];
+ {id:'t_all',sc:120,n:'단말 기록 정리자',d:'연속 단말 기록 전부 수집',ok:m=>(m.term||[]).length>=15,p:{shard:0.1}},
+ /* v2.1.0 Phase 20 — 꽝손·수집가 업적 7종 (꽝 ×N 카운트 · 코스메틱 수집) */
+ {id:'junk1',sc:150,n:'꽝손 I',d:'잡동사니 20종 모두 1개 이상 수집',ok:m=>junkAllAtLeast(m,1),p:{}},
+ {id:'junk10',sc:300,n:'꽝손 II',d:'잡동사니 20종 모두 10개 이상 수집',ok:m=>junkAllAtLeast(m,10),p:{}},
+ {id:'junk50',sc:600,n:'꽝손 III',d:'잡동사니 20종 모두 50개 이상 수집',ok:m=>junkAllAtLeast(m,50),p:{}},
+ {id:'junk100',sc:1200,n:'꽝손 중의 꽝손',d:'잡동사니 20종 모두 100개 이상 수집',ok:m=>junkAllAtLeast(m,100),p:{}},
+ {id:'cos5',sc:80,n:'암시장 단골',d:'코스메틱 5종 이상 수집',ok:m=>cosOwned(m).length>=5,p:{}},
+ {id:'cos_sr3',sc:150,n:'희귀 콜렉터',d:'SR 이상 코스메틱 3종 이상 수집',ok:m=>cosOwned(m).filter(id=>(COS_MAP[id].rar==='SR'||COS_MAP[id].rar==='SSR')).length>=3,p:{}},
+ {id:'cos_ssr1',sc:250,n:'전설의 암시장 VIP',d:'SSR 코스메틱 1종 이상 수집',ok:m=>cosOwned(m).some(id=>COS_MAP[id].rar==='SSR'),p:{}}];
 const perk=k=>U?ACH.reduce((a,x)=>a+(x.ok(U.meta)?(x.p[k]||0):0),0):0;
 const achIds=()=>ACH.filter(x=>x.ok(U.meta)).map(x=>x.id);
 const hasMod=k=>!!(R&&R.mods&&R.mods.includes(k));
@@ -1612,7 +1885,8 @@ const hasMod=k=>!!(R&&R.mods&&R.mods.includes(k));
 /* 도감 항목의 수령 키 — 분류와 값을 ':'로 이어 붙인다 (예 'm:0') */
 const cdxKeyOf=(k,v)=>k+':'+v;
 /* 도감 보상 단가 — 기존 자동 지급 시절과 동일한 값 */
-function cdxReward(k,v){if(k==='i'||k==='e')return 5;if(k==='m')return (+v<100?8:15);if(k==='r')return 15;return 0}
+/* v2.1.0 Phase 16: 도감 보상 2배 상향 — i·e 10 / m(<100) 15 / m(>=100) 30 / r 25 */
+function cdxReward(k,v){if(k==='i'||k==='e')return 10;if(k==='m')return (+v<100?15:30);if(k==='r')return 25;return 0}
 /* 도감 신규 등록: 파편은 즉시 지급하지 않고 '도감에서 수령 가능' 안내 로그만 남긴다. */
 const cdxAdd=(k,v)=>{const c=U&&U.meta&&U.meta.codex&&U.meta.codex[k];if(!c||c.includes(v))return false;c.push(v);
   if(!U||!U.meta)return true;
@@ -2185,9 +2459,10 @@ function monSrc(e){
   if(q&&q.sp&&si>=28)return 'img/bosses/m'+String(si).padStart(2,'0')+'.png';
   return 'img/monsters/m'+String(si).padStart(2,'0')+'.png';
 }
-function monSpr(e,px){
+function monSpr(e,px,cls){
   const sz=Math.round(px*15);
-  return '<img class="mspr" src="'+monSrc(e)+'" alt="" decoding="sync" style="width:'+sz+'px;height:'+sz+'px">';
+  /* v2.1.0 Phase 14: 처치 순간 C.dying 이면 사망 연출 클래스(.enemy-dead)를 함께 붙인다 */
+  return '<img class="mspr'+(cls?' '+cls:'')+'" src="'+monSrc(e)+'" alt="" decoding="sync" style="width:'+sz+'px;height:'+sz+'px">';
 }
 const CLS={
  scav:{n:'스캐빈저',d:'채무 계약 작업자. 균형형.',p:'상자·전리품에서 소모품이 더 잘 나온다.',st:{},w:{n:'기본 절단 토치',s:'w',r:0,at:2}},
@@ -2360,13 +2635,1103 @@ function fixU(u){const m=u.meta=Object.assign(newUser().meta,u.meta||{});
   /* v2.0.5 Phase2: UPS에서 제거된 비상 키트(kit) 정리 —
    *  기존 세이브에 kit 레벨이 남아 있으면 누적 투자 파편을 환급하고 kit를 삭제한다. */
   {const ok=(m.up&&m.up.kit)|0;if(ok>0){let rf=0;const ku={base:20,cap:5};for(let i=0;i<Math.min(ok,5);i++)rf+=upCost(ku,i);m.shards=(m.shards|0)+rf}}
-  const up2={};for(const k of Object.keys(UPS))up2[k]=Math.max(0,Math.min(UPS[k].cap,(m.up&&m.up[k])|0));m.up=up2;m.achPaid=Array.from(new Set(Array.isArray(m.achPaid)?m.achPaid:[]));/* v2.1.0 Phase 6: 도감 보상 수령 기록(cdxPaid) — '분류:값' 문자열만 허용해 중복 제거 */m.cdxPaid=Array.from(new Set((Array.isArray(m.cdxPaid)?m.cdxPaid:[]).filter(x=>typeof x==='string'&&/^[mire]:.+$/.test(x))));m.dockTut=m.dockTut|0;m.codex=Object.assign({m:[],i:[],e:[],r:[]},m.codex||{});for(const k of['m','i','e','r'])if(!Array.isArray(m.codex[k]))m.codex[k]=[];m.term=Array.from(new Set((Array.isArray(m.term)?m.term:[]).filter(x=>TERM_FLAT[x])));m.deep|=0;{const db=m.deepBest;m.deepBest=(db&&typeof db==='object'&&(db.f|0)>15)?{f:Math.min(db.f|0,Math.max(15,m.deep|0)),k:Math.max(0,db.k|0),c:CLS[db.c]?db.c:'scav',rk:Math.max(0,Math.min(5,db.rk|0)),s:String(db.s||'').slice(0,24),t:Math.max(0,db.t|0),ts:db.ts|0}:null;if(!m.deepBest&&(m.deep|0)>15)m.deepBest={f:m.deep|0,k:m.kills|0,c:'scav',rk:0,s:'',t:0,ts:0}}m.risk|=0;m.dn|=0;m.cls=Array.from(new Set(['scav'].concat((m.cls||[]).filter(c=>CLS[c]))));
+  const up2={};for(const k of Object.keys(UPS))up2[k]=Math.max(0,Math.min(UPS[k].cap,(m.up&&m.up[k])|0));m.up=up2;m.achPaid=Array.from(new Set(Array.isArray(m.achPaid)?m.achPaid:[]));/* v2.1.0 Phase 6: 도감 보상 수령 기록(cdxPaid) — '분류:값' 문자열만 허용해 중복 제거 */m.cdxPaid=Array.from(new Set((Array.isArray(m.cdxPaid)?m.cdxPaid:[]).filter(x=>typeof x==='string'&&/^[mire]:.+$/.test(x))));m.dockTut=m.dockTut|0;/* v2.1.0 Phase 16: 암시장 코스메틱(cos·cosEq) · 잡동사니 도감(junk·junkDone) 정규화 */m.cos=Array.from(new Set((Array.isArray(m.cos)?m.cos:[]).filter(x=>typeof x==='string'&&COS_MAP[x])));m.cosEq=m.cosEq&&typeof m.cosEq==='object'?m.cosEq:{};for(const k of['av','tit','shp']){const v=m.cosEq[k];m.cosEq[k]=(typeof v==='string'&&COS_MAP[v]&&COS_MAP[v].cat===k&&m.cos.includes(v))?v:''}m.junk=Array.from(new Set((Array.isArray(m.junk)?m.junk:[]).filter(x=>typeof x==='string'&&JUNK_MAP[x])));m.junkDone=m.junkDone|0;/* v2.1.0 Phase 20: 잡동사니 중복 누적 카운트(junkCnt) 정규화 — 화이트리스트 키만, 기존 junk 항목은 최소 1로 보정 */{const jc=(m.junkCnt&&typeof m.junkCnt==='object'&&!Array.isArray(m.junkCnt))?m.junkCnt:{};const jc2={};for(const k of Object.keys(jc)){if(JUNK_MAP[k]){const v=Math.max(0,Math.min(1e9,Math.floor(Number(jc[k])||0)));if(v>0)jc2[k]=v}}for(const id of m.junk)if(!(jc2[id]>0))jc2[id]=1;m.junkCnt=jc2;}m.codex=Object.assign({m:[],i:[],e:[],r:[]},m.codex||{});for(const k of['m','i','e','r'])if(!Array.isArray(m.codex[k]))m.codex[k]=[];m.term=Array.from(new Set((Array.isArray(m.term)?m.term:[]).filter(x=>TERM_FLAT[x])));m.deep|=0;{const db=m.deepBest;m.deepBest=(db&&typeof db==='object'&&(db.f|0)>15)?{f:Math.min(db.f|0,Math.max(15,m.deep|0)),k:Math.max(0,db.k|0),c:CLS[db.c]?db.c:'scav',rk:Math.max(0,Math.min(5,db.rk|0)),s:String(db.s||'').slice(0,24),t:Math.max(0,db.t|0),ts:db.ts|0}:null;if(!m.deepBest&&(m.deep|0)>15)m.deepBest={f:m.deep|0,k:m.kills|0,c:'scav',rk:0,s:'',t:0,ts:0}}m.risk|=0;m.dn|=0;m.cls=Array.from(new Set(['scav'].concat((m.cls||[]).filter(c=>CLS[c]))));
   const sh=u.ship=Object.assign({owned:[],eq:{},enh:{},alloy:0,launched:0},u.ship||{});
   sh.owned=Array.from(new Set((Array.isArray(sh.owned)?sh.owned:[]).filter(partOk)));const eq2={};for(const k of SLOTS){const id=sh.eq&&sh.eq[k];if(partOk(id)&&id[0]===k&&sh.owned.includes(id))eq2[k]=id}sh.eq=eq2;const en2={};for(const id of sh.owned)en2[id]=Math.max(0,Math.min(3,(sh.enh&&sh.enh[id])|0));sh.enh=en2;sh.alloy=Math.max(0,sh.alloy|0);sh.launched=sh.launched|0;
   /* v2.1.0 Phase 13: 튜토리얼 런(seed TUTORIAL)은 저장 대상이 아니므로 남아 있으면 폐기 */
   if(u.run&&u.run.seed==='TUTORIAL')u.run=null;
   return u}
-function newUser(){return{meta:{shards:0,up:{hp:0,atk:0,def:0,cr:0,dg:0,en:0,rg:0,sc:0,bag:0},best:0,runs:0,kills:0,wins:0,cls:['scav'],deep:0,risk:0,dn:0,codex:{m:[],i:[],e:[],r:[]},logs:[],term:[],deepBest:null,achPaid:[],cdxPaid:[],dockTut:0},run:null,ship:{owned:[],eq:{},enh:{},alloy:0,launched:0},lastSeed:'',lastFloorSeed:'',bestSeed:'',hist:[]}}
+function newUser(){return{meta:{shards:0,up:{hp:0,atk:0,def:0,cr:0,dg:0,en:0,rg:0,sc:0,bag:0},best:0,runs:0,kills:0,wins:0,cls:['scav'],deep:0,risk:0,dn:0,codex:{m:[],i:[],e:[],r:[]},logs:[],term:[],deepBest:null,achPaid:[],cdxPaid:[],dockTut:0,cos:[],cosEq:{av:'',tit:'',shp:''},junk:[],junkDone:0,junkCnt:{}},run:null,ship:{owned:[],eq:{},enh:{},alloy:0,launched:0},lastSeed:'',lastFloorSeed:'',bestSeed:'',hist:[]}}
+
+/* =====================================================================
+ * v2.1.0 Phase 16 — 암시장 뽑기 · 코스메틱(프로필/칭호/UI 테마/함선 도색) · 잡동사니 도감
+ *  · 코스메틱 25종(COS_POOL): 프로필 10(운영자 전용 av_miguel 1 포함) · 칭호 8 · 함선 스킨 7.
+ *    (v2.4.0: 화면 테마 5종·고양이 크루저 스킨 제거 — 일반 유저 풀은 24종, av_miguel은 관리자 계정 전용)
+ *  · 잡동사니 20종(JUNK_POOL): 뽑기 꽝(70%)에서 등장. 처음이면 도감 등록 / 중복이면 파편 환급.
+ *  · 보유: U.meta.cos(코스메틱 ID 배열) · 장착: U.meta.cosEq({av,tit,shp})
+ *  · 도감: U.meta.junk(잡동사니 ID 배열) · 완주 보상 1회 지급 플래그 U.meta.junkDone
+ *  · 확률(각 추첨 독립): 꽝 70% · R 23% · SR 6% · SSR 1%
+ *  · 중복 환급: R +35 / SR +60 / SSR +100 파편 · 꽝 중복: 잡동사니별 20~35 파편
+ *  · 비용: 1회 150 파편 · 10연뽑 1,350 파편(10% 할인) · 합금 교환 200 파편 → 합금 +1
+ * ===================================================================== */
+const COS_RAR = { R: '#6fd6e6', SR: '#b98cff', SSR: '#ffd24a' };
+const COS_CATS = [['av', '프로필 사진'], ['tit', '특수 칭호'], ['shp', '함선 도색']];
+const COS_POOL = [
+  /* 프로필 사진 8종 — img/av/av_*.png (64×64) */
+  { id: 'av_scav', cat: 'av', rar: 'R', n: '묘지 청소부', d: '09구역의 먼지를 뒤집어쓴 채 오늘도 쓸 만한 고철을 줍는다.' },
+  { id: 'av_ghost', cat: 'av', rar: 'R', n: '네온 바이저 해커', d: '보안국 기록에 이름이 없다. 얼굴도 없다. 바이저만 빛난다.' },
+  { id: 'av_blade', cat: 'av', rar: 'SR', n: '적안 안드로이드', d: '회수 드론과 같은 눈빛. 하지만 이쪽은 작업자를 먼저 본다.' },
+  { id: 'av_kronos', cat: 'av', rar: 'SR', n: '크로노스 마더', d: '비용 감사를 끝낸 관리 AI. 이 얼굴을 보고도 소름이 끼치지 않으면 이미 늦었다.' },
+  { id: 'av_drone', cat: 'av', rar: 'R', n: '노란 비콘 드론', d: '회수 드론-09의 먼 친척. 아직 전원이 살아 있다.' },
+  { id: 'av_boss', cat: 'av', rar: 'SR', n: '코어 수호자', d: '심층 격벽을 지키는 자. 갑옷 틈마다 전력이 맥동한다.' },
+  { id: 'av_cat', cat: 'av', rar: 'SSR', n: '우주헬멧 고양이', d: '산소 잔량 100% · 야옹 100%. 09구역에서 유일하게 스트레스 없는 생물.' },
+  { id: 'av_skull', cat: 'av', rar: 'SSR', n: '네온 사이버 해골', d: '작업자 폐기 규정 제7조를 끝까지 읽은 결과물. 아직도 웃고 있다.' },
+  /* 특수 칭호 8종 */
+  { id: 'tit_scrap', cat: 'tit', rar: 'R', n: '[고철 수집가]', d: '주머니에 볼트 하나쯤은 남아 있어야 한다.' },
+  { id: 'tit_deep', cat: 'tit', rar: 'R', n: '[심층 개척자]', d: '15층 아래로 내려갔다 살아 돌아온 사람에게 어울린다.' },
+  { id: 'tit_kronos', cat: 'tit', rar: 'SR', n: '[KRONOS 탈영병]', d: '계약서 4조 B항을 찢고 나온 자.' },
+  { id: 'tit_neon', cat: 'tit', rar: 'R', n: '[네온 사냥꾼]', d: '어두운 갱도에서 빛나는 것을 먼저 본다.' },
+  { id: 'tit_steel', cat: 'tit', rar: 'R', n: '[강철 수호자]', d: '완벽 방어는 한 번의 재능이 아니라 습관이다.' },
+  { id: 'tit_omega', cat: 'tit', rar: 'SR', n: '[오메가 생존자]', d: '30층 격벽 앞에서도 다시 걸어 들어갈 사람.' },
+  { id: 'tit_ghost', cat: 'tit', rar: 'R', n: '[폐기장 유령]', d: '기록에는 사망으로 남았지만 오늘도 도크에 서 있다.' },
+  { id: 'tit_king', cat: 'tit', rar: 'SSR', n: '[고철의 왕]', d: '09구역의 모든 볼트와 너트가 이 이름을 부른다.' },
+  /* 함선 도색 스킨 5종 — .shipbox 필터 */
+  { id: 'shp_stealth', cat: 'shp', rar: 'R', n: '스텔스 블랙', d: '레이더에 잡히지 않는 대신 도크에서도 잘 안 보인다.', c: '#3a4450' },
+  { id: 'shp_crimson', cat: 'shp', rar: 'SR', n: '크림슨', d: '상층 도크가 마지막으로 본 색.', c: '#d64545' },
+  { id: 'shp_gold', cat: 'shp', rar: 'SSR', n: '골드', d: '채무로 산 금박. 서버 추적에 3배 잘 잡힌다.', c: '#ffc94a' },
+  { id: 'shp_neon', cat: 'shp', rar: 'SR', n: '네온 사이버', d: '켜 두면 어디를 향해도 내비게이션처럼 보인다.', c: '#4cd480' },
+  { id: 'shp_rust', cat: 'shp', rar: 'R', n: '폐기장 러스트', d: '09구역의 오리지널 도색. 녹도 일종의 위장이다.', c: '#a05a30' },
+  /* v2.1.0 Phase 20 — 신규 SSR 5종: 프로필 2종 + 전용 풀 함선 스킨 3종(5부품 조립 대신 단일 선체 이미지로 교체) */
+  { id: 'av_anime', cat: 'av', rar: 'SSR', n: '우주 아이돌 미소녀', d: '09구역 전파에 잡히는 유일한 아이돌 채널. 방송국은 이미 없다.' },
+  { id: 'av_miguel', cat: 'av', rar: 'SSR', adminOnly: true, n: '흉터의 사령관', d: '왼눈을 잃고도 궤도로 돌아온 탈출선 지휘관. 흉터는 훈장이다.' },   /* v2.4.0: 운영자(사령관) 전용 — 일반 뽑기 풀·보관함 제외 */
+  { id: 'shp_itasha', cat: 'shp', rar: 'SSR', n: '이타샤 순양함', img: 'img/ship/skin_itasha.png', d: '선체 측면에 민트빛 트윈테일 일체 도색. 승무원 전원이 딴 사람이다.', c: '#5ad8f0' },
+  { id: 'shp_flesh', cat: 'shp', rar: 'SSR', n: '생체 융합선', img: 'img/ship/skin_flesh.png', d: '금속 겉껍질을 보라 생체가 먹어 치웠다. 아직 살아 있고, 아직 본다.', c: '#d64545' },
+];
+const COS_MAP = {};
+for (const c of COS_POOL) COS_MAP[c.id] = c;
+/* v2.4.0: 운영자(사령관) 전용 코스메틱 — 일반 유저 뽑기 풀·보관함 목록·업적 집계에서 제외 */
+const COS_ADMIN_IDS = ['av_miguel'];
+function isAdminNow(){ return !!(typeof SESS !== 'undefined' && SESS && SESS.isAdmin === true); }
+function cosVisible(c){ return !!c && (!c.adminOnly || isAdminNow()); }
+function cosPool(){ return COS_POOL.filter(cosVisible); }
+function cosOwned(m){ const arr = (m && Array.isArray(m.cos)) ? m.cos : []; return arr.filter((id) => COS_MAP[id] && cosVisible(COS_MAP[id])); }
+/* 관리자 로그인이면 전용 코스메틱 자동 보유, 일반 계정이면 보유 목록·장착에서 제거 */
+function syncAdminCos(){
+  if (!U || !U.meta) return false;
+  const m = U.meta, adm = isAdminNow();
+  m.cos = Array.isArray(m.cos) ? m.cos : [];
+  m.cosEq = (m.cosEq && typeof m.cosEq === 'object') ? m.cosEq : {};
+  let ch = false;
+  for (const id of COS_ADMIN_IDS) {
+    if (adm) { if (!m.cos.includes(id)) { m.cos.push(id); ch = true; } }
+    else { if (m.cos.includes(id)) { m.cos = m.cos.filter((x) => x !== id); ch = true; } if (m.cosEq.av === id) { m.cosEq.av = ''; ch = true; } }
+  }
+  return ch;
+}
+/* 잡동사니 20종 — 뽑기 꽝. v = 중복 환급 파편(20~35) */
+const JUNK_POOL = [
+  { id: 'j_bolt', n: '녹슨 볼트 한 줌', ic: '🔩', v: 25, d: 'KRONOS 표준 규격도, 수거 대상도 아닌 나사. 어디에 맞는지 아는 사람은 이미 해고됐다.' },
+  { id: 'j_can', n: '빈 에너지 캔', ic: '🥫', v: 25, d: '도크 자판기의 마지막 재고. 맛은 「전해질」. 유통기한은 사내 규정상 영구다.' },
+  { id: 'j_pcb', n: '타버린 회로판', ic: '🔥', v: 30, d: '과부하로 자백한 8층 환풍기 제어반. 탄 냄새가 아직 인사한다.' },
+  { id: 'j_glove', n: '구겨진 작업 장갑', ic: '🧤', v: 25, d: '새끼손가락 부분만 유독 깨끗하다. 이 작업자는 뭘 잡고 살았을까.' },
+  { id: 'j_lens', n: '금 간 고글 렌즈', ic: '👓', v: 25, d: '금은 안쪽으로 났다. 앞으로의 폐기장이 두 개로 갈라져 보인다.' },
+  { id: 'j_floppy', n: 'KRONOS 구형 플로피', ic: '💾', v: 30, d: '1.44MB. 라벨에는 「최종 인사 기록」. 아쉽게도 읽을 드라이브가 없다.' },
+  { id: 'j_wrench', n: '기름 묻은 렌치', ic: '🔧', v: 25, d: '12mm. 규격이 맞는 너트는 이미 다 가져갔다. 쥐고 있으면 괜히 일하고 싶어진다.' },
+  { id: 'j_beacon', n: '전원 꺼진 비콘', ic: '📡', v: 30, d: '건전지는 없다. 그런데도 신호는 계속 나간다. 어디로 가는지는 묻지 말자.' },
+  { id: 'j_tin', n: '찌그러진 통조림', ic: '🥫', v: 20, d: '라벨엔 「비상식량」, 내용물은 「통조림」. 둘 다 거짓은 아닐 수도 있다.' },
+  { id: 'j_scan', n: '고장 난 스캐너', ic: '📟', v: 25, d: '화면에 「이상 없음」만 반복해서 뜬다. 이 구역에서 가장 정직한 거짓말.' },
+  { id: 'j_cable', n: '절단된 케이블 뭉치', ic: '🔌', v: 25, d: '한쪽 끝만 남았다. 끊긴 쪽은 아마 상층 도크. 접속할 곳은 없다.' },
+  { id: 'j_mask', n: '녹슨 방독면 필터', ic: '😷', v: 25, d: '거른 게 산소인지 곰팡이인지 알 수 없다. 냄새로 판정한다.' },
+  { id: 'j_key', n: '라벨 뜯긴 정비 키', ic: '🗝️', v: 30, d: '어느 문을 여는지는 모르지만 무게감은 확실하다. 주머니에 넣으면 괜히 든든하다.' },
+  { id: 'j_coil', n: '과열된 구리 코일', ic: '🧲', v: 35, d: '냄새는 좀 나지만 구리값은 나간다. 폐기장에서 구리값이 나가는 건 귀하다.' },
+  { id: 'j_tape', n: '반쯤 풀린 접착 테이프', ic: '🩹', v: 20, d: '앞면에 「한 번 붙인 것은 다시 떼지 말 것」이라는 사내 지침이 적혀 있다.' },
+  { id: 'j_tag', n: '이름 없는 인식표', ic: '🏷️', v: 25, d: '각인만 지워졌다. 작업자 번호도 이름도 없는 사람이 여기 있었다.' },
+  { id: 'j_fuse', n: '타 버린 퓨즈', ic: '⚡', v: 25, d: '배전반을 지켜 냈다. 정확히 한 번. 그것도 성공은 성공이다.' },
+  { id: 'j_manual', n: '얼룩진 작업 매뉴얼', ic: '📘', v: 25, d: '7장 「사고 발생 시 대응」이 통째로 찢겨 있다. 원인은 대충 짐작된다.' },
+  { id: 'j_mug', n: '도크 번호 지워진 머그컵', ic: '☕', v: 25, d: '바닥에 「13」이 누렇게 남았다. 누가 쓰다 두고 잊은 건지 알 수 없다.' },
+  { id: 'j_photo', n: '초점 나간 작업반 단체사진', ic: '📷', v: 30, d: '일곱 명이 찍혀 있는데 인원은 다섯이라고 적혀 있다. 뒤쪽 둘의 이름은 없다.' },
+];
+const JUNK_MAP = {};
+for (const j of JUNK_POOL) JUNK_MAP[j.id] = j;
+const BM_COST1 = 150, BM_COST10 = 1350, BM_ALLOY_COST = 200, BM_JUNK_DONE = 400;
+const BM_DUP_REFUND = { R: 35, SR: 60, SSR: 100 };
+const BM_TEXT = 'SSR 1% · SR 6% · R 23% · 꽝 70%';
+function cosEqOf() {
+  const m = U && U.meta;
+  if (!m) return { av: '', tit: '', shp: '' };
+  if (!m.cosEq || typeof m.cosEq !== 'object') m.cosEq = {};
+  for (const k of ['av', 'tit', 'shp']) if (typeof m.cosEq[k] !== 'string') m.cosEq[k] = '';
+  return m.cosEq;
+}
+function cosEquip(cat, id) {
+  if (!U || !U.meta) return false;
+  const m = U.meta, c = COS_MAP[id];
+  if (!c || c.cat !== cat) return false;
+  if (!Array.isArray(m.cos) || !m.cos.includes(id)) return false;
+  const eq = cosEqOf();
+  const was = eq[cat] === id;
+  eq[cat] = was ? '' : id;
+  G.bmMsg = was ? (c.n + ' 장착 해제') : (c.n + ' 장착');
+  sfx('good');
+  persist(true);
+  return true;
+}
+/* 200 파편 → 합금 +1 */
+function bmExchange() {
+  if (!U || !U.meta) return false;
+  const m = U.meta;
+  if ((m.shards | 0) < BM_ALLOY_COST) { G.bmMsg = '파편이 부족합니다. (' + BM_ALLOY_COST + ' 파편 필요)'; sfx('bad'); return false; }
+  m.shards = (m.shards | 0) - BM_ALLOY_COST;
+  U.ship.alloy = (U.ship.alloy | 0) + 1;
+  G.bmMsg = '합금 +1 교환 완료 · 잔여 파편 ' + m.shards;
+  sfx('buy');
+  persist(true);
+  return true;
+}
+/* 암시장 뽑기 — n=1(150 파편) 또는 10(1,350 파편). rnd 는 검증용 주입(기본 Math.random).
+ *  각 추첨 독립 확률: 0~70 꽝(잡동사니) · 70~93 R · 93~99 SR · 99~100 SSR
+ *  같은 등급 안에서는 미보유 코스메틱을 우선 추첨하고, 전부 보유 중이면 중복(환급)이 나온다. */
+function bmDraw(n, rnd, opt) {
+  n = (+n === 10) ? 10 : 1;
+  opt = opt || {};
+  rnd = typeof rnd === 'function' ? rnd : Math.random;
+  if (!U || !U.meta) return null;
+  const m = U.meta, cost = n === 10 ? BM_COST10 : BM_COST1;
+  if ((m.shards | 0) < cost) { G.bmMsg = '파편이 부족합니다. (' + cost + ' 파편 필요 · 보유 ' + (m.shards | 0) + ')'; sfx('bad'); return null; }
+  m.cos = Array.isArray(m.cos) ? m.cos : [];
+  m.junk = Array.isArray(m.junk) ? m.junk : [];
+  const before = m.shards | 0;
+  m.shards = before - cost;
+  const items = [];
+  let newN = 0, dupN = 0, dupRefund = 0, junkNewN = 0, junkDupN = 0, junkRefund = 0;
+  for (let i = 0; i < n; i++) {
+    const roll = rnd() * 100;
+    if (roll < 70) {
+      const j = JUNK_POOL[Math.max(0, Math.min(JUNK_POOL.length - 1, Math.floor(rnd() * JUNK_POOL.length)))];
+      /* v2.1.0 Phase 20: 꽝(잡동사니)이 나올 때마다 누적 카운트 junkCnt[id] +1 (신규·중복 모두) */
+      m.junkCnt = (m.junkCnt && typeof m.junkCnt === 'object' && !Array.isArray(m.junkCnt)) ? m.junkCnt : {};
+      m.junkCnt[j.id] = Math.max(0, Math.min(1e9, (m.junkCnt[j.id] | 0) + 1));
+      if (!m.junk.includes(j.id)) {
+        m.junk.push(j.id); junkNewN++;
+        items.push({ kind: 'junk', res: 'new', id: j.id, n: j.n, ic: j.ic, d: j.d, refund: 0 });
+      } else {
+        const rf = j.v | 0; junkDupN++; junkRefund += rf; m.shards += rf;
+        items.push({ kind: 'junk', res: 'dup', id: j.id, n: j.n, ic: j.ic, d: j.d, refund: rf });
+      }
+    } else {
+      const rar = roll < 93 ? 'R' : roll < 99 ? 'SR' : 'SSR';
+      const pool = cosPool().filter((x) => x.rar === rar);
+      const un = pool.filter((x) => !m.cos.includes(x.id));
+      const arr = un.length ? un : pool;
+      const it = arr[Math.max(0, Math.min(arr.length - 1, Math.floor(rnd() * arr.length)))];
+      if (!m.cos.includes(it.id)) {
+        m.cos.push(it.id); newN++;
+        items.push({ kind: 'cos', res: 'new', id: it.id, cat: it.cat, rar: it.rar, n: it.n, refund: 0 });
+      } else {
+        const rf = BM_DUP_REFUND[rar] | 0; dupN++; dupRefund += rf; m.shards += rf;
+        items.push({ kind: 'cos', res: 'dup', id: it.id, cat: it.cat, rar: it.rar, n: it.n, refund: rf });
+      }
+    }
+  }
+  let bonus = 0;
+  if (!m.junkDone && m.junk.length >= JUNK_POOL.length) { m.junkDone = 1; bonus = BM_JUNK_DONE; m.shards += bonus; }
+  /* v2.1.0 Phase 20: 최고 등급(SSR > SR > R > 꽝) — 개봉 시네마틱 플래시·결과 카드 글로우(.bm-r-*)에 사용 */
+  const grs = items.map((x) => x.kind === 'cos' ? x.rar : '');
+  const grade = grs.includes('SSR') ? 'SSR' : grs.includes('SR') ? 'SR' : grs.includes('R') ? 'R' : 'junk';
+  const res = { n, cost, items, newN, dupN, dupRefund, junkNewN, junkDupN, junkRefund, bonus, refund: dupRefund + junkRefund + bonus, before, after: m.shards | 0, grade };
+  G.bmRes = res; G.bmMsg = '';
+  if (!opt.defer) G.bmScroll = 1;
+  if (!opt.quiet) sfx((newN || bonus) ? 'unlock' : (junkNewN ? 'good' : 'buy'));
+  persist(true);
+  /* persist→achPay 로 업적 파편이 즉시 지급되면 결과 카드의 잔여 파편 표시도 최신값으로 맞춘다 */
+  res.after = m.shards | 0;
+  if (!opt.defer) render();
+  return res;
+}
+function bmSlotHtml(x) {
+  const isJ = x.kind === 'junk';
+  const rc = isJ ? '#8c98a6' : (COS_RAR[x.rar] || '#8c98a6');
+  const badge = isJ ? '[꽝]' : ('[' + x.rar + ']');
+  const st = isJ
+    ? (x.res === 'new' ? '<span class="bmr-s new">도감 NEW!</span>' : '<span class="bmr-s refund">+'+x.refund+' 파편</span>')
+    : (x.res === 'new' ? '<span class="bmr-s new">NEW!</span>' : '<span class="bmr-s refund">중복 +'+x.refund+' 파편</span>');
+  let mid = '';
+  if (isJ) mid = '<img class="jkimg bmr-jk" src="img/junk/' + x.id + '.png" alt="' + esc(x.n) + '">';
+  else if (x.cat === 'av') mid = '<img class="bmr-av" src="img/av/' + x.id + '.png" alt="">';
+  else if (x.cat === 'tit') mid = '<span class="bmr-big" style="color:' + rc + '">' + esc(x.n) + '</span>';
+  else { const c = COS_MAP[x.id]; mid = (c && c.img) ? '<img class="bmr-ship" src="' + c.img + '" alt="">' : '<span class="bmr-sw" style="background:linear-gradient(135deg,' + ((c && c.c) || rc) + ',#0a0f15)"></span>'; }
+  const nm = (x.cat === 'tit') ? '특수 칭호' : esc(x.n);
+  const desc = (isJ && x.res === 'new') ? '<div class="bmr-d">' + esc(x.d) + '</div>' : '';
+  return '<div class="bmr ' + (isJ ? 'jk' : ('rar-' + x.rar)) + ' ' + (x.res === 'new' ? 'isnew' : 'isdup') + '">'
+    + '<div class="bmr-top"><span class="bmr-b" style="color:' + rc + '">' + badge + '</span>' + st + '</div>'
+    + '<div class="bmr-mid">' + mid + '</div>'
+    + '<div class="bmr-nm">' + nm + '</div>' + desc + '</div>';
+}
+function bmResultHtml(res) {
+  if (!res) return '';
+  const items = (res.items || []).map(bmSlotHtml).join('');
+  const segs = [
+    'NEW <b class="grn">' + (res.newN | 0) + '</b>종',
+    '중복 환급 <b class="acc">+' + (res.dupRefund | 0) + '</b> 파편',
+    '꽝 환급 <b class="acc">+' + (res.junkRefund | 0) + '</b> 파편'
+  ];
+  if (res.bonus) segs.push('잡동사니 완주 보너스 <b class="acc">+' + res.bonus + '</b> 파편');
+  segs.push('잔여 <b class="acc">파편 ' + (res.after | 0) + '</b>');
+  /* v2.1.0 Phase 20: 결과 카드 등급별 네온 글로우 — .bm-r-SSR / .bm-r-SR / .bm-r-R (꽝만이면 .bm-r-junk) */
+  const grs = (res.items || []).map((x) => x.kind === 'cos' ? x.rar : '');
+  const grade = res.grade || (grs.includes('SSR') ? 'SSR' : grs.includes('SR') ? 'SR' : grs.includes('R') ? 'R' : 'junk');
+  return '<div class="bmres bm-r-' + grade + '">'
+    + '<div class="bmrhd"><b>' + (res.n === 10 ? '10연뽑 결과' : '1회 뽑기 결과') + '</b> <span class="dim">-' + res.cost + ' 파편 · 잡동사니 신규 ' + (res.junkNewN | 0) + '종</span></div>'
+    + '<div class="bmr-grid' + (res.n === 1 ? ' one' : '') + '">' + items + '</div>'
+    + '<div class="bmrsum">' + segs.join(' · ') + '</div>'
+    + '</div>';
+}
+function cosThumb(c, has) {
+  if (c.cat === 'tit') return '';
+  if (c.cat === 'av') return '<img class="costh" src="img/av/' + c.id + '.png" alt="">';
+  /* v2.1.0 Phase 20: 풀 함선 스킨은 선체 이미지 썸네일 */
+  if (c.cat === 'shp' && c.img) return has ? '<img class="costh shipth" src="' + c.img + '" alt="">' : '<span class="cossw"></span>';
+  return '<span class="cossw"' + (has ? ' style="background:linear-gradient(135deg,' + c.c + ',#0a0f15)"' : '') + '></span>';
+}
+function junkCodexHtml(compact) {
+  const m = U.meta, j = Array.isArray(m.junk) ? m.junk : [], jd = m.junkDone | 0, n = j.length, tot = JUNK_POOL.length;
+  let h = '<div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><span><b>잡동사니 도감</b> <span class="dim">' + n + '/' + tot + '</span></span><span class="dim" style="font-size:11px">' + (jd ? ('완주 보상 +' + BM_JUNK_DONE + ' 파편 수령 완료') : (tot + '종 완성 시 파편 +' + BM_JUNK_DONE)) + '</span></div>';
+  h += '<div class="bar" style="margin:6px 0"><i style="width:' + Math.round(n / tot * 100) + '%;background:var(--acc);box-shadow:0 0 8px var(--acc)"></i></div>';
+  if (compact) h += '<div class="dim" style="font-size:11px">암시장 뽑기 꽝(70%)에서 나옵니다. 처음 모으면 도감에 등록되고, 중복이면 파편으로 환급됩니다. 전체 목록은 도감 → 잡동사니.</div>';
+  else {
+    h += '<div class="cdxg jkg">' + JUNK_POOL.map((it) => {
+      const has = j.includes(it.id), cnt = junkCntOf(m, it.id);
+      return '<div class="cdx' + (has ? ' on' : ' off') + '"' + (has ? ' data-act="junkshow" data-id="' + it.id + '"' : '') + '>'
+        + (has ? '<span class="jkx">×' + cnt + '</span><div class="sp jkic"><img class="jkimg" src="img/junk/' + it.id + '.png" alt="' + esc(it.n) + '"></div>' : '<div class="q">?</div>')
+        + '<div>' + (has ? esc(it.n) : '???') + '</div></div>';
+    }).join('') + '</div>'
+      + '<div class="dim" style="font-size:11px;margin-top:4px">처음 모은 잡동사니는 도감에 등록되고, 이미 모은 것이 또 나오면 파편으로 환급됩니다. 오른쪽 위 ×N은 누적 획득 횟수입니다. 항목을 누르면 설명을 볼 수 있습니다.</div>';
+  }
+  return h + '</div>';
+}
+function bmHtml() {
+  const m = U.meta, sh = m.shards | 0, cos = Array.isArray(m.cos) ? m.cos : [];
+  const jn = (Array.isArray(m.junk) ? m.junk : []).length, jd = m.junkDone | 0;
+  let h = '';
+  /* v2.1.0 Phase 20: 암시장 상단 이동 버튼 — 🎲 뽑기 | 🎒 보관함 */
+  h += '<div class="uptabs"><button class="pri" data-act="tab" data-t="upg" data-u="bm">🎲 뽑기</button><button data-act="tab" data-t="cos">🎒 보관함</button></div>';
+  /* 보유 자원 요약 */
+  h += '<div class="card bmtop"><div class="bmstat"><span>파편 <b class="acc">' + sh + '</b></span><span>합금 <b class="acc">' + (U.ship.alloy | 0) + '</b></span><span>코스메틱 <b class="acc">' + cosOwned(m).length + '/' + cosPool().length + '</b></span></div>'
+    + '<div class="dim" style="font-size:11px;margin-top:4px">잡동사니 도감 <b class="acc">' + jn + '/' + JUNK_POOL.length + '</b>' + (jd ? ' · 완성 보상 수령 완료' : (' · ' + JUNK_POOL.length + '종 수집 시 파편 +' + BM_JUNK_DONE)) + '</div></div>';
+  /* 파편 → 합금 교환 */
+  h += '<div class="card"><div class="row" style="align-items:center;gap:8px"><div style="flex:1.4"><b>파편 → 합금 교환</b><br><small class="dim">' + BM_ALLOY_COST + ' 파편으로 합금 +1</small></div>'
+    + '<button data-act="bmech" style="flex:1" ' + (sh >= BM_ALLOY_COST ? '' : 'disabled') + '>교환 · ' + BM_ALLOY_COST + ' 파편</button></div></div>';
+  /* 커스터마이징 뽑기 — v2.1.0 Phase 20: 클릭 → 암상인 드래그 시네마틱(#bmcine) 개봉 */
+  h += '<div class="card"><b>🎲 암시장 커스터마이징 뽑기</b>'
+    + '<div style="margin:4px 0 2px"><span class="bmprob">' + BM_TEXT + '</span></div>'
+    + '<div class="dim" style="font-size:11px;margin-bottom:6px">꽝은 잡동사니 도감에 등록 · 중복 코스메틱 환급 R +35 / SR +60 / SSR +100 파편</div>'
+    + '<div class="row"><button class="pri" data-act="bmdraw" data-n="1" ' + (sh >= BM_COST1 ? '' : 'disabled') + ' style="flex:1">1회 뽑기<br><small>' + BM_COST1 + ' 파편</small></button>'
+    + '<button class="pri" data-act="bmdraw" data-n="10" ' + (sh >= BM_COST10 ? '' : 'disabled') + ' style="flex:1">10연뽑<br><small>' + BM_COST10.toLocaleString() + ' 파편 · 10% 할인</small></button></div>'
+    + (G.bmMsg ? '<div class="bmmsg">' + esc(G.bmMsg) + '</div>' : '')
+    /* 시네마틱이 열려 있는 동안(G.bmCine)에는 결과 카드를 숨기고, 개봉이 끝나면 #bmres 로 펼친다 */
+    + '<div id="bmres"' + ((G.bmRes && !G.bmCine && G.bmRes.grade) ? ' class="bm-r-' + G.bmRes.grade + '"' : '') + '>' + ((G.bmRes && !G.bmCine) ? bmResultHtml(G.bmRes) : '') + '</div>'
+    + '<div class="dim" style="font-size:11px;margin-top:6px">보유 코스메틱 장착·해제과 잡동사니 도감(×N)은 우측 상단 [🎒 보관함]에서 확인합니다.</div>'
+    + '</div>';
+  return h;
+}
+/* =====================================================================
+ * v2.1.0 Phase 20 — 🎒 커스터마이징 보관함 (pg === 'cos')
+ *  · 보유한 프로필·칭호·함선 스킨·잡동사니 도감(×N)을 한눈에 보고 바로 장착/해제
+ *  · 예전 암시장 화면 아래에 길게 붙어 있던 보유 목록을 이 화면으로 분리했다
+ * ===================================================================== */
+function cosBagHtml() {
+  const m = U.meta, sh = m.shards | 0, cos = Array.isArray(m.cos) ? m.cos : [], ceq = cosEqOf();
+  const jn = (Array.isArray(m.junk) ? m.junk : []).length;
+  let h = '';
+  h += '<div class="uptabs"><button data-act="tab" data-t="upg" data-u="bm">🎲 뽑기</button><button class="pri" data-act="tab" data-t="cos">🎒 보관함</button></div>';
+  /* 보관함 요약 */
+  h += '<div class="card bmtop"><div class="bmstat"><span>파편 <b class="acc">' + sh + '</b></span><span>코스메틱 <b class="acc">' + cosOwned(m).length + '/' + cosPool().length + '</b></span><span>잡동사니 <b class="acc">' + jn + '/' + JUNK_POOL.length + '</b></span></div>'
+    + '<div class="dim" style="font-size:11px;margin-top:4px">보유 항목을 누르면 바로 장착 / 해제됩니다. 장착 중인 항목은 금색 테두리로 표시됩니다.</div></div>';
+  /* 보유 코스메틱 장착/해제 */
+  h += '<div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><b>🎒 보유 코스메틱</b> <span class="dim" style="font-size:11px">' + cosOwned(m).length + '/' + cosPool().length + ' · 눌러서 장착 / 해제</span></div>';
+  for (const [cat, label] of COS_CATS) {
+    const pool = cosPool().filter((x) => x.cat === cat), own = pool.filter((x) => cos.includes(x.id)), eqId = ceq[cat];
+    h += '<div class="coshd">' + label + ' <span class="dim">' + own.length + '/' + pool.length + '</span>' + (eqId && COS_MAP[eqId] ? ' <span class="acc">· 장착: ' + esc(COS_MAP[eqId].n) + '</span>' : '') + '</div><div class="cosg cosg-' + cat + '">';
+    for (const it of pool) {
+      const has = cos.includes(it.id), eq = eqId === it.id, rc = COS_RAR[it.rar] || '#8c98a6';
+      h += '<button class="cosi' + (has ? ' on' : '') + (eq ? ' eq' : '') + '" ' + (has ? 'data-act="coseq" data-cat="' + cat + '" data-id="' + it.id + '"' : 'disabled') + '>'
+        + cosThumb(it, has)
+        + '<span class="cosname"' + (has ? ' style="color:' + rc + '"' : '') + '>' + (has ? esc(it.n) : '???') + '</span>'
+        + '<span class="cosrar" style="color:' + rc + '">' + (has ? '[' + it.rar + ']' : '') + '</span>'
+        + (has ? '<span class="costag">' + (eq ? '장착 중' : '장착') + '</span>' : '')
+        + '</button>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  /* 잡동사니 도감 — 각 카드에 ×N 누적 획득 횟수 */
+  h += junkCodexHtml(false);
+  return h;
+}
+/* =====================================================================
+ * v2.4.0 — 암시장 풀스크린 도크 시네마틱 v24 (16-bit 도트 레이어 · 풀스크린 세로 씬)
+ *  흐름: idle(호흡·바이저 펄스·경고등·증기) → 탭 → 바이저 번쩍+대사 타이핑
+ *        → 컨테이너 낙하·착지(진동·먼지·착지음) → 봉인 드래그 → 잠금 해제·뚜껑 개방
+ *        → 등급별 빛줄기·파티클 폭발 → 시네마틱 내부 결과 카드(1회 큰 카드 / 10연 2×5 그리드)
+ *  · 앰비언트(호흡·바이저·경고등·증기)는 모두 sin/위상 슬롯 기반 연속 주기로 100% 심리스 반복.
+ *  · 뽑기 확정(bmDraw)은 봉인 해제 순간 호출 — 파편 차감·junkCnt·업적은 기존 bmDraw 그대로 처리한다.
+ *  · 사운드는 게임 오디오 엔진(audio()/SB)을 공유해 음소거·마스터 볼륨 설정을 그대로 따른다.
+ *  · [확인]을 누르면 시네마틱을 닫고 암시장 화면의 기존 결과 카드(#bmres)로 돌아간다.
+ * ===================================================================== */
+const BMC_LINES = [
+  '「봉인 상태 양호. 스크랩 확인 완료.」',
+  '「미등록 화물 출고. 수신인 확인.」',
+  '「도크 감시 우회 완료. 인도 개시.」',
+  '「생체 반응 없음. 즉시 개봉 가능.」',
+  '「폐기 구역 회수품. 내역 확인 불가.」'
+];
+/* 등급 팔레트 / 카피 — g-SSR/g-SR/g-R/g-JUNK 카드 클래스와 같은 키 */
+const BMC_PAL = {
+  SSR:  { label:'초희귀', stars:'★★★', cap:'★ SSR 초희귀 반응 감지!! ★', flash:'#ffe08a', rj:'rgba(255,210,74,.30)',
+          ray:['255,210,74','255,243,176','255,154,46','255,251,230'], light:'255,243,176', core:'255,255,236' },
+  SR:   { label:'특수',   stars:'★★',  cap:'◆ SR 특수 물자 확보!', flash:'#d9b8ff', rj:'rgba(185,140,255,.26)',
+          ray:['185,140,255','238,221,255','124,59,255','227,208,255'], light:'238,221,255', core:'250,244,255' },
+  R:    { label:'보급',   stars:'★',   cap:'● R 보급품 확인', flash:'#a8ecff', rj:'rgba(90,216,240,.22)',
+          ray:['90,216,240','216,248,255','31,143,216','159,232,255'], light:'216,248,255', core:'240,252,255' },
+  JUNK: { label:'폐기물', stars:'',    cap:'푸식… 낡은 폐기물만 굴러나왔다.', flash:'#8a94a0', rj:'rgba(110,122,134,.16)',
+          ray:['154,166,178','108,120,133','90,101,112'], light:'150,162,174', core:'190,198,206' }
+};
+/* 컨테이너 캔버스 상수 (256x232, 스프라이트 256x180) */
+const BMC_FXW = 216, BMC_CT_W = 256, BMC_CT_H = 232, BMC_CT_Y0 = 50, BMC_CT_SEAM = 60;
+/* 주기 상수 (모두 정수배 주기 → 심리스): 바이저 2.4s · 경고등 1.6s · 증기 6.0s · 호흡 4.8s */
+const BMC_AMB = { vp: 2.4, bp: 1.6, sp: 6.0, brp: 4.8 };
+/* 시네마틱 런타임 상태 — 열려 있을 때만 채워진다 */
+const BMC = { stage:'idle', n:1, els:null, ctImg:null, raf:0, t0:0, lastNow:0, visorT:-1e9, boomT0:-1e9,
+  burst:[], timers:[], typeIv:0, drag:false, startX:0, items:[], top:'JUNK', res:null, amb:null,
+  fxh:1, map:{ s:1, xoff:0, yoff:0, sw:1, sh:1 } };
+
+function bmcT(fn, ms) {
+  const id = setTimeout(() => { const i = BMC.timers.indexOf(id); if (i >= 0) BMC.timers.splice(i, 1); fn(); }, ms);
+  BMC.timers.push(id); return id;
+}
+function bmcClearTimers() {
+  BMC.timers.forEach((id) => clearTimeout(id)); BMC.timers = [];
+  if (BMC.typeIv) { clearInterval(BMC.typeIv); BMC.typeIv = 0; }
+}
+function bmcEls() {
+  const ov = document.getElementById('bmcine'); if (!ov) return null;
+  const q = (id) => ov.querySelector('#' + id);
+  const e = { ov, scene:q('scene'), bgIdle:q('bg-idle'), fxDv:q('fx-cv'), ctWrap:q('ct-wrap'), ctCv:q('ct-cv'),
+    ctc:null, fx:null, subOv:q('sub-ov'), sealOv:q('seal-ov'), cap:q('cine-cap'), flashOv:q('flash-ov'),
+    resultOv:q('result-ov'), tapHint:q('tap-hint'), sealTrack:q('seal-track'), sealKnob:q('seal-knob'), sealFill:q('seal-fill') };
+  if (e.fxDv) e.fx = e.fxDv.getContext('2d');
+  if (e.ctCv) e.ctc = e.ctCv.getContext('2d');
+  return e;
+}
+function bmcSetStage(s) {
+  BMC.stage = s;
+  if (BMC.els && BMC.els.scene) BMC.els.scene.dataset.st = s;
+  if (G.bmCine) G.bmCine.stage = s;
+}
+
+/* ================= 오디오 (게임 AudioContext 공유 · 외부 파일 없음) ================= */
+/* iOS 안전장치: AudioContext 생성/resume 실패가 연출을 멈추지 않도록 전부 try/catch */
+function bmcAC() {
+  try {
+    if (muted) return null;                     // 음소거 중에는 소리도 내지 않는다
+    const a = audio();                          // 게임 오디오 엔진의 마스터 체인(AudioContext) 재사용
+    if (!a) return null;
+    if (a.state === 'suspended' || a.state === 'interrupted') {
+      try { const p = a.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    }
+    return a;
+  } catch (e) { return null; }
+}
+function bmcBus(ac) { return (SB && SB.connect) ? SB : ac.destination; }
+function bmcStartAmbient() {
+  bmcStopAmbient();
+  try {
+    const ac = bmcAC(); if (!ac) return;
+    const bus = bmcBus(ac);
+    const osc1 = ac.createOscillator(), osc2 = ac.createOscillator(), g = ac.createGain(), flt = ac.createBiquadFilter();
+    osc1.type = 'sawtooth'; osc1.frequency.value = 54;
+    osc2.type = 'triangle'; osc2.frequency.value = 81;
+    flt.type = 'lowpass'; flt.frequency.value = 160;
+    g.gain.value = 0.05;
+    osc1.connect(flt); osc2.connect(flt); flt.connect(g); g.connect(bus);
+    osc1.start(); osc2.start();
+    const iv = setInterval(() => {
+      try {
+        if (ac.state !== 'running') return;
+        const b = ac.createBuffer(1, ac.sampleRate * 0.06, ac.sampleRate);
+        const d = b.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.12;
+        const s = ac.createBufferSource(); s.buffer = b;
+        const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1600 + Math.random() * 900;
+        const gn = ac.createGain(); gn.gain.value = 0.035;
+        s.connect(f); f.connect(gn); gn.connect(bus); s.start();
+      } catch (e) {}
+    }, 1800);
+    BMC.amb = { osc1, osc2, g, iv };
+  } catch (e) {}
+}
+function bmcStopAmbient() {
+  if (!BMC.amb) return;
+  try { clearInterval(BMC.amb.iv); } catch (e) {}
+  try { BMC.amb.osc1.stop(); BMC.amb.osc2.stop(); } catch (e) {}
+  try { BMC.amb.g.disconnect(); } catch (e) {}
+  BMC.amb = null;
+}
+function bmcBeep(freq, dur, type, vol) {
+  try {
+    const ac = bmcAC(); if (!ac) return;
+    const bus = bmcBus(ac), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime((freq || 185) + (Math.random() * 30 - 15), ac.currentTime);
+    g.gain.setValueAtTime(vol || 0.05, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + (dur || 0.055));
+    o.connect(g); g.connect(bus); o.start(); o.stop(ac.currentTime + (dur || 0.055) + 0.005);
+  } catch (e) {}
+}
+function bmcPlayOpen(grade) {
+  try {
+    const ac = bmcAC(); if (!ac) return;
+    const bus = bmcBus(ac), now = ac.currentTime;
+    const seq = grade === 'SSR' ? [330, 440, 660, 880, 1320, 1760] : grade === 'SR' ? [294, 440, 587, 880] : grade === 'R' ? [260, 390, 520] : [140, 105, 75];
+    seq.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = grade === 'JUNK' ? 'sawtooth' : 'triangle';
+      o.frequency.setValueAtTime(f, now + i * 0.07);
+      g.gain.setValueAtTime(grade === 'JUNK' ? 0.1 : 0.14, now + i * 0.07);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + (i === seq.length - 1 ? 0.5 : 0.16));
+      o.connect(g); g.connect(bus); o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.52);
+    });
+  } catch (e) {}
+}
+/* 컨테이너 착지: 서브 베이스 쿵 + 저역 노이즈 + 금속 클랭크 */
+function bmcPlayLand() {
+  try {
+    const ac = bmcAC(); if (!ac) return;
+    const bus = bmcBus(ac), t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(118, t); o.frequency.exponentialRampToValueAtTime(34, t + 0.3);
+    g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.45);
+    const len = Math.floor(ac.sampleRate * 0.22), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+    const s = ac.createBufferSource(); s.buffer = buf;
+    const f = ac.createBiquadFilter(); f.type = 'lowpass';
+    f.frequency.setValueAtTime(520, t); f.frequency.exponentialRampToValueAtTime(90, t + 0.2);
+    const ng = ac.createGain(); ng.gain.setValueAtTime(0.48, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+    s.connect(f); f.connect(ng); ng.connect(bus); s.start(t);
+    [186, 279, 94].forEach((fq, i) => {
+      const mo = ac.createOscillator(), mg = ac.createGain();
+      mo.type = 'triangle'; mo.frequency.setValueAtTime(fq, t); mo.frequency.exponentialRampToValueAtTime(fq * 0.82, t + 0.14);
+      mg.gain.setValueAtTime(0.1 / (i + 1), t); mg.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      mo.connect(mg); mg.connect(bus); mo.start(t); mo.stop(t + 0.2);
+    });
+  } catch (e) {}
+}
+/* 잠금 해제: 래치 딸깍 두 번 + 서보 상승 */
+function bmcPlayUnlock() {
+  try {
+    const ac = bmcAC(); if (!ac) return;
+    const bus = bmcBus(ac), t = ac.currentTime;
+    [[1320, 0.0], [1680, 0.09]].forEach(([fq, dt]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'square'; o.frequency.setValueAtTime(fq, t + dt);
+      g.gain.setValueAtTime(0.065, t + dt); g.gain.exponentialRampToValueAtTime(0.001, t + dt + 0.05);
+      o.connect(g); g.connect(bus); o.start(t + dt); o.stop(t + dt + 0.06);
+    });
+    const so = ac.createOscillator(), sg = ac.createGain(), sf = ac.createBiquadFilter();
+    sf.type = 'lowpass'; sf.frequency.value = 1100;
+    so.type = 'sawtooth'; so.frequency.setValueAtTime(90, t + 0.06); so.frequency.exponentialRampToValueAtTime(340, t + 0.34);
+    sg.gain.setValueAtTime(0.05, t + 0.06); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+    so.connect(sf); sf.connect(sg); sg.connect(bus); so.start(t + 0.06); so.stop(t + 0.38);
+  } catch (e) {}
+}
+/* 카드 뒤집힘 팡: 등급별 블립 (+SSR은 아르페지오) */
+function bmcPlayPop(grade, i) {
+  try {
+    const ac = bmcAC(); if (!ac) return;
+    const bus = bmcBus(ac), t = ac.currentTime, k = i || 0;
+    const base = grade === 'SSR' ? 988 : grade === 'SR' ? 784 : grade === 'R' ? 659 : 392;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(base * (1 + ((k % 5) * 0.06)), t);
+    g.gain.setValueAtTime(0.085, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.14);
+    if (grade === 'SSR') {
+      [1319, 1568, 1976].forEach((f, j) => {
+        const oo = ac.createOscillator(), gg = ac.createGain();
+        oo.type = 'triangle'; oo.frequency.setValueAtTime(f, t + 0.05 + j * 0.05);
+        gg.gain.setValueAtTime(0.06, t + 0.05 + j * 0.05); gg.gain.exponentialRampToValueAtTime(0.001, t + 0.05 + j * 0.05 + 0.18);
+        oo.connect(gg); gg.connect(bus); oo.start(t + 0.05 + j * 0.05); oo.stop(t + 0.05 + j * 0.05 + 0.2);
+      });
+    }
+  } catch (e) {}
+}
+
+/* ============================ 캔버스 해상도 & 배경(cover·58% 50%) → 캔버스 좌표 매핑 ============================ */
+function bmcResize() {
+  const e = BMC.els; if (!e || !e.scene) return;
+  const sw = e.scene.clientWidth || 390, sh = e.scene.clientHeight || 844;
+  BMC.fxh = Math.max(1, Math.round(BMC_FXW * sh / sw));
+  e.fxDv.width = BMC_FXW; e.fxDv.height = BMC.fxh;
+  if (e.fx) e.fx.imageSmoothingEnabled = false;
+  const s = Math.max(sw / 720, sh / 480);
+  BMC.map = { s, sw, sh, xoff: (sw - 720 * s) * 0.58, yoff: (sh - 480 * s) * 0.5 };
+}
+/* bm_idle 원본 좌표(720x480) → fx 캔버스 좌표 */
+function bmcPm(ox, oy) {
+  const m = BMC.map;
+  return { x: (m.xoff + ox * m.s) / m.sw * BMC_FXW, y: (m.yoff + oy * m.s) / m.sh * BMC.fxh };
+}
+window.addEventListener('resize', () => { if (G.bmCine && document.getElementById('bmcine')) bmcResize(); });
+
+/* ============================ 앰비언트 (심리스) ============================ */
+function bmcSteam(t, ox, oy, N, rise, drift, col, baseA) {
+  const e = BMC.els, fx = e.fx, v = bmcPm(ox, oy);
+  for (let i = 0; i < N; i++) {
+    const p = ((t / BMC_AMB.sp) + (i / N)) % 1;                // 위상 슬롯 → 주기 6s
+    const a = Math.pow(Math.sin(Math.PI * p), 0.85) * baseA;   // 양끝 0 → 이음새 없음
+    if (a < 0.02) continue;
+    const yy = v.y - p * rise;
+    const xx = v.x + Math.sin(p * 2 * Math.PI + i * 2.13) * 3.4 + drift * p * 0.5;
+    const sz = Math.max(2, Math.round(2 + p * 3.2));
+    fx.fillStyle = `rgba(${col},${a.toFixed(3)})`;
+    fx.fillRect(Math.round(xx), Math.round(yy), sz, sz);
+    fx.fillStyle = `rgba(${col},${(a * 0.5).toFixed(3)})`;
+    fx.fillRect(Math.round(xx) + sz, Math.round(yy) - 2, Math.max(1, sz - 1), 2);
+  }
+}
+function bmcDrawAmbient(t) {
+  const fx = BMC.els.fx;
+  /* 1) 암상인 앰버 바이저: 펄스 + 스윕 스캔라인 + 센서 LED 매트릭스 점멸 (주기 vp=2.4s) */
+  const a = bmcPm(363, 47), b = bmcPm(447, 163);
+  const vx = Math.round(a.x), vy = Math.round(a.y);
+  const vw = Math.max(6, Math.round(b.x - vx)), vh = Math.max(6, Math.round(b.y - vy));
+  const w = 2 * Math.PI / BMC_AMB.vp;
+  const pulse = 0.5 + 0.5 * Math.sin(w * t - Math.PI / 2);    // 0→1→0
+  fx.save();
+  fx.globalCompositeOperation = 'lighter';
+  fx.fillStyle = `rgba(255,150,44,${(0.035 + 0.05 * pulse).toFixed(3)})`;
+  fx.fillRect(vx - Math.round(vw * 0.45), vy + Math.round(vh * 0.08), Math.round(vw * 1.9), Math.round(vh * 0.84));
+  fx.fillStyle = `rgba(255,168,52,${(0.05 + 0.07 * pulse).toFixed(3)})`;
+  fx.fillRect(vx - Math.round(vw * 0.18), vy + Math.round(vh * 0.12), Math.round(vw * 1.36), Math.round(vh * 0.76));
+  fx.fillStyle = `rgba(255,176,60,${(0.07 + 0.15 * pulse).toFixed(3)})`;
+  fx.fillRect(vx + Math.round(vw * 0.14), vy + Math.round(vh * 0.16), Math.round(vw * 0.72), Math.round(vh * 0.28));
+  fx.fillRect(vx + Math.round(vw * 0.2), vy + Math.round(vh * 0.52), Math.round(vw * 0.6), Math.round(vh * 0.3));
+  const sp = (t / BMC_AMB.vp) % 1, sa = Math.sin(Math.PI * sp);
+  const sy = vy + Math.round(sp * (vh - 2));
+  fx.fillStyle = `rgba(255,232,160,${(0.42 * sa).toFixed(3)})`;
+  fx.fillRect(vx + 2, sy, vw - 4, 2);
+  fx.fillStyle = `rgba(255,214,120,${(0.16 + 0.06 * Math.sin(w * t)).toFixed(3)})`;
+  fx.fillRect(vx + Math.round(vw * 0.3), vy + Math.round(vh * 0.63), Math.round(vw * 0.4), 2);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+    const ph = 2 * Math.PI * (t / (BMC_AMB.vp / 2)) - r * 0.85 - c * 1.9;
+    const bb = Math.max(0, Math.sin(ph));
+    if (bb > 0.35) {
+      fx.fillStyle = `rgba(255,238,170,${(0.55 * bb).toFixed(3)})`;
+      fx.fillRect(vx + Math.round(vw * (0.26 + c * 0.18)), vy + Math.round(vh * (0.24 + r * 0.1)), 2, 2);
+    }
+  }
+  fx.restore();
+
+  /* 2) 도크 경고등 (천장 부착 · 주기 bp=1.6s로 점등) */
+  {
+    const bp = bmcPm(334, 30); const bx = Math.round(bp.x), by = Math.round(bp.y);
+    const p = Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * t / BMC_AMB.bp - Math.PI / 2), 4);
+    fx.save();
+    fx.globalCompositeOperation = 'lighter';
+    if (p > 0.01) {
+      fx.fillStyle = `rgba(255,94,38,${(0.26 * p).toFixed(3)})`; fx.fillRect(bx - 13, by - 9, 26, 18);
+      fx.fillStyle = `rgba(255,120,48,${(0.3 * p).toFixed(3)})`; fx.fillRect(bx - 8, by - 5, 16, 11);
+    }
+    fx.restore();
+    fx.fillStyle = '#101823'; fx.fillRect(bx - 7, by - 4, 14, 4);
+    fx.fillStyle = `rgba(255,84,32,${(0.3 + 0.7 * p).toFixed(3)})`; fx.fillRect(bx - 3, by, 6, 3);
+    fx.fillStyle = `rgba(255,190,120,${(0.15 + 0.8 * p).toFixed(3)})`; fx.fillRect(bx - 1, by, 2, 2);
+  }
+
+  /* 3) 도크 파이프 증기 (위상 슬롯 · 주기 sp=6s) */
+  bmcSteam(t, 476, 62, 10, 50, 30, '176,196,214', 0.42);
+  bmcSteam(t, 342, 52, 8, 42, -18, '168,186,204', 0.34);
+}
+
+/* 바이저 번쩍 (탭 직후 1회) */
+function bmcDrawVisorFlash(dt) {
+  const fx = BMC.els.fx;
+  const a = bmcPm(363, 47), b = bmcPm(447, 163);
+  const vx = Math.round(a.x), vy = Math.round(a.y);
+  const vw = Math.round(b.x - vx), vh = Math.round(b.y - vy);
+  const k = Math.exp(-dt * 8.5) * (dt < 0.05 ? dt / 0.05 : 1);
+  fx.save();
+  fx.globalCompositeOperation = 'lighter';
+  fx.fillStyle = `rgba(255,196,90,${(0.4 * k).toFixed(3)})`;
+  fx.fillRect(vx - Math.round(vw * 0.4), vy - Math.round(vh * 0.08), Math.round(vw * 1.8), Math.round(vh * 1.16));
+  fx.fillStyle = `rgba(255,232,150,${(0.55 * k).toFixed(3)})`;
+  fx.fillRect(vx + 3, vy + Math.round(vh * 0.25), vw - 6, Math.round(vh * 0.5));
+  fx.fillStyle = `rgba(255,255,240,${(0.85 * k).toFixed(3)})`;
+  fx.fillRect(vx + Math.round(vw * 0.22), vy + Math.round(vh * 0.42), Math.round(vw * 0.56), 3);
+  fx.fillRect(vx + Math.round(vw * 0.3), vy + Math.round(vh * 0.3), Math.round(vw * 0.4), 2);
+  fx.restore();
+}
+
+/* ============================ 컨테이너 (ct-cv) ============================ */
+function bmcDrawContainer(now) {
+  const e = BMC.els, ctc = e.ctc, ctWrap = e.ctWrap, ctImg = BMC.ctImg;
+  ctc.clearRect(0, 0, BMC_CT_W, BMC_CT_H);
+  if (!ctWrap.classList.contains('show')) return;
+  if (!(ctImg && ctImg.complete && ctImg.naturalWidth)) return;
+  const t = now / 1000;
+  let jx = 0, dy = 0, ledMode = 'cyan', ledA = 0.5 + 0.5 * Math.sin(2 * Math.PI * t / 1.8 - Math.PI / 2), glowK = 0, pal = null;
+  if (BMC.stage === 'boom' || BMC.stage === 'result') {
+    const bt = now - BMC.boomT0;
+    pal = BMC_PAL[BMC.top] || BMC_PAL.JUNK;
+    if (bt < 210) {
+      jx = Math.round(Math.sin(bt / 18) * 2);           // 잠금 해제 진동
+      ledMode = 'white'; ledA = (bt % 90) < 45 ? 1 : 0.15;
+    } else {
+      ledMode = 'none';
+      const k = Math.min(1, (bt - 210) / 340);
+      dy = Math.round(28 * (1 - Math.pow(1 - k, 3)));   // 뚜껑 상승
+      glowK = Math.min(1, (bt - 210) / 300);
+    }
+  }
+  ctc.save();
+  ctc.translate(jx, 0);
+  if (dy <= 0) {
+    ctc.drawImage(ctImg, 0, 0, 256, 180, 0, BMC_CT_Y0, 256, 180);
+    /* LED 래치 오버레이 (래치 중심 128,72) */
+    ctc.globalCompositeOperation = 'lighter';
+    if (ledMode === 'cyan') {
+      ctc.fillStyle = `rgba(70,210,240,${(0.14 + 0.16 * ledA).toFixed(3)})`; ctc.fillRect(108, 54, 40, 36);
+      ctc.fillStyle = `rgba(120,235,255,${(0.5 + 0.4 * ledA).toFixed(3)})`; ctc.fillRect(118, 64, 20, 16);
+      ctc.fillStyle = `rgba(232,255,255,${(0.72 + 0.28 * ledA).toFixed(3)})`; ctc.fillRect(124, 69, 8, 6);
+    } else if (ledMode === 'white') {
+      ctc.fillStyle = `rgba(255,255,255,${(0.85 * ledA).toFixed(3)})`; ctc.fillRect(104, 50, 48, 44);
+      ctc.fillStyle = `rgba(255,220,150,${(0.55 * ledA).toFixed(3)})`; ctc.fillRect(116, 62, 24, 20);
+    }
+    ctc.globalCompositeOperation = 'source-over';
+  } else {
+    /* 본체(아래) + 열린 내부 빛기둥 + 뚜껑(위로 dy) */
+    ctc.drawImage(ctImg, 0, BMC_CT_SEAM, 256, 180 - BMC_CT_SEAM, 0, BMC_CT_Y0 + BMC_CT_SEAM, 256, 180 - BMC_CT_SEAM);
+    const gyTop = BMC_CT_Y0 + BMC_CT_SEAM - dy, gyBot = BMC_CT_Y0 + BMC_CT_SEAM;
+    const flick = 0.86 + 0.14 * Math.sin(now / 42);
+    const light = pal ? pal.light : '255,243,176', core = pal ? pal.core : '255,255,236';
+    ctc.fillStyle = `rgba(${light},${(0.88 * glowK * flick).toFixed(3)})`;
+    ctc.fillRect(26, gyTop, 204, gyBot - gyTop);
+    ctc.fillStyle = `rgba(${core},${(0.92 * glowK * flick).toFixed(3)})`;
+    ctc.fillRect(82, gyTop, 92, gyBot - gyTop);
+    /* 내부 스파크 (도트) */
+    for (let k = 0; k < 8; k++) {
+      const sx = 34 + k * 25 + Math.round(Math.sin(now / 130 + k * 1.7) * 4);
+      const sy = gyTop + ((k * 7 + Math.round(now / 60)) % Math.max(4, dy));
+      ctc.fillStyle = `rgba(${core},${(0.85 * glowK).toFixed(3)})`;
+      ctc.fillRect(sx, sy, 3, 3);
+    }
+    /* 뚜껑 */
+    ctc.drawImage(ctImg, 0, 0, 256, BMC_CT_SEAM, 0, BMC_CT_Y0 - dy, 256, BMC_CT_SEAM);
+    ctc.fillStyle = `rgba(${core},${(0.8 * glowK).toFixed(3)})`;
+    ctc.fillRect(18, BMC_CT_Y0 - dy + BMC_CT_SEAM - 2, 220, 2);
+  }
+  ctc.restore();
+}
+
+/* ============================ 파티클 / 빛줄기 ============================ */
+function bmcMouthPt() {
+  const e = BMC.els, sr = e.scene.getBoundingClientRect(), r = e.ctWrap.getBoundingClientRect();
+  const kx = BMC_FXW / sr.width, ky = BMC.fxh / sr.height;
+  return { x: (r.left + r.width / 2 - sr.left) * kx,
+           y: (r.top - sr.top + r.height * ((BMC_CT_Y0 + BMC_CT_SEAM - 10) / BMC_CT_H)) * ky };
+}
+function bmcSpawnDust() {
+  const e = BMC.els, sr = e.scene.getBoundingClientRect(), r = e.ctWrap.getBoundingClientRect();
+  const kx = BMC_FXW / sr.width, ky = BMC.fxh / sr.height;
+  const y = (r.bottom - sr.top) * ky - 2;
+  const xl = (r.left - sr.left + r.width * 0.12) * kx, xr = (r.right - sr.left - r.width * 0.12) * kx;
+  for (let i = 0; i < 22; i++) {
+    const left = i % 2 === 0;
+    BMC.burst.push({ x: (left ? xl : xr) + (Math.random() - .5) * 20, y: y - Math.random() * 4,
+      vx: (left ? -1 : 1) * (0.6 + Math.random() * 1.6), vy: -(0.2 + Math.random() * 0.9), g: 0.045,
+      sz: 2 + Math.floor(Math.random() * 3), c: i % 3 ? '140,152,166' : '96,108,122', life: 1.15, dust: true });
+  }
+}
+function bmcSpawnBurst(topG) {
+  const P = BMC_PAL[topG] || BMC_PAL.JUNK;
+  const m = bmcMouthPt();
+  const n = topG === 'SSR' ? 84 : topG === 'SR' ? 66 : topG === 'R' ? 54 : 26;
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.45;
+    const sp = (topG === 'JUNK' ? 1.2 : 2.2) + Math.random() * (topG === 'SSR' ? 5.2 : 3.4);
+    BMC.burst.push({ x: m.x + (Math.random() - .5) * 34, y: m.y + (Math.random() - .5) * 8,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: topG === 'JUNK' ? 0.07 : 0.11,
+      sz: 2 + Math.floor(Math.random() * 3), c: P.ray[Math.floor(Math.random() * P.ray.length)], life: 1 });
+  }
+  if (topG === 'JUNK') {
+    for (let i = 0; i < 18; i++) {
+      BMC.burst.push({ x: m.x + (Math.random() - .5) * 56, y: m.y + (Math.random() - .5) * 6,
+        vx: (Math.random() - .5) * 0.8, vy: -0.5 - Math.random() * 1.2, g: -0.006,
+        sz: 4 + Math.floor(Math.random() * 4), c: i % 2 ? '108,120,133' : '141,153,166', life: 1.5, smoke: true });
+    }
+  }
+}
+function bmcPixelRay(x, y, ang, L, w, col, a) {
+  const fx = BMC.els.fx, dx = Math.cos(ang), dy = Math.sin(ang);
+  const steps = Math.max(1, Math.round(L / 3));
+  for (let s = 0; s < steps; s++) {
+    const k = 1 - s / steps;
+    const aa = a * Math.pow(k, 0.75) * (0.8 + 0.2 * Math.sin(s * 1.3 + ang * 9));
+    if (aa < 0.02) continue;
+    const d = s * 3;
+    const px = Math.round(x + dx * d), py = Math.round(y + dy * d);
+    const ww = Math.max(1, Math.round(w * (0.4 + 0.6 * k)));
+    fx.fillStyle = `rgba(${col},${aa.toFixed(3)})`;
+    fx.fillRect(px - (ww >> 1), py - (ww >> 1), ww, ww);
+  }
+}
+function bmcDrawBoom(now) {
+  if (BMC.boomT0 < 0) return;
+  const e = BMC.els, fx = e.fx;
+  const bt = now - BMC.boomT0 - 360;                 // 빛줄기는 폭발 시점(360ms)부터
+  if (bt < 0) return;
+  const topG = BMC.top, P = BMC_PAL[topG] || BMC_PAL.JUNK;
+  const m = bmcMouthPt();
+  const grow = Math.min(1, bt / 300);
+  const eg = 1 - Math.pow(1 - grow, 3);
+  const fade = Math.max(0, 1 - Math.max(0, bt - 1000) / 1600);
+  const alive = 0.35 + 0.65 * fade;
+  fx.save();
+  fx.globalCompositeOperation = 'lighter';
+  if (topG === 'JUNK') {
+    for (let k = -1; k <= 1; k++) {
+      const ang = -Math.PI / 2 + k * 0.17 + Math.sin(now / 760 + k * 1.3) * 0.025;
+      const L = Math.min(BMC.fxh * 0.46, 40 + eg * BMC.fxh * 0.34) * alive;
+      bmcPixelRay(m.x, m.y, ang, L, 5, k === 0 ? '168,180,193' : '118,130,144', 0.3 * alive + 0.1);
+    }
+  } else {
+    const RAYS = topG === 'SSR' ? 13 : topG === 'SR' ? 11 : 9;
+    for (let i = 0; i < RAYS; i++) {
+      const u = (i + 0.5) / RAYS;
+      const ang = -Math.PI / 2 + (u - 0.5) * (topG === 'SSR' ? 1.34 : 1.18) + Math.sin(now / 900 + i * 1.7) * 0.028;
+      const wob = 0.82 + 0.18 * Math.sin(now / 260 + i * 2.3);
+      const L = (i % 3 === 0 ? 1 : i % 3 === 1 ? 0.8 : 0.62) * BMC.fxh * 0.68 * eg * wob * alive;
+      bmcPixelRay(m.x, m.y, ang, L, (i % 2 === 0) ? 3 : 2, P.ray[i % P.ray.length], (i % 2 ? 0.46 : 0.78) * alive);
+    }
+    for (let j = 0; j < 3; j++) {
+      const k = (j - 1) * 0.13;
+      const L = BMC.fxh * 0.72 * eg * (0.9 + 0.1 * Math.sin(now / 210 + j * 2 * Math.PI / 3)) * alive;
+      bmcPixelRay(m.x, m.y, -Math.PI / 2 + k, L, 6, P.light, 0.5 * alive);
+    }
+    if (topG === 'SSR' || topG === 'SR') {
+      const N = topG === 'SSR' ? 16 : 9;
+      for (let i = 0; i < N; i++) {
+        const ph = ((now / 1000) * 0.7 + i / N) % 1;
+        const sx = m.x + Math.sin(i * 2.4) * BMC_FXW * 0.32;
+        const sy = m.y - 12 - ph * BMC.fxh * 0.55;
+        const a = Math.sin(Math.PI * ph) * 0.85 * alive;
+        fx.fillStyle = `rgba(${P.ray[1]},${a.toFixed(3)})`;
+        fx.fillRect(Math.round(sx), Math.round(sy), 2, 2);
+        fx.fillStyle = `rgba(${P.ray[0]},${(a * 0.7).toFixed(3)})`;
+        fx.fillRect(Math.round(sx) - 2, Math.round(sy), 1, 2); fx.fillRect(Math.round(sx) + 3, Math.round(sy), 1, 2);
+        fx.fillRect(Math.round(sx), Math.round(sy) - 2, 2, 1); fx.fillRect(Math.round(sx), Math.round(sy) + 3, 2, 1);
+      }
+    }
+  }
+  fx.restore();
+}
+function bmcDrawParticles(dt) {
+  const fx = BMC.els.fx;
+  for (let i = BMC.burst.length - 1; i >= 0; i--) {
+    const p = BMC.burst[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += p.g * dt;
+    p.life -= (p.dust ? 0.03 : p.smoke ? 0.012 : 0.022) * dt;
+    if (p.life <= 0) { BMC.burst.splice(i, 1); continue; }
+    const a = Math.min(1, p.life) * (p.dust ? 0.5 : p.smoke ? 0.42 : 1);
+    fx.fillStyle = `rgba(${p.c},${a.toFixed(3)})`;
+    const s = Math.round(p.sz);
+    fx.fillRect(Math.round(p.x), Math.round(p.y), s, s);
+    if (!p.dust && !p.smoke) {
+      fx.fillStyle = `rgba(${p.c},${(a * 0.5).toFixed(3)})`;
+      fx.fillRect(Math.round(p.x) - 1, Math.round(p.y) - 1, s + 2, s + 2);
+    }
+  }
+}
+
+/* ============================ 메인 rAF 루프 ============================ */
+function bmcLoop(now) {
+  if (!G.bmCine || !BMC.els || !document.getElementById('bmcine')) { BMC.raf = 0; return; }
+  BMC.raf = requestAnimationFrame(bmcLoop);
+  const e = BMC.els, fx = e.fx;
+  const dt = Math.min(2.5, Math.max(0.4, (now - BMC.lastNow) / 16.667 || 1));
+  BMC.lastNow = now;
+  fx.clearRect(0, 0, BMC_FXW, BMC.fxh);
+  const t = (now - BMC.t0) / 1000;
+
+  /* 앰비언트 (호흡 + 바이저 + 경고등 + 증기) — 전부 연속 주기 함수 */
+  e.bgIdle.style.transform = 'translateY(' + (Math.sin(2 * Math.PI * t / BMC_AMB.brp) * 1.5).toFixed(2) + 'px) scale(1.008)';
+  bmcDrawAmbient(t);
+  const fdt = (now - BMC.visorT) / 1000;
+  if (fdt >= 0 && fdt < 0.45) bmcDrawVisorFlash(fdt);
+
+  bmcDrawContainer(now);
+  if (BMC.boomT0 > 0) bmcDrawBoom(now);
+  bmcDrawParticles(dt);
+}
+
+/* ============================ 오픈 / 닫기 ============================ */
+function bmCineHtml(n) {
+  const ten = (+n === 10);
+  return '<div class="scene" id="scene" data-st="idle">'
+    + '<img class="bg-idle" id="bg-idle" alt="" draggable="false">'
+    + '<div class="bg-scan"></div>'
+    + '<canvas id="fx-cv"></canvas>'
+    + '<div class="ct-wrap" id="ct-wrap"><canvas id="ct-cv" width="256" height="232"></canvas></div>'
+    + '<div class="hud-top"><div class="hud-tag"><i></i>GRAVEYARD-09 // 도크 09-B · 암시장' + (ten ? ' · 10연뽑' : '') + '</div>'
+    + '<button type="button" class="hud-x" id="bmc-x" aria-label="닫기">✕</button></div>'
+    + '<div class="sub-ov" id="sub-ov"></div>'
+    + '<div class="tap-hint" id="tap-hint">▶ 터치하여 암상인과 거래</div>'
+    + '<div class="seal-ov" id="seal-ov"><div class="seal-track" id="seal-track"><div class="seal-fill" id="seal-fill"></div>'
+    + '<div class="seal-txt">밀어서 보안 봉인 해제 →</div><div class="seal-knob" id="seal-knob">»</div></div></div>'
+    + '<div class="hud-bot"><div class="cine-cap" id="cine-cap">우주기지 도크 구석… 인더스트리얼 암상인이 카운터에 기대어 있다.</div>'
+    + '<div class="hud-act"><button type="button" class="btn sm" id="btn-skip">건너뛰기</button>'
+    + '<button type="button" class="btn sm" id="btn-close">닫기</button></div></div>'
+    + '<div id="flash-ov"></div>'
+    + '<div class="result-ov" id="result-ov"></div>'
+    + '</div>';
+}
+function bmCineStart(n) {
+  n = (+n === 10) ? 10 : 1;
+  if (!U || !U.meta) return;
+  if (G.bmCine) return;   /* 이미 개봉 중이면 중복 실행 금지 */
+  const cost = n === 10 ? BM_COST10 : BM_COST1;
+  if ((U.meta.shards | 0) < cost) { G.bmMsg = '파편이 부족합니다. (' + cost + ' 파편 필요 · 보유 ' + (U.meta.shards | 0) + ')'; sfx('bad'); render(); return; }
+  const old = document.getElementById('bmcine'); if (old) old.remove();
+  BMC.n = n; BMC.res = null; BMC.items = []; BMC.top = 'JUNK'; BMC.burst = []; BMC.drag = false;
+  BMC.stage = 'idle'; BMC.visorT = -1e9; BMC.boomT0 = -1e9;
+  G.bmCine = { n, stage: 'idle', grade: '', res: null };
+  G.bmMsg = '';
+  render();   /* 시네마틱이 열려 있는 동안에는 이전 결과 카드를 숨긴다 */
+  const ov = document.createElement('div');
+  ov.id = 'bmcine'; ov.className = 'on'; ov.setAttribute('data-n', String(n));
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+  ov.innerHTML = bmCineHtml(n);
+  document.body.appendChild(ov);
+  BMC.els = bmcEls(); if (!BMC.els) return;
+  const e = BMC.els;
+  e.bgIdle.src = 'img/fx/bm_idle.png';
+  if (!BMC.ctImg) { BMC.ctImg = new Image(); BMC.ctImg.src = 'img/fx/bm_container.png'; }
+  if (e.ctc) e.ctc.imageSmoothingEnabled = false;
+  e.ctWrap.classList.remove('show', 'dropping', 'landed');
+  e.scene.classList.remove('shake');
+  e.sealOv.classList.remove('on');
+  e.subOv.classList.remove('on'); e.subOv.textContent = '';
+  e.flashOv.style.opacity = '0';
+  e.resultOv.className = 'result-ov'; e.resultOv.innerHTML = '';
+  e.tapHint.style.display = 'block';
+  bmcResetKnob();
+  e.cap.textContent = '우주기지 도크 구석… 인더스트리얼 암상인이 카운터에 기대어 있다.';
+  bmcBind();
+  bmcResize();
+  BMC.t0 = performance.now(); BMC.lastNow = BMC.t0;
+  bmcStartAmbient();
+  BMC.raf = requestAnimationFrame(bmcLoop);
+  /* 움직임 줄임(rm) 모드: 연출을 건너뛰고 잠시 뒤 자동으로 봉인 해제 단계 → 개봉 */
+  if (document.documentElement.classList.contains('rm')) {
+    bmcT(() => { if (BMC.stage === 'idle') bmcSkipToSeal(); bmcT(() => { if (BMC.stage === 'seal') bmcTriggerExplosion(); }, 260); }, 650);
+  }
+}
+function bmCineCleanup() {
+  bmcClearTimers();
+  if (BMC.raf) { cancelAnimationFrame(BMC.raf); BMC.raf = 0; }
+  bmcStopAmbient();
+  BMC.drag = false;
+  const ov = document.getElementById('bmcine'); if (ov) ov.remove();
+  BMC.els = null; BMC.res = null; BMC.items = []; BMC.stage = 'idle';
+}
+function bmCineClose() {
+  bmCineCleanup();
+  G.bmCine = null;
+  G.bmScroll = 1;
+  render();
+}
+
+/* ============================ 바인딩 (iOS 터치 · tap-hint pointer-events:auto) ============================ */
+function bmcBind() {
+  const e = BMC.els; if (!e) return;
+  e.scene.addEventListener('click', () => { if (BMC.stage === 'idle') bmcStartDeal(); });
+  e.scene.addEventListener('touchend', (ev) => {
+    if (BMC.stage === 'idle' && !(ev.target && ev.target.closest && ev.target.closest('button'))) bmcStartDeal();
+  }, { passive: true });
+  e.tapHint.style.pointerEvents = 'auto';
+  e.tapHint.style.cursor = 'pointer';
+  e.tapHint.addEventListener('click', (ev) => { ev.stopPropagation(); if (BMC.stage === 'idle') bmcStartDeal(); });
+  const bx = e.ov.querySelector('#bmc-x');
+  if (bx) bx.addEventListener('click', (ev) => { ev.stopPropagation(); bmCineClose(); });
+  const bc = e.ov.querySelector('#btn-close');
+  if (bc) bc.addEventListener('click', (ev) => { ev.stopPropagation(); bmCineClose(); });
+  const bs = e.ov.querySelector('#btn-skip');
+  if (bs) bs.addEventListener('click', (ev) => { ev.stopPropagation(); bmcSkipToSeal(); });
+  e.sealOv.addEventListener('click', (ev) => ev.stopPropagation());
+  e.resultOv.addEventListener('click', (ev) => ev.stopPropagation());
+  /* 봉인 드래그 — 끝까지 밀면(86%+) 개봉 확정 */
+  e.sealKnob.addEventListener('pointerdown', (ev) => {
+    if (BMC.stage !== 'seal') return;
+    if (document.documentElement.classList.contains('rm')) { bmcTriggerExplosion(); return; }
+    BMC.drag = true;
+    BMC.startX = ev.clientX - (parseInt(e.sealKnob.style.left) || 3) + 3;
+    try { e.sealKnob.setPointerCapture(ev.pointerId); } catch (_) {}
+  });
+  e.sealKnob.addEventListener('pointermove', (ev) => bmcOnSealMove(ev.clientX));
+  e.sealKnob.addEventListener('pointerup', () => { if (BMC.drag) { BMC.drag = false; bmcResetKnob(); } });
+  e.sealKnob.addEventListener('pointercancel', () => { if (BMC.drag) { BMC.drag = false; bmcResetKnob(); } });
+}
+function bmcResetKnob() {
+  const e = BMC.els; if (!e) return;
+  if (e.sealKnob) e.sealKnob.style.left = '3px';
+  if (e.sealFill) e.sealFill.style.width = '0px';
+}
+function bmcOnSealMove(cx) {
+  if (!BMC.drag || BMC.stage !== 'seal' || !BMC.els) return;
+  const e = BMC.els;
+  const maxW = e.sealTrack.clientWidth - e.sealKnob.clientWidth - 6;
+  const dx = Math.max(0, Math.min(maxW, cx - BMC.startX));
+  e.sealKnob.style.left = (3 + dx) + 'px';
+  e.sealFill.style.width = (dx + 24) + 'px';
+  if (dx >= maxW * 0.86) { BMC.drag = false; bmcTriggerExplosion(); }
+}
+
+/* ============================ 1) 거래 시작: 바이저 번쩍 + 5종 랜덤 대사 타이핑 ============================ */
+function bmcStartDeal() {
+  if (BMC.stage !== 'idle' || !BMC.els) return;
+  const e = BMC.els;
+  bmcSetStage('deal');
+  bmcBeep(880, 0.06, 'square', 0.07);
+  bmcT(() => bmcBeep(1170, 0.05, 'square', 0.06), 70);
+  e.tapHint.style.display = 'none';
+  BMC.visorT = performance.now();
+  e.cap.textContent = '암상인이 바이저로 화물을 스캔한다…';
+  const line = BMC_LINES[Math.floor(Math.random() * BMC_LINES.length)];
+  e.subOv.textContent = ''; e.subOv.classList.add('on');
+  let idx = 0;
+  bmcT(() => {
+    if (BMC.stage !== 'deal') return;
+    BMC.typeIv = setInterval(() => {
+      if (BMC.stage !== 'deal') { clearInterval(BMC.typeIv); BMC.typeIv = 0; return; }
+      idx++;
+      e.subOv.textContent = line.slice(0, idx);
+      if (line[idx - 1] && line[idx - 1] !== ' ') bmcBeep(idx < 8 ? 170 : 145, 0.045, 'square', 0.05);
+      if (idx >= line.length) { clearInterval(BMC.typeIv); BMC.typeIv = 0; bmcT(bmcAfterLine, 380); }
+    }, 55);
+  }, 380);
+}
+function bmcAfterLine() {
+  if (BMC.stage !== 'deal' || !BMC.els) return;
+  BMC.els.cap.textContent = '암상인이 카운터 위로 밀수 컨테이너를 내려놓는다…';
+  bmcDropContainer();
+}
+
+/* ============================ 2) 컨테이너 낙하 → 착지 → 봉인 등장 ============================ */
+function bmcDropContainer() {
+  const e = BMC.els; if (!e) return;
+  e.ctWrap.classList.add('show');
+  e.ctWrap.classList.remove('landed');
+  void e.ctWrap.offsetWidth;
+  e.ctWrap.classList.add('dropping');
+  bmcT(bmcLandContainer, 520);
+}
+function bmcLandContainer() {
+  if (BMC.stage !== 'deal' || !BMC.els) return;
+  const e = BMC.els;
+  e.ctWrap.classList.remove('dropping');
+  e.ctWrap.classList.add('landed');
+  e.scene.classList.remove('shake'); void e.scene.offsetWidth; e.scene.classList.add('shake');
+  bmcPlayLand();
+  bmcSpawnDust();
+  e.cap.textContent = '메탈 밀수 컨테이너가 카운터에 착지했다.';
+  bmcT(bmcShowSeal, 240);
+}
+function bmcShowSeal() {
+  if (BMC.stage !== 'deal' && BMC.stage !== 'idle') return;
+  bmcClearTimers();
+  bmcSetStage('seal');
+  const e = BMC.els; if (!e) return;
+  e.subOv.classList.remove('on');
+  bmcResetKnob();
+  e.sealOv.classList.add('on');
+  e.cap.textContent = '메탈 밀수 컨테이너의 보안 봉인을 밀어서 해제하세요.';
+}
+function bmcSkipToSeal() {
+  if (BMC.stage === 'seal' || BMC.stage === 'boom' || BMC.stage === 'result') return;
+  bmcClearTimers();
+  const e = BMC.els; if (!e) return;
+  e.tapHint.style.display = 'none';
+  e.ctWrap.classList.add('show');
+  e.ctWrap.classList.remove('dropping');
+  e.ctWrap.classList.add('landed');
+  bmcShowSeal();
+}
+
+/* ============================ 3) 뽑기 확정 & 개봉 연출 ============================ */
+function bmcItemView(x) {
+  const grade = (x.kind === 'junk') ? 'JUNK' : (x.rar || 'R');
+  let img = '', txt = '', sw = '#8794a1', desc = '';
+  if (x.kind === 'junk') { img = 'img/junk/' + x.id + '.png'; desc = x.d || ''; }
+  else {
+    const c = COS_MAP[x.id]; desc = (c && c.d) || '';
+    if (x.cat === 'av') img = 'img/av/' + x.id + '.png';
+    else if (x.cat === 'shp') { if (c && c.img) img = c.img; else sw = (c && c.c) || sw; }
+    else if (x.cat === 'tit') txt = '<span class="rtxt" style="color:' + (COS_RAR[x.rar] || '#dce3ec') + '">' + esc(x.n) + '</span>';
+  }
+  const isNew = x.res === 'new';
+  const tag = isNew ? (x.kind === 'junk' ? '도감 NEW' : 'NEW') : ('중복 +' + (x.refund | 0) + ' 파편');
+  return { g: grade, n: x.n, d: desc, img, txt, sw, tag, isNew };
+}
+function bmcCardHtml(it, small, i) {
+  const P = BMC_PAL[it.g] || BMC_PAL.JUNK;
+  const fd = small ? (i * 110) + 'ms' : '140ms';
+  const mid = it.img ? ('<img src="' + it.img + '" alt="">')
+    : (it.txt || ('<span class="rsw" style="background:linear-gradient(135deg,' + it.sw + ',#0a0f15)"></span>'));
+  const stars = P.stars ? '<span class="rstars">' + P.stars + '</span>' : '';
+  const tag = '<div class="rtag' + (it.isNew ? ' new' : '') + '">' + esc(it.tag) + '</div>';
+  return '<div class="rcard ' + (small ? 'sm' : 'big') + ' g-' + it.g + '"><div class="rcard-in" style="--fd:' + fd + '">'
+    + '<div class="rcard-face rcard-back">?</div>'
+    + '<div class="rcard-face rcard-front">'
+    + '<div class="rhead"><span class="rgrade">' + it.g + '</span><span class="rlab">' + P.label + '</span>' + stars + '</div>'
+    + '<div class="rimg">' + mid + '</div>'
+    + '<div class="rname">' + esc(it.n) + '</div>'
+    + (small ? '' : (it.d ? '<div class="rdesc">' + esc(it.d) + '</div>' : ''))
+    + tag
+    + '</div></div></div>';
+}
+function bmcTriggerExplosion() {
+  if (BMC.stage !== 'seal' || !BMC.els) return;
+  bmcClearTimers();
+  /* 봉인이 뜯긴 순간 뽑기를 확정한다(파편 차감·junkCnt 누적·업적 지급은 bmDraw 안에서 처리) */
+  const res = bmDraw(BMC.n, undefined, { quiet: true, defer: true });
+  if (!res) { bmCineClose(); return; }
+  const e = BMC.els;
+  BMC.res = res;
+  BMC.items = (res.items || []).map(bmcItemView);
+  BMC.top = (!res.grade || res.grade === 'junk') ? 'JUNK' : res.grade;
+  if (G.bmCine) { G.bmCine.grade = res.grade || 'junk'; G.bmCine.res = res; }
+  const P = BMC_PAL[BMC.top] || BMC_PAL.JUNK;
+  bmcSetStage('boom');
+  e.sealOv.classList.remove('on');
+  e.subOv.classList.remove('on');
+  bmcStopAmbient();
+  BMC.boomT0 = performance.now();
+  e.cap.textContent = P.cap;
+  bmcPlayUnlock();
+  bmcT(() => {
+    if (BMC.stage !== 'boom' || !BMC.els) return;
+    e.flashOv.style.background = P.flash;
+    e.flashOv.style.opacity = BMC.top === 'JUNK' ? '0.26' : '0.82';
+    bmcT(() => { if (BMC.els) BMC.els.flashOv.style.opacity = '0'; }, 110);
+    e.scene.classList.remove('shake'); void e.scene.offsetWidth; e.scene.classList.add('shake');
+    bmcPlayOpen(BMC.top);
+    bmcSpawnBurst(BMC.top);
+  }, 360);
+  bmcT(() => { if (BMC.stage === 'boom') bmcShowResult(); }, 1020);
+}
+function bmcShowResult() {
+  if (!BMC.res || !BMC.els) { bmCineClose(); return; }
+  bmcSetStage('result');
+  const e = BMC.els, res = BMC.res, top = BMC.top, P = BMC_PAL[top] || BMC_PAL.JUNK;
+  e.resultOv.className = 'result-ov on g-' + top;
+  e.resultOv.style.setProperty('--rj', P.rj);
+  let html = '';
+  if (BMC.n === 1) {
+    html += '<div class="rtitle">암시장 개봉 결과 · 1회</div>'
+      + '<div class="rsingle">' + bmcCardHtml(BMC.items[0], false, 0) + '</div>';
+  } else {
+    html += '<div class="rtitle">암시장 개봉 결과 · 10연</div>'
+      + '<div class="rgrid">' + BMC.items.map((it, i) => bmcCardHtml(it, true, i)).join('') + '</div>';
+  }
+  html += '<div class="rsum">NEW <b>' + (res.newN | 0) + '</b>종 · 도감 <b>' + (res.junkNewN | 0) + '</b>종 · 중복 환급 <b>+' + (res.dupRefund | 0) + '</b> 파편 · 꽝 환급 <b>+'
+    + (res.junkRefund | 0) + '</b> 파편 · 잔여 파편 <b>' + (res.after | 0) + '</b></div>';
+  html += '<button type="button" class="btn pri result-ok lock" id="bmc-ok">확인</button>';
+  e.resultOv.innerHTML = html;
+  e.resultOv.scrollTop = 0;
+  BMC.items.forEach((it, i) => bmcT(() => bmcPlayPop(it.g, i), (BMC.n === 1 ? 200 : i * 110) + 40));
+  const ok = e.resultOv.querySelector('#bmc-ok');
+  if (ok) ok.addEventListener('click', (ev) => { ev.stopPropagation(); bmCineClose(); });
+  bmcT(() => { const b = e.resultOv.querySelector('#bmc-ok'); if (b) b.classList.remove('lock'); }, 160 + 110 * (BMC.n - 1) + 420);
+}
 /* [SCRAP AUDIO ENGINE : START] */
 /* ============================================================
  * 🔊 GRAVEYARD-09 오디오 엔진 (2026-12-22 다크 산업 SF 전면 업그레이드)
@@ -4275,6 +5640,26 @@ function mergeMetaServer(cur, srv) {
   /* v2.1.0 Phase 6: 도감 보상 수령 기록은 합집합 — 한 번 받은 항목이 서버 응답으로 다시 미수령이 되지 않게 한다 */
   out.cdxPaid = Array.from(new Set([...(cur.cdxPaid || []), ...(srv.cdxPaid || [])].filter(x => typeof x === 'string')));
   out.dockTut = Math.max(cur.dockTut | 0, srv.dockTut | 0);
+  /* v2.1.0 Phase 16: 코스메틱 보유·장착(cos·cosEq) · 잡동사니 도감(junk·junkDone)을 합집합/최대값으로 보존 */
+  out.cos = Array.from(new Set([...(Array.isArray(cur.cos) ? cur.cos : []), ...(Array.isArray(srv.cos) ? srv.cos : [])].filter((x) => typeof x === 'string' && COS_MAP[x] && cosVisible(COS_MAP[x]))));
+  out.cosEq = {};
+  for (const k of ['av', 'tit', 'shp']) {
+    const v = [(cur.cosEq && cur.cosEq[k]), (srv.cosEq && srv.cosEq[k])].find((id) => typeof id === 'string' && COS_MAP[id] && COS_MAP[id].cat === k && out.cos.includes(id));
+    out.cosEq[k] = v || '';
+  }
+  out.junk = Array.from(new Set([...(Array.isArray(cur.junk) ? cur.junk : []), ...(Array.isArray(srv.junk) ? srv.junk : [])].filter((x) => typeof x === 'string' && JUNK_MAP[x])));
+  out.junkDone = Math.max(cur.junkDone | 0, srv.junkDone | 0);
+  /* v2.1.0 Phase 20: 잡동사니 누적 카운트(junkCnt) — 항목별 최대값, 도감에 있는 잡동사니는 최소 1 */
+  out.junkCnt = {};
+  for (const src of [cur.junkCnt, srv.junkCnt]) {
+    if (!src || typeof src !== 'object') continue;
+    for (const id of Object.keys(src)) {
+      if (!JUNK_MAP[id]) continue;
+      const v = Math.max(0, Math.min(1e9, src[id] | 0));
+      if (v > (out.junkCnt[id] | 0)) out.junkCnt[id] = v;
+    }
+  }
+  for (const id of out.junk) if (!(out.junkCnt[id] > 0)) out.junkCnt[id] = 1;
   out.mast = Object.assign({}, cur.mast || {});
   for (const k in (srv.mast || {})) out.mast[k] = Math.max(out.mast[k] | 0, srv.mast[k] | 0);
   /* 해금 직업·도감·단말 기록·층 기록은 합집합 */
@@ -4899,7 +6284,8 @@ function clearFxLater(ms) {
     if (G.fx) {
       G.fx = null;
       G.fxSkill = 0;                 // 스킬 이펙트 표시 해제
-      if (G.mode === 'combat') render();
+      /* v2.1.0 Phase 14: 처치 지연 중 재렌더 생략 — innerHTML 재삽입으로 .enemy-dead(enemyDie) 애니메이션이 재시작되는 것을 막는다 */
+      if (G.mode === 'combat' && !(C && C.winPend)) render();
     }
   }, ms);
 }
@@ -4935,6 +6321,47 @@ function playFx(kind) {
   clearFxLater(PFX_HOLD_MS);
   fxOverlayShow(kind);               // v2.1.0 Phase 12: GIF는 #pfx 오버레이에서 독립 재생
   if (kind === 'crit' || kind === 'stagger' || kind === 'perfect') shakeScreen();
+}
+/* =====================================================================
+ * v2.1.0 Phase 15 — 치명타 CRITICAL! 텍스트 팝업 (#critpop.crit-pop)
+ *  · 평타·스킬 치명타에서 crit.gif(playFx('crit')) 대신 .stage 위 중앙 상단(z-index:77)에
+ *    노란 픽셀풍 "CRITICAL!" 텍스트를 700ms 동안 톡 튀어올렸다 사라지게 한다.
+ *  · document.body 에 직접 붙는 고정 레이어라 #s-game.innerHTML 재렌더에도 끊기지 않는다.
+ *  · rm(움직임 줄임) 모드에서는 표시하지 않는다.
+ *  · cancelEnemyTurn()(keepAwake 가 아닐 때)이 전투 종료·도주·사망 시 잔여 팝업을 정리한다.
+ * ===================================================================== */
+const CRITPOP_MS = 700;
+function clearCritPop() {
+  if (G && G.critPopT) { clearTimeout(G.critPopT); G.critPopT = 0; }
+  const o = document.getElementById('critpop');
+  if (o && o.parentNode) o.parentNode.removeChild(o);
+}
+function critPopShow() {
+  if (document.documentElement.classList.contains('rm')) return;   // 움직임 줄임: 팝업 생략
+  clearCritPop();
+  const el = document.createElement('div');
+  el.id = 'critpop'; el.className = 'crit-pop'; el.setAttribute('aria-hidden', 'true');
+  el.textContent = 'CRITICAL!';
+  document.body.appendChild(el);
+  const place = () => {
+    try {
+      const st = document.querySelector('#s-game .stage');
+      const r = st ? st.getBoundingClientRect() : null;
+      if (r && r.width > 0 && r.height > 0) {
+        el.style.left = Math.round(r.left + r.width / 2) + 'px';
+        el.style.top = Math.round(r.top + r.height * 0.22) + 'px';
+        el.style.fontSize = Math.max(22, Math.min(38, Math.round(r.width * 0.16))) + 'px';
+      } else {
+        el.style.left = '50%'; el.style.top = '22%';
+      }
+    } catch (x) {}
+  };
+  place();
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(place);
+  G.critPopT = setTimeout(() => {
+    G.critPopT = 0;
+    if (el.parentNode) el.parentNode.removeChild(el);
+  }, CRITPOP_MS);
 }
 function fxLayer(){
   if(!G.fx)return'';const k=G.fx;const W=inner=>'<div class="fxw fx-'+k+'">'+inner+'</div>';
@@ -5004,11 +6431,29 @@ function bagOrder(){
   return ix.sort((a,b)=>cmp(a,b)||a-b)}
 /* 함선: 128x88 페이퍼돌 PNG 5장(img/ship/{id}.png)을 그대로 겹쳐 조립 — e→h→c→w→n */
 const SHIPW=128,SHIPH=88,SHIPORD=['e','h','c','w','n'];
+/* v2.1.0 Phase 20: 전용 풀 함선 스킨 2종 정의
+ * v2.4.0: 5부위 분할 레이어(skin_{skin}_{slot}.png)를 장착한 부위만 순서대로(e→h→c→w→n) 겹쳐 그린다.
+ *  · 유저가 현재 장착 중인 부위(e/h/c/w/n)에 해당하는 레이어 PNG만 그린다 — 장착하지 않은 부위는 그리지 않는다.
+ *  · v2.1.0 Phase 21의 실루엣 마스킹(Canvas 합성)은 제거했다. */
+const SHIP_FULL={shp_itasha:'skin_itasha',shp_flesh:'skin_flesh'};
 function shipPartId(eq,k){const id=eq&&eq[k];return partOk(id)&&id[0]===k?id:null}
-function shipSvg(eq,enh,w){
+function shipSvg(eq,enh,w,opt){
   eq=eq||{};enh=enh||{};
   w=Math.round(w||320);const h=Math.round(w*SHIPH/SHIPW);
-  let o='<div class="shipbox" style="width:'+w+'px;height:'+h+'px">';
+  /* v2.1.0 Phase 16: 장착한 함선 도색 스킨(.shp_*)을 .shipbox 에 붙여 CSS 필터로 도색한다
+   * v2.1.0 Phase 20: 스킨은 '현재 유저의 함선'(eq === U.ship.eq)에만 적용한다.
+   *  · 갤러리 타인의 함선(opt.other 또는 다른 eq 객체)· 튜토리얼 샘플은 기본 shipSvg 유지. */
+  const self=!(opt&&opt.other)&&!!(U&&U.ship&&eq===U.ship.eq);
+  const skin=(self&&U.meta&&U.meta.cosEq&&typeof U.meta.cosEq.shp==='string'&&COS_MAP[U.meta.cosEq.shp]&&COS_MAP[U.meta.cosEq.shp].cat==='shp')?U.meta.cosEq.shp:'';
+  const ids=SHIPORD.map(k=>shipPartId(eq,k));
+  /* v2.4.0: 고정 풀스킨은 장착 중인 부위의 전용 레이어(skin_{skin}_{slot}.png)만 순서대로(e→h→c→w→n) 겹친다 */
+  if(skin&&SHIP_FULL[skin]){
+    let o='<div class="shipbox shp_full '+skin+'" data-skin="'+skin+'" style="width:'+w+'px;height:'+h+'px">';
+    for(let i=0;i<SHIPORD.length;i++){const id=ids[i];if(!id)continue;const e=(enh[id]|0);
+      o+='<img class="sl'+(e>=3?' enh':'')+'" src="img/ship/'+SHIP_FULL[skin]+'_'+SHIPORD[i]+'.png" alt="" draggable="false">';}
+    return o+'</div>';
+  }
+  let o='<div class="shipbox'+(skin?' '+skin:'')+'" style="width:'+w+'px;height:'+h+'px">';
   for(const k of SHIPORD){const id=shipPartId(eq,k);if(!id)continue;const e=(enh[id]|0);
     o+='<img class="sl'+(e>=3?' enh':'')+'" src="img/ship/'+id+'.png" alt="" draggable="false">';}
   return o+'</div>'}
@@ -5046,7 +6491,7 @@ function galCard(){
   if(g.busy)h+='<div class="dim">불러오는 중…</div>';
   else if(g.err)h+='<div class="dim">갤러리를 불러올 수 없습니다.</div>';
   else if(!g.rows.length)h+='<div class="dim" style="font-size:13px">아직 등록된 함선이 없습니다. 첫 번째가 되어 보세요.</div>';
-  else h+=g.rows.map(x=>'<div class="prow"><div>'+shipSvg(x.eq,x.enh,Math.min(240,innerWidth-80))+'</div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><b>'+esc(x.n)+(x.l?' <span class="grn">항해자</span>':'')+'</b><span class="dim">'+shipScore(x.eq,x.enh)+'점 · 최고 '+(x.b|0)+'층 · 클리어 '+(x.w|0)+((x.d|0)>15?' · <span style="color:#7ff3ff;font-weight:700">심층 F'+(x.d|0)+'</span>':'')+'</span></div></div>').join('');
+  else h+=g.rows.map(x=>'<div class="prow"><div>'+shipSvg(x.eq,x.enh,Math.min(240,innerWidth-80),{other:true})+'</div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><b>'+esc(x.n)+(x.l?' <span class="grn">항해자</span>':'')+'</b><span class="dim">'+shipScore(x.eq,x.enh)+'점 · 최고 '+(x.b|0)+'층 · 클리어 '+(x.w|0)+((x.d|0)>15?' · <span style="color:#7ff3ff;font-weight:700">심층 F'+(x.d|0)+'</span>':'')+'</span></div></div>').join('');
   return h+'</div>'}
 function loadGal(sort){
   G.gal={rows:(G.gal&&G.gal.rows)||[],sort:sort||'t',busy:true};
@@ -5061,9 +6506,11 @@ async function shipShow(){
   if(G.screen==='hub')render()}
 function makePng(){
   const sh=U.ship,m=U.meta,nick=SESS?SESS.nick:'게스트';
+  /* v2.4.0: 고정 풀스킨 장착 시 장착 부위의 전용 레이어(skin_{skin}_{slot}.png)로 PNG 카드를 만든다 */
+  const fskin=(U.meta&&U.meta.cosEq&&SHIP_FULL[U.meta.cosEq.shp])?SHIP_FULL[U.meta.cosEq.shp]:'';
   const parts=SHIPORD.map(k=>[k,shipPartId(sh.eq,k)]).filter(x=>x[1]);
   const ims=parts.map(([k,id])=>{const im=new Image();im._id=id;im._ok=false;
-    im.onload=()=>{im._ok=true;pnDone()};im.onerror=()=>{pnDone()};im.src='img/ship/'+id+'.png';return im});
+    im.onload=()=>{im._ok=true;pnDone()};im.onerror=()=>{pnDone()};im.src='img/ship/'+(fskin?(fskin+'_'+k):id)+'.png';return im});
   let done=0,fin=false;const total=ims.length;
   function pnDone(){
     if(fin||++done<total)return;fin=true;
@@ -5395,7 +6842,7 @@ function addShock(t){C.sh=Math.max(C.sh||0,t||3);say(C.e.n+jiga(C.e.n)+' 감전�
 /* v2.0.5 Phase2 — 상태이상 시너지 '과부하 폭발':
  *  · 화염(C.sb)과 감전(C.sh)이 동시에 걸려 있으면 1회 발동(즉시 추가 피해 + 브레이크 +1 + 로그).
  *  · 둘 중 하나라도 풀리면(C.ovl 해제) 다시 발동할 수 있다. */
-function overloadCheck(){if(!C||!C.e)return;const e=C.e;if(!(C.sh>0)||!(C.sb>0)){C.ovl=0;return}if(C.ovl||e.hp<=0)return;C.ovl=1;const d=Math.max(3,Math.round(e.mhp*0.12));e.hp=Math.max(0,e.hp-d);C.hit=true;sfx('crit');playFx('crit');say('과부하 폭발! 화염과 감전이 반응해 '+d+' 추가 피해.','y');if(e.hp>0)checkBossPhase2();if(e.hp>0&&e.bkM&&!C.stun)addBreak(1,'ovl')}
+function overloadCheck(){if(!C||!C.e)return;const e=C.e;if(!(C.sh>0)||!(C.sb>0)){C.ovl=0;return}if(C.ovl||e.hp<=0)return;C.ovl=1;const d=Math.max(3,Math.round(e.mhp*0.12));e.hp=Math.max(0,e.hp-d);C.hit=true;sfx('crit');fxOverlay('critflash');critPopShow();/* v2.1.0 Phase 15: crit.gif 대신 CRITICAL! 텍스트 팝업 */say('과부하 폭발! 화염과 감전이 반응해 '+d+' 추가 피해.','y');if(e.hp>0)checkBossPhase2();if(e.hp>0&&e.bkM&&!C.stun)addBreak(1,'ovl')}
 function addBleed(n){C.bl=Math.min(3,(C.bl||0)+n);C.blt=3;say(C.e.n+jiga(C.e.n)+' 출혈한다. (x'+C.bl+')','r')}
 function corrode(n){let c=0;for(let i=0;i<n;i++){if(C.e.df>0){C.e.df--;C.cr=(C.cr||0)+1;c++}}if(c)say(C.e.n+'의 장갑이 부식된다. (방어 -'+(C.cr||0)+')','g');return c}
 /* v2.1.0 Phase 8: ms 인자를 주면 그 시간만큼 플래시를 유지한다(적 고유 스킬은 750ms). 기본 520ms. */
@@ -5428,15 +6875,20 @@ function breakBar(){const e=C&&C.e;if(!e||!e.bkM)return'';let h='<div class="bkg
  *  · 예고(eskPrep) : EN이 MAX까지 차서 newIntent()가 고유 스킬을 예약한 상태.
  *                    (예약 시 e.en 은 0으로 소모되므로 C.intent 로 판정한다)
  *                    → EN 바는 금색/보라 MAX(.en-max), 인텐트는 [ ⚡ 고유 스킬 ] 배지 + 보라/앰버 테두리(.intent.esk)
- *  · 발동(eskCast) : enemyTurn() 1박자에서 컷인 배너(.esk-cutin)를 750ms 동안 표시하고,
- *                    적 고유 스킬 전용 픽셀 GIF 이펙트(.esk-fxov → img/fx/efx_*.gif)를
- *                    16프레임(0.80s) 1회 크게 재생한다.
- *                    (v2.1.0 Phase 10: 기존 CSS 그라데이션 오버레이 제거)
- *                    속성별 SFX·화면 플래시·흔들림도 여기서 연동한다.
+ *  · 발동(eskPrepFx / eskImpactFx) : v2.1.0 Phase 15 — 1박자 예고와 2박자 적중을 분리했다.
+ *                    1박자(enemyTurn, 0~550ms)는 컷인 배너(.esk-cutin, 850ms)·준비 모션·충전음만.
+ *                    2박자(enemyTurnResolve 시작, ~550ms)에 적 고유 스킬 전용 픽셀 GIF 이펙트
+ *                    (.esk-fxov → img/fx/efx_*.gif, 16프레임 0.80s · 1050ms 유지)와 속성 SFX·
+ *                    화면 플래시(850ms)·흔들림을 터뜨린다.
  * ============================================================ */
 const ESK_KEYS=['toxic','thorns','cell','flame','acid','absorb','jamwide','aim','over','double'];
-const ESK_DUR=750;   // 컷인 배너 유지 시간(ms)
-const ESK_PIX_DUR=900;   // 픽셀 GIF 이펙트 유지 시간(ms) — 16프레임 × 50ms = 800ms + 여유 (v2.1.0 Phase 13: 860 → 900)
+/* v2.1.0 Phase 15 — 1박자 예고 / 2박자 적중 분리 타이밍 */
+const ESK_CAST_MS=850;       // 1박자 컷인 배너 유지 시간(ms) — 2박자 적중(550ms) 뒤까지 컷인이 남아 있다
+const ESK_DUR=ESK_CAST_MS;   // (호환) 예전 이름 — 컷인 배너 유지 시간
+const ESK_PREP_MS=550;       // 1박자 대기 — 고유 스킬 예고(컷인·준비 모션·충전음) 후 적중까지(ms)
+const ESK_IMPACT_MS=1050;    // 2박자 픽셀 GIF 유지 시간(ms) — 16프레임 × 50ms = 800ms + 여유
+const ESK_FLASH_MS=850;      // 2박자 속성 화면 플래시 유지 시간(ms)
+const ESK_PIX_DUR=900;   // (호환) 픽셀 GIF 기본 유지 시간(ms) — eskPixelFx(key) 두 번째 인자 생략 시
 const ESK={
   toxic:  {ic:'☠',t:'맹독 분사!',       sfx:'poison', flash:'poisonflash', fx:'efx_toxic'},
   thorns: {ic:'✱',t:'강화 가시 방벽!',   sfx:'shield', fx:'efx_thorns'},
@@ -5453,24 +6905,36 @@ const ESK={
 const ESK_FX=Object.fromEntries(ESK_KEYS.map(k=>[k,ESK[k].fx]));
 /* 고유 스킬 예고 중인가? (마비로 행동 불가가 아니고 현재 인텐트가 고유 스킬이면 참) */
 function eskPrep(){return !!(C&&C.e&&!C.stun&&ESK_KEYS.indexOf(C.intent)>=0)}
-/* 고유 스킬 발동 연출 — 컷인 배너·속성 이펙트를 G.esk 에 걸고 750ms 뒤 자동 해제 */
-function eskCast(it,e){
+/* =====================================================================
+ * v2.1.0 Phase 15 — 적 고유 스킬 1박자 예고 / 2박자 적중 분리
+ *  · 1박자 eskPrepFx(it) : enemyTurn() 0~550ms. 컷인 배너(G.esk = it, 850ms)·준비 모션(G.enWind = 1)·
+ *                          충전음(sfx('charge'))만 — 픽셀 GIF·속성 플래시·속성 효과음·피해는 아직 없다.
+ *  · 2박자 eskImpactFx(it): enemyTurnResolve() 시작(실제 적중 순간, ~550ms). 픽셀 GIF(1050ms 유지)·
+ *                          속성 효과음·속성 화면 플래시(850ms)·흔들림을 실제 적중 순간에 터뜨린다.
+ * ===================================================================== */
+function eskPrepFx(it,e){
   const m=ESK[it];if(!m)return;
   if(G.eskT){clearTimeout(G.eskT);G.eskT=0}
   G.esk=it;
   const seq=(G.eskSeq=(G.eskSeq||0)+1);
-  try{sfx(m.sfx)}catch(x){}                 // 속성별 효과음 (toxic→poison, flame→fire, absorb→drain ...)
-  if(m.flash)fxOverlay(m.flash,ESK_DUR);    // 속성별 화면 플래시 (750ms)
-  if(m.shake)shakeScreen();                 // 강한 흔들림 (flame·aim·over·double)
-  eskPixelFx(m.fx);                         // 전용 픽셀 GIF 이펙트 (16프레임 1회 · DOM 재생성)
+  try{sfx('charge')}catch(x){}             // 1박자 예고 충전음 (속성 효과음 toxic→poison 등은 2박자 적중 시)
   G.eskT=setTimeout(()=>{
     G.eskT=0;
     if(G.eskSeq!==seq)return;
     G.esk=null;
     if(G.mode==='combat'&&C)render();
-  },ESK_DUR);
+  },ESK_CAST_MS);
 }
-/* 컷인 배너 HTML — 적 카드/스테이지 위에 큼직하게 750ms 표시 */
+function eskImpactFx(it,e){
+  const m=ESK[it];if(!m)return;
+  try{sfx(m.sfx)}catch(x){}                 // 속성별 효과음 (toxic→poison, flame→fire, absorb→drain ...)
+  if(m.flash)fxOverlay(m.flash,ESK_FLASH_MS);   // 속성별 화면 플래시 (850ms)
+  if(m.shake)shakeScreen();                     // 강한 흔들림 (flame·aim·over·double)
+  eskPixelFx(m.fx,ESK_IMPACT_MS);               // 전용 픽셀 GIF 이펙트 (16프레임 1회 · 1050ms 유지 · DOM 재생성)
+}
+/* 호환용: 옛 이름 eskCast 는 1박자 예고(eskPrepFx)를 가리킨다. */
+function eskCast(it,e){return eskPrepFx(it,e)}
+/* 컷인 배너 HTML — 적 카드/스테이지 위에 큼직하게 850ms 표시 */
 function eskCutinHtml(){
   const k=G.esk,m=k&&ESK[k];if(!m)return '';
   return '<div class="esk-cutin esk-'+k+'" aria-live="polite">'
@@ -5817,16 +7281,15 @@ function dealToEnemy(d, crit, label) {
     if (!R.skD) R.skD = {};
     R.skD[C.lastSk] = (R.skD[C.lastSk] || 0) + d;
   }
-  /* 치명타 연출 — 2026-12-22 변경:
-   *  · 일반 공격(평타)의 치명타는 예전처럼 crit.gif + 화면 플래시 + 히트스톱 + 진동.
-   *  · 스킬 사용 중(G.fxSkill=1)에 치명타가 터지면 스킬 전용 GIF를 그대로 두고
-   *    플래시·히트스톱·진동만 덧입혀, 1스킬 이펙트가 crit.gif에 덮여 사라지지 않게 했다.
-   */
+  /* 치명타 연출 — v2.1.0 Phase 15: crit.gif(playFx('crit')) 제거 → 노란 "CRITICAL!" 텍스트 팝업.
+   *  · 평타 치명타: #pfx GIF 없이 화면 플래시 + 히트스톱 + 진동 + #critpop("CRITICAL!") 700ms.
+   *  · 스킬 치명타: 스킬 GIF(#pfx, z75) 위에 #critpop(z77) 텍스트만 깔끔하게 겹친다.
+   *    (playFx('crit')를 부르지 않으므로 crit.gif가 스킬 GIF를 덮어쓰지 않는다.) */
   if (crit) {
     fxOverlay('critflash');
     hitStop();
-    if (G.fxSkill) shakeScreen();
-    else playFx('crit');
+    shakeScreen();
+    critPopShow();
   }
   if (!C.rv) {
     C.rv = 1;
@@ -5902,12 +7365,13 @@ function playerAct(a,idx,slot){
  *    · v2.1.0 Phase 13: 이번 행동에서 스킬(G.fxSkill) 또는 치명타·브레이크(G.fx crit/break/stagger) GIF 가 뜨면
  *      1,050ms 기다려 GIF 가 끝난 뒤 적 턴을 시작한다.
  *    · 보스 2페이즈 각성(G.p2Cut)이 터진 턴이면 1,550ms 우선 (.p2-cutin 1500ms · efx_awake 1480ms 유지).
- *  · enemyTurn() 1박자 : 고유 스킬 컷인 또는 짧은 준비 모션만 표시 — 피해는 아직 없다
- *  · 450ms 뒤 2박자 : enemyTurnResolve() 가 실제 적중·피해·상태이상을 적용
- *  · 적용 후 450ms 여운(고유 스킬 발동 턴은 880ms) : 피해/로그를 먼저 그려 보여 준 뒤 endEnemyTurn() → MY TURN 복귀
+ *  · enemyTurn() 1박자 : 고유 스킬이면 컷인·충전음(eskPrepFx) + 준비 모션만 — 피해는 아직 없다
+ *  · 450ms(고유 스킬은 550ms) 뒤 2박자 : enemyTurnResolve() 가 고유 스킬 픽셀 GIF·속성 플래시(eskImpactFx)를
+ *    터뜨리고 실제 적중·피해·상태이상을 적용
+ *  · 적용 후 450ms 여운(고유 스킬 발동 턴은 v2.1.0 Phase 15: 1100ms) : 피해/로그를 먼저 그려 보여 준 뒤 endEnemyTurn() → MY TURN 복귀
  *  · 예약 타이머는 enemyTurnT 하나를 쓰고, 사망·승리·도주 시 cancelEnemyTurn() 이 전부 정리한다.
  * ============================================================ */
-const TURN_PRE_MS=700, TURN_SKILL_MS=1050, TURN_P2_MS=1550, TURN_ESK_MS=880, TURN_HIT_MS=450, TURN_AFTER_MS=450, TURN_RM_MS=80;
+const TURN_PRE_MS=700, TURN_SKILL_MS=1050, TURN_P2_MS=1550, TURN_ESK_MS=1100, TURN_HIT_MS=450, TURN_AFTER_MS=450, TURN_RM_MS=80;
 function turnDelay(ms){return document.documentElement.classList.contains('rm')?TURN_RM_MS:ms}
 function rmDelay(){return turnDelay(TURN_PRE_MS)}
 function cancelEnemyTurn(keepAwake){
@@ -5921,7 +7385,7 @@ function cancelEnemyTurn(keepAwake){
   /* v2.1.0 Phase 12: #pfx GIF 오버레이·종료 타이머도 keepAwake 가 아닐 때만 정리한다.
    * queueEnemyTurn() → cancelEnemyTurn(true) 는 방금 시작한 플레이어/적 공격 GIF를 그대로 이어 재생하고,
    * 전투 종료·도주·사망·이탈·새 전투 시작에서는 G.fx 상태와 함께 깔끔히 지운다. */
-  if(!keepAwake){if(C)C.eskCast=0;if(G&&G.fxT){clearTimeout(G.fxT);G.fxT=0}if(G){G.fx=null;G.fxSkill=0}clearFxOverlay()}
+  if(!keepAwake){if(C)C.eskCast=0;if(G&&G.fxT){clearTimeout(G.fxT);G.fxT=0}if(G){G.fx=null;G.fxSkill=0}clearFxOverlay();clearCritPop()}
 }
 function enemyTurnTimer(ms,fn){
   /* 적 턴 타이머만 교체한다 — 컷인(G.esk) 상태는 건드리지 않는다 (cancelEnemyTurn 과 분리) */
@@ -5932,10 +7396,11 @@ function queueEnemyTurn(){
   if(!C||G.mode!=='combat'||C.winPend)return;
   cancelEnemyTurn(true);      /* 이전 연출·타이머 잔여 정리 (방금 뜬 보스 각성 컷인·efx_awake 는 유지) */
   C.busy=true;C.phase='enemy';render();
-  /* v2.1.0 Phase 13: 연출 길이에 맞춰 적 턴 진입 대기를 고른다 — 각성(1550) > 스킬·치명타 GIF(1050) > 기본(700). */
+  /* v2.1.0 Phase 13: 연출 길이에 맞춰 적 턴 진입 대기를 고른다 — 각성(1550) > 스킬 GIF(1050) > 기본(700).
+   * v2.1.0 Phase 15: 평타 치명타는 crit.gif 대신 700ms 텍스트 팝업(#critpop)이라 기본 대기(700ms)로 충분하다. */
   let wait=TURN_PRE_MS;
   if(G.p2Cut)wait=TURN_P2_MS;
-  else if(G.fxSkill||G.fx==='crit'||G.fx==='break'||G.fx==='stagger')wait=TURN_SKILL_MS;
+  else if(G.fxSkill||G.fx==='break'||G.fx==='stagger')wait=TURN_SKILL_MS;
   enemyTurnTimer(wait,()=>{if(C&&G.mode==='combat'&&C.e&&C.e.hp>0&&!C.winPend)enemyTurn()});
 }
 function tickPoisonC(){
@@ -5948,7 +7413,8 @@ function tutNextIntent(){
   C.tutNext=s===1?'heavy':s===2?'guard':s===3?'crush':null;
 }
 /* v2.1.0 Phase 8: 적중/피해/로그를 먼저 화면에 보여 주고 450ms 여운 뒤 endEnemyTurn() 으로 MY TURN 복귀
- * v2.1.0 Phase 13: 적 고유 스킬 발동 턴(C.eskCast)은 efx_*.gif(0.80s)·컷인(0.75s)이 끝나도록 880ms 여운을 준다. */
+ * v2.1.0 Phase 15: 적 고유 스킬 발동 턴(C.eskCast)은 efx_*.gif(0.80s, 오버레이 1.05s 유지)가 끝까지
+ * 다 재생된 뒤 MY TURN 으로 돌아가도록 TURN_ESK_MS=1100ms 여운을 준다. */
 function finishEnemyTurnPaced(){
   if(!C)return;
   persist();
@@ -5985,29 +7451,33 @@ function selfDestruct(){
   if(R.tut&&(G.tutStep|0)<4)G.tutStep=4;
   persist();render();
 }
-/* 적 턴 1박자 — 준비 모션/고유 스킬 컷인만 띄우고 450ms 뒤 enemyTurnResolve() 로 적중을 넘긴다. */
+/* 적 턴 1박자 — 준비 모션/고유 스킬 예고만 띄우고, 450ms(고유 스킬 550ms) 뒤 enemyTurnResolve() 로 적중을 넘긴다.
+ * v2.1.0 Phase 15: 고유 스킬은 1박자에서 eskPrepFx(컷인 배너 850ms + 준비 모션 + 충전음)만 실행하고,
+ * 픽셀 GIF·속성 플래시·속성 효과음·흔들림·피해는 2박자(enemyTurnResolve 시작)로 넘긴다. */
 function enemyTurn(){
   if(!C||G.mode!=='combat')return;
   C.busy=true;C.phase='enemy';
   const e=C.e,it=C.intent;
-  /* v2.1.0 Phase 8: 일반 공격·스킬 모두 준비 모션(.stage.en-wind)을 먼저 보여 준다.
-   * 고유 스킬은 컷인(.esk-cutin)·속성 이펙트·속성 SFX 를 1박자에서 함께 발동한다. */
+  /* v2.1.0 Phase 8: 일반 공격·스킬 모두 준비 모션(.stage.en-wind)을 먼저 보여 준다. */
   G.enWind=1;
-  /* v2.1.0 Phase 13: 고유 스킬 발동 턴 표시 — finishEnemyTurnPaced() 가 880ms 여운을 고른다. */
+  /* v2.1.0 Phase 15: 고유 스킬 발동 턴 표시 — 1박자 550ms 예고, finishEnemyTurnPaced() 가 1100ms 여운을 고른다. */
   C.eskCast=(!C.stun&&ESK_KEYS.indexOf(it)>=0)?1:0;
-  if(C.eskCast)eskCast(it,e);
+  if(C.eskCast)eskPrepFx(it,e);
   render();
-  /* 2박자(450ms 뒤): 실제 적중·피해·상태이상 적용 */
-  enemyTurnTimer(TURN_HIT_MS,()=>{
+  /* 2박자(일반 450ms · 고유 스킬 550ms 뒤): 실제 적중·피해·상태이상 적용 + 고유 스킬 적중 연출 */
+  enemyTurnTimer(C.eskCast?ESK_PREP_MS:TURN_HIT_MS,()=>{
     G.enWind=0;
     if(C&&G.mode==='combat'&&C.e&&C.e.hp>0&&!C.winPend)enemyTurnResolve();
   });
 }
-/* 적 턴 2박자 — 기존 enemyTurn() 본문. 피해 적용 후 finishEnemyTurnPaced() 로 450ms 여운 뒤 MY TURN 복귀. */
+/* 적 턴 2박자 — 기존 enemyTurn() 본문. 피해 적용 후 finishEnemyTurnPaced() 로 450ms 여운 뒤 MY TURN 복귀.
+ * v2.1.0 Phase 15: 시작 직후(실제 적중 순간) 고유 스킬 턴이면 eskImpactFx 로 픽셀 GIF·속성 플래시·효과음·흔들림을 터뜨린다. */
 function enemyTurnResolve(){
   if(!C||G.mode!=='combat')return;
   C.busy=true;C.phase='enemy';
   const e=C.e,st=stats(),it=C.intent;let fresh=false;
+  /* 2박자 적중 연출 — 고유 스킬 픽셀 GIF(1050ms 유지)·속성 효과음·속성 플래시(850ms)·흔들림 */
+  if(C.eskCast)eskImpactFx(it,e);
   /* v2.1.0 Phase 3 — 수문장·보스 기믹 스킬 판정 플래그 */
   const g5crush=!!(e.t==='boss'&&e.p2&&e.fl===5&&it==='crush'&&(e.crushCd|0)<=1);
   const g8blast=!!(isG8(e)&&it==='blast'&&e.charge===1);
@@ -6090,7 +7560,7 @@ function enemyTurnResolve(){
       if(C.pg){d=Math.max(1,Math.round(d*(it==='crush'?0.6:0.4)));if(hasRel('plate'))d=Math.max(1,d-2);if(cg)C.gd=0}
       /* EOD 방폭 헬름(u7): 강타·파쇄 강타·집속포 피해 25% 경감 */
       if(hasUni(7)&&(it==='heavy'||it==='crush'||it==='blast'))d=Math.max(1,Math.round(d*0.75));
-      R.hp-=d;dealt+=d;G.hurt=true;attacked=true;if(!R.hurtBy)R.hurtBy={};R.hurtBy[e.n]=(R.hurtBy[e.n]||0)+d;R.lastBy=e.n;if(C.pg)playFx('guard');fxOverlay('hurtflash');
+      R.hp-=d;dealt+=d;G.hurt=true;attacked=true;if(!R.hurtBy)R.hurtBy={};R.hurtBy[e.n]=(R.hurtBy[e.n]||0)+d;R.lastBy=e.n;if(C.pg)playFx('guard');/* v2.1.0 Phase 15: 고유 스킬 턴은 속성 플래시(m.flash)가 hurtflash에 덮이지 않게 생략 */if(!C.eskCast)fxOverlay('hurtflash');
       sfx(it==='blast'?'blast':'hurt');say(e.n+'의 '+(g5crush?'압착 강타':(INM[it]||'공격'))+'! '+d+' 피해'+(g5crush?' (방어 무시!)':gNcrush?' (방어 50% 무시!)':g8blast?' (집속포 — 방어 60% 무시!)':'')+(cg?' (파쇄 — 방어 40% 경감)':C.pg?' (방어)':'')+'.','r');
       if(cg)say('방어 자세가 무너졌다. (다음 스킬 EN 할인 소실)','r');
       if(hasRel('valve')){const rf=Math.max(1,Math.round(d*0.4));e.hp=Math.max(1,e.hp-rf);say('역류 밸브가 '+rf+' 피해를 되돌렸다.','c')}
@@ -6160,32 +7630,58 @@ function enemyTurnResolve(){
   if(!e.tut&&e.men&&e.hp>0)e.en=Math.min(e.men,(e.en||0)+1);
   tutNextIntent();newIntent();finishEnemyTurnPaced();
 }
-/* 2026-12-22 v2.0.2 QA P2 수정 — 처치 일격(막타)의 스킬·브레이크 이펙트 GIF 유지 */
-const WIN_FX_DELAY_MS = 420;   // GIF를 최소 380ms 이상 보여 주기 위한 안전 지연(ms)
-let winDelayT = 0;             // 승리 전환 지연 타이머 id
+/* =====================================================================
+ * v2.1.0 Phase 14 — 처치 일격(막타) 이펙트·사망 연출을 충분히 재생한 뒤 승리 전환
+ *  · 기존 WIN_FX_DELAY_MS = 420 은 막타 스킬 GIF(#pfx, 0.8~1.0초)가 절반도 나오기 전에
+ *    winCombatNow() → cancelEnemyTurn() 이 #pfx 를 지워 버렸다.
+ *  · 이제 rm(움직임 줄임) 이 아니면 GIF 유무와 무관하게 처치 연출을 기다린다.
+ *      - 스킬/치명타 막타 : WIN_SKILL_DELAY_MS 1350ms
+ *        (0~1020ms 막타 #pfx GIF 온전히 재생 → 780ms 무렵부터 적 사망 연출 시작 → 1350ms 승리 전환)
+ *      - 일반 막타(무GIF) : WIN_HIT_DELAY_MS 950ms
+ *        (타격 + 320ms 뒤 시작한 적 사망 연출 550ms 감상 후 승리 전환)
+ *  · 지연 중에는 C.winPend=1 · C.busy=true · C.phase='player' 로 버튼 연타·중복 호출을 잠근다.
+ *  · 보조 타이머 winDieT 가 C.dying=1·사망음(cry(e,true))·render() 로 .enemy-dead 연출을 시작한다.
+ * ===================================================================== */
+const WIN_SKILL_DELAY_MS = 1350;   // 스킬/치명타 막타: #pfx GIF(1020ms) + 사망 연출 후 승리 전환(ms)
+const WIN_HIT_DELAY_MS = 950;      // 일반 막타: 타격 + 사망 연출(550ms) 후 승리 전환(ms)
+const WIN_DIE_SKILL_MS = 780;      // 스킬/치명타 막타: 막타 GIF가 충분히 터진 뒤 사망 연출 시작(ms)
+const WIN_DIE_HIT_MS = 320;        // 일반 막타: 타격 직후 사망 연출 시작(ms)
+let winDelayT = 0;                 // 승리 전환 지연 타이머 id
+let winDieT = 0;                   // 적 사망 연출(.enemy-dead) 시작 타이머 id
 function cancelWinDelay() {
   if (winDelayT) { clearTimeout(winDelayT); winDelayT = 0; }
+  if (winDieT) { clearTimeout(winDieT); winDieT = 0; }
 }
 /* 처치 일격으로 전투를 끝낼 때 호출된다.
- *  · 막타에 GIF 이펙트(G.fx ∈ FXGIF)가 살아 있고 움직임 줄임(rm)이 아니면,
- *    그 프레임(처치 일격 GIF + 0 HP 게이지)을 먼저 그려 최소 420ms 유지한 뒤 실제 승리 처리를 한다.
- *  · 지연 중에는 C.winPend=1 로 잠가 버튼 연타·중복 처리를 막고, 타이머가 풀리면 winCombatNow() 를 실행한다.
- *  · GIF가 없거나 rm 모드면 기존처럼 즉시 처리한다. */
+ *  · rm(움직임 줄임) 모드면 기존처럼 즉시 winCombatNow().
+ *  · 아니면 처치 연출을 지연한다: 막타 GIF·타격 프레임을 먼저 그려 보여 주고,
+ *    winDieT 뒤에 C.dying=1 + 사망음 + render() 로 .enemy-dead 붕괴 연출을 붙인 뒤,
+ *    winDelayT 뒤에 winCombatNow() 로 승리 전환한다. */
 function winCombat() {
   if (!C) return;
   if (C.winPend) return;                       // 이미 지연 승리 처리가 예약돼 있으면 중복 호출 무시
-  const gifFx = !!(G.fx && FXGIF[G.fx]) && !document.documentElement.classList.contains('rm');
-  if (gifFx) {
-    C.winPend = 1; C.busy = true; C.phase = 'player';   /* v2.0.5 Phase2: 지연 중 버튼 잠금 */
-    if (G.mode === 'combat') render();         // 처치 일격 이펙트를 먼저 화면에 반영
-    cancelWinDelay();
-    winDelayT = setTimeout(() => {
-      winDelayT = 0;
-      if (C && C.winPend && G.mode === 'combat') winCombatNow();   // 안전 가드: 상태가 바뀌었으면 실행하지 않는다
-    }, WIN_FX_DELAY_MS);
-    return;
-  }
-  winCombatNow();
+  const rmMode = document.documentElement.classList.contains('rm');
+  if (rmMode) { winCombatNow(); return; }
+  const skillFinisher = !!(G.fxSkill || G.fx === 'crit' || G.fx === 'break' || G.fx === 'stagger' || (G.fx && FXGIF[G.fx]));
+  const delayMs = skillFinisher ? WIN_SKILL_DELAY_MS : WIN_HIT_DELAY_MS;
+  const dieMs = skillFinisher ? WIN_DIE_SKILL_MS : WIN_DIE_HIT_MS;
+  C.winPend = 1; C.busy = true; C.phase = 'player';   /* v2.0.5 Phase2 + Phase 14: 지연 중 버튼 잠금 */
+  C.dying = 0; C.deadCryPlayed = 0;
+  if (G.mode === 'combat') render();         // 처치 일격 이펙트·0 HP 게이지를 먼저 화면에 반영
+  cancelWinDelay();
+  const e = C.e;
+  winDieT = setTimeout(() => {
+    winDieT = 0;
+    if (!C || !C.winPend || G.mode !== 'combat') return;   // 안전 가드: 상태가 바뀌었으면 실행하지 않는다
+    C.dying = 1;
+    C.deadCryPlayed = 1;
+    cry(e, true);                              // 적 사망음(전용 _death → 공용 death 폴백)
+    render();                                  // 정적 DOM 재사용 유지 — 스프라이트 <img> 에 .enemy-dead 만 추가
+  }, dieMs);
+  winDelayT = setTimeout(() => {
+    winDelayT = 0;
+    if (C && C.winPend && G.mode === 'combat') winCombatNow();   // 안전 가드: 상태가 바뀌었으면 실행하지 않는다
+  }, delayMs);
 }
 /* 실제 전투 승리 처리 (기존 winCombat 본문 유지 + 지연 타이머 정리) */
 function winCombatNow() {
@@ -6195,7 +7691,7 @@ function winCombatNow() {
   /* v2.0.5 Phase1 — 처치 카운터(|K)를 시드에 섞는다.
    *  같은 방에서 대규모 출몰·추가 전투가 이어져도 드랍·골드가 매 전투 고유하게 생성된다(중복 드랍 수정). */
   const kc=(R.kills|0),sk=R.seed+'|F'+R.floor+'|K'+kc;
-  const r=rngFrom(sk+'|D'+id);cry(e,true);
+  const r=rngFrom(sk+'|D'+id);if(!C.deadCryPlayed)cry(e,true);   /* v2.1.0 Phase 14: 지연 구간에서 이미 사망음을 재생했으면 중복 호출하지 않는다 */
   say(e.n+jreul(e.n)+' 처치했다!','g');
   /* 경보 단계 비례 파편 보너스: 경보가 높아 적이 강해진 만큼 승리 보상도 커진다 (+15%/단계) */
   const alMul=1+0.15*alSt();
@@ -6667,7 +8163,7 @@ function pkPick(i){
 function svBar(n,v,c){const low=v<=30;return'<div class="svi'+(low?' low':'')+(v<=0?' zero':'')+'"><span>'+n+' '+Math.round(v)+'</span><div class="svb"><i style="width:'+v+'%;background:'+(low?'#d64545':c)+'"></i></div></div>'}
 function bar(v,m,cls){return'<div class="bar '+(cls||'')+'"><i style="width:'+Math.max(0,Math.min(100,v/m*100))+'%"></i></div>'}
 function render(){
-  if(U&&U.meta)achPay(true);   /* v2.0.5 Phase2: 기존 달성 업적 1회 소급 지급 + 신규 달성분 누락 방지 */
+  if(U&&U.meta){ syncAdminCos(); achPay(true); }   /* v2.4.0: 운영자 전용 코스메틱 자동 보유 후 업적 지급(v2.0.5 Phase2 소급 지급 포함) */
   if(G.screen!=='title')ttTitleStop();   // 타이틀을 벗어나면 REC 타임코드·로그 스트림 타이머 정리
   for(const s of['title','hub','game'])$('#s-'+s).hidden=G.screen!==s;
   // v2.0.4 사망 화면: 암전(black) 단계에서만 완전 검은 고정 패널(#s-game.dscreen) — 글리치 중에는 마지막 게임 화면 유지
@@ -6713,6 +8209,10 @@ function noticeHtml() {
   NOTICES.forEach((n, i) => {
     const isNew = i === 0;   // NOTICES는 최신순이므로 첫 항목이 최신 공지
     h += '<section class="notice' + (isNew ? ' latest' : '') + '">'
+       + '<div class="notice-op">'
+         + '<img class="notice-op-av" src="img/av/av_miguel.png" alt="운영자" width="26" height="26" draggable="false">'
+         + '<span class="notice-op-badge">운영자</span>'
+       + '</div>'
        + '<div class="notice-head">'
          + '<span class="notice-ver">' + esc(n.ver) + '</span>'
          + '<span class="notice-date">' + esc(n.date) + '</span>'
@@ -7082,7 +8582,7 @@ function codexHtml(){
   };
   const nB=Object.values(BASE).reduce((a,b)=>a+b.length,0),nC=Object.keys(CONS).length,nZ=ESET.length*4,nU=UNI.length,done=ACH.filter(a=>a.ok(m)).length;
   const TERM_ALL=LOGS.length+TERM_TOTAL;
-  const tabs=[['m','몬스터',c.m.length+'/'+(ENEMIES.length+3)],['i','아이템',c.i.length+'/'+(nU+nZ+nB+nC)],['e','이벤트',c.e.length+'/'+(EVENTS.length+1)],['r','유물',(c.r||[]).length+'/'+Object.keys(REL).length],['t','단말 기록',((m.logs||[]).length+(m.term||[]).length)+'/'+TERM_ALL],['a','업적',done+'/'+ACH.length]];
+  const tabs=[['m','몬스터',c.m.length+'/'+(ENEMIES.length+3)],['i','아이템',c.i.length+'/'+(nU+nZ+nB+nC)],['e','이벤트',c.e.length+'/'+(EVENTS.length+1)],['r','유물',(c.r||[]).length+'/'+Object.keys(REL).length],['t','단말 기록',((m.logs||[]).length+(m.term||[]).length)+'/'+TERM_ALL],['a','업적',done+'/'+ACH.length],['j','잡동사니',(Array.isArray(m.junk)?m.junk:[]).length+'/'+JUNK_POOL.length]];
   let h='<div class="ctabs">'+tabs.map(([k,n,v])=>'<button class="'+(T===k?'pri':'')+'" data-act="ctab" data-t="'+k+'">'+n+'<small>'+v+'</small></button>').join('')+'</div>';
   /* 상단 미수령 보상 일괄 받기 바 — 미수령이 없으면 비활성 + "모든 보상 수령 완료" */
   h+='<div class="cdxbar">'
@@ -7112,6 +8612,8 @@ function codexHtml(){
     h+='<div class="card"><div class="dim" style="font-size:11px">겪은 이벤트만 등록됩니다 · 금색 [받기] 라벨을 누르면 수령, 수령한 카드는 상세 보기</div><div class="cdxg">'+EVENTS.map((e,i)=>cell(c.e.includes(i),evImg(i),e.n,'e',i,' evc')).join('')+cell(c.e.includes(99),'<span style="font-size:26px;color:var(--grn)">!</span>',EV_RESCUE.n,'e',99,' evc')+'</div></div>';
   }else if(T==='t'){
     h+=termCodexHtml();
+  }else if(T==='j'){
+    h+=junkCodexHtml();
   }else{
     h+='<div class="card"><div class="dim" style="font-size:11px">달성하면 영구 보너스 + 파편(1회)</div>'+ACH.slice().sort((a,b)=>(b.ok(m)?1:0)-(a.ok(m)?1:0)).map(a=>{const on=a.ok(m),pk=Object.keys(a.p);return'<div class="ach'+(on?' on':'')+'"><span class="ck">'+(on?'✔':'□')+'</span><div><b style="font-weight:400">'+a.n+'</b> <span class="dim">'+a.d+'<span class="'+(on?'grn':'dim')+'">'+(pk.length?pk.map(k=>PK[k]+(k==='shard'?Math.round(a.p[k]*100)+'%':a.p[k])).join(', '):'칭호')+(a.sc?' · 파편 +'+a.sc:'')+'</span></div></div>'}).join('')+'</div>';
   }
@@ -8164,9 +9666,11 @@ function renderHub(){
   if(G.intro!=null){$('#s-hub').innerHTML='';renderCine();return}
   if(ITM)introStop();
   if(G.tut!=null){$('#s-hub').innerHTML=pagedHtml(TUT,G.tut,'TUTORIAL','tnext','tskip');return}
-  const TT={sortie:'출격',daily:'일일 던전',ship:'함선 정비',codex:'도감 · 업적',gal:'갤러리',upg:'영구 강화',rec:'기록 · 설정'};
+  const TT={sortie:'출격',daily:'일일 던전',ship:'함선 정비',codex:'도감 · 업적',gal:'갤러리',upg:'영구 강화',cos:'커스터마이징 보관함',rec:'기록 · 설정'};
   const pg=TT[G.hv]?G.hv:'dock';
-  const sub='<div class="sub">'+nick+' · 파편 <b class="acc">'+m.shards+'</b> · 최고 '+m.best+'층 · 도전 '+m.runs+' · 클리어 '+m.wins+(U.ship.launched?' · 항해자':'')+(SESS?'':' <button data-act="golink" style="padding:1px 7px;font-size:11px;min-height:24px">게스트 · 연동하기</button>')+'</div>';
+  /* v2.1.0 Phase 16: 도크 상단 sub 콜사인 옆에 장착한 프로필 아바타(24×24) + [칭호] */
+  const ceq=m.cosEq||{},cav=(typeof ceq.av==='string'&&COS_MAP[ceq.av]&&COS_MAP[ceq.av].cat==='av')?ceq.av:'',ctit=(typeof ceq.tit==='string'&&COS_MAP[ceq.tit]&&COS_MAP[ceq.tit].cat==='tit')?COS_MAP[ceq.tit]:null;
+  const sub='<div class="sub">'+(cav?'<img class="cav" src="img/av/'+cav+'.png" alt="" width="24" height="24">':'')+(ctit?'<b class="cotit" style="color:'+COS_RAR[ctit.rar]+'">'+esc(ctit.n)+'</b> ':'')+nick+' · 파편 <b class="acc">'+m.shards+'</b> · 최고 '+m.best+'층 · 도전 '+m.runs+' · 클리어 '+m.wins+(U.ship.launched?' · 항해자':'')+(SESS?'':' <button data-act="golink" style="padding:1px 7px;font-size:11px;min-height:24px">게스트 · 연동하기</button>')+'</div>';
   const resume=U.run?'<div class="card"><div>진행 중인 런: <span class="seed">'+esc(U.run.seed)+'</span> · '+U.run.floor+'층</div><div class="row" style="margin-top:8px"><button class="pri" data-act="resume">이어하기</button></div></div>':'';
   let h;
   /* v2.1.0 Phase 13: 도크 튜토리얼 — 현재 단계의 실제 도크 버튼/복귀 버튼에 .tut-hl 하이라이트 */
@@ -8179,9 +9683,10 @@ function renderHub(){
     h+=resume+pngCard()+dockMini();
     /* v2.1.0 Phase 6: 도감 미수령 보상이 있으면 도크 [도감] 버튼에 🎁 N 배지 */
     const cdxN=cdxPending().list.length;
-    h+='<button class="pri big'+hlc('sortie')+'" data-act="tab" data-t="sortie">출격</button><div class="grid3"><button'+hla('daily')+' data-act="tab" data-t="daily">일일 던전</button><button'+hla('ship')+' data-act="tab" data-t="ship">함선 정비'+(rdy?' <b class="grn">●</b>':'')+'</button><button'+hla('codex')+' data-act="tab" data-t="codex">도감'+(cdxN?' <b class="cdxbdg">🎁 '+cdxN+'</b>':'')+'<small>'+ACH.filter(x=>x.ok(m)).length+'/'+ACH.length+'</small></button><button'+hla('gal')+' data-act="tab" data-t="gal">갤러리</button><button'+hla('upg')+' data-act="tab" data-t="upg">영구 강화</button><button'+hla('rec')+' data-act="tab" data-t="rec">기록 · 설정</button></div>';
+    h+='<button class="pri big'+hlc('sortie')+'" data-act="tab" data-t="sortie">출격</button><div class="grid3"><button'+hla('daily')+' data-act="tab" data-t="daily">일일 던전</button><button'+hla('ship')+' data-act="tab" data-t="ship">함선 정비'+(rdy?' <b class="grn">●</b>':'')+'</button><button'+hla('codex')+' data-act="tab" data-t="codex">도감'+(cdxN?' <b class="cdxbdg">🎁 '+cdxN+'</b>':'')+'<small>'+ACH.filter(x=>x.ok(m)).length+'/'+ACH.length+'</small></button><button'+hla('gal')+' data-act="tab" data-t="gal">갤러리</button><button'+hla('upg')+' data-act="tab" data-t="upg" data-u="up">영구 강화</button><button'+hla('rec')+' data-act="tab" data-t="rec">기록 · 설정</button></div>'
+      +'<div class="dockbmrow"><button class="bm-btn" data-act="tab" data-t="upg" data-u="bm">🎲 암시장</button><button class="bag-btn" data-act="tab" data-t="cos">🎒 보관함</button></div>';
   }else{
-    h='<h1>'+TT[pg]+'</h1>'+sub+dockTutHtml()+'<button'+(dhl===pg?' class="tut-hl"':'')+' data-act="tab" data-t="dock" style="width:100%;margin-bottom:8px">← 함선 도크로</button>';
+    h='<h1>'+(pg==='upg'&&G.upTab==='bm'?'암시장':pg==='cos'?'🎒 커스터마이징 보관함':TT[pg])+'</h1>'+sub+dockTutHtml()+'<button'+(dhl===pg?' class="tut-hl"':'')+' data-act="tab" data-t="dock" style="width:100%;margin-bottom:8px">← 함선 도크로</button>';
     if(pg==='ship'){h+=shipCard()}
     else if(pg==='sortie'){
       h+=resume;
@@ -8229,10 +9734,17 @@ function renderHub(){
       if(!G.gal)setTimeout(()=>loadGal('t'),0);
       h+=galCard();
     }else if(pg==='upg'){
+  const ut=G.upTab==='bm'?'bm':'up';
+  if(ut==='bm'){h+=bmHtml()}
+  else{
   h+='<div class="card"><b>영구 강화</b>';
   for(const k of Object.keys(UPS)){const u=UPS[k],l=(m.up[k]|0),cost=upCost(u,l),max=l>=u.cap;
     h+='<div class="up"><div>'+u.n+' <span class="dim">Lv '+l+'/'+u.cap+'</span><br><small class="dim">'+u.d+'</small></div><button data-act="buy" data-k="'+k+'" '+(max||m.shards<cost?'disabled':'')+'>'+(max?'MAX':cost+' 파편')+'</button></div>'}
       h+='</div>';
+  }
+    }else if(pg==='cos'){
+      /* v2.1.0 Phase 20: 🎒 커스터마이징 보관함 — 보유 코스메틱·함선 스킨·잡동사니 도감(×N) */
+      h+=cosBagHtml();
     }else{
       h+='<div class="row" style="gap:6px;margin-bottom:8px"><button data-act="help" style="flex:1">HOW TO PLAY</button><button data-act="tutor" style="flex:1">튜토리얼</button><button data-act="story" style="flex:1">오프닝 다시 보기</button>'+(SESS?'<button data-act="nickchg" style="flex:1">닉네임</button>':'')+'<button data-act="mute" style="flex:0 0 38%">사운드 '+(muted?'OFF':'ON')+'</button></div>'+(G.help?helpCard():'');
       if(SESS&&SESS.isAdmin===true)h+='<div class="card admc"><b class="acc">🔒 관리자</b><div class="dim" style="font-size:12px;margin:4px 0 6px;word-break:keep-all">오늘의 접속자와 유저 피드백을 확인합니다. 관리자에게만 표시됩니다.</div><button class="pri" data-act="admopen" style="width:100%">🔒 관리자 현황</button></div>';
@@ -8250,6 +9762,8 @@ function renderHub(){
     }
   }
   $('#s-hub').innerHTML=h;
+  /* v2.1.0 Phase 16: 암시장 뽑기 직후 결과 카드가 화면에 바로 보이도록 스크롤 */
+  if(G.bmScroll){G.bmScroll=0;const br=document.getElementById('bmres');if(br&&br.scrollIntoView)try{br.scrollIntoView({block:'center'})}catch(e){}}
 }
 function logHtml(){
   const last=R.log[R.log.length-1],isNew=last!==G.seenLog;G.seenLog=last;
@@ -8484,9 +9998,9 @@ function renderGame(){
     const e=C.e;
     const eskNow=eskPrep();   /* v2.1.0 Phase 8: 고유 스킬 예고 여부 */
     /* v2.0.5 Phase2: 적 카드 상단 턴 배지([ TURN N · MY TURN ] ↔ [ ENEMY TURN ]) + 적 EN 게이지 */
-    const isEn=(C.phase==='enemy'||C.busy);
+    const isEn=(C.phase==='enemy'||C.busy)&&!C.winPend;   /* v2.1.0 Phase 14: 처치 지연(winPend) 중에는 적 턴이 아니므로 MY TURN 배지 유지 */
     /* v2.1.0 Phase 3: 턴 배지 우측에 보스 2페이즈 크림슨 [PHASE 2] 배지 표시 */
-    h+='<div class="card ecard'+(C.sdArmed?' selfd-arm':'')+(G.esk?' esk-on':'')+'"><div class="turnbar"><span class="tbadge'+(isEn?' en':'')+'">'+(isEn?'[ ENEMY TURN ]':'[ TURN '+(C.turn||1)+' · MY TURN ]')+'</span>'+(e.p2?'<span class="p2badge">PHASE 2</span>':'')+'</div>'+eskCutinHtml()+(C.sdArmed?'<div class="selfd-banner">[ ⚠ 자폭 임박 — 처치 또는 행동 불가로 저지! ]</div>':'')+'<div class="stage'+(C.hit?' hit':'')+(C.eg?' guard':'')+(G.fx?' fx-'+G.fx:'')+(G.fxSkill?' skcast':'')+(G.enWind?' en-wind':'')+(G.esk?' esk-cast':'')+'">'+monSpr(e,e.t==='boss'?9:11)+fxLayer()+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="en-name">'+esc(e.n)+'</span><span class="dim" style="font-size:12px;white-space:nowrap">공격 '+e.at+' · 방어 '+e.df+'</span></div>'+bar(e.hp,e.mhp)+'<div class="dim" style="font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>HP '+e.hp+'/'+e.mhp+'</span><span style="display:flex;align-items:center;gap:4px">'+breakBar()+'<button data-act="cinfo" style="padding:1px 7px;min-height:22px;font-size:11px">ⓘ</button></span></div>'+enemyEnBar()+statusLine()+gateGimmickHtml()+(TRAIT[e.t]?'<div class="hint" style="margin:4px 0 0">'+TRAIT[e.t]+'</div>':'')+(e.sd?'<div class="hint" style="margin:2px 0 0;color:var(--red)">⚠ 자폭 개체 — HP 35% 이하에서 자폭 시퀀스 가동</div>':'')+(e.amb?'<div class="hint" style="margin:2px 0 0;color:var(--acc)">⚡ 기습 개체 — 조우 시 선공한다</div>':'')+(C.jam>0?'<div class="intent hot">스킬 봉인 '+C.jam+'턴</div>':'')+(C.eg&&!eskNow?'<div class="intent acc">⛨ 방어 중 — 내 공격 피해 50%</div>':'')+(C.bs?'<div class="intent acc">방벽 전개 중</div>':'')+(C.st>0?'<div class="intent acc">자극제 효과 '+C.st+'회</div>':'')
+    h+='<div class="card ecard'+(C.sdArmed?' selfd-arm':'')+(G.esk?' esk-on':'')+'"><div class="turnbar"><span class="tbadge'+(isEn?' en':'')+'">'+(isEn?'[ ENEMY TURN ]':'[ TURN '+(C.turn||1)+' · MY TURN ]')+'</span>'+(e.p2?'<span class="p2badge">PHASE 2</span>':'')+'</div>'+eskCutinHtml()+(C.sdArmed?'<div class="selfd-banner">[ ⚠ 자폭 임박 — 처치 또는 행동 불가로 저지! ]</div>':'')+'<div class="stage'+(C.hit?' hit':'')+(C.eg?' guard':'')+(G.fx?' fx-'+G.fx:'')+(G.fxSkill?' skcast':'')+(G.enWind?' en-wind':'')+(G.esk?' esk-cast':'')+'">'+monSpr(e,e.t==='boss'?9:11,C.dying?'enemy-dead':'')+fxLayer()+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="en-name">'+esc(e.n)+'</span><span class="dim" style="font-size:12px;white-space:nowrap">공격 '+e.at+' · 방어 '+e.df+'</span></div>'+bar(e.hp,e.mhp)+'<div class="dim" style="font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>HP '+e.hp+'/'+e.mhp+'</span><span style="display:flex;align-items:center;gap:4px">'+breakBar()+'<button data-act="cinfo" style="padding:1px 7px;min-height:22px;font-size:11px">ⓘ</button></span></div>'+enemyEnBar()+statusLine()+gateGimmickHtml()+(TRAIT[e.t]?'<div class="hint" style="margin:4px 0 0">'+TRAIT[e.t]+'</div>':'')+(e.sd?'<div class="hint" style="margin:2px 0 0;color:var(--red)">⚠ 자폭 개체 — HP 35% 이하에서 자폭 시퀀스 가동</div>':'')+(e.amb?'<div class="hint" style="margin:2px 0 0;color:var(--acc)">⚡ 기습 개체 — 조우 시 선공한다</div>':'')+(C.jam>0?'<div class="intent hot">스킬 봉인 '+C.jam+'턴</div>':'')+(C.eg&&!eskNow?'<div class="intent acc">⛨ 방어 중 — 내 공격 피해 50%</div>':'')+(C.bs?'<div class="intent acc">방벽 전개 중</div>':'')+(C.st>0?'<div class="intent acc">자극제 효과 '+C.st+'회</div>':'')
      +(C.tm!=null&&R.rescue?'<div class="intent hot">구조 대상 생명 신호: '+C.tm+'턴</div>':'')+(C.stun>0?'<div class="intent acc">⚡ 마비 상태 — 다음 턴 행동 불가</div>':'<div class="intent tap '+(eskNow?'esk':(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='gcrush'||C.intent==='blast'||C.intent==='selfdest'?'hot':'acc'))+'" data-act="itip">'+(eskNow?'<span class="esk-badge">[ ⚡ 고유 스킬 ]</span>':'')+'▶ '+intentLabel()+' '+previewIncoming()+(C.intent==='selfdest'?' <span class="selfd">[자폭 임박]</span>':'')+'</div>'+(G.itip===C.intent?'<div class="itipbox">💡 '+(ITIP[C.intent]||'')+'</div>':''))+'</div>';
     if(C.sub==='item'){
       const items=R.inv.map((it,i)=>[it,i]).filter(x=>x[0].s==='c'&&['kit','medgel','patch','bloodpk','spray','cell','nade','stim','emp','shield','antidote','syringe','smoke','chip','panacea','trap'].includes(x[0].k));
@@ -8556,7 +10070,7 @@ function renderGame(){
     const q=sprPool.get(s);if(!q||!q.length)return;
     const old=q.shift();
     /* 표시에 쓰는 속성만 새 <img> 기준으로 맞춘다. */
-    old.className=im.className;
+    if(old.className!==im.className)old.className=im.className;   /* v2.1.0 Phase 14: 같은 클래스 재대입으로 enemyDie 애니메이션이 재시작되지 않게 */
     for(const a of['style','alt','width','height','draggable','onerror']){
       if(im.hasAttribute(a))old.setAttribute(a,im.getAttribute(a));else old.removeAttribute(a);
     }
@@ -8885,6 +10399,7 @@ function finishLogin(j, fresh) {
   localStorage.setItem('sc_sess', JSON.stringify(SESS));
   U = fixU(Object.assign(newUser(), j.data));
   const merged = mergeGuestOnLogin();
+  if (syncAdminCos() || merged) persist(true);   /* v2.4.0: 운영자 계정이면 av_miguel 자동 보유 */
   if ((fresh || j.isNew) && !merged && !hasSeenIntro()) {
     G.intro = 0;
     if (!localStorage.getItem('sc_onboard_' + SESS.id) && !localStorage.getItem('sc_onboard')) G.pendingTut = 1;
@@ -9009,6 +10524,15 @@ function mergeGuestOnLogin(){let g=null;try{g=JSON.parse(localStorage.getItem('s
   a.logs=Array.from(new Set([...(a.logs||[]),...(b.logs||[])])).sort((x,y)=>x-y);a.term=Array.from(new Set([...(a.term||[]),...(b.term||[])]));
   if(!a.mast)a.mast={};for(const c in (b.mast||{}))a.mast[c]=Math.max(a.mast[c]|0,b.mast[c]|0);
   if(b.tutDone)a.tutDone=1;
+  /* v2.1.0 Phase 16: 게스트의 코스메틱·장착·잡동사니 도감 승계 */
+  a.cos=Array.from(new Set([...(Array.isArray(a.cos)?a.cos:[]),...(Array.isArray(b.cos)?b.cos:[])].filter(x=>COS_MAP[x])));
+  a.cosEq=a.cosEq||{};for(const k of['av','tit','shp']){const ok=id=>typeof id==='string'&&COS_MAP[id]&&COS_MAP[id].cat===k&&a.cos.includes(id);a.cosEq[k]=ok(a.cosEq[k])?a.cosEq[k]:(ok(b.cosEq&&b.cosEq[k])?b.cosEq[k]:'')}
+  a.junk=Array.from(new Set([...(Array.isArray(a.junk)?a.junk:[]),...(Array.isArray(b.junk)?b.junk:[])].filter(x=>JUNK_MAP[x])));
+  a.junkDone=Math.max(a.junkDone|0,b.junkDone|0);
+  /* v2.1.0 Phase 20: 게스트의 잡동사니 누적 카운트(junkCnt) 승계 — 항목별 최대값 */
+  a.junkCnt=(a.junkCnt&&typeof a.junkCnt==='object')?a.junkCnt:{};
+  for(const id of Object.keys((b.junkCnt&&typeof b.junkCnt==='object')?b.junkCnt:{})){if(!JUNK_MAP[id])continue;const v=Math.max(0,Math.min(1e9,b.junkCnt[id]|0));if(v>(a.junkCnt[id]|0))a.junkCnt[id]=v}
+  for(const id of a.junk)if(!(a.junkCnt[id]>0))a.junkCnt[id]=1;
   if(g.hist&&g.hist.length){const seen=new Set((U.hist||[]).map(h=>JSON.stringify(h)));for(const h of g.hist){const k=JSON.stringify(h);if(!seen.has(k)){U.hist.push(h);seen.add(k)}}U.hist=U.hist.slice(0,10)}
   if(g.ship&&U.ship){const sh=U.ship;for(const id of(g.ship.owned||[]))if(partOk(id)&&!sh.owned.includes(id))sh.owned.push(id);sh.owned=sh.owned.slice(0,120);for(const k of SLOTS)if(!sh.eq[k]&&g.ship.eq&&g.ship.eq[k]&&sh.owned.includes(g.ship.eq[k]))sh.eq[k]=g.ship.eq[k];sh.alloy=Math.max(sh.alloy|0,(g.ship.alloy|0));sh.launched=Math.max(sh.launched|0,(g.ship.launched|0))}
   if(!U.run&&g.run)U.run=g.run;
@@ -9028,6 +10552,9 @@ function setupAfterLogin() { G.hv = 'dock'; G.screen = 'hub'; G.acct = false; se
 function logout(expired) {
   if (SESS && !expired) flush();
   SESS = null; U = null; R = null;
+  G.bmRes = null; G.bmMsg = ''; G.upTab = 'up';   /* v2.1.0 Phase 16: 계정 전환 시 암시장 상태 초기화 */
+  /* v2.1.0 Phase 20: 시네마틱 개봉 오버레이가 열려 있으면 함께 정리 */
+  if (G.bmCine) { try { bmCineCleanup(); } catch (e) {} G.bmCine = null; }
   localStorage.removeItem('sc_sess');
   G.screen = 'title'; G.ov = null; G.acct = false;
   G.msg = expired ? '세션이 만료되었습니다.' : '';
@@ -9048,7 +10575,8 @@ async function boot() {
       SESS.isAdmin = !!j.isAdmin;
       if (j.nick && !SESS.nick) SESS.nick = j.nick;
       localStorage.setItem('sc_sess', JSON.stringify(SESS));
-      if (mergeGuestOnLogin()) persist(true);
+      const mg = mergeGuestOnLogin(), ac = syncAdminCos();   /* v2.4.0: 운영자 계정이면 av_miguel 자동 보유 */
+      if (mg || ac) persist(true);
     }
   } catch (e) { SESS = null; }
   // 2) 로그인 여부와 관계없이 항상 타이틀 화면부터 보여 준다.
@@ -9299,7 +10827,14 @@ document.addEventListener('click',e=>{
     case'pre':{const k=+d.k,rm=U.meta.risk|0;G.sv=$('#seedin')?$('#seedin').value:G.sv;G.rk=k===0?0:k===1?Math.min(2,rm):rm;G.mods=k===0?[]:k===1?['scarce']:['brute','glass'];break}
     case'acc':{if(d.k==='z')ACC.z=+d.v;else ACC[d.k]=ACC[d.k]?0:1;try{localStorage.setItem('sc_acc',JSON.stringify(ACC))}catch(e){}applyAcc();break}
     case'mod':{G.sv=$('#seedin')?$('#seedin').value:G.sv;const a2=G.mods||[],i2=a2.indexOf(d.k);if(i2>=0)a2.splice(i2,1);else a2.push(d.k);G.mods=a2;break}
-    case'tab':hubTab(d.t);break;
+    case'tab':if(d.u)G.upTab=d.u==='bm'?'bm':'up';hubTab(d.t);break;
+    /* v2.1.0 Phase 16: 암시장 — 서브탭 전환 · 파편→합금 교환 · 뽑기 · 코스메틱 장착 · 잡동사니 상세 */
+    case'uptab':G.upTab=d.t==='bm'?'bm':'up';break;
+    case'bmech':bmExchange();break;
+    case'bmdraw':bmCineStart(+d.n);return;   /* v2.1.0 Phase 20: 클릭 즉시 결과 대신 암상인 드래그 시네마틱(#bmcine) 개봉 */
+    case'bmcskip':bmcSkipToSeal();return;   /* 시네마틱 [건너뛰기] — 보안 봉인 해제 단계로 이동 */
+    case'coseq':cosEquip(d.cat,d.id);break;
+    case'junkshow':{const j=JUNK_MAP[d.id];if(j&&(U.meta.junk||[]).includes(j.id))uiModal({title:esc(j.n),msg:j.d,iconHtml:'<img class="jkimg jkmimg" src="img/junk/'+j.id+'.png" alt="'+esc(j.n)+'">'});return}
     case'finish':if(clearReady())victory();return;
     case'deepgo':goDeep();return;
     case'resume':resumeRun();return;
@@ -9402,7 +10937,7 @@ function uiModal(o){
   return new Promise(res=>{
     let w=document.getElementById('uim');if(w)w.remove();
     w=document.createElement('div');w.id='uim';
-    w.innerHTML='<div class="uish"><h3>'+(o.title||'SYSTEM')+'</h3><p>'+esc(o.msg||'')+'</p>'+(o.inp?'<textarea id="uiin"'+(o.ro?' readonly':'')+'></textarea>':'')+'<div class="row">'+(o.cancel?'<button id="uino">취소</button>':'')+'<button id="uiok" class="'+(o.danger?'dng':'pri')+'">'+(o.ok||'확인')+'</button></div></div>';
+    w.innerHTML='<div class="uish"><h3>'+(o.title||'SYSTEM')+'</h3>'+(o.iconHtml||'')+'<p>'+esc(o.msg||'')+'</p>'+(o.inp?'<textarea id="uiin"'+(o.ro?' readonly':'')+'></textarea>':'')+'<div class="row">'+(o.cancel?'<button id="uino">취소</button>':'')+'<button id="uiok" class="'+(o.danger?'dng':'pri')+'">'+(o.ok||'확인')+'</button></div></div>';
     document.body.appendChild(w);
     const ta=w.querySelector('#uiin');if(ta){ta.value=o.val||'';if(o.ro)ta.select();else ta.focus()}
     const close=v=>{w.remove();res(v)};
@@ -9420,7 +10955,7 @@ function flushBeacon(){if(!SESS)return;if(R)syncRun();if(!saveDirty&&!R)return;s
 window.addEventListener('beforeunload',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 window.addEventListener('pagehide',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SESS&&(saveDirty||R))flushBeacon()});
-window.__SC={dockTutOn,dockTutStep,dockTutHlTab,dockTutDone,dockTutNav,hubTab,endTutorialToDock,get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskCutinHtml,eskPixelFx,clearEskPixelFx,clearP2Cutin,p2CutinShow,p2GimmickOf,P2_CUT_MS,P2_AWAKE_MS,P2_GIMMICK,ESK_FX,ESK_PIX_DUR,PFX_HOLD_MS,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_SKILL_MS,TURN_P2_MS,TURN_ESK_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,fxOverlayShow,clearFxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES};
+window.__SC={dockTutOn,dockTutStep,dockTutHlTab,dockTutDone,dockTutNav,hubTab,endTutorialToDock,get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskPrepFx,eskImpactFx,eskCutinHtml,eskPixelFx,clearEskPixelFx,critPopShow,clearCritPop,CRITPOP_MS,ESK_CAST_MS,ESK_PREP_MS,ESK_IMPACT_MS,ESK_FLASH_MS,clearP2Cutin,p2CutinShow,p2GimmickOf,P2_CUT_MS,P2_AWAKE_MS,P2_GIMMICK,ESK_FX,ESK_PIX_DUR,PFX_HOLD_MS,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_SKILL_MS,TURN_P2_MS,TURN_ESK_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,fxOverlayShow,clearFxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES,COS_POOL,JUNK_POOL,COS_MAP,JUNK_MAP,COS_RAR,COS_CATS,BM_COST1,BM_COST10,BM_ALLOY_COST,BM_JUNK_DONE,BM_DUP_REFUND,BM_TEXT,bmDraw,bmExchange,cosEquip,cosEqOf,cosPool,cosOwned,syncAdminCos,isAdminNow,bmResultHtml,bmHtml,junkCodexHtml,cosBagHtml,bmCineStart,bmCineClose,bmCineHtml,bmcSkipToSeal,bmcTriggerExplosion,SHIP_FULL,junkCntOf};
 boot();
 
 // Netlify 배지 제거 (CSS 보조)
