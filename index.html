@@ -1280,7 +1280,6 @@ body.cmb .itipbox{font-size:10.5px;padding:2px 5px;margin-top:2px}
 .cav{width:24px;height:24px;image-rendering:pixelated;vertical-align:-7px;margin-right:5px;border:1px solid var(--line);background:#05070a;box-shadow:0 0 6px rgba(220,227,236,.18)}
 .cotit{font-weight:400;letter-spacing:.02em;margin-right:3px}
 /* 영구 강화 / 암시장 서브탭 */
-.uptabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 /* 암시장 카드 */
 .bmtop .bmstat{display:flex;justify-content:space-between;gap:6px;font-size:12px}
 .bmprob{display:inline-block;margin:2px 0 4px;padding:2px 8px;border:1px solid var(--line);background:#05070a;font-size:11px;letter-spacing:.04em;color:var(--acc)}
@@ -1367,11 +1366,15 @@ html.rm .bmres,html.rm .bmres.bm-r-SSR,html.rm .bmres.bm-r-SR,html.rm .bmres.bm-
 .shipbox.shp_full img.sl{object-fit:contain}
 
   /* ============================================================
-     암시장 도크 시네마틱 v26 — 9:16 아이폰 세로 도트 GIF 씬
+     암시장 도크 시네마틱 v27 — 9:16 아이폰 세로 도트 GIF 씬 (p28 신규 에셋)
      · .stage916: 9:16(288×512) 비율을 화면 안에 맞춰 중앙 배치(JS가 px 지정)
-     · .gif916  : idle bm_idle_916.gif(무한 루프) → deal bm_deal_916.gif(1회 재생)
+     · .gif916  : idle bm_idle_916.gif(48프레임 · 5.33초 · 무한 루프)
+                  → deal bm_deal_916.gif(100프레임 · 10.0초 · 1회 재생)
                   → bm_seal_916.png(정면 박스 정지 프레임)
      · .scanlines: 배경 스캔라인 · #fx-cv: 9:16 도트 캔버스(래치 펄스·폭발 파티클)
+     · .tap-hint: 대기 화면 안내 텍스트 한 줄("화면을 터치하세요") — 박스·버튼 없음
+     · .sub-ov  : 암상인 대사 — 박스 없는 콘솔 타자 오버레이(영상 하단 · ▌ 커서)
+     · 설명 캡션(.cine-cap)은 사용자 지시로 제거했다.
      ============================================================ */
   #bmcine{position:fixed;inset:0;background:#020509;z-index:99;display:none;justify-content:center;align-items:stretch;overscroll-behavior:contain}
   #bmcine.on{display:flex}
@@ -1397,20 +1400,26 @@ html.rm .bmres,html.rm .bmres.bm-r-SSR,html.rm .bmres.bm-r-SR,html.rm .bmres.bm-
   .hud-x{pointer-events:auto;width:34px;height:34px;border-radius:2px;border:1px solid #33465b;background:rgba(8,13,20,.82);color:#c9d8e8;font-size:13px;font-weight:800;cursor:pointer;line-height:1}
 
   .hud-bot{position:absolute;left:0;right:0;bottom:0;z-index:12;padding:0 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none}
-  .cine-cap{font-size:11.5px;color:#9fb4c8;text-align:center;min-height:16px;text-shadow:0 1px 2px #000;line-height:1.4;word-break:keep-all}
   .hud-act{display:flex;gap:8px;pointer-events:auto}
   .scene[data-st="boom"] .hud-bot,.scene[data-st="result"] .hud-bot{display:none}
 
-  .tap-hint{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);z-index:18;background:rgba(6,10,16,.88);border:1px solid var(--acc);color:var(--cy);padding:7px 15px;border-radius:2px;font-size:11.5px;font-weight:700;pointer-events:none;white-space:nowrap;animation:pulse 1.5s infinite}
-  @keyframes pulse{0%,100%{opacity:.82;box-shadow:0 0 6px rgba(111,214,230,.25)}50%{opacity:1;box-shadow:0 0 14px rgba(111,214,230,.65)}}
+  /* 대기 화면 안내 — 박스·테두리 없는 투명 텍스트 한 줄만 띄운다(사용자 지시). 터치는 .scene 전체가 받는다. */
+  .tap-hint{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);z-index:18;background:none;border:0;box-shadow:none;padding:0;color:#e8f2ff;font-size:13px;font-weight:700;letter-spacing:.12em;text-shadow:0 1px 2px #000,0 0 12px rgba(120,200,255,.6);pointer-events:none;white-space:nowrap;animation:tapPulse 1.8s ease-in-out infinite}
+  @keyframes tapPulse{0%,100%{opacity:.55}50%{opacity:1}}
 
-  .sub-ov{position:absolute;left:7%;right:7%;top:35%;z-index:16;background:rgba(3,6,11,.9);border:1px solid rgba(255,201,74,.7);border-radius:2px;padding:9px 10px;text-align:center;font-size:12.5px;font-weight:700;color:#ffe69a;text-shadow:0 1px 2px #000;pointer-events:none;display:none;min-height:36px;box-shadow:0 0 18px rgba(0,0,0,.65);letter-spacing:.01em}
+  /* 암상인 대사 자막 — 네모 박스(배경·테두리·그림자·blur)를 완전히 제거하고 영상 하단의 콘솔 타자 오버레이로 띄운다.
+     · .on::after 의 ▌ 커서가 깜빡이고, JS가 한 글자씩 textContent를 채운다. */
+  .sub-ov{position:absolute;left:6%;right:6%;bottom:7%;z-index:16;background:none;border:0;border-radius:0;padding:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:center;font-size:13px;font-weight:700;line-height:1.45;letter-spacing:.03em;color:#ffe69a;text-shadow:0 1px 2px #000,0 0 6px rgba(255,180,50,.6),0 0 16px rgba(0,0,0,.9);pointer-events:none;display:none;min-height:1.45em;word-break:keep-all}
   .sub-ov.on{display:block}
+  .sub-ov.on::after{content:'▌';display:inline-block;margin-left:2px;color:#ffd24a;text-shadow:0 0 8px rgba(255,190,60,.8);animation:subCur .8s step-end infinite}
+  @keyframes subCur{0%,49%{opacity:1}50%,100%{opacity:0}}
 
-  /* 보안 봉인 슬라이드 바 — p26_bm_916_coords.json 실측:
-     정면 박스 래치 발광 코어 중심 (0.5243, 0.5996) · 박스 y 0.4375~0.7734
-     → left 12% · width 80%(중심 x 52%) · top 56.4% · height 7%(중심 y 59.9%) */
-  .seal-ov{position:absolute;left:12%;width:80%;top:56.4%;height:7%;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:20;animation:fadeUp .28s ease}
+  /* 보안 봉인 슬라이드 바 — p26_bm_916_coords.json(p28 갱신) 실측:
+     중앙 주황 래치 중심 (0.4983, 0.7080) · 래치 발광 (xr .4479 · yr .6797 · wr .1042 · hr .0586)
+     · 박스 (xr .059 · yr .5508 · wr .833 · hr .328)
+     → left 9.83% · width 80%(중심 x 49.83%) · top 67.3% · height 7%(중심 y 70.8%)
+     ※ JS가 BMC916.seal 값으로 같은 값을 직접 적용한다. */
+  .seal-ov{position:absolute;left:9.83%;width:80%;top:67.3%;height:7%;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:20;animation:fadeUp .28s ease}
   .seal-ov.on{display:flex}
   @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .seal-track{position:relative;width:100%;height:100%;border-radius:2px;background:repeating-linear-gradient(-45deg,rgba(20,17,8,.94),rgba(20,17,8,.94) 10px,rgba(255,196,36,.3) 10px,rgba(255,196,36,.3) 20px);border:2px solid #ffc424;box-shadow:0 4px 18px rgba(0,0,0,.85),0 0 14px rgba(255,196,36,.25);overflow:hidden;touch-action:none}
@@ -2922,7 +2931,7 @@ function cosBagHtml() {
   const m = U.meta, sh = m.shards | 0, cos = Array.isArray(m.cos) ? m.cos : [], ceq = cosEqOf();
   const jn = (Array.isArray(m.junk) ? m.junk : []).length;
   let h = '';
-  h += '<div class="uptabs"><button data-act="tab" data-t="upg" data-u="bm">암시장</button><button class="pri" data-act="tab" data-t="cos">특수 격납고</button></div>';
+  /* p28 사용자 지시: 특수 격납고(수집 인벤토리) 화면 안의 암시장 바로가기 버튼 제거 — 기본 네비(← 함선 도크로)만 둔다. */
   /* 특수 격납고 요약 */
   h += '<div class="card bmtop"><div class="bmstat"><span>파편 <b class="acc">' + sh + '</b></span><span>코스메틱 <b class="acc">' + cosOwned(m).length + '/' + cosPool().length + '</b></span><span>폐기물 <b class="acc">' + jn + '/' + JUNK_POOL.length + '</b></span></div>'
     + '<div class="dim" style="font-size:11px;margin-top:4px">보유 항목을 누르면 바로 장착 / 해제됩니다. 장착 중인 항목은 금색 테두리로 표시됩니다.</div></div>';
@@ -2948,19 +2957,25 @@ function cosBagHtml() {
   return h;
 }
 /* =====================================================================
- * v2.6.0 — 암시장 9:16 도트 GIF 시네마틱 (아이폰 세로 비율 · 풀스크린)
- *  · idle : img/fx/bm_idle_916.gif (288×512 · 72프레임 · 6.0초 · 무한 루프)
- *  · deal : img/fx/bm_deal_916.gif (288×512 · 120프레임 · 10.0초 · 1회 재생)
- *           터치 시 ?t=Date.now() 캐시 버스팅으로 새로 요청해 매번 0프레임부터 재생.
- *           0.4초 sfx_bm_scan(바이저 스캔) · 6.8초 sfx_bm_drop(컨테이너 착지) · 10.0초에 정지 화면 전환.
+ * p28 — 암시장 9:16 도트 GIF 시네마틱 (아이폰 세로 비율 · 풀스크린)
+ *  · idle : img/fx/bm_idle_916.gif (288×512 · 48프레임 · 5.33초 · 무한 루프)
+ *  · deal : img/fx/bm_deal_916.gif (288×512 · 100프레임 · 10.0초 · 1회 재생)
+ *           화면 터치 시 ?t=Date.now() 캐시 버스팅으로 새로 요청해 매번 0프레임부터 재생.
+ *           1.3초 일자 안광 플래시(scanAt) · 4.8초 상자 착지(dropAt) · 10.0초에 정지 화면 전환.
  *  · seal : img/fx/bm_seal_916.png(deal 마지막 프레임 = 정면 박스 정지) —
- *           downloads/scrap/p26_bm_916_coords.json 실측 좌표(래치 발광 코어 x 0.5243 · y 0.5996)에
+ *           downloads/scrap/p26_bm_916_coords.json(p28 갱신) 실측 좌표(중앙 주황 래치 x 0.4983 · y 0.7080)에
  *           보안 봉인 슬라이드 바(.seal-ov)를 정확히 겹쳐 배치한다.
  *  · boom : 봉인 해제 → 등급별 폭발(캔버스 파티클 + 플래시) + 등급별 개봉 SFX(MP3)
  *  · result: 시네마틱 내부 결과 카드(1회 큰 카드 / 10회 뽑기 2×5 그리드)
  *  · [확인] → 시네마틱을 닫고 암시장 기본 화면으로 복귀(결과 목록 #bmres 없음).
  *  · 건너뛰기 → 즉시 bm_seal_916.png + 슬라이드 바 단계로 이동.
- *  · 사운드: 게임 오디오 엔진(audio()/SB · SFX mp3 버퍼) 공유 → 음소거·볼륨 설정 그대로.
+ *  · UI(사용자 지시): 대기 화면 설명 캡션(.cine-cap)·[▶ 터치하여 암상인과 거래] 버튼 제거 →
+ *           "화면을 터치하세요" 텍스트 한 줄만, .scene(9:16 스테이지 포함) 전체 터치로 거래 시작.
+ *           암상인 대사(.sub-ov)는 박스 없는 콘솔 타자 자막(하단 · ▌ 커서 깜빡임 + text-shadow).
+ *  · 사운드: 게임 오디오 엔진(AudioContext · sfxGain · LIM) 공유 → 음소거 설정 그대로.
+ *           · idle : audio/sfx_bm_idle_loop.mp3 (5.333초 · loop=true) — 대기 화면 진입 시
+ *           · deal : audio/sfx_bm_deal_seq.mp3 (10.0초 · 1회) — 스캔·서보·착지음 내장(중복 sfx 호출 없음)
+ *           · 종료(봉인 전환·개봉·닫기·탭 숨김·음소거) 시 즉시 정지 + 그래프 해제
  *  · BGM: bgmSceneKey()가 G.bmCine을 보고 'blackmarket'으로 전환(진입), 닫히면 render()→updateMusic()이
  *         기존 BGM으로 크로스페이드 복귀.
  * ===================================================================== */
@@ -2982,15 +2997,19 @@ const BMC_PAL = {
   JUNK: { label:'폐기물', stars:'',    cap:'푸식… 낡은 폐기물만 굴러나왔다.', flash:'#8a94a0', rj:'rgba(110,122,134,.16)',
           ray:['154,166,178','108,120,133','90,101,112'], light:'150,162,174', core:'190,198,206' }
 };
-/* 9:16 씬 좌표 — p26_bm_916_coords.json(288×512 실측)의 비율값 그대로 사용
- *  · box       : 정면 컨테이너 박스 영역 (xr .0625 · yr .4375 · wr .9167 · hr .3359 → yr .4375~.7734)
- *  · latch     : 래치 발광 코어 중심 (0.5243, 0.5996)
- *  · seal bar  : 래치 중심에 정렬 — left 12% · width 80%(중심 x 52%) · top 56.4% · height 7%(중심 y 59.9%) */
+/* 9:16 씬 좌표 — p26_bm_916_coords.json(p28 갱신 · 288×512 실측)의 비율값 그대로 사용
+ *  · box       : 정면 컨테이너 박스 영역 (xr .059 · yr .5508 · wr .833 · hr .328 → x .059~.892 · y .5508~.8788)
+ *  · latch     : 중앙 주황 래치 중심 (0.4983, 0.7080)
+ *  · latch_glow: 래치 발광 코어 영역 (xr .4479 · yr .6797 · wr .1042 · hr .0586)
+ *  · seal bar  : 래치 중심에 정렬 — left 9.83% · width 80%(중심 x 49.83%) · top 67.3% · height 7%(중심 y 70.8%)
+ *  · 타이밍    : scanAt 1.3초(일자 안광 플래시) · dropAt 4.8초(상자 착지) · dealMs 10.0초(정지 전환)
+ *                → 소리는 sfx_bm_deal_seq.mp3 안에 같은 타이밍으로 내장되어 별도 sfx() 호출을 하지 않는다. */
 const BMC916 = {
-  box:   { x: 0.0625, y: 0.4375, w: 0.9167, h: 0.3359 },
-  latch: { x: 0.5243, y: 0.5996 },
-  seal:  { left: 12, width: 80, top: 56.4, height: 7 },
-  dealMs: 10000, scanAt: 400, dropAt: 6800
+  box:        { xr: 0.059, yr: 0.5508, wr: 0.833, hr: 0.328 },
+  latch:      { x: 0.4983, y: 0.7080 },
+  latch_glow: { xr: 0.4479, yr: 0.6797, wr: 0.1042, hr: 0.0586 },
+  seal:       { left: 9.83, width: 80, top: 67.3, height: 7 },
+  dealMs: 10000, scanAt: 1300, dropAt: 4800
 };
 /* 시네마틱 런타임 상태 — 열려 있을 때만 채워진다 */
 const BMC = { stage:'idle', n:1, els:null, raf:0, t0:0, lastNow:0, boomT0:-1e9,
@@ -3009,7 +3028,7 @@ function bmcEls() {
   const ov = document.getElementById('bmcine'); if (!ov) return null;
   const q = (id) => ov.querySelector('#' + id);
   const e = { ov, scene:q('scene'), stage:q('stage916'), gif:q('gif916'), fxDv:q('fx-cv'),
-    subOv:q('sub-ov'), sealOv:q('seal-ov'), cap:q('cine-cap'), flashOv:q('flash-ov'),
+    subOv:q('sub-ov'), sealOv:q('seal-ov'), flashOv:q('flash-ov'),
     resultOv:q('result-ov'), tapHint:q('tap-hint'), sealTrack:q('seal-track'), sealKnob:q('seal-knob'), sealFill:q('seal-fill') };
   if (e.fxDv) e.fx = e.fxDv.getContext('2d');
   return e;
@@ -3019,6 +3038,135 @@ function bmcSetStage(s) {
   if (BMC.els && BMC.els.scene) BMC.els.scene.dataset.st = s;
   if (G.bmCine) G.bmCine.stage = s;
 }
+
+/* =====================================================================
+ * p28 — 암시장 전용 사운드: idle 루프 · deal 시퀀스
+ *  · idle : audio/sfx_bm_idle_loop.mp3 (5.333초 · loop) — 대기 화면에 들어가면 재생
+ *  · deal : audio/sfx_bm_deal_seq.mp3 (10.0초 · 1회) — 화면 터치와 함께 재생(스캔·서보·착지음 내장)
+ *  · 둘 다 fetch→decodeAudioData 로 한 번만 디코딩해 BMCA.buf 에 캐시하고,
+ *    [AudioBufferSourceNode → GainNode(BMCA.vol) → sfxGain(0.60) → LIM] 로 재생한다.
+ *    → 게임 오디오 엔진의 AudioContext·음소거(muted)·복귀 처리(resumeAudio)를 그대로 공유한다.
+ *  · 볼륨 밸런스: BGM blackmarket(0.30 · -17.3 LUFS) 아래에 깔리는 대기 앰비언트(idle -15.9 LUFS)는
+ *    vol 0.65(실효 0.39)로 맞추고, 거래 시퀀스(-16.8 LUFS)는 vol 1.00(실효 0.60)으로
+ *    주역답게 올린다.
+ *  · 종료(봉인 전환·개봉 완료·닫기·도크 복귀·탭 숨김·음소거) 시 stop(0) + disconnect 로 즉시 정지·해제한다.
+ * ===================================================================== */
+const BMCA = {
+  src:  { idle: 'audio/sfx_bm_idle_loop.mp3', deal: 'audio/sfx_bm_deal_seq.mp3' },
+  vol:  { idle: 0.65, deal: 1.00 },
+  buf:  {},        /* { idle: AudioBuffer, deal: AudioBuffer } 디코딩 캐시 */
+  load: {},        /* { idle: 'fetch' | 'decode' | null, deal: ... } 중복 요청 방지 */
+  err:  {},        /* { key: 1 } 로드 실패 표시 */
+  node: { idle: null, deal: null },   /* { src, gain } 현재 살아 있는 오디오 인스턴스 */
+  want: null,      /* 'idle' | 'deal' | null — 지금 울려야 하는 소리(로드 완료 시 이 값으로 자동 시작) */
+  log: [],         /* 검증용 이벤트 로그 — __SC.BMCA.log */
+  dealDone: false
+};
+function bmcaLog(ev, extra) {
+  try {
+    const o = Object.assign({ ev: ev, at: Math.round(performance.now() - (BMC.t0 || 0)) }, extra || {});
+    BMCA.log.push(o);
+    if (BMCA.log.length > 80) BMCA.log.shift();
+  } catch (e) {}
+}
+/* MP3 버퍼 준비 — AC가 없으면(첫 제스처 전·음소거) 다운로드하지 않는다 */
+function bmcaEnsure(key) {
+  if (!BMCA.src[key] || BMCA.buf[key] || BMCA.load[key] || BMCA.err[key]) return;
+  if (typeof fetch !== 'function') return;
+  const a = AC || (typeof audio === 'function' ? audio() : null);
+  if (!a) return;
+  BMCA.load[key] = 'fetch';
+  Promise.resolve()
+    .then(() => fetch(BMCA.src[key]))
+    .then(res => { if (res && res.ok === false) throw new Error('HTTP ' + res.status); return res.arrayBuffer(); })
+    .then(ab => { BMCA.load[key] = 'decode'; return sfxDecodeAudio(a, ab); })
+    .then(buf => {
+      BMCA.load[key] = null;
+      if (!buf || !(buf.duration > 0)) throw new Error('empty buffer');
+      BMCA.buf[key] = buf; BMCA.err[key] = 0;
+      bmcaLog(key + '-ready', { dur: +buf.duration.toFixed(3) });
+      /* 디코딩이 끝나는 사이에도 같은 소리를 원하고 있으면 바로 이어서 재생 */
+      if (BMC.els && G.bmCine && BMCA.want === key && !BMCA.node[key]) bmcaStart(key);
+    })
+    .catch(() => { BMCA.load[key] = null; BMCA.err[key] = 1; bmcaLog(key + '-fail'); });
+}
+/* 소스 즉시 정지 + 그래프 해제 */
+function bmcaStop(key, quiet) {
+  const n = BMCA.node[key];
+  if (!n) return false;
+  BMCA.node[key] = null;
+  try { n.src.onended = null; } catch (e) {}
+  try { n.src.stop(0); } catch (e) {}
+  try { n.src.disconnect(); } catch (e) {}
+  try { n.gain.disconnect(); } catch (e) {}
+  if (!quiet) bmcaLog(key + '-stop');
+  return true;
+}
+/* 현재 버퍼로 재생 시작 (idle=loop, deal=1회) */
+function bmcaStart(key) {
+  if (!BMCA.buf[key]) { BMCA.want = key; bmcaEnsure(key); return false; }
+  if (muted) { bmcaLog(key + '-skip-muted'); return false; }
+  const a = AC || (typeof audio === 'function' ? audio() : null);
+  if (!a || a.state === 'closed') return false;
+  if (a.state !== 'running') { try { resumeAudio(); } catch (e) {} }   /* iOS 복귀(interrupted) 대응 */
+  bmcaStop(key, true);
+  try {
+    const g = sfxEnsureGain();                 /* SFX 버스 게인(0.60) → LIM */
+    const vg = a.createGain();
+    vg.gain.value = BMCA.vol[key];
+    const buf = BMCA.buf[key];
+    const src = a.createBufferSource();
+    src.buffer = buf; src.loop = (key === 'idle');
+    /* MP3 디코더 패딩 보정: idle 루프는 앞뒤 패딩을 반씩 제외한 실제 5.333333s 구간만 반복한다 */
+    if (key === 'idle' && buf.duration > 5.335) {
+      const pad = (buf.duration - 5.333333) * 0.5;
+      src.loopStart = Math.max(0, pad);
+      src.loopEnd = Math.min(buf.duration, src.loopStart + 5.333333);
+    }
+    src.connect(vg); vg.connect(g || a.destination);
+    const node = { src: src, gain: vg };
+    BMCA.node[key] = node;
+    src.onended = () => {
+      try { src.disconnect(); } catch (e) {}
+      try { vg.disconnect(); } catch (e) {}
+      if (BMCA.node[key] === node) {
+        BMCA.node[key] = null;
+        if (BMCA.want === key) BMCA.want = null;
+        bmcaLog(key + '-end');
+      }
+    };
+    src.start(0);
+    bmcaLog(key + '-start', { loop: src.loop, vol: BMCA.vol[key], dur: +BMCA.buf[key].duration.toFixed(3) });
+    return true;
+  } catch (e) { bmcaLog(key + '-fail'); return false; }
+}
+/* 대기 화면: idle 루프 시작 (+ deal 시퀀스 버퍼 미리 받아 두기) */
+function bmcAmbIdle() {
+  if (!G.bmCine || !BMC.els) return;
+  bmcaStop('deal');
+  BMCA.want = 'idle';
+  bmcaEnsure('idle'); bmcaEnsure('deal');
+  if (BMCA.buf.idle) bmcaStart('idle');
+}
+/* 거래 시작: idle 루프 정지 → deal 시퀀스 1회 */
+function bmcAmbDeal() {
+  bmcaStop('idle');
+  BMCA.want = 'deal';
+  BMCA.dealDone = true;
+  bmcaEnsure('deal');
+  if (BMCA.buf.deal) bmcaStart('deal');
+}
+/* 전부 정지·해제 (봉인 전환 · 개봉 · 닫기 · 탭 숨김 · 음소거) */
+function bmcAmbStop() {
+  BMCA.want = null;
+  bmcaStop('idle');
+  bmcaStop('deal');
+}
+/* 탭 전환: 숨김 → 즉시 정지·해제 / 복귀 → 대기 화면이면 idle 루프 재개 */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { bmcAmbStop(); return; }
+  if (G && G.bmCine && BMC.els && BMC.stage === 'idle') bmcAmbIdle();
+});
 
 /* ================= 오디오 — 게임 SFX 엔진(mp3 버퍼 · SFX_VOL · LIM) 공유 ================= */
 /* 사각파/삼각파 비프·블립을 없애고 인더스트리얼 MP3 SFX로 교체했다.
@@ -3047,7 +3195,6 @@ function bmcPlaySfx(key, opt) {
 function bmcPlayOpen(grade) {
   bmcPlaySfx(grade === 'SSR' ? 'bm_open_ssr' : grade === 'SR' ? 'bm_open_sr' : grade === 'R' ? 'bm_open_r' : grade === 'JUNK' ? 'bm_open_junk' : 'bm_open');
 }
-function bmcPlayLand() { bmcPlaySfx('bm_drop'); }
 function bmcPlayUnlock() { bmcPlaySfx('bm_unlock'); }
 /* 결과 카드 뒤집힘 팝: 삼각파 블립 → 묵직한 sfx_pickup(첫 카드) / sfx_click(나머지 카드) */
 function bmcPlayPop(grade, i) { bmcPlaySfx(i === 0 ? 'pickup' : 'click', { force: true }); }
@@ -3056,7 +3203,7 @@ function bmcPlayPop(grade, i) { bmcPlaySfx(i === 0 ? 'pickup' : 'click', { force
 function bmcResize() {
   const e = BMC.els; if (!e || !e.scene) return;
   const sw = e.scene.clientWidth || 390, sh = e.scene.clientHeight || 844;
-  const W = Math.min(sw, sh * 9 / 16), H = W * 16 / 9;       // 9:16 씬을 화면 안에 맞춰 중앙 배치
+  const W = Math.min(sw, sh * 9 / 16), H = W * 16 / 9;       // 9:16 씬을 화면 안에 맞춰 중앙 배치(위아래 검은 레터박스 유지)
   if (e.stage) { e.stage.style.width = W + 'px'; e.stage.style.height = H + 'px'; }
   BMC.stageW = W; BMC.stageH = H;
   e.fxDv.width = BMC.fxW; e.fxDv.height = BMC.fxH;
@@ -3169,18 +3316,20 @@ function bmcDrawParticles(dt) {
     }
   }
 }
-/* 봉인 대기 중 래치 발광 펄스 — 정면 박스 래치 위치에 은은하게 깜빡인다 */
+/* 봉인 대기 중 래치 발광 펄스 — BMC916.latch_glow 실측 영역(중앙 래치 발광)에 은은하게 깜빡인다 */
 function bmcDrawSealGlow(now) {
-  const fx = BMC.els.fx, m = bmcMouthPt();
+  const fx = BMC.els.fx, g = BMC916.latch_glow;
+  const cx = (g.xr + g.wr / 2) * BMC.fxW, cy = (g.yr + g.hr / 2) * BMC.fxH;
+  const gw = g.wr * BMC.fxW, gh = g.hr * BMC.fxH;
   const p = 0.5 + 0.5 * Math.sin(now / 210);
   fx.save();
   fx.globalCompositeOperation = 'lighter';
   fx.fillStyle = `rgba(255,170,60,${(0.10 + 0.10 * p).toFixed(3)})`;
-  fx.fillRect(Math.round(m.x) - 12, Math.round(m.y) - 16, 24, 32);
+  fx.fillRect(Math.round(cx - gw / 2), Math.round(cy - gh / 2), Math.round(gw), Math.round(gh));
   fx.fillStyle = `rgba(255,214,120,${(0.16 + 0.20 * p).toFixed(3)})`;
-  fx.fillRect(Math.round(m.x) - 6, Math.round(m.y) - 9, 12, 18);
+  fx.fillRect(Math.round(cx - gw * 0.3), Math.round(cy - gh * 0.3), Math.round(gw * 0.6), Math.round(gh * 0.6));
   fx.fillStyle = `rgba(255,246,214,${(0.22 + 0.30 * p).toFixed(3)})`;
-  fx.fillRect(Math.round(m.x) - 2, Math.round(m.y) - 4, 4, 8);
+  fx.fillRect(Math.round(cx) - 2, Math.round(cy) - 4, 4, 8);
   fx.restore();
 }
 
@@ -3205,16 +3354,14 @@ function bmCineHtml(n) {
     + '<img class="gif916" id="gif916" alt="" draggable="false">'
     + '<div class="scanlines"></div>'
     + '<canvas id="fx-cv"></canvas>'
+    /* 암상인 대사 — 박스 없는 콘솔 타자 자막(::after ▌ 커서) */
     + '<div class="sub-ov" id="sub-ov"></div>'
-    + '<div class="tap-hint" id="tap-hint">▶ 터치하여 암상인과 거래</div>'
+    /* 대기 화면 안내 — 박스/버튼 없이 텍스트 한 줄만. 터치는 .scene 전체가 받는다. */
+    + '<div class="tap-hint" id="tap-hint">화면을 터치하세요</div>'
     + '<div class="seal-ov" id="seal-ov"><div class="seal-track" id="seal-track"><div class="seal-fill" id="seal-fill"></div>'
     + '<div class="seal-txt">밀어서 보안 봉인 해제 →</div><div class="seal-knob" id="seal-knob">»</div></div></div>'
     + '</div>'
-    + '<div class="hud-top"><div class="hud-tag"><i></i>GRAVEYARD-09 // 도크 09-B · 암시장' + (ten ? ' · 10회 뽑기' : '') + '</div>'
-    + '<button type="button" class="hud-x" id="bmc-x" aria-label="닫기">✕</button></div>'
-    + '<div class="hud-bot"><div class="cine-cap" id="cine-cap">우주기지 도크 구석… 인더스트리얼 암상인이 카운터에 기대어 있다.</div>'
-    + '<div class="hud-act"><button type="button" class="btn sm" id="btn-skip">건너뛰기</button>'
-    + '<button type="button" class="btn sm" id="btn-close">닫기</button></div></div>'
+    + '<div class="hud-top"><div class="hud-tag"><i></i>GRAVEYARD-09 // 도크 09-B · 암시장' + (ten ? ' · 10회 뽑기' : '') + '</div></div>'
     + '<div id="flash-ov"></div>'
     + '<div class="result-ov" id="result-ov"></div>'
     + '</div>';
@@ -3238,18 +3385,26 @@ function bmCineStart(n) {
   document.body.appendChild(ov);
   BMC.els = bmcEls(); if (!BMC.els) return;
   const e = BMC.els;
-  e.gif.src = 'img/fx/bm_idle_916.gif';   /* 9:16 심리스 루프 아이들 GIF */
+  e.gif.src = 'img/fx/bm_idle_916.gif';   /* 9:16 심리스 루프 아이들 GIF */   /* 9:16 심리스 루프 아이들 GIF */
   e.scene.classList.remove('shake');
   e.sealOv.classList.remove('on');
   e.subOv.classList.remove('on'); e.subOv.textContent = '';
   e.flashOv.style.opacity = '0';
   e.resultOv.className = 'result-ov'; e.resultOv.innerHTML = '';
   e.tapHint.style.display = 'block';
+  /* 봉인 슬라이드 바를 BMC916.seal 실측 비율로 직접 배치(중심 = 래치 0.4983 · 0.7080) */
+  if (e.sealOv) {
+    e.sealOv.style.left = BMC916.seal.left + '%';
+    e.sealOv.style.width = BMC916.seal.width + '%';
+    e.sealOv.style.top = BMC916.seal.top + '%';
+    e.sealOv.style.height = BMC916.seal.height + '%';
+  }
   bmcResetKnob();
-  e.cap.textContent = '우주기지 도크 구석… 인더스트리얼 암상인이 카운터에 기대어 있다.';
   bmcBind();
   bmcResize();
   BMC.t0 = performance.now(); BMC.lastNow = BMC.t0;
+  BMCA.log = []; BMCA.want = null; BMCA.dealDone = false;
+  bmcAmbIdle();   /* 대기 루프 sfx_bm_idle_loop.mp3 시작(로드 전이면 로드 완료 후 자동 시작) */
   BMC.raf = requestAnimationFrame(bmcLoop);
   /* 움직임 줄임(rm) 모드: 연출을 건너뛰고 잠시 뒤 봉인 해제 단계 → 개봉 */
   if (document.documentElement.classList.contains('rm')) {
@@ -3260,6 +3415,7 @@ function bmCineCleanup() {
   bmcClearTimers();
   if (BMC.raf) { cancelAnimationFrame(BMC.raf); BMC.raf = 0; }
   BMC.drag = false;
+  bmcAmbStop();   /* 개봉 완료·닫기·도크 복귀: idle 루프/deal 시퀀스 인스턴스 즉시 정지·해제 */
   const ov = document.getElementById('bmcine'); if (ov) ov.remove();
   BMC.els = null; BMC.res = null; BMC.items = []; BMC.stage = 'idle';
 }
@@ -3274,19 +3430,13 @@ function bmCineClose() {
 /* ============================ 바인딩 (iOS 터치 · tap-hint pointer-events:auto) ============================ */
 function bmcBind() {
   const e = BMC.els; if (!e) return;
-  e.scene.addEventListener('click', () => { if (BMC.stage === 'idle') bmcStartDeal(); });
+  /* 화면(.scene — 9:16 스테이지 포함) 아무 곳이나 터치하면 거래 시작. 별도 버튼/안내 없음(사용자 지시). */
+  e.scene.addEventListener('click', (ev) => {
+    if (BMC.stage === 'idle' && !(ev.target && ev.target.closest && ev.target.closest('button'))) bmcStartDeal();
+  });
   e.scene.addEventListener('touchend', (ev) => {
     if (BMC.stage === 'idle' && !(ev.target && ev.target.closest && ev.target.closest('button'))) bmcStartDeal();
   }, { passive: true });
-  e.tapHint.style.pointerEvents = 'auto';
-  e.tapHint.style.cursor = 'pointer';
-  e.tapHint.addEventListener('click', (ev) => { ev.stopPropagation(); if (BMC.stage === 'idle') bmcStartDeal(); });
-  const bx = e.ov.querySelector('#bmc-x');
-  if (bx) bx.addEventListener('click', (ev) => { ev.stopPropagation(); bmCineClose(); });
-  const bc = e.ov.querySelector('#btn-close');
-  if (bc) bc.addEventListener('click', (ev) => { ev.stopPropagation(); bmCineClose(); });
-  const bs = e.ov.querySelector('#btn-skip');
-  if (bs) bs.addEventListener('click', (ev) => { ev.stopPropagation(); bmcSkipToSeal(); });
   e.sealOv.addEventListener('click', (ev) => ev.stopPropagation());
   e.resultOv.addEventListener('click', (ev) => ev.stopPropagation());
   /* 봉인 드래그 — 끝까지 밀면(86%+) 개봉 확정 */
@@ -3316,7 +3466,7 @@ function bmcOnSealMove(cx) {
   if (dx >= maxW * 0.86) { BMC.drag = false; bmcTriggerExplosion(); }
 }
 
-/* ============================ 1) 거래 시작: deal GIF 1회 재생(10.0초) + 랜덤 대사 타이핑 ============================ */
+/* ============================ 1) 거래 시작: deal GIF 1회 재생(10.0초) + 랜덤 대사 콘솔 타자 ============================ */
 function bmcStartDeal() {
   if (BMC.stage !== 'idle' || !BMC.els) return;
   const e = BMC.els;
@@ -3324,13 +3474,10 @@ function bmcStartDeal() {
   e.tapHint.style.display = 'none';
   /* 캐시 버스팅 쿼리로 매번 새 요청 → GIF가 0프레임부터 재생 */
   e.gif.src = 'img/fx/bm_deal_916.gif?t=' + Date.now();
-  bmcT(() => { if (BMC.stage === 'deal') bmcPlaySfx('bm_scan'); }, BMC916.scanAt);     /* 0.4초: 바이저 스캔 */
-  bmcT(() => {                                                                          /* 6.8초: 컨테이너 착지 */
-    if (BMC.stage !== 'deal' || !BMC.els) return;
-    bmcPlaySfx('bm_drop');
-    e.cap.textContent = '암상인이 카운터 위로 밀수 컨테이너를 내려놓는다…';
-  }, BMC916.dropAt);
-  e.cap.textContent = '암상인이 바이저로 화물을 스캔한다…';
+  /* 사운드: idle 루프 정지 → sfx_bm_deal_seq.mp3(10.0초 1회) 시작.
+   * 스캔(1.3초)·서보·상자 착지(4.8초) 음이 이 파일에 이미 들어 있어 scanAt/dropAt 의 별도 sfx() 호출은 제거했다. */
+  bmcAmbDeal();
+  /* 암상인 대사 — 박스 없는 하단 투명 오버레이에 한 글자씩 타자(커서 ▌ 는 CSS ::after 가 깜빡인다) */
   const line = BMC_LINES[Math.floor(Math.random() * BMC_LINES.length)];
   e.subOv.textContent = ''; e.subOv.classList.add('on');
   let idx = 0;
@@ -3355,12 +3502,12 @@ function bmcEnterSeal() {
   if (!(BMC.stage === 'deal' || BMC.stage === 'idle')) return;
   bmcClearTimers();
   bmcSetStage('seal');
+  bmcAmbStop();   /* deal 시퀀스(또는 idle 루프)를 즉시 정지·해제 — 10.0초 정지 시점에 확실히 끊는다 */
   const e = BMC.els; if (!e) return;
-  e.gif.src = 'img/fx/bm_seal_916.png';   /* deal 마지막 프레임 = 정면 박스 정지 화면 */
-  e.subOv.classList.remove('on');
+  e.gif.src = 'img/fx/bm_seal_916.png';   /* deal 마지막 프레임 = 정면 박스 정지 화면 */   /* deal 마지막 프레임 = 정면 박스 정지 화면 */
+  e.subOv.classList.remove('on'); e.subOv.textContent = '';
   bmcResetKnob();
   e.sealOv.classList.add('on');
-  e.cap.textContent = '메탈 밀수 컨테이너의 보안 봉인을 밀어서 해제하세요.';
 }
 function bmcShowSeal() { bmcEnterSeal(); }
 function bmcSkipToSeal() {
@@ -3419,7 +3566,6 @@ function bmcTriggerExplosion() {
   e.sealOv.classList.remove('on');
   e.subOv.classList.remove('on');
   BMC.boomT0 = performance.now();
-  e.cap.textContent = P.cap;
   bmcPlayUnlock();      /* sfx_bm_unlock.mp3 — 무거운 볼트 풀리는 철컥 + 래치 개방 */
   bmcT(() => {
     if (BMC.stage !== 'boom' || !BMC.els) return;
@@ -10614,12 +10760,14 @@ document.addEventListener('click',e=>{
         // 끄는 즉시: 절차적 트랙 정리 + BGM 페이드 없이 즉시 정지 + 효과음 컨텍스트 종료
         musStop();
         bgmHalt();
+        try { bmcAmbStop(); } catch (e) {}   // p28: 암시장 idle 루프·deal 시퀀스도 즉시 정지·해제
         if (AC) { try { AC.close(); } catch (e) {} AC = null; SB = MB = NB = COMP = RVB = LIM = null; AUNL = false; }
       } else {
         // 켜는 클릭 자체가 사용자 제스처 → BGM 잠금을 풀고 현재 장면 트랙을 즉시 재생
         BGM.unlocked = true;
         wake();    // Web Audio(SFX) 컨텍스트 재개 + updateMusic() 호출
         bgmSync(); // wake()가 조용히 넘어가도 BGM은 독립적으로 즉시 재생
+        try { if (G.bmCine && BMC.els && BMC.stage === 'idle') bmcAmbIdle(); } catch (e) {}   // p28: 대기 화면이면 idle 루프 재개
       }
       break;
     }
@@ -10715,7 +10863,7 @@ function flushBeacon(){if(!SESS)return;if(R)syncRun();if(!saveDirty&&!R)return;s
 window.addEventListener('beforeunload',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 window.addEventListener('pagehide',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SESS&&(saveDirty||R))flushBeacon()});
-window.__SC={dockTutOn,dockTutStep,dockTutHlTab,dockTutDone,dockTutNav,hubTab,endTutorialToDock,get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskPrepFx,eskImpactFx,eskCutinHtml,eskPixelFx,clearEskPixelFx,critPopShow,clearCritPop,CRITPOP_MS,ESK_CAST_MS,ESK_PREP_MS,ESK_IMPACT_MS,ESK_FLASH_MS,clearP2Cutin,p2CutinShow,p2GimmickOf,P2_CUT_MS,P2_AWAKE_MS,P2_GIMMICK,ESK_FX,ESK_PIX_DUR,PFX_HOLD_MS,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_SKILL_MS,TURN_P2_MS,TURN_ESK_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,fxOverlayShow,clearFxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES,COS_POOL,JUNK_POOL,COS_MAP,JUNK_MAP,COS_RAR,COS_CATS,BM_COST1,BM_COST10,BM_ALLOY_COST,BM_JUNK_DONE,BM_DUP_REFUND,BM_TEXT,bmDraw,bmExchange,cosEquip,cosEqOf,cosPool,cosOwned,syncAdminCos,isAdminNow,bmResultHtml,bmHtml,junkCodexHtml,cosBagHtml,bmCineStart,bmCineClose,bmCineHtml,bmcSkipToSeal,bmcTriggerExplosion,SHIP_FULL,junkCntOf,shipSkinPicker,BMC,BMC916,BGM_TRACKS};
+window.__SC={dockTutOn,dockTutStep,dockTutHlTab,dockTutDone,dockTutNav,hubTab,endTutorialToDock,get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskPrepFx,eskImpactFx,eskCutinHtml,eskPixelFx,clearEskPixelFx,critPopShow,clearCritPop,CRITPOP_MS,ESK_CAST_MS,ESK_PREP_MS,ESK_IMPACT_MS,ESK_FLASH_MS,clearP2Cutin,p2CutinShow,p2GimmickOf,P2_CUT_MS,P2_AWAKE_MS,P2_GIMMICK,ESK_FX,ESK_PIX_DUR,PFX_HOLD_MS,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_SKILL_MS,TURN_P2_MS,TURN_ESK_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,fxOverlayShow,clearFxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES,COS_POOL,JUNK_POOL,COS_MAP,JUNK_MAP,COS_RAR,COS_CATS,BM_COST1,BM_COST10,BM_ALLOY_COST,BM_JUNK_DONE,BM_DUP_REFUND,BM_TEXT,bmDraw,bmExchange,cosEquip,cosEqOf,cosPool,cosOwned,syncAdminCos,isAdminNow,bmResultHtml,bmHtml,junkCodexHtml,cosBagHtml,bmCineStart,bmCineClose,bmCineHtml,bmcSkipToSeal,bmcTriggerExplosion,SHIP_FULL,junkCntOf,shipSkinPicker,BMC,BMC916,BMCA,BGM_TRACKS};
 boot();
 
 // Netlify 배지 제거 (CSS 보조)
