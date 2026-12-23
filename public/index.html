@@ -466,9 +466,9 @@ body.cmb .cact button{min-height:40px;padding:3px}
  * v2.1.0 Phase 11 — 보스 2페이즈 각성 컷인(.p2-cutin) · efx_awake
  *  · checkBossPhase2() 가 각성 순간 document.body 에 #p2cut(.p2-cutin)을 직접 붙인다.
  *  · 붉은/금색 보스 톤으로 0.9초 동안 ⚡ PHASE 2 · 각성 + 보스 이름 + 기믹 요약을 크게 표시하고
- *    P2_CUT_MS(900ms) 뒤 스스로 제거된다. (#s-game 재렌더와 무관 · z-index 79 = .esk-cutin 위, #uim 아래)
+ *    P2_CUT_MS(1500ms) 뒤 스스로 제거된다. (#s-game 재렌더와 무관 · z-index 79 = .esk-cutin 위, #uim 아래)
  * ===================================================================== */
-.p2-cutin{position:fixed;left:50%;top:31%;transform:translate(-50%,-50%);width:min(96vw,460px);z-index:79;pointer-events:none;text-align:center;padding:13px 12px 11px;border-top:3px solid #ff3b30;border-bottom:3px solid #ffd166;background:linear-gradient(90deg,rgba(30,2,4,0),rgba(36,4,7,.96) 8% 92%,rgba(30,2,4,0));box-shadow:0 0 46px rgba(255,59,48,.65),0 0 90px rgba(255,209,102,.32),inset 0 0 28px rgba(255,59,48,.22);animation:p2Cutin 900ms ease-out forwards}
+.p2-cutin{position:fixed;left:50%;top:31%;transform:translate(-50%,-50%);width:min(96vw,460px);z-index:79;pointer-events:none;text-align:center;padding:13px 12px 11px;border-top:3px solid #ff3b30;border-bottom:3px solid #ffd166;background:linear-gradient(90deg,rgba(30,2,4,0),rgba(36,4,7,.96) 8% 92%,rgba(30,2,4,0));box-shadow:0 0 46px rgba(255,59,48,.65),0 0 90px rgba(255,209,102,.32),inset 0 0 28px rgba(255,59,48,.22);animation:p2Cutin 1500ms ease-out forwards}
 .p2-cutin::before,.p2-cutin::after{content:"";position:absolute;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,#ffd166,transparent)}
 .p2-cutin::before{top:4px}.p2-cutin::after{bottom:4px}
 .p2-kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:#ffd166;text-shadow:0 0 10px rgba(255,90,60,.95),0 0 20px rgba(255,209,102,.6)}
@@ -1197,7 +1197,17 @@ body.cmb .itipbox{font-size:10.5px;padding:2px 5px;margin-top:2px}
 .gmk.acc{border-color:var(--acc);color:var(--acc);background:rgba(212,155,58,.1)}
 .gmkrow{display:flex;flex-wrap:wrap;gap:4px}
 /* v2.1.0 Phase 5: 전투 하단 보조 바는 가방을 제거하고 장비 | 도주 | 메뉴 3열(기본 .qbar 3열 그리드)로 배치 */
-.dtutc{border-color:var(--acc)!important}
+.dtutc{border-color:#ffd166!important;background:linear-gradient(180deg,rgba(255,209,102,.09),#0c1117 70%);box-shadow:0 0 0 1px rgba(255,209,102,.28),0 0 14px rgba(255,209,102,.14)}
+.dtutc .dtut-hd{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dtutc .dtut-hd b{font-family:'IBM Plex Mono','Limgul12',monospace;font-size:12px;letter-spacing:.02em;color:#ffd166;text-shadow:0 0 6px rgba(255,209,102,.45)}
+.dtutc .dtut-x{font-size:12.5px;line-height:1.55;margin-top:4px;word-break:keep-all}
+.dtutc .dtut-act{display:flex;gap:6px;margin-top:6px}
+/* v2.1.0 Phase 13: 인터랙티브 도크 튜토리얼 — 실제 도크 버튼/복귀 버튼 하이라이트 (노란 #ffd166 + 은은한 맥동) */
+.tut-hl{position:relative;z-index:2;border-color:#ffd166!important;color:#fff6d8!important;
+  box-shadow:0 0 0 2px #ffd166,0 0 12px rgba(255,209,102,.55),inset 0 0 12px rgba(255,209,102,.16)!important;
+  animation:tutHl 1.2s ease-in-out infinite!important}
+@keyframes tutHl{0%,100%{box-shadow:0 0 0 2px #ffd166,0 0 10px rgba(255,209,102,.45),inset 0 0 10px rgba(255,209,102,.12)}50%{box-shadow:0 0 0 3px #ffe08a,0 0 22px rgba(255,209,102,.85),inset 0 0 18px rgba(255,209,102,.26)}}
+:root.rm .tut-hl{animation:none!important}
 /* v2.1.0 Phase 7: 의견·버그 제보 모달 · 관리자 전용 현황 대시보드 · 토스트 */
 .fbtypes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0 8px}
 .fbtypes button{padding:7px 2px;font-size:12.5px;min-height:40px}
@@ -2353,6 +2363,8 @@ function fixU(u){const m=u.meta=Object.assign(newUser().meta,u.meta||{});
   const up2={};for(const k of Object.keys(UPS))up2[k]=Math.max(0,Math.min(UPS[k].cap,(m.up&&m.up[k])|0));m.up=up2;m.achPaid=Array.from(new Set(Array.isArray(m.achPaid)?m.achPaid:[]));/* v2.1.0 Phase 6: 도감 보상 수령 기록(cdxPaid) — '분류:값' 문자열만 허용해 중복 제거 */m.cdxPaid=Array.from(new Set((Array.isArray(m.cdxPaid)?m.cdxPaid:[]).filter(x=>typeof x==='string'&&/^[mire]:.+$/.test(x))));m.dockTut=m.dockTut|0;m.codex=Object.assign({m:[],i:[],e:[],r:[]},m.codex||{});for(const k of['m','i','e','r'])if(!Array.isArray(m.codex[k]))m.codex[k]=[];m.term=Array.from(new Set((Array.isArray(m.term)?m.term:[]).filter(x=>TERM_FLAT[x])));m.deep|=0;{const db=m.deepBest;m.deepBest=(db&&typeof db==='object'&&(db.f|0)>15)?{f:Math.min(db.f|0,Math.max(15,m.deep|0)),k:Math.max(0,db.k|0),c:CLS[db.c]?db.c:'scav',rk:Math.max(0,Math.min(5,db.rk|0)),s:String(db.s||'').slice(0,24),t:Math.max(0,db.t|0),ts:db.ts|0}:null;if(!m.deepBest&&(m.deep|0)>15)m.deepBest={f:m.deep|0,k:m.kills|0,c:'scav',rk:0,s:'',t:0,ts:0}}m.risk|=0;m.dn|=0;m.cls=Array.from(new Set(['scav'].concat((m.cls||[]).filter(c=>CLS[c]))));
   const sh=u.ship=Object.assign({owned:[],eq:{},enh:{},alloy:0,launched:0},u.ship||{});
   sh.owned=Array.from(new Set((Array.isArray(sh.owned)?sh.owned:[]).filter(partOk)));const eq2={};for(const k of SLOTS){const id=sh.eq&&sh.eq[k];if(partOk(id)&&id[0]===k&&sh.owned.includes(id))eq2[k]=id}sh.eq=eq2;const en2={};for(const id of sh.owned)en2[id]=Math.max(0,Math.min(3,(sh.enh&&sh.enh[id])|0));sh.enh=en2;sh.alloy=Math.max(0,sh.alloy|0);sh.launched=sh.launched|0;
+  /* v2.1.0 Phase 13: 튜토리얼 런(seed TUTORIAL)은 저장 대상이 아니므로 남아 있으면 폐기 */
+  if(u.run&&u.run.seed==='TUTORIAL')u.run=null;
   return u}
 function newUser(){return{meta:{shards:0,up:{hp:0,atk:0,def:0,cr:0,dg:0,en:0,rg:0,sc:0,bag:0},best:0,runs:0,kills:0,wins:0,cls:['scav'],deep:0,risk:0,dn:0,codex:{m:[],i:[],e:[],r:[]},logs:[],term:[],deepBest:null,achPaid:[],cdxPaid:[],dockTut:0},run:null,ship:{owned:[],eq:{},enh:{},alloy:0,launched:0},lastSeed:'',lastFloorSeed:'',bestSeed:'',hist:[]}}
 /* [SCRAP AUDIO ENGINE : START] */
@@ -4234,7 +4246,7 @@ function pingVisit(force){
   if(SESS){body.id=SESS.id;body.token=SESS.token}
   api('ping',body).catch(()=>{});
 }
-function syncRun(){U.run=R?{rk:R.rk|0,mods:R.mods||[],vars:R.vars||[],sprint:R.sprint||'',deep:!!R.deep,won:!!R.won,k15:R.k15|0,st0:R.st0|0||1,daily:R.daily||'',wk:R.wk||'',hu:R.hu,th:R.th,mv:R.mv,rel:R.rel||[],rt:R.rt||'',sc:R.sc|0,al:R.al|0,mb:R.mb||[],shs:R.shs||[],rkc:R.rkc|0,cls:R.cls,seed:R.seed,floor:R.floor,rc:R.rc,ev:G.ev,hp:R.hp,en:R.en,pos:R.pos,prev:R.prev,vis:R.vis,done:R.done,scan:R.scan,kills:R.kills,turns:R.turns,inv:R.inv,eq:R.eq,sk:R.sk,sk2:R.sk2||null,sf:R.sf,log:R.log.slice(-10).map(l=>l[0]),hd:R.hd||[]}:null}
+function syncRun(){U.run=(R&&!R.tut)?{rk:R.rk|0,mods:R.mods||[],vars:R.vars||[],sprint:R.sprint||'',deep:!!R.deep,won:!!R.won,k15:R.k15|0,st0:R.st0|0||1,daily:R.daily||'',wk:R.wk||'',hu:R.hu,th:R.th,mv:R.mv,rel:R.rel||[],rt:R.rt||'',sc:R.sc|0,al:R.al|0,mb:R.mb||[],shs:R.shs||[],rkc:R.rkc|0,cls:R.cls,seed:R.seed,floor:R.floor,rc:R.rc,ev:G.ev,hp:R.hp,en:R.en,pos:R.pos,prev:R.prev,vis:R.vis,done:R.done,scan:R.scan,kills:R.kills,turns:R.turns,inv:R.inv,eq:R.eq,sk:R.sk,sk2:R.sk2||null,sf:R.sf,log:R.log.slice(-10).map(l=>l[0]),hd:R.hd||[]}:null}
 function persist(now){
   if(U&&U.meta)achPay();   /* v2.0.5 Phase2: 달성 업적 파편 보상(1회) */
   if(R)syncRun();
@@ -4876,7 +4888,9 @@ function fxOverlayShow(kind) {
   place();
   if (typeof requestAnimationFrame === 'function') requestAnimationFrame(place);
 }
-/* 이펙트 자동 종료 타이머 — GIF 길이(0.7~0.9초)에 맞춰 여유 있게 유지한다. */
+/* 이펙트 자동 종료 타이머 — GIF 길이(0.8~0.95초)에 맞춰 여유 있게 유지한다.
+ * v2.1.0 Phase 13: 스킬·치명타 GIF(약 0.8~0.95s)가 적 턴 시작 전에 잘리지 않도록 유지 시간을 950ms → 1020ms 로 맞췄다. */
+const PFX_HOLD_MS = 1020;
 function clearFxLater(ms) {
   clearTimeout(G.fxT);
   G.fxT = setTimeout(() => {
@@ -4895,7 +4909,7 @@ function clearFxLater(ms) {
 function skillFx(id) {
   G.fx = SKFX[id] || 'impact';
   G.fxSkill = 1;
-  clearFxLater(950);
+  clearFxLater(PFX_HOLD_MS);
   fxOverlayShow(G.fx);               // v2.1.0 Phase 12: 스킬 GIF는 #pfx 오버레이에서 독립 재생
   /* 스킬 계열별 전용 효과음 (전격·화염·산성) — 시전음 sfx('skill') 위에 겹쳐 울린다. */
   try {
@@ -4918,7 +4932,7 @@ function shakeScreen() {
 function playFx(kind) {
   G.fx = kind;
   G.fxSkill = 0;
-  clearFxLater(950);
+  clearFxLater(PFX_HOLD_MS);
   fxOverlayShow(kind);               // v2.1.0 Phase 12: GIF는 #pfx 오버레이에서 독립 재생
   if (kind === 'crit' || kind === 'stagger' || kind === 'perfect') shakeScreen();
 }
@@ -5422,7 +5436,7 @@ function breakBar(){const e=C&&C.e;if(!e||!e.bkM)return'';let h='<div class="bkg
  * ============================================================ */
 const ESK_KEYS=['toxic','thorns','cell','flame','acid','absorb','jamwide','aim','over','double'];
 const ESK_DUR=750;   // 컷인 배너 유지 시간(ms)
-const ESK_PIX_DUR=860;   // 픽셀 GIF 이펙트 유지 시간(ms) — 16프레임 × 50ms = 800ms + 여유
+const ESK_PIX_DUR=900;   // 픽셀 GIF 이펙트 유지 시간(ms) — 16프레임 × 50ms = 800ms + 여유 (v2.1.0 Phase 13: 860 → 900)
 const ESK={
   toxic:  {ic:'☠',t:'맹독 분사!',       sfx:'poison', flash:'poisonflash', fx:'efx_toxic'},
   thorns: {ic:'✱',t:'강화 가시 방벽!',   sfx:'shield', fx:'efx_thorns'},
@@ -5468,12 +5482,13 @@ function eskCutinHtml(){
 /* 적 고유 스킬 전용 픽셀 GIF 이펙트 오버레이 (v2.1.0 Phase 10)
  *  · #s-game.innerHTML 재렌더와 무관하게 살아남도록 document.body 에 <div class="esk-fxov"><img> 를 직접 붙인다.
  *  · 매 발동마다 DOM 을 새로 만들고 src 에 ?t=<시퀀스_시각> 를 붙여 16프레임 GIF 가 처음부터 한 번 선명하게 재생된다.
- *  · 스테이지 사각형을 기준으로 넉넉히 크게(최대 뷰포트 폭) 배치하고 ESK_PIX_DUR(860ms) 뒤 스스로 제거된다. */
+ *  · 스테이지 사각형을 기준으로 넉넉히 크게(최대 뷰포트 폭) 배치하고 hold(기본 ESK_PIX_DUR=900ms) 뒤 스스로 제거된다.
+ *  · v2.1.0 Phase 13: 보스 각성 efx_awake(16프레임 × 80ms = 1280ms)처럼 더 긴 GIF는 두 번째 인자 hold 로 유지 시간을 늘릴 수 있다. */
 function clearEskPixelFx(){
   if(G&&G.eskFxT){clearTimeout(G.eskFxT);G.eskFxT=0}
   const o=document.getElementById('eskfx');if(o&&o.parentNode)o.parentNode.removeChild(o);
 }
-function eskPixelFx(key){
+function eskPixelFx(key, hold){
   if(!key||!FXGIF[key])return;
   if(document.documentElement.classList.contains('rm'))return;
   clearEskPixelFx();
@@ -5497,7 +5512,7 @@ function eskPixelFx(key){
   };
   place();
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(place);
-  G.eskFxT=setTimeout(()=>{G.eskFxT=0;if(el.parentNode)el.parentNode.removeChild(el)},ESK_PIX_DUR);
+  G.eskFxT=setTimeout(()=>{G.eskFxT=0;if(el.parentNode)el.parentNode.removeChild(el)},hold||ESK_PIX_DUR);
 }
 function enemyEnBar(){
   const e=C&&C.e;if(!e||!e.men)return'';
@@ -5518,12 +5533,14 @@ const isG8=e=>!!(e&&e.mid&&e.fl===8);
 const isG12=e=>!!(e&&e.mid&&e.fl===12);
 /* =====================================================================
  * v2.1.0 Phase 11 — 보스 2페이즈 각성 연출 (전용 컷인 배너 · efx_awake · charge + 포효)
- *  · P2_CUT_MS(900ms): .p2-cutin 배너 유지 시간. 배너는 document.body 에 직접 붙는 고정 레이어라
+ *  · P2_CUT_MS(1500ms): .p2-cutin 배너 유지 시간. 배너는 document.body 에 직접 붙는 고정 레이어라
  *    #s-game 재렌더에도 끊기지 않고, #eskfx 오버레이로 img/fx/efx_awake.gif 를 1회 크게 재생한다.
  *  · clearP2Cutin() 은 cancelEnemyTurn()·보스 처치(winCombatNow)에서 호출되어
  *    컷인 DOM·타이머·G.p2Cut 상태를 안전하게 정리한다.
  * ===================================================================== */
-const P2_CUT_MS=900;
+const P2_CUT_MS=1500;
+/* v2.1.0 Phase 13: 각성 efx_awake GIF(16프레임 × 80ms = 1280ms)가 온전히 끝까지 재생되도록 1480ms 유지한다. */
+const P2_AWAKE_MS=1480;
 /* 보스별 2페이즈 기믹 요약 — 컷인 배너·로그 문구와 같은 내용을 짧게 정리한다. */
 const P2_GIMMICK={
   5:{g:'압착 카운트다운',d:'3턴 뒤 방어 무시 강타 · 브레이크로 초기화'},
@@ -5595,7 +5612,7 @@ function checkBossPhase2(){
    * 기믹 전개(10층 sfx('jam') 등) 뒤에 배치해 어느 보스든 충전음·포효가 각성의 마지막 소리로 울리게 한다. */
   sfx('charge');fxOverlay('hurtflash');shakeScreen();
   try{cry(e)}catch(x){}
-  p2CutinShow(e);eskPixelFx('efx_awake');
+  p2CutinShow(e);eskPixelFx('efx_awake',P2_AWAKE_MS);
   say('[ PHASE 2 · 각성 ] '+e.n+jiga(e.n)+' 각성했다!'+extra,'r');
 }
 /* 수문장 턴 시작 기믹 — startCombat 직후와 endEnemyTurn(턴 증가) 때마다 호출된다. */
@@ -5881,13 +5898,16 @@ function playerAct(a,idx,slot){
 }
 /* ============================================================
  * v2.1.0 Phase 8 — 적 턴 템포 (턴제답게 읽히는 2박자 + 여운)
- *  · playerAct() → [ ENEMY TURN ] 진입 대기 : 650ms (rm 80ms)
+ *  · playerAct() → [ ENEMY TURN ] 진입 대기 : 700ms (rm 80ms)
+ *    · v2.1.0 Phase 13: 이번 행동에서 스킬(G.fxSkill) 또는 치명타·브레이크(G.fx crit/break/stagger) GIF 가 뜨면
+ *      1,050ms 기다려 GIF 가 끝난 뒤 적 턴을 시작한다.
+ *    · 보스 2페이즈 각성(G.p2Cut)이 터진 턴이면 1,550ms 우선 (.p2-cutin 1500ms · efx_awake 1480ms 유지).
  *  · enemyTurn() 1박자 : 고유 스킬 컷인 또는 짧은 준비 모션만 표시 — 피해는 아직 없다
  *  · 450ms 뒤 2박자 : enemyTurnResolve() 가 실제 적중·피해·상태이상을 적용
- *  · 적용 후 450ms 여운 : 피해/로그를 먼저 그려 보여 준 뒤 endEnemyTurn() → MY TURN 복귀
+ *  · 적용 후 450ms 여운(고유 스킬 발동 턴은 880ms) : 피해/로그를 먼저 그려 보여 준 뒤 endEnemyTurn() → MY TURN 복귀
  *  · 예약 타이머는 enemyTurnT 하나를 쓰고, 사망·승리·도주 시 cancelEnemyTurn() 이 전부 정리한다.
  * ============================================================ */
-const TURN_PRE_MS=650, TURN_HIT_MS=450, TURN_AFTER_MS=450, TURN_RM_MS=80;
+const TURN_PRE_MS=700, TURN_SKILL_MS=1050, TURN_P2_MS=1550, TURN_ESK_MS=880, TURN_HIT_MS=450, TURN_AFTER_MS=450, TURN_RM_MS=80;
 function turnDelay(ms){return document.documentElement.classList.contains('rm')?TURN_RM_MS:ms}
 function rmDelay(){return turnDelay(TURN_PRE_MS)}
 function cancelEnemyTurn(keepAwake){
@@ -5901,7 +5921,7 @@ function cancelEnemyTurn(keepAwake){
   /* v2.1.0 Phase 12: #pfx GIF 오버레이·종료 타이머도 keepAwake 가 아닐 때만 정리한다.
    * queueEnemyTurn() → cancelEnemyTurn(true) 는 방금 시작한 플레이어/적 공격 GIF를 그대로 이어 재생하고,
    * 전투 종료·도주·사망·이탈·새 전투 시작에서는 G.fx 상태와 함께 깔끔히 지운다. */
-  if(!keepAwake){if(G&&G.fxT){clearTimeout(G.fxT);G.fxT=0}if(G){G.fx=null;G.fxSkill=0}clearFxOverlay()}
+  if(!keepAwake){if(C)C.eskCast=0;if(G&&G.fxT){clearTimeout(G.fxT);G.fxT=0}if(G){G.fx=null;G.fxSkill=0}clearFxOverlay()}
 }
 function enemyTurnTimer(ms,fn){
   /* 적 턴 타이머만 교체한다 — 컷인(G.esk) 상태는 건드리지 않는다 (cancelEnemyTurn 과 분리) */
@@ -5912,7 +5932,11 @@ function queueEnemyTurn(){
   if(!C||G.mode!=='combat'||C.winPend)return;
   cancelEnemyTurn(true);      /* 이전 연출·타이머 잔여 정리 (방금 뜬 보스 각성 컷인·efx_awake 는 유지) */
   C.busy=true;C.phase='enemy';render();
-  enemyTurnTimer(TURN_PRE_MS,()=>{if(C&&G.mode==='combat'&&C.e&&C.e.hp>0&&!C.winPend)enemyTurn()});
+  /* v2.1.0 Phase 13: 연출 길이에 맞춰 적 턴 진입 대기를 고른다 — 각성(1550) > 스킬·치명타 GIF(1050) > 기본(700). */
+  let wait=TURN_PRE_MS;
+  if(G.p2Cut)wait=TURN_P2_MS;
+  else if(G.fxSkill||G.fx==='crit'||G.fx==='break'||G.fx==='stagger')wait=TURN_SKILL_MS;
+  enemyTurnTimer(wait,()=>{if(C&&G.mode==='combat'&&C.e&&C.e.hp>0&&!C.winPend)enemyTurn()});
 }
 function tickPoisonC(){
   if(!R.po)return;R.hp-=R.po.d;G.hurt=true;say('독 피해 '+R.po.d+'.','r');R.po.t--;if(R.po.t<=0){R.po=null;say('독이 빠졌다.','g')}
@@ -5923,12 +5947,15 @@ function tutNextIntent(){
   const s=G.tutStep|0;
   C.tutNext=s===1?'heavy':s===2?'guard':s===3?'crush':null;
 }
-/* v2.1.0 Phase 8: 적중/피해/로그를 먼저 화면에 보여 주고 450ms 여운 뒤 endEnemyTurn() 으로 MY TURN 복귀 */
+/* v2.1.0 Phase 8: 적중/피해/로그를 먼저 화면에 보여 주고 450ms 여운 뒤 endEnemyTurn() 으로 MY TURN 복귀
+ * v2.1.0 Phase 13: 적 고유 스킬 발동 턴(C.eskCast)은 efx_*.gif(0.80s)·컷인(0.75s)이 끝나도록 880ms 여운을 준다. */
 function finishEnemyTurnPaced(){
   if(!C)return;
   persist();
   if(G.mode==='combat')render();
-  enemyTurnTimer(TURN_AFTER_MS,()=>{
+  const after=C.eskCast?TURN_ESK_MS:TURN_AFTER_MS;
+  C.eskCast=0;
+  enemyTurnTimer(after,()=>{
     if(!C||G.mode!=='combat')return;
     endEnemyTurn();
     persist();
@@ -5966,7 +5993,9 @@ function enemyTurn(){
   /* v2.1.0 Phase 8: 일반 공격·스킬 모두 준비 모션(.stage.en-wind)을 먼저 보여 준다.
    * 고유 스킬은 컷인(.esk-cutin)·속성 이펙트·속성 SFX 를 1박자에서 함께 발동한다. */
   G.enWind=1;
-  if(!C.stun&&ESK_KEYS.indexOf(it)>=0)eskCast(it,e);
+  /* v2.1.0 Phase 13: 고유 스킬 발동 턴 표시 — finishEnemyTurnPaced() 가 880ms 여운을 고른다. */
+  C.eskCast=(!C.stun&&ESK_KEYS.indexOf(it)>=0)?1:0;
+  if(C.eskCast)eskCast(it,e);
   render();
   /* 2박자(450ms 뒤): 실제 적중·피해·상태이상 적용 */
   enemyTurnTimer(TURN_HIT_MS,()=>{
@@ -6313,6 +6342,8 @@ function goDeep(){
 function abandon(){
   cancelWinDelay();   // v2.0.2: 승리 지연 중 포기해도 타이머가 남지 않게 정리
   cancelEnemyTurn();  // v2.0.5 Phase2: 적 턴 지연 타이머 정리
+  /* v2.1.0 Phase 13: 튜토리얼 런(R.tut)은 보상·기록 없이 완전히 폐기하고 곧바로 도크 튜토리얼을 시작한다 */
+  if(R&&R.tut){endTutorialToDock();return}
   const gain=calcGain('quit');
   U.meta.shards+=gain;histPush('quit',gain);
   finishDaily(false);
@@ -6394,7 +6425,7 @@ function equip(i){sfx('equip');
     try{localStorage.setItem('sc_onboard','1')}catch(e){}
     say('1층 튜토리얼 완료! 도크로 복귀합니다. (파편 +15)','y');sfx('unlock');
     cancelEnemyTurn();G.dockMsg=1;G.ov=null;G.sel=null;G.cand=null;G.slot=null;G.ev=null;
-    R=null;C=null;U.run=null;G.screen='hub';G.hv='dock';G.mode='room';G.dtut=0;
+    R=null;C=null;U.run=null;G.screen='hub';G.hv='dock';G.mode='room';G.dtut=0;G.dtutIn=null;
     persist(true);render();return;
   }
   persist();
@@ -8073,16 +8104,57 @@ function prepCard(){
     h+='<div class="prepi'+(c>0?' on':'')+'"><div class="prepn">'+nm+'</div><div class="prepe">'+ds+'</div><div class="prepctl"><button data-act="prep" data-k="'+k+'" data-d="-1" '+(c<=0?'disabled':'')+' aria-label="'+nm+' 감소">−</button><b class="pcnt'+(c>0?' on':'')+'">'+c+'</b><button data-act="prep" data-k="'+k+'" data-d="1" '+(canAdd?'':'disabled')+' aria-label="'+nm+' 증가">＋</button></div></div>'}
   return h+'</div></div>';
 }
-/* v2.0.5 Phase2 — 도크 튜토리얼: 영구 강화 → 탈출선 도크 → 도감/업적 (단계별 다음/건너뛰기) */
+/* v2.1.0 Phase 13 — 도크 튜토리얼(인터랙티브): 실제 도크 버튼에 .tut-hl 하이라이트를 씌우고 사용자가 직접 눌러 진행한다.
+ *  0 영구 강화 → 1 함선 정비 → 2 도감·업적 → 3 출격 준비 완료([출격] 클릭 또는 [완료] 버튼).
+ *  각 탭에 들어가면 [← 함선 도크로] 버튼이 하이라이트되고, 돌아오면 다음 단계로 자동 진행한다. */
 const DTUT=[
- {t:'영구 강화',x:'파편으로 영구 강화를 사면 다음 출격이 더 강해집니다. [영구 강화] 탭에서 최대 HP·공격·방어·가방 칸(전술 백팩)을 올려 보세요.',tab:'upg',btn:'영구 강화 보기'},
- {t:'탈출선 도크',x:'[함선 정비]에서 탈출선 부품 5개를 장착하고 합금으로 강화합니다. 부품은 15층 이상 보스에게서 회수합니다.',tab:'ship',btn:'탈출선 도크 보기'},
- {t:'도감 / 업적',x:'[도감] 탭에서 만난 적·장비를 확인하세요. 업적을 달성하면 파편과 영구 보너스를 받습니다.',tab:'codex',btn:'도감/업적 보기'}];
+ {t:'영구 강화',tab:'upg',lbl:'영구 강화',
+  dock:'아래 반짝이는 [영구 강화] 버튼을 눌러 보세요. 파편으로 HP·공격·가방 칸을 영구 강화할 수 있습니다.',
+  tabx:'파편으로 최대 HP·공격·방어·가방 칸(전술 백팩)을 영구 강화할 수 있습니다. 확인했으면 [← 함선 도크로]를 눌러 돌아가세요.'},
+ {t:'함선 정비',tab:'ship',lbl:'함선 정비',
+  dock:'아래 반짝이는 [함선 정비] 버튼을 눌러 보세요. 탈출선 부품 5개와 합금 강화를 확인할 수 있습니다.',
+  tabx:'탈출선 부품 5개를 장착하고 합금으로 강화하는 곳입니다. 부품은 15층 이상 보스에게서 회수합니다. 확인했으면 [← 함선 도크로]를 눌러 돌아가세요.'},
+ {t:'도감 · 업적',tab:'codex',lbl:'도감',
+  dock:'아래 반짝이는 [도감] 버튼을 눌러 보세요. 만난 적·장비와 업적 보상을 확인할 수 있습니다.',
+  tabx:'도감 수령·업적 보상입니다. 만난 적과 장비를 모으면 파편을 받고, 업적을 달성하면 파편과 영구 보너스를 받습니다. 확인했으면 [← 함선 도크로]를 눌러 돌아가세요.'},
+ {t:'출격 준비 완료',tab:'sortie',lbl:'출격',
+  dock:'모든 안내가 끝났습니다! [출격]을 누르거나 [완료]를 눌러 모험을 시작하세요.',
+  tabx:'모든 안내가 끝났습니다! [출격]을 누르거나 [완료]를 눌러 모험을 시작하세요.'}];
 function dockTutOn(){return !!(U&&U.meta&&U.meta.tutDone&&!U.meta.dockTut)}
+function dockTutStep(){return Math.max(0,Math.min(DTUT.length-1,G.dtut|0))}
+function dockTutHlTab(){if(!dockTutOn())return null;const o=DTUT[dockTutStep()];return o?o.tab:null}
+function dockTutDone(snd){U.meta.dockTut=1;G.dtut=0;G.dtutIn=null;if(snd)sfx('unlock');persist(true)}
+/* 도크 튜토리얼 탭 이동 추적: 대상 탭 진입 → 복귀 시 다음 단계, 마지막 [출격] 클릭 → 완료 */
+function dockTutNav(next){
+  if(!dockTutOn())return;
+  const s=dockTutStep(),last=DTUT.length-1,tg=DTUT[s].tab;
+  if(next===tg){if(s>=last)dockTutDone(true);else G.dtutIn=s}
+  else if(next==='dock'){if(G.dtutIn===s&&s<last)G.dtut=s+1;G.dtutIn=null}
+  else G.dtutIn=null;
+}
+function hubTab(t){
+  dockTutNav(t);
+  G.hv=t;G.tab=null;if(G.hv!=='dock')G.dockMsg=0;window.scrollTo(0,0);
+}
+/* v2.1.0 Phase 13: 튜토리얼 런(R.tut) 중도 포기/종료 — 보상·기록 없이 런을 완전히 폐기하고 도크 튜토리얼로 진입 */
+function endTutorialToDock(){
+  cancelWinDelay();cancelEnemyTurn();
+  R=null;C=null;U.run=null;G.ov=null;G.tutStep=0;G.dockMsg=0;G.mode='room';
+  U.meta.tutDone=1;U.meta.dockTut=0;G.dtut=0;G.dtutIn=null;
+  try{localStorage.setItem('sc_onboard','1')}catch(e){}
+  G.screen='hub';G.hv='dock';
+  persist(true);render();
+}
 function dockTutHtml(){
   if(!dockTutOn())return'';
-  const i=Math.max(0,Math.min(DTUT.length-1,G.dtut|0)),o=DTUT[i],last=i>=DTUT.length-1;
-  return'<div class="card dtutc"><b class="acc">도크 튜토리얼 '+(i+1)+'/'+DTUT.length+' · '+o.t+'</b><div style="font-size:12.5px;line-height:1.55;margin:4px 0 8px">'+o.x+'</div><div class="row"><button data-act="dtnext" class="pri" style="flex:2">'+(last?'완료':'다음 ▶')+'</button><button data-act="dtskip" style="flex:1">건너뛰기</button></div><div class="row" style="margin-top:6px"><button data-act="dtgo" data-t="'+o.tab+'" style="width:100%">'+o.btn+'</button></div></div>';
+  const s=dockTutStep(),o=DTUT[s],last=s>=DTUT.length-1;
+  const onTab=G.hv&&G.hv!=='dock',onTarget=onTab&&G.hv===o.tab;
+  let txt,extra='';
+  if(last){txt=onTarget?o.tabx:o.dock;extra='<button data-act="dtnext" class="pri" style="flex:1;min-height:30px;padding:3px 10px;font-size:12px">완료</button>'}
+  else if(onTarget){txt=o.tabx}
+  else if(onTab){txt='먼저 [← 함선 도크로]를 눌러 도크로 돌아간 뒤, 반짝이는 ['+o.lbl+'] 버튼을 눌러 보세요.'}
+  else{txt=o.dock}
+  return'<div class="card dtutc"><div class="dtut-hd"><b>도크 튜토리얼 '+(s+1)+'/'+DTUT.length+' · '+o.t+'</b><button data-act="dtskip" style="padding:2px 8px;min-height:26px;font-size:11px">건너뛰기</button></div><div class="dtut-x">'+txt+'</div>'+(extra?'<div class="dtut-act">'+extra+'</div>':'')+'</div>';
 }
 function renderHub(){
   const m=U.meta,nick=SESS?esc(SESS.nick):'게스트';
@@ -8097,6 +8169,8 @@ function renderHub(){
   const sub='<div class="sub">'+nick+' · 파편 <b class="acc">'+m.shards+'</b> · 최고 '+m.best+'층 · 도전 '+m.runs+' · 클리어 '+m.wins+(U.ship.launched?' · 항해자':'')+(SESS?'':' <button data-act="golink" style="padding:1px 7px;font-size:11px;min-height:24px">게스트 · 연동하기</button>')+'</div>';
   const resume=U.run?'<div class="card"><div>진행 중인 런: <span class="seed">'+esc(U.run.seed)+'</span> · '+U.run.floor+'층</div><div class="row" style="margin-top:8px"><button class="pri" data-act="resume">이어하기</button></div></div>':'';
   let h;
+  /* v2.1.0 Phase 13: 도크 튜토리얼 — 현재 단계의 실제 도크 버튼/복귀 버튼에 .tut-hl 하이라이트 */
+  const dhl=dockTutHlTab(),hlc=t=>dhl===t?' tut-hl':'',hla=t=>dhl===t?' class="tut-hl"':'';
   if(pg==='dock'){
     h='<h1 class="h1s">GRAVEYARD-09</h1>'+sub+(G.dockMsg?'<div class="card" style="border-color:var(--grn)"><b class="grn">1층 튜토리얼 완료! 도크로 복귀합니다.</b> <span class="dim">파편 +15 지급</span></div>':'')+dockTutHtml();
     const rdy=SLOTS.every(k=>U.ship.eq[k]);
@@ -8105,9 +8179,9 @@ function renderHub(){
     h+=resume+pngCard()+dockMini();
     /* v2.1.0 Phase 6: 도감 미수령 보상이 있으면 도크 [도감] 버튼에 🎁 N 배지 */
     const cdxN=cdxPending().list.length;
-    h+='<button class="pri big" data-act="tab" data-t="sortie">출격</button><div class="grid3"><button data-act="tab" data-t="daily">일일 던전</button><button data-act="tab" data-t="ship">함선 정비'+(rdy?' <b class="grn">●</b>':'')+'</button><button data-act="tab" data-t="codex">도감'+(cdxN?' <b class="cdxbdg">🎁 '+cdxN+'</b>':'')+'<small>'+ACH.filter(x=>x.ok(m)).length+'/'+ACH.length+'</small></button><button data-act="tab" data-t="gal">갤러리</button><button data-act="tab" data-t="upg">영구 강화</button><button data-act="tab" data-t="rec">기록 · 설정</button></div>';
+    h+='<button class="pri big'+hlc('sortie')+'" data-act="tab" data-t="sortie">출격</button><div class="grid3"><button'+hla('daily')+' data-act="tab" data-t="daily">일일 던전</button><button'+hla('ship')+' data-act="tab" data-t="ship">함선 정비'+(rdy?' <b class="grn">●</b>':'')+'</button><button'+hla('codex')+' data-act="tab" data-t="codex">도감'+(cdxN?' <b class="cdxbdg">🎁 '+cdxN+'</b>':'')+'<small>'+ACH.filter(x=>x.ok(m)).length+'/'+ACH.length+'</small></button><button'+hla('gal')+' data-act="tab" data-t="gal">갤러리</button><button'+hla('upg')+' data-act="tab" data-t="upg">영구 강화</button><button'+hla('rec')+' data-act="tab" data-t="rec">기록 · 설정</button></div>';
   }else{
-    h='<h1>'+TT[pg]+'</h1>'+sub+dockTutHtml()+'<button data-act="tab" data-t="dock" style="width:100%;margin-bottom:8px">← 함선 도크로</button>';
+    h='<h1>'+TT[pg]+'</h1>'+sub+dockTutHtml()+'<button'+(dhl===pg?' class="tut-hl"':'')+' data-act="tab" data-t="dock" style="width:100%;margin-bottom:8px">← 함선 도크로</button>';
     if(pg==='ship'){h+=shipCard()}
     else if(pg==='sortie'){
       h+=resume;
@@ -8772,8 +8846,10 @@ function renderOv(){
       +'<button data-act="fbopen" style="width:100%;margin-bottom:6px">의견 · 버그 제보</button>'
       +'<div class="card">현재 시드: <span class="seed">'+esc(R.seed)+'</span> · 층 시드: <span class="seed">'+esc(R.seed+'|F'+R.floor)+'</span><div class="dim" style="font-size:12px;margin-top:4px">같은 시드를 입력하면 같은 던전이 생성됩니다.</div></div>'
       +'<button data-act="mute" style="width:100%;margin-bottom:6px">사운드: '+(muted?'OFF':'ON')+'</button>'
-      +'<button data-act="tohub2" style="width:100%;margin-bottom:6px">저장하고 허브로 (런 유지)</button>'
-      +'<button class="dng" data-act="abandon" style="width:100%">런 포기 (파편 일부 획득)</button>'
+      +(R&&R.tut
+        ?'<button class="dng" data-act="abandon" style="width:100%">튜토리얼 종료</button>'
+        :'<button data-act="tohub2" style="width:100%;margin-bottom:6px">저장하고 허브로 (런 유지)</button>'
+         +'<button class="dng" data-act="abandon" style="width:100%">런 포기 (파편 일부 획득)</button>')
       // 메뉴 모달 최하단 — 현재 게임 버전 표시 (APP_VER)
       +'<div class="verfoot">GRAVEYARD-09 ' + esc(APP_VER) + '</div>';
   }
@@ -9143,9 +9219,9 @@ document.addEventListener('click',e=>{
     /* v2.0.5 Phase2: 출격 전 보급품 수량 조절(0~3) — 파편 보유량 초과 불가 */
     case'prep':{const p=prepCounts(),k=d.k,dv=+d.d;if(['kit','ration','water'].indexOf(k)<0)break;const tot=prepTotal(),sh=U.meta.shards|0;if(dv>0){if(p[k]<3&&sh>=tot+PREP_COST)p[k]++}else if(dv<0&&p[k]>0)p[k]--;break}
     /* 도크 튜토리얼: 안내 대상 탭으로 이동 / 다음 단계 / 건너뛰기 */
-    case'dtgo':{G.hv=d.t;G.tab=null;if(G.hv!=='dock')G.dockMsg=0;window.scrollTo(0,0);break}
-    case'dtnext':{const i=Math.max(0,Math.min(DTUT.length-1,G.dtut|0));if(i>=DTUT.length-1){U.meta.dockTut=1;G.dtut=0;sfx('unlock');persist(true)}else G.dtut=i+1;break}
-    case'dtskip':{U.meta.dockTut=1;G.dtut=0;persist(true);break}
+    case'dtgo':{hubTab(d.t);break}
+    case'dtnext':{const i=dockTutStep();if(i>=DTUT.length-1)dockTutDone(true);else{G.dtut=i+1;G.dtutIn=null}break}
+    case'dtskip':{dockTutDone();break}
     case'skpick':{const k=d.k;if(!SK[k])break;if(!R.sk2||d.slot!=='0'){R.sk2={id:k,pw:0,cd:0};say('스킬 습득: 「'+SK[k].n+'」 — '+SK[k].d,'y')}else{const pw=R.sk.pw,cd=R.sk.cd;R.sk={id:k,pw,cd};say('스킬 교체: 「'+SK[k].n+'」 — '+SK[k].d,'y')}
       if(G.skSel!=null&&R.inv[G.skSel]&&R.inv[G.skSel].k==='skchip')R.inv.splice(G.skSel,1);sfx('unlock');G.skPick=null;G.skSel=null;G.ov=null;persist();render();return}
     case'alinfo':{const s=alSt();say('경보 ['+ALN[s]+'] — 평온: 효과 없음 · 경계: 적 HP·AT +5%·정예 16% · 수색: +10%·정예 22% · 비상: +15%·정예 35% · 승리 시 경보 단계마다 파편 +15% 보너스','c');render();return}
@@ -9208,7 +9284,7 @@ document.addEventListener('click',e=>{
       else G.ov = null;
       break;
     }
-    case'tutskip':{if(R&&R.tut){R.tut=0;if(U&&U.meta)U.meta.tutDone=1;try{localStorage.setItem('sc_onboard','1')}catch(e){}say('튜토리얼을 건너뛰었다.','c');persist();render()}return}
+    case'tutskip':{if(R&&R.tut)endTutorialToDock();return}
     case'logout':logout();return;
     case'buy':{const u=UPS[d.k];if(!u)break;const l=(U.meta.up[d.k]|0),c=upCost(u,l);if(l<u.cap&&U.meta.shards>=c){U.meta.shards-=c;U.meta.up[d.k]=l+1;sfx('buy');persist(true)}break}
     case'newrun':{const s=$('#seedin').value;if(U.run){R=U.run;R.log=[];F=genFloor(R.seed,R.floor);abandonSilent()}startRun(s,G.cls,{risk:G.rk|0,mods:G.mods||[],start:G.st|0,prep:G.prep});G.dockMsg=0;G.st=1;return}
@@ -9223,15 +9299,15 @@ document.addEventListener('click',e=>{
     case'pre':{const k=+d.k,rm=U.meta.risk|0;G.sv=$('#seedin')?$('#seedin').value:G.sv;G.rk=k===0?0:k===1?Math.min(2,rm):rm;G.mods=k===0?[]:k===1?['scarce']:['brute','glass'];break}
     case'acc':{if(d.k==='z')ACC.z=+d.v;else ACC[d.k]=ACC[d.k]?0:1;try{localStorage.setItem('sc_acc',JSON.stringify(ACC))}catch(e){}applyAcc();break}
     case'mod':{G.sv=$('#seedin')?$('#seedin').value:G.sv;const a2=G.mods||[],i2=a2.indexOf(d.k);if(i2>=0)a2.splice(i2,1);else a2.push(d.k);G.mods=a2;break}
-    case'tab':G.hv=d.t;G.tab=null;if(G.hv!=='dock')G.dockMsg=0;window.scrollTo(0,0);break;
+    case'tab':hubTab(d.t);break;
     case'finish':if(clearReady())victory();return;
     case'deepgo':goDeep();return;
     case'resume':resumeRun();return;
     case'pickcls':{const c=d.c;G.sv=$('#seedin')?$('#seedin').value:'';G.view=c;if(U.meta.cls.includes(c))G.cls=c;break}
     case'dterm':deathConsoleSkip();return;
     case'tohub':{if(G.dterm&&G.dterm.timer)clearTimeout(G.dterm.timer);G.dterm=null;if(G._dfxTimer){clearTimeout(G._dfxTimer);G._dfxTimer=null}const dx=document.getElementById('dfx');if(dx)dx.remove();G.deathPhase=null;G.hv='dock';G.end=null;G.newCls=null;G.screen='hub';G.mode='room';bgm('ambient');if(!SESS&&!localStorage.getItem('sc_link_seen')){localStorage.setItem('sc_link_seen','1');setTimeout(showLinkModal,350)}break}
-    case'tohub2':G.hv='dock';persist(true);R=null;G.ov=null;G.screen='hub';break;
-    case'abandon':uiConfirm('런을 포기할까요?',1).then(ok=>{if(ok)abandon()});return;
+    case'tohub2':{if(R&&R.tut){endTutorialToDock();return}G.hv='dock';persist(true);R=null;G.ov=null;G.screen='hub';break}
+    case'abandon':uiConfirm(R&&R.tut?'튜토리얼을 종료하고 도크로 돌아갈까요?':'런을 포기할까요?',1).then(ok=>{if(ok)abandon()});return;
     case'ov':G.ov=d.o;G.sel=null;G.slot=null;G.cand=null;G.multi=false;G.msel=[];break;
     case'cand':G.cand=G.cand===+d.i?null:+d.i;break;
     case'close':G.ov=null;break;
@@ -9274,7 +9350,7 @@ document.addEventListener('click',e=>{
     case'fdisc':{const x=(G.pq||[]).shift();if(x)say(x.n+jreul(x.n)+' 버렸다.','y');G.fsel=null;persist();break}
     case'fswap':{const i=G.fsel;if(i==null||!R.inv[i]||!(G.pq||[]).length)break;const out=R.inv.splice(i,1)[0],x=G.pq.shift();R.inv.push(x);sfx('pickup');say(out.n+jreul(out.n)+' 버리고 '+x.n+jreul(x.n)+' 획득했다.','g');G.fsel=null;G.sel=null;persist();break}
     case'bsort':{const k=Object.keys(SORTN),i=k.indexOf(G.sort||'def');G.sort=k[(i+1)%k.length];break}
-    case'shipgo':G.dsl=d.s;G.hv='ship';window.scrollTo(0,0);break;
+    case'shipgo':G.dsl=d.s;dockTutNav('ship');G.hv='ship';window.scrollTo(0,0);break;
     case'dslot':G.dsl=G.dsl===d.s?null:d.s;break;
     case'deq':{const id=d.id,sh=U.ship;if(partOk(id)&&sh.owned.includes(id)){sh.eq[id[0]]=id;sfx('buy');persist(true)}break}
     case'denh':{const id=d.id,sh=U.ship,e=sh.enh[id]|0,cost=4*(e+1);if(sh.owned.includes(id)&&e<3&&sh.alloy>=cost){sh.alloy-=cost;sh.enh[id]=e+1;sfx('buy');persist(true)}break}
@@ -9338,13 +9414,13 @@ function uiModal(o){
 const uiAlert=(msg,title)=>uiModal({title:title||'알림',msg});
 const uiConfirm=(msg,danger,title)=>uiModal({title:title||'확인',msg,cancel:1,danger});
 const uiPrompt=(msg,val,ro,title)=>uiModal({title:title||'입력',msg,inp:1,val:val||'',ro,cancel:!ro});
-function abandonSilent(){const gain=calcGain('quit');U.meta.shards+=gain;histPush('quit',gain);finishDaily(false);R=null;U.run=null}
+function abandonSilent(){if(R&&R.tut){R=null;C=null;U.run=null;return}const gain=calcGain('quit');U.meta.shards+=gain;histPush('quit',gain);finishDaily(false);R=null;U.run=null}
 function flushBeacon(){if(!SESS)return;if(R)syncRun();if(!saveDirty&&!R)return;saveDirty=false;
   try{const body={action:'save',id:SESS.id,token:SESS.token,data:U};if(navigator.sendBeacon)navigator.sendBeacon('/api',new Blob([JSON.stringify(body)],{type:'application/json'}))}catch(e){}}
 window.addEventListener('beforeunload',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 window.addEventListener('pagehide',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SESS&&(saveDirty||R))flushBeacon()});
-window.__SC={get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskCutinHtml,eskPixelFx,clearEskPixelFx,clearP2Cutin,p2CutinShow,p2GimmickOf,P2_CUT_MS,P2_GIMMICK,ESK_FX,ESK_PIX_DUR,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,fxOverlayShow,clearFxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES};
+window.__SC={dockTutOn,dockTutStep,dockTutHlTab,dockTutDone,dockTutNav,hubTab,endTutorialToDock,get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskCutinHtml,eskPixelFx,clearEskPixelFx,clearP2Cutin,p2CutinShow,p2GimmickOf,P2_CUT_MS,P2_AWAKE_MS,P2_GIMMICK,ESK_FX,ESK_PIX_DUR,PFX_HOLD_MS,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_SKILL_MS,TURN_P2_MS,TURN_ESK_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,fxOverlayShow,clearFxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES};
 boot();
 
 // Netlify 배지 제거 (CSS 보조)
