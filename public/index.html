@@ -2960,8 +2960,11 @@ function cosBagHtml() {
  * p28 — 암시장 9:16 도트 GIF 시네마틱 (아이폰 세로 비율 · 풀스크린)
  *  · idle : img/fx/bm_idle_916.gif (288×512 · 48프레임 · 5.33초 · 무한 루프)
  *  · deal : img/fx/bm_deal_916.gif (288×512 · 100프레임 · 10.0초 · 1회 재생)
- *           화면 터치 시 ?t=Date.now() 캐시 버스팅으로 새로 요청해 매번 0프레임부터 재생.
- *           1.3초 일자 안광 플래시(scanAt) · 4.8초 상자 착지(dropAt) · 10.0초에 정지 화면 전환.
+ *           bmCineStart()에서 사전 프리로드하고, 터치 시 기존 <img>를 새 노드로 교체해
+ *           캐시를 재사용한 채 매번 0프레임부터 재생(?t= 캐시 버스팅 없음).
+ *           1.3초 일자 안광 플래시(scanAt) · 4.8초 상자 착지(dropAt) · 9.75초에 정지 화면 전환.
+ *           88~99프레임이 모두 정지 상태라 9.75초 전환에서도 시각 차이가 없고,
+ *           10.0초 GIF 종료 직전 0프레임 되감김을 원천 차단한다.
  *  · seal : img/fx/bm_seal_916.png(deal 마지막 프레임 = 정면 박스 정지) —
  *           downloads/scrap/p26_bm_916_coords.json(p28 갱신) 실측 좌표(중앙 주황 래치 x 0.4983 · y 0.7080)에
  *           보안 봉인 슬라이드 바(.seal-ov)를 정확히 겹쳐 배치한다.
@@ -3002,14 +3005,14 @@ const BMC_PAL = {
  *  · latch     : 중앙 주황 래치 중심 (0.4983, 0.7080)
  *  · latch_glow: 래치 발광 코어 영역 (xr .4479 · yr .6797 · wr .1042 · hr .0586)
  *  · seal bar  : 래치 중심에 정렬 — left 9.83% · width 80%(중심 x 49.83%) · top 67.3% · height 7%(중심 y 70.8%)
- *  · 타이밍    : scanAt 1.3초(일자 안광 플래시) · dropAt 4.8초(상자 착지) · dealMs 10.0초(정지 전환)
+ *  · 타이밍    : scanAt 1.3초(일자 안광 플래시) · dropAt 4.8초(상자 착지) · dealMs 9.75초(정지 전환 — 88~99프레임 정지 구간이라 시각 차이 없이 되감김 방지)
  *                → 소리는 sfx_bm_deal_seq.mp3 안에 같은 타이밍으로 내장되어 별도 sfx() 호출을 하지 않는다. */
 const BMC916 = {
   box:        { xr: 0.059, yr: 0.5508, wr: 0.833, hr: 0.328 },
   latch:      { x: 0.4983, y: 0.7080 },
   latch_glow: { xr: 0.4479, yr: 0.6797, wr: 0.1042, hr: 0.0586 },
   seal:       { left: 9.83, width: 80, top: 67.3, height: 7 },
-  dealMs: 10000, scanAt: 1300, dropAt: 4800
+  dealMs: 9750, scanAt: 1300, dropAt: 4800
 };
 /* 시네마틱 런타임 상태 — 열려 있을 때만 채워진다 */
 const BMC = { stage:'idle', n:1, els:null, raf:0, t0:0, lastNow:0, boomT0:-1e9,
@@ -3372,6 +3375,12 @@ function bmCineStart(n) {
   if (G.bmCine) return;   /* 이미 개봉 중이면 중복 실행 금지 */
   const cost = n === 10 ? BM_COST10 : BM_COST1;
   if ((U.meta.shards | 0) < cost) { G.bmMsg = '파편이 부족합니다. (' + cost + ' 파편 필요 · 보유 ' + (U.meta.shards | 0) + ')'; sfx('bad'); render(); return; }
+  /* p28v2: deal GIF·seal PNG 사전 프리로드 — 대기(터치 전) 동안 미리 받아 둔다.
+   *   → 터치 즉시 0프레임부터 재생되고, 9.75초 정지 전환도 로딩 지연 없이 이뤄진다.
+   *   BMC.preload 가 Image 객체 참조를 쥐고 있어 GC로 사라지지 않는다. */
+  BMC.preload = [new Image(), new Image()];
+  BMC.preload[0].src = 'img/fx/bm_deal_916.gif';
+  BMC.preload[1].src = 'img/fx/bm_seal_916.png';
   const old = document.getElementById('bmcine'); if (old) old.remove();
   BMC.n = n; BMC.res = null; BMC.items = []; BMC.top = 'JUNK'; BMC.burst = []; BMC.drag = false; BMC.sfxLog = [];
   BMC.stage = 'idle'; BMC.boomT0 = -1e9;
@@ -3466,14 +3475,21 @@ function bmcOnSealMove(cx) {
   if (dx >= maxW * 0.86) { BMC.drag = false; bmcTriggerExplosion(); }
 }
 
-/* ============================ 1) 거래 시작: deal GIF 1회 재생(10.0초) + 랜덤 대사 콘솔 타자 ============================ */
+/* ============================ 1) 거래 시작: deal GIF 1회 재생(10.0초 · 9.75초에 정지 전환) + 랜덤 대사 콘솔 타자 ============================ */
 function bmcStartDeal() {
   if (BMC.stage !== 'idle' || !BMC.els) return;
   const e = BMC.els;
   bmcSetStage('deal');
   e.tapHint.style.display = 'none';
-  /* 캐시 버스팅 쿼리로 매번 새 요청 → GIF가 0프레임부터 재생 */
-  e.gif.src = 'img/fx/bm_deal_916.gif?t=' + Date.now();
+  /* p28v2: 캐시 버스팅(?t=) 대신 기존 <img>를 새 노드로 교체하고 같은 src를 다시 할당한다.
+   *   → 사전 프리로드/캐시된 GIF를 재다운로드 없이 0프레임부터 재생하고, 노드 교체로 재생이 확실히 리셋된다.
+   *   BMC.els.gif 와 로컬 e.gif 모두 새 노드를 가리키게 갱신한다. */
+  const oldGif = e.gif;
+  const newGif = document.createElement('img');
+  newGif.className = 'gif916'; newGif.id = 'gif916'; newGif.alt = ''; newGif.draggable = false;
+  if (oldGif && oldGif.parentNode) oldGif.parentNode.replaceChild(newGif, oldGif);
+  e.gif = newGif; BMC.els.gif = newGif;
+  newGif.src = 'img/fx/bm_deal_916.gif';
   /* 사운드: idle 루프 정지 → sfx_bm_deal_seq.mp3(10.0초 1회) 시작.
    * 스캔(1.3초)·서보·상자 착지(4.8초) 음이 이 파일에 이미 들어 있어 scanAt/dropAt 의 별도 sfx() 호출은 제거했다. */
   bmcAmbDeal();
@@ -3494,7 +3510,8 @@ function bmcStartDeal() {
       }
     }, 55);
   }, 380);
-  /* 10.0초 뒤 deal GIF 종료 → 마지막 프레임(bm_seal_916.png)으로 전환 + 보안 봉인 슬라이드 */
+  /* 9.75초 뒤 deal GIF의 정지 구간(88~99프레임)에서 마지막 프레임(bm_seal_916.png)으로 전환 → 보안 봉인 슬라이드
+   *   · 10.0초 GIF 종료 직전에 일어나는 0프레임 되감김을 원천 차단한다. */
   bmcT(() => { if (BMC.stage === 'deal') bmcEnterSeal(); }, BMC916.dealMs);
 }
 /* ============================ 2) 정지 프레임(bm_seal_916.png) + 보안 봉인 슬라이드 ============================ */
@@ -3502,7 +3519,7 @@ function bmcEnterSeal() {
   if (!(BMC.stage === 'deal' || BMC.stage === 'idle')) return;
   bmcClearTimers();
   bmcSetStage('seal');
-  bmcAmbStop();   /* deal 시퀀스(또는 idle 루프)를 즉시 정지·해제 — 10.0초 정지 시점에 확실히 끊는다 */
+  bmcAmbStop();   /* deal 시퀀스(또는 idle 루프)를 즉시 정지·해제 — 9.75초 정지 시점에 확실히 끊는다 */
   const e = BMC.els; if (!e) return;
   e.gif.src = 'img/fx/bm_seal_916.png';   /* deal 마지막 프레임 = 정면 박스 정지 화면 */   /* deal 마지막 프레임 = 정면 박스 정지 화면 */
   e.subOv.classList.remove('on'); e.subOv.textContent = '';
