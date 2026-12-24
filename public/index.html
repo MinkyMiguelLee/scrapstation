@@ -1463,6 +1463,11 @@ html.rm .bmres,html.rm .bmres.bm-r-SSR,html.rm .bmres.bm-r-SR,html.rm .bmres.bm-
      ※ JS가 BMC916.seal 값으로 같은 값을 직접 적용한다. */
   .seal-ov{position:absolute;left:9.83%;width:80%;top:67.3%;height:7%;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:20;animation:fadeUp .28s ease}
   .seal-ov.on{display:flex}
+  /* v2.2.0 S-8: deal(거래 연출) 단계 우하단 [건너뛰기] — 탭 시 bmcSkipToSeal() 로 봉인 단계 직행. 레터박스·자막 레이아웃 불변 */
+  .bm-skip{position:absolute;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:26;display:none;min-height:36px;padding:8px 14px;border:1px solid #33465b;border-radius:2px;background:rgba(7,12,18,.74);color:#d6e2ef;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-shadow:0 1px 2px #000;cursor:pointer}
+  .bm-skip:active{filter:brightness(1.3)}
+  .scene[data-st="deal"] .bm-skip{display:block}
+  html.rm .bm-skip{display:none!important}
   @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .seal-track{position:relative;width:100%;height:100%;border-radius:2px;background:repeating-linear-gradient(-45deg,rgba(20,17,8,.94),rgba(20,17,8,.94) 10px,rgba(255,196,36,.3) 10px,rgba(255,196,36,.3) 20px);border:2px solid #ffc424;box-shadow:0 4px 18px rgba(0,0,0,.85),0 0 14px rgba(255,196,36,.25);overflow:hidden;touch-action:none}
   .seal-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,196,36,.44);pointer-events:none}
@@ -1562,8 +1567,20 @@ html.rm .bmres,html.rm .bmres.bm-r-SSR,html.rm .bmres.bm-r-SR,html.rm .bmres.bm-
  *  · NOTICE_SEEN_KEY: 마지막으로 읽은 공지 버전을 기억하는 localStorage 키.
  *                     NOTICES[0].ver(최신 공지)와 다르면 타이틀 [공지사항] 버튼에 크림슨 [N] 배지를 띄운다.
  * ============================================================ */
-const APP_VER = 'v2.1.1';
+const APP_VER = 'v2.2.0';
 const NOTICES = [
+  {
+    ver: 'v2.2.0',
+    date: '2026-12-24',
+    title: '⚡ 전투 배속 ×2 · 완벽 방어 예상 피해 표시 정합 · 심층 보스 도감 — v2.2.0 패치',
+    items: [
+      '🛡️ 완벽 방어 예상 피해 표시가 실제와 맞게 바뀌었습니다 — 강타·집속포가 예고된 턴에는 의도 표시가 「완벽 방어 0 (EN +2 · 브레이크 +2 · 반격)」으로 바뀌고, 방어 버튼 부제도 「완벽 방어 0 · EN +2」로 표시됩니다. 파쇄 강타는 방어 시 40%만 경감된다는 안내가 붙습니다.',
+      '⚡ 전투 배속 ×1 / ×2 설정을 추가했습니다 — 기록·설정의 접근성에서 ×2를 켜면 전투 턴 대기·막타 연출·보스 각성 컷인이 절반 속도로 진행됩니다. ×2 중 적 턴 연출을 기다리는 동안 화면을 탭하면 그 대기를 바로 넘길 수 있습니다. (움직임 줄임 모드는 기존처럼 동작합니다)',
+      '🧩 화면 표기 정합성 — 브레이크로 인한 행동 불가 상태는 「행동 불가」 배지로, EMP·교란 마비는 「마비 상태」 배지로 구분됩니다. 방어구를 착용하지 않았을 때 개조 작업대의 「방어구를 보강한다」 선택지는 비활성화되어 이벤트만 소모되지 않습니다.',
+      '📖 심층 보스 도감 3종 추가 — 20층 네메시스 · 25층 아르콘 · 30층 오메가 제로를 처치하면 15층 보스가 아니라 각각의 도감 항목(120·125·130)으로 등록됩니다. 「생태 도감 완성」 업적과 도감 몬스터 분모도 함께 맞췄습니다.',
+      '⏭️ 암시장 거래 연출 우하단에 [건너뛰기] 버튼을 추가했습니다 — 거래 GIF를 기다리지 않고 바로 보안 봉인 해제 단계로 넘어갈 수 있습니다.'
+    ]
+  },
   {
     ver: 'v2.1.1',
     date: '2026-12-24',
@@ -1816,7 +1833,9 @@ const ENEMIES=[
  {n:'돌연변이 거수',hp:60,at:8,df:2,t:'giant',mn:9}];
 ENEMIES.push({n:'심연 추적자',hp:36,at:8,df:3,t:'phase',mn:16,sp:'위상 포식자',amb:1},{n:'균열 포식체',hp:44,at:8,df:4,t:'drain',mn:18,sp:'공허 포식자'},{n:'부식 거신',hp:70,at:7,df:6,t:'giant',mn:20,sp:'돌연변이 거수'});
 const TRAIT={poison:'☣ 독침: 맞으면 중독',thorn:'✱ 가시 외피: 공격 시 반사 피해',regen:'✚ 재생: 매 턴 최대 HP 5% 회복',steal:'⚠ 약탈: 소모품을 훔친다 (처치 시 회수)',split:'❖ 분열: 처음 쓰러지면 작게 부활',charge:'⚡ 충전 포: 충전 후 강력한 일격',berserk:'☠ 광폭: 턴마다 공격력 상승',jam:'≋ 교란: 과충전 샷 봉인',drain:'◈ 에너지 흡수',mimic:'▣ 미믹: 상자로 위장한 포식자',vamp:'♥ 흡혈: 준 피해의 절반을 회복',burn:'♨ 화염: 맞으면 화상(지속 피해)',bshield:'◇ 방벽: 첫 공격을 흡수 (폭발 피해는 관통)',dual:'⫴ 쌍두: 한 번에 2연속 공격',phase:'◌ 위상 이동: 35% 확률로 공격 회피',boom:'✹ 자폭: 쓰러질 때 폭발',heal:'✚ 자가 수리: 매 턴 HP 8% 회복',rust:'⚙ 부식: 맞을 때마다 방어력 감소',snipe:'⌖ 저격: 방어력의 절반을 무시',armor:'▦ 중장갑: 방어력이 매우 높다',curse:'☾ 저주: 맞으면 공격력 약화',giant:'▲ 거구: 강타가 잦다',guardian:'⛨ 수문장: 방어 태세와 파쇄 강타로 버틴다',sentinel:'◎ 센티넬: 연격과 집속포로 압박한다'};
-const BOSSES={5:{n:'해체 크레인 「스크래퍼」',hp:90,at:9,df:3,t:'boss'},10:{n:'궤도 유지보수 기체 「세라프」',hp:190,at:14,df:5,t:'boss'},15:{n:'심층 리바이어던',hp:320,at:19,df:7,t:'boss'}};
+/* v2.2.0 S-4: 심층 보스 3종(20층 네메시스 · 25층 아르콘 · 30층 오메가 제로)을 도감 항목 120·125·130으로 분리 등록한다.
+ *  · 수치는 bossOf(f) 의 공식(15층 기준 hp 320 + 45×(f-15) · at 19 + round((f-15)×1.1) · df 7 + floor((f-15)/3))과 동일하다. */
+const BOSSES={5:{n:'해체 크레인 「스크래퍼」',hp:90,at:9,df:3,t:'boss'},10:{n:'궤도 유지보수 기체 「세라프」',hp:190,at:14,df:5,t:'boss'},15:{n:'심층 리바이어던',hp:320,at:19,df:7,t:'boss'},20:{n:'공허 거신 「네메시스」',hp:545,at:25,df:8,t:'boss',img:'boss_nemesis',dk:'nemesis'},25:{n:'크로노스 코어 수호자 「아르콘」',hp:770,at:30,df:10,t:'boss',img:'boss_archon',dk:'archon'},30:{n:'심연의 군주 「오메가 제로」',hp:995,at:36,df:12,t:'boss',img:'boss_omega0',dk:'omega'}};
 const GATE={4:{n:'격벽 파수꾼',id:'gate_warden',hp:70,at:8,df:2,t:'guardian',d:'구역 간 밀수·무단 이동을 막던 자동 격벽 경비 유닛. 봉쇄 이후 통행 코드가 말소된 작업자를 차단한다. 방어 태세와 파쇄 강타로 버틴다.'},8:{n:'중장갑 센티넬',id:'gate_sentinel',hp:150,at:12,df:4,t:'sentinel',d:'중층 산업 보안층의 자동 격벽 경비 유닛. 궤도 포탑형으로 연격과 집속포로 압박한다. 무인 해체 모드에서 차단·회수 임무를 수행한다.'},12:{n:'코어 문지기',id:'gate_warden_x',hp:255,at:17,df:6,t:'guardian',d:'심층 코어 격벽 전용 대형 경비 유닛. 통행 코드가 말소된 작업자를 차단하며 방어 태세와 파쇄 강타가 잦다.'}};
 const BOSS_VAR={
  5:[{n:'해체 크레인 「스크래퍼」',hp:90,at:9,df:3,t:'boss',img:'b05'},{n:'용접 크랩 「크라브」',hp:96,at:9,df:4,t:'boss',img:'boss_krab'}],
@@ -1860,7 +1879,7 @@ const ACH=[
  {id:'d20',sc:80,n:'심연 탐사자',d:'심층 20층 도달',ok:m=>m.deep>=20,p:{cr:4}},
  {id:'d30',sc:120,n:'끝없는 하강',d:'심층 30층 도달',ok:m=>m.deep>=30,p:{hp:8}},
  {id:'m10',sc:40,n:'관찰자',d:'몬스터 10종 도감 등록',ok:m=>m.codex.m.length>=10,p:{en:1}},
- {id:'mall',sc:150,n:'생태 도감 완성',d:'몬스터 전부 등록',ok:m=>m.codex.m.length>=ENEMIES.length+3,p:{dg:3}},
+ {id:'mall',sc:150,n:'생태 도감 완성',d:'몬스터 전부 등록',ok:m=>m.codex.m.length>=ENEMIES.length+6,p:{dg:3}},
  {id:'i20',sc:50,n:'수집가',d:'아이템 20종 도감 등록',ok:m=>m.codex.i.length>=20,p:{shard:0.05}},
  {id:'e10',sc:40,n:'탐험가',d:'이벤트 10종 경험',ok:m=>m.codex.e.length>=10,p:{water:1}},
  {id:'r3',sc:40,n:'위험 감수자',d:'위험도 3 해금',ok:m=>m.risk>=3,p:{shard:0.1}},
@@ -3437,6 +3456,8 @@ function bmCineHtml(n) {
     + '<canvas id="fx-cv"></canvas>'
     /* 암상인 대사 — 박스 없는 콘솔 타자 자막(::after ▌ 커서) */
     + '<div class="sub-ov" id="sub-ov"></div>'
+    /* v2.2.0 S-8: 거래 연출 전용 우하단 [건너뛰기] — data-st="deal" 일 때만 표시 */
+    + '<button class="bm-skip" id="bm-skip" type="button" data-act="bmcskip">건너뛰기</button>'
     /* 대기 화면 안내 — 박스/버튼 없이 텍스트 한 줄만. 터치는 .scene 전체가 받는다. */
     + '<div class="tap-hint" id="tap-hint">화면을 터치하세요</div>'
     + '<div class="seal-ov" id="seal-ov"><div class="seal-track" id="seal-track"><div class="seal-fill" id="seal-fill"></div>'
@@ -6264,6 +6285,13 @@ function skillCost(i){ensureSk();const sk=(i===1?R.sk2:R.sk);if(!sk)return 99;co
   return Math.max(1,SK[sk.id].c-(R.cls==='hack'?1:0)-(hasUni(5)?1:0)-Math.min(1,sk.cd)-Math.min(2,(R.sf&&R.sf.skc)|0)-disc+tac)}
 function swapOffers(){ensureSk();const r=rngFrom(R.seed+'|F'+R.floor+'|K'+R.pos),own=[R.sk.id,R.sk2?R.sk2.id:''];const pool=Object.keys(SK).filter(k=>!own.includes(k));const a=pick(r,pool);const b=pick(r,pool.filter(k=>k!==a));return[a,b]}
 function evCh(g){const e=g===99?EV_RESCUE:EVENTS[g];return e.dyn?e.dyn():e.ch}
+/* v2.2.0 S-4: 이벤트 선택지 가드 — 조건을 못 채운 선택지는 비활성화하고 사유 문구를 함께 보여 준다.
+ *  · 13 = 「폐기된 개조 작업대」. 두 번째 선택지 「방어구를 보강한다」는 착용 중인 방어구(슈트 a · 헬멧 h)가 없으면 고를 수 없다.
+ *  · 고를 수 없는 선택지를 눌러 이벤트만 소모되는 일을 막는다(선택지 버튼 disabled + eventChoice() 재검증). */
+function evChoiceDisabled(g,c){
+  if(g===13&&c===1&&!(R&&R.eq&&(R.eq.a||R.eq.h)))return '장착한 방어구 없음';
+  return '';
+}
 function evImg(id){return '<img class="evimg" src="img/events/ev'+String(id).padStart(2,'0')+'.png" alt="" decoding="sync">'}
 /* ============================================================
  * 전투 이펙트 매핑 (2026-12-22 개선)
@@ -7065,14 +7093,14 @@ function startCombat(id,forced,wander,mid){
    *  · 소음 저격 레일(u4): 첫 공격 피해 +60% 플래그(C.amb) */
   if(hasUni(3))C.scn=Math.max(C.scn||0,1);
   if(hasUni(4))C.amb=1;
-  R.weak=0;if(o.type==='boss'&&hasRel('mkey'))R.en=stats().men;cdxAdd('m',o.type==='boss'?100+Math.min(f,15):si);
+  R.weak=0;if(o.type==='boss'&&hasRel('mkey'))R.en=stats().men;cdxAdd('m',o.type==='boss'?100+Math.min(f,30):si);   /* v2.2.0 S-4: 심층 20·25·30층 보스는 120·125·130으로 분리 등록 */
   alAdd(3);G.mode='combat';cry(C.e);say((mid?'수문장 ':el?'정예 ':'')+b.n+jiga(b.n)+' 나타났다!'+(el?' (강화 개체)':''),'r');newIntent();gateTurnStart();
   /* v2.0.5 Phase2 — 기습 선공(ambush): 기습 성향 적과 조우하면 플레이어 턴 전에 적이 1회 먼저 덮친다. */
   if(C.e.amb){
     say('[기습 선공!] '+C.e.n+jiga(C.e.n)+' 먼저 덮쳤다!','r');
     C.phase='enemy';C.busy=true;render();
     cancelEnemyTurn();
-    enemyTurnT=setTimeout(()=>{enemyTurnT=0;if(C&&G.mode==='combat'&&C.e&&C.e.hp>0&&!C.winPend)enemyTurn();},rmDelay());
+    enemyTurnTimer(TURN_PRE_MS,()=>{if(C&&G.mode==='combat'&&C.e&&C.e.hp>0&&!C.winPend)enemyTurn()});   /* v2.2.0 S-2: 공통 타이머(탭 스킵·×2 배속 적용) */
   }
 }
 function newIntent(){
@@ -7129,7 +7157,7 @@ const INTENT={attack:'공격 준비',heavy:'강타 준비 ⚠',crush:'파쇄 강
 /* v2.0.5 Phase2 — 적 EN 고유 스킬 매핑(개체 특성 e.t → 인텐트 키). 나머지 일반 적은 과부하 돌진/연속 타격 */
 const UINT={poison:'toxic',thorn:'thorns',regen:'cell',heal:'cell',burn:'flame',rust:'acid',vamp:'absorb',drain:'absorb',jam:'jamwide',snipe:'aim'};
 /* v2.0.5 Phase2 — 인텐트 영역 탭 시 보여 주는 1줄 대응 팁 */
-const ITIP={attack:'공격: [방어]로 60% 경감하거나 회피·반격으로 대응하자.',heavy:'강타: [방어] 완벽 방어 성공 시 피해 0 + 반격 + 다음 공격 +15%.',crush:'파쇄 강타: 방어로 못 막음! 브레이크로 끊거나 공격·회피 권장',gcrush:'중력 강타: 방어 50% 무시! [방어]로 경감하거나 브레이크로 끊어라.',volley:'연격: 3연타(×0.6). [방어]로 60% 경감, 완벽 방어는 불가.',blast:'집속포: [방어] 완벽 방어로 막거나 브레이크·마비로 끊어라.',drain:'에너지 흡수: EN -2. 브레이크로 끊거나 [방어]로 경감.',charge:'에너지 충전: 다음 턴 집속포. 지금 브레이크로 끊어라.',enrage:'광폭화: 적 공격 +20%. 다음 턴부터 강해진다.',guard:'방어 태세: 적이 받는 피해 50%. 스킬로 브레이크를 쌓자.',steal:'약탈: 소모품을 훔친다. 처치하면 되찾는다.',jam:'교란 전파: 2턴 스킬 봉인. 평타·방어로 버티자.',toxic:'맹독 분사: 피해 + 확정 중독. [방어]·회피로 대응.',thorns:'강화 가시 방벽: 방어 태세 + 반사 강화. 파열탄은 관통한다.',cell:'세포 폭주: 최대 HP 15% 회복 + 공격 +1. 지금 처치에 집중.',flame:'화염 방사: 피해 + 확정 화상. [방어]·회피로 대응.',acid:'산성 용액: 피해 + 방어구 부식 +2. 빠르게 끊어라.',absorb:'생체 흡수 난사: 피해량 100% 흡혈. [방어]로 피해를 줄여라.',jamwide:'광역 교란 전파: 소량 피해 + 2턴 스킬 봉인.',aim:'약점 조준 사격: 방어 70% 무시 + 치명. 회피로 대응하라.',over:'과부하 돌진: 1.6배 강공격. [방어]로 경감하라.',double:'연속 타격: 2연타. [방어]로 경감하라.',selfdest:'자폭 시퀀스: 방어 무시 대형 폭발! 이번 턴에 처치하거나 브레이크(행동 불가)로 끊어라!'};
+const ITIP={attack:'공격: [방어]로 60% 경감하거나 회피·반격으로 대응하자.',heavy:'강타: [방어] 완벽 방어 성공 시 피해 0 + EN +2 + 브레이크 +2 + 반격 + 다음 공격 +15%.',crush:'파쇄 강타: 방어로 못 막음! 브레이크로 끊거나 공격·회피 권장',gcrush:'중력 강타: 방어 50% 무시! [방어]로 경감하거나 브레이크로 끊어라.',volley:'연격: 3연타(×0.6). [방어]로 60% 경감, 완벽 방어는 불가.',blast:'집속포: [방어] 완벽 방어로 피해 0 + EN +2 + 브레이크 +2 + 반격. 또는 브레이크·마비로 끊어라.',drain:'에너지 흡수: EN -2. 브레이크로 끊거나 [방어]로 경감.',charge:'에너지 충전: 다음 턴 집속포. 지금 브레이크로 끊어라.',enrage:'광폭화: 적 공격 +20%. 다음 턴부터 강해진다.',guard:'방어 태세: 적이 받는 피해 50%. 스킬로 브레이크를 쌓자.',steal:'약탈: 소모품을 훔친다. 처치하면 되찾는다.',jam:'교란 전파: 2턴 스킬 봉인. 평타·방어로 버티자.',toxic:'맹독 분사: 피해 + 확정 중독. [방어]·회피로 대응.',thorns:'강화 가시 방벽: 방어 태세 + 반사 강화. 파열탄은 관통한다.',cell:'세포 폭주: 최대 HP 15% 회복 + 공격 +1. 지금 처치에 집중.',flame:'화염 방사: 피해 + 확정 화상. [방어]·회피로 대응.',acid:'산성 용액: 피해 + 방어구 부식 +2. 빠르게 끊어라.',absorb:'생체 흡수 난사: 피해량 100% 흡혈. [방어]로 피해를 줄여라.',jamwide:'광역 교란 전파: 소량 피해 + 2턴 스킬 봉인.',aim:'약점 조준 사격: 방어 70% 무시 + 치명. 회피로 대응하라.',over:'과부하 돌진: 1.6배 강공격. [방어]로 경감하라.',double:'연속 타격: 2연타. [방어]로 경감하라.',selfdest:'자폭 시퀀스: 방어 무시 대형 폭발! 이번 턴에 처치하거나 브레이크(행동 불가)로 끊어라!'};
 function applyPoison(){R.po={t:4,d:2+Math.floor(R.floor/4)};say('독에 중독되었다! (매 턴 '+R.po.d+' 피해)','r')}
 
 /* ============ 상태이상 (스킬 전용 — 무기 속성 시스템 없음) ============ */
@@ -7224,12 +7252,12 @@ function eskPrepFx(it,e){
     if(G.eskSeq!==seq)return;
     G.esk=null;
     if(G.mode==='combat'&&C)render();
-  },ESK_CAST_MS);
+  },spdMs(ESK_CAST_MS));   /* v2.2.0 S-2: ×2 배속 0.5배 */
 }
 function eskImpactFx(it,e){
   const m=ESK[it];if(!m)return;
   try{sfx(m.sfx)}catch(x){}                 // 속성별 효과음 (toxic→poison, flame→fire, absorb→drain ...)
-  if(m.flash)fxOverlay(m.flash,ESK_FLASH_MS);   // 속성별 화면 플래시 (850ms)
+  if(m.flash)fxOverlay(m.flash,spdMs(ESK_FLASH_MS));   // 속성별 화면 플래시 (850ms · v2.2.0 S-2: ×2 배속 0.5배)
   if(m.shake)shakeScreen();                     // 강한 흔들림 (flame·aim·over·double)
   eskPixelFx(m.fx,ESK_IMPACT_MS);               // 전용 픽셀 GIF 이펙트 (16프레임 1회 · 1050ms 유지 · DOM 재생성)
 }
@@ -7277,7 +7305,7 @@ function eskPixelFx(key, hold){
   };
   place();
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(place);
-  G.eskFxT=setTimeout(()=>{G.eskFxT=0;if(el.parentNode)el.parentNode.removeChild(el)},hold||ESK_PIX_DUR);
+  G.eskFxT=setTimeout(()=>{G.eskFxT=0;if(el.parentNode)el.parentNode.removeChild(el)},spdMs(hold||ESK_PIX_DUR));   /* v2.2.0 S-2: ×2 배속 0.5배 */
 }
 function enemyEnBar(){
   const e=C&&C.e;if(!e||!e.men)return'';
@@ -7339,7 +7367,7 @@ function p2CutinShow(e){
     +'<div class="p2-title" style="--p2fs:'+fs+'px">'+esc(e.n)+'</div>'
     +'<div class="p2-gimmick"><b>'+esc(gm.g)+'</b> — '+esc(gm.d)+'</div>';
   document.body.appendChild(el);
-  G.p2T=setTimeout(()=>{G.p2T=0;G.p2Cut=null;if(el.parentNode)el.parentNode.removeChild(el)},P2_CUT_MS);
+  G.p2T=setTimeout(()=>{G.p2T=0;G.p2Cut=null;if(el.parentNode)el.parentNode.removeChild(el)},spdMs(P2_CUT_MS));   /* v2.2.0 S-2: ×2 배속 0.5배 */
 }
 /* 보스 2페이즈 진입 — HP 50% 이하가 되면 1회만 발동하고, 보스층별 전용 기믹을 전개한다. */
 function checkBossPhase2(){
@@ -7446,8 +7474,16 @@ function previewIncoming(){
       lo+=da;hi+=db}
     return[lo,hi]};
   const[lo,hi]=calc(false),[gl,gh]=calc(true);const dodge=Math.min(90,Math.max(0,Math.round(st.dg+(C.ev?20:0)+(C.eva||0)-(C.grav?25:0))));   /* v2.1.0 Phase 5: 중력 왜곡 -25% */
-  return '<span class="pdmg">예상 피해 '+lo+'~'+hi+' · '+(it==='crush'?'방어 시(파쇄) ':'방어 시 ')+gl+'~'+gh+' <span class="dim">(회피 '+dodge+'%)</span></span>';
+  /* v2.2.0 S-1: 강타·집속포는 [방어]하면 enemyTurnResolve() 의 C.pg && (heavy|blast) 분기에서
+   *  완벽 방어(0 피해 + EN +2 + 브레이크 +2 + 반격 + 다음 공격 +15%)로 처리된다 → 방어 수치 대신 완벽 방어 문구를 표시한다.
+   *  파쇄 강타는 방어해도 40%만 경감되므로 '방어 시(파쇄 40%)'를 명시한다. */
+  const gtxt=(it==='heavy'||it==='blast')?'완벽 방어 0 <span class="dim">(EN +2 · 브레이크 +2 · 반격)</span>'
+    :it==='crush'?'방어 시(파쇄 40%) '+gl+'~'+gh
+    :'방어 시 '+gl+'~'+gh;
+  return '<span class="pdmg">예상 피해 '+lo+'~'+hi+' · '+gtxt+' <span class="dim">(회피 '+dodge+'%)</span></span>';
 }
+/* v2.2.0 S-1: 방어 버튼 부제 — 이번 적 의도가 강타·집속포면 완벽 방어 안내로 바꾼다(그 외에는 기존 60% 경감 안내). */
+function guardBtnSub(){const it=C&&C.intent;return (it==='heavy'||it==='blast')?'완벽 방어 0 · EN +2':'피해 60%↓ · EN +1'}
 function tickEnemyStat(){const e=C.e;let d=0;
   if(C.sb>0){let x=Math.max(2,Math.round(e.mhp*0.05));if(R.cls==='pyro')x=Math.round(x*1.2);d+=x;C.sb--;say('화염 '+x+' 피해.','y')}
   if(C.bl&&C.blt>0){const x=2*C.bl+Math.round(R.floor/3);d+=x;C.blt--;say('출혈 '+x+' 피해.','r');if(C.blt<=0)C.bl=0}
@@ -7674,10 +7710,11 @@ function playerAct(a,idx,slot){
  *  · 예약 타이머는 enemyTurnT 하나를 쓰고, 사망·승리·도주 시 cancelEnemyTurn() 이 전부 정리한다.
  * ============================================================ */
 const TURN_PRE_MS=700, TURN_SKILL_MS=1050, TURN_P2_MS=1550, TURN_ESK_MS=1100, TURN_HIT_MS=450, TURN_AFTER_MS=450, TURN_RM_MS=80;
-function turnDelay(ms){return document.documentElement.classList.contains('rm')?TURN_RM_MS:ms}
+function turnDelay(ms){return document.documentElement.classList.contains('rm')?TURN_RM_MS:spdMs(ms)}   /* v2.2.0 S-2: ×2면 0.5배 */
 function rmDelay(){return turnDelay(TURN_PRE_MS)}
 function cancelEnemyTurn(keepAwake){
   if(enemyTurnT){clearTimeout(enemyTurnT);enemyTurnT=0}
+  enemyTurnCb=null;enemyTurnTok++;   /* v2.2.0 S-2: 탭 스킵 대기 콜백 정리 */
   /* v2.1.0 Phase 8: 컷인 해제 타이머와 연출 상태도 함께 정리 */
   if(G&&G.eskT){clearTimeout(G.eskT);G.eskT=0}
   if(G){G.esk=null;G.enWind=0;if(!keepAwake)clearEskPixelFx()}
@@ -7689,11 +7726,33 @@ function cancelEnemyTurn(keepAwake){
    * 전투 종료·도주·사망·이탈·새 전투 시작에서는 G.fx 상태와 함께 깔끔히 지운다. */
   if(!keepAwake){if(C)C.eskCast=0;if(G&&G.fxT){clearTimeout(G.fxT);G.fxT=0}if(G){G.fx=null;G.fxSkill=0}clearFxOverlay();clearCritPop();clearEvadePop();clearEnemyDeathFx()}
 }
+let enemyTurnCb=null,enemyTurnTok=0;   /* v2.2.0 S-2: 적 턴 대기 콜백 — ×2 탭 스킵이 타이머 만료와 같은 콜백을 즉시 실행한다 */
 function enemyTurnTimer(ms,fn){
   /* 적 턴 타이머만 교체한다 — 컷인(G.esk) 상태는 건드리지 않는다 (cancelEnemyTurn 과 분리) */
   if(enemyTurnT){clearTimeout(enemyTurnT);enemyTurnT=0}
-  enemyTurnT=setTimeout(()=>{enemyTurnT=0;try{fn()}catch(e){}},turnDelay(ms));
+  const tok=++enemyTurnTok;
+  enemyTurnCb=fn;
+  enemyTurnT=setTimeout(()=>{if(tok!==enemyTurnTok)return;enemyTurnT=0;enemyTurnCb=null;try{fn()}catch(e){}},turnDelay(ms));
 }
+/* v2.2.0 S-2: ×2 배속에서 적 턴 연출 대기 중 화면을 탭하면 지금 걸린 대기 타이머만 즉시 끝낸다.
+ *  · 타이머가 만료됐을 때와 같은 콜백(다음 박자 · 턴 종료)을 그대로 실행하므로 결과·상태 변화는 동일하다.
+ *  · rm(움직임 줄임) 모드·×1 모드·적 턴 대기 중이 아닐 때는 아무 일도 하지 않는다. */
+function skipEnemyWait(){
+  if(!ACC||ACC.spd!==2||document.documentElement.classList.contains('rm'))return false;
+  if(!C||G.mode!=='combat'||C.phase!=='enemy'||!enemyTurnT||!enemyTurnCb)return false;
+  const fn=enemyTurnCb;
+  clearTimeout(enemyTurnT);enemyTurnT=0;enemyTurnCb=null;enemyTurnTok++;
+  try{fn()}catch(e){}
+  return true;
+}
+let skipTapGuardAt=0;
+document.addEventListener('pointerdown',function(ev){
+  if(skipEnemyWait()){skipTapGuardAt=Date.now();try{ev.preventDefault()}catch(e){}}
+},true);
+/* 스킵 탭의 뒤따르는 click 이 새로 그려진 버튼을 잘못 누르지 않게 400ms 동안 click 한 번을 먹는다. */
+document.addEventListener('click',function(ev){
+  if(skipTapGuardAt&&Date.now()-skipTapGuardAt<400){skipTapGuardAt=0;try{ev.preventDefault();ev.stopPropagation()}catch(e){}}
+},true);
 function queueEnemyTurn(){
   if(!C||G.mode!=='combat'||C.winPend)return;
   cancelEnemyTurn(true);      /* 이전 연출·타이머 잔여 정리 (방금 뜬 보스 각성 컷인·efx_awake 는 유지) */
@@ -7969,8 +8028,8 @@ function winCombat() {
   const rmMode = document.documentElement.classList.contains('rm');
   if (rmMode) { winCombatNow(); return; }
   const skillFinisher = !!(G.fxSkill || G.fx === 'crit' || G.fx === 'break' || G.fx === 'stagger' || (G.fx && FXGIF[G.fx]));
-  const delayMs = skillFinisher ? WIN_SKILL_DELAY_MS : WIN_HIT_DELAY_MS;
-  const dieMs = skillFinisher ? WIN_DIE_SKILL_MS : WIN_DIE_HIT_MS;
+  const delayMs = spdMs(skillFinisher ? WIN_SKILL_DELAY_MS : WIN_HIT_DELAY_MS);   /* v2.2.0 S-2: ×2 배속 0.5배 */
+  const dieMs = spdMs(skillFinisher ? WIN_DIE_SKILL_MS : WIN_DIE_HIT_MS);
   C.winPend = 1; C.busy = true; C.phase = 'player';   /* v2.0.5 Phase2 + Phase 14: 지연 중 버튼 잠금 */
   C.dying = 0; C.deadCryPlayed = 0;
   if (G.mode === 'combat') render();         // 처치 일격 이펙트·0 HP 게이지를 먼저 화면에 반영
@@ -8049,8 +8108,11 @@ function synList(){if(!R||!R.rel)return[];const o=[];for(const g of SYN){const c
 const DMS={kill:{t:'적 처치',n:15,r:60},flr:{t:'층 진입',n:5,r:40},chest:{t:'상자 열기',n:3,r:50},mg:{t:'미니게임 성공',n:2,r:60},buy:{t:'상점 구매',n:2,r:40}};
 function dmToday(){const d=today(),m=U.meta;if(!m.dm||m.dm.d!==d||!Array.isArray(m.dm.ks)){const r=rngFrom('DM'+d);m.dm={d,ks:shuffle(r,Object.keys(DMS)).slice(0,3),p:{},c:[]}}return m.dm}
 function dmAdd(k,n){if(!U||!U.meta)return;const d=dmToday();if(d.ks.includes(k))d.p[k]=Math.min(999,(d.p[k]|0)+(n||1))}
-let ACC={z:1,cb:0,hc:0,rm:0};try{Object.assign(ACC,JSON.parse(localStorage.getItem('sc_acc')||'{}'))}catch(e){}
-function applyAcc(){const h=document.documentElement;h.style.zoom='';h.style.setProperty('--fz',ACC.z===1?'1':String(ACC.z));h.classList.toggle('cb',!!ACC.cb);h.classList.toggle('hc',!!ACC.hc);h.classList.toggle('rm',!!ACC.rm)}
+let ACC={z:1,cb:0,hc:0,rm:0,spd:1};try{Object.assign(ACC,JSON.parse(localStorage.getItem('sc_acc')||'{}'))}catch(e){}
+ACC.spd=(ACC.spd===2?2:1);   /* v2.2.0 S-2: 전투 배속(1=×1 · 2=×2). sc_acc에 저장·복원 */
+/* v2.2.0 S-2: ×2 배속 계수 — 전투 연출 대기 시간(turnDelay · WIN_* · P2_CUT · ESK_*)에만 0.5배를 적용한다. rm(움직임 줄임)은 기존 동작 유지. */
+function spdMs(ms){return ACC.spd===2?Math.round(ms*0.5):ms}
+function applyAcc(){const h=document.documentElement;h.style.zoom='';h.style.setProperty('--fz',ACC.z===1?'1':String(ACC.z));h.classList.toggle('cb',!!ACC.cb);h.classList.toggle('hc',!!ACC.hc);h.classList.toggle('rm',!!ACC.rm);h.classList.toggle('spd2',ACC.spd===2)}
 applyAcc();
 function runMult(){const rb=(hasRel('loot')?0.25:0)+Math.min(1.5,(R.rkc|0)*0.25);const mb=(R.mods||[]).reduce((a,k)=>a+(MODS[k]?MODS[k].b:0),0);return(1+0.15*(R.rk|0))*(1+mb+varB())*(1+rb)*(1+perk('shard')+((R.sf&&R.sf.shard)||0))}
 function calcGain(kind){
@@ -8400,6 +8462,7 @@ function shortcutEvent(c){
   persist(true);render();
 }
 function eventChoice(c){
+  const evDis=evChoiceDisabled(G.ev,c);if(evDis){say('선택할 수 없다 — '+evDis+'.');persist();render();return}   /* v2.2.0 S-4: 조건 미달 선택지 차단 */
   const id=room().id,f=R.floor,st=stats();R.done.push(id);
   const r=rngFrom(R.seed+'|F'+f+'|X'+id);
   /* v2.1.0 Phase 3: 지름길 이벤트는 마지막 선택지도 '지나친다'가 아니라 스크랩 +6 처리이므로 먼저 분기한다. */
@@ -8486,7 +8549,7 @@ function render(){
   renderOv();
   updateMusic();
 }
-function formulaCard(){return'<div class="card" style="font-size:12.5px;line-height:1.65"><b class="acc">전투 공식</b><br>내 피해 = (공격력 범위 × 배율 − 적 방어), 치명 ×1.8(블레이드 ×2.2), 최소 피해는 원피해의 20%. 공격력 범위 = 무기 최소~최대 공격 [안정 0.90~1.10 · 정밀 0.78~1.25 · 폭발 0.55~1.45 × 기준 공격력, 맨손 0.85~1.15].<br>받는 피해 = 적 공격 × 의도 배율(공격 1.0 · 강타 1.8 · 파쇄 강타 1.5 · 집속포 3.2 · 연격 0.6×3) × 0.85~1.15 − 방어, 최소 30%.<br>방어 자세: 받는 피해 60% 감소 · 다음 스킬 EN −1 · 완벽 방어(강타·집속포)는 피해 0 + 반격 + 다음 공격 +15%.<br>파쇄 강타: 방어해도 피해가 40%만 경감되고 방어 할인이 풀린다.<br>약점 브레이크: 스킬 · 완벽 방어 · 상태이상으로 게이지(일반 3 · 보스 5)를 채우면 1턴 행동 불가.</div>'}
+function formulaCard(){return'<div class="card" style="font-size:12.5px;line-height:1.65"><b class="acc">전투 공식</b><br>내 피해 = (공격력 범위 × 배율 − 적 방어), 치명 ×1.8(블레이드 ×2.2), 최소 피해는 원피해의 20%. 공격력 범위 = 무기 최소~최대 공격 [안정 0.90~1.10 · 정밀 0.78~1.25 · 폭발 0.55~1.45 × 기준 공격력, 맨손 0.85~1.15].<br>받는 피해 = 적 공격 × 의도 배율(공격 1.0 · 강타 1.8 · 파쇄 강타 1.5 · 집속포 3.2 · 연격 0.6×3) × 0.85~1.15 − 방어, 최소 30%.<br>방어 자세: 받는 피해 60% 감소 · 다음 스킬 EN −1 · 완벽 방어(강타·집속포)는 피해 0 + EN +2 + 브레이크 +2 + 반격 + 다음 공격 +15%.<br>파쇄 강타: 방어해도 피해가 40%만 경감되고 방어 할인이 풀린다.<br>약점 브레이크: 스킬 · 완벽 방어 · 상태이상으로 게이지(일반 3 · 보스 5)를 채우면 1턴 행동 불가.</div>'}
 function helpCard(){
   const b=(t,c)=>'<div style="margin-top:9px"><b class="'+(c||'acc')+'">'+t+'</b><br>',e='</div>';
   return'<div class="card" style="font-size:13px;line-height:1.65"><div class="row" style="justify-content:space-between;align-items:center"><b class="acc" style="font-size:15px">HOW TO PLAY</b><button data-act="help" style="padding:4px 10px">닫기</button></div>'
@@ -8495,7 +8558,7 @@ function helpCard(){
    +b('전투')+'턴제입니다. 공격, 스킬, 방어, 아이템, 도주 중에서 고릅니다. 적 머리 위의 의도 표시를 보고 방어나 반격 타이밍을 정하세요. 적마다 독, 반사, 재생, 훔치기, 분열 같은 특성이 있습니다.'+e
    +b('생존')+'이동할 때마다 배고픔과 목마름이 줄어듭니다. 50 이하면 약한 패널티, 30 이하면 공격·방어·EN이 크게 떨어지고 회복 효율이 70%로 줄며, 10 이하에서는 매 이동 체력이 깎이고, 0이면 큰 피해를 입습니다. 둘 다 70 이상이면 방어와 치명 보너스를 받습니다. 식량, 물, 음료, 에너지 바나 이벤트로 채우세요.'+e
    +b('장비와 가방')+'가방은 텍스트 목록이며 장비를 누르면 현재 장비와 비교해 줍니다. 장비 화면에서는 슬롯을 눌러 장착 가능한 목록을 볼 수 있습니다. 옵션이 붙은 장비일수록 강합니다.'+e
-   +b('전투 공식')+'내 피해는 (공격력 범위 × 배율 − 적 방어)이고 치명타는 ×1.8(블레이드 ×2.2), 최소 피해는 원피해의 20%입니다. 공격력 범위는 장착 무기의 특성에 따라 최소~최대가 달라집니다 — [안정] 0.90~1.10배(나이프·블레이드·펄스 계열), [정밀] 0.78~1.25배(광선·레이저·저격·라이플 계열), [폭발] 0.55~1.45배(플라즈마 커터·중해머·레일건·전기톱 계열), 맨손 0.85~1.15배. 받는 피해는 적 공격 × 의도 배율(공격 1.0 · 강타 1.8 · 파쇄 강타 1.5 · 집속포 3.2 · 연격 0.6×3) × 0.85~1.15 − 방어, 최소 30%입니다. 방어 자세는 피해 60% 감소 + 다음 스킬 EN −1, 완벽 방어(강타·집속포)는 피해 0 + 반격 + 다음 공격 +15%입니다. 파쇄 강타는 방어해도 피해가 40%만 경감됩니다. 스킬·완벽 방어·상태이상으로 적의 브레이크 게이지(일반 3 · 보스 5)를 모두 채우면 1턴 행동 불가입니다.'+e
+   +b('전투 공식')+'내 피해는 (공격력 범위 × 배율 − 적 방어)이고 치명타는 ×1.8(블레이드 ×2.2), 최소 피해는 원피해의 20%입니다. 공격력 범위는 장착 무기의 특성에 따라 최소~최대가 달라집니다 — [안정] 0.90~1.10배(나이프·블레이드·펄스 계열), [정밀] 0.78~1.25배(광선·레이저·저격·라이플 계열), [폭발] 0.55~1.45배(플라즈마 커터·중해머·레일건·전기톱 계열), 맨손 0.85~1.15배. 받는 피해는 적 공격 × 의도 배율(공격 1.0 · 강타 1.8 · 파쇄 강타 1.5 · 집속포 3.2 · 연격 0.6×3) × 0.85~1.15 − 방어, 최소 30%입니다. 방어 자세는 피해 60% 감소 + 다음 스킬 EN −1, 완벽 방어(강타·집속포)는 피해 0 + EN +2 + 브레이크 +2 + 반격 + 다음 공격 +15%입니다. 파쇄 강타는 방어해도 피해가 40%만 경감됩니다. 스킬·완벽 방어·상태이상으로 적의 브레이크 게이지(일반 3 · 보스 5)를 모두 채우면 1턴 행동 불가입니다.'+e
    +b('이벤트와 미니게임')+'금고, 반응로, 보안 포트, 화물칸은 미니게임으로 풀립니다. 상인, 용병, 작업대, 수상한 상자는 선택에 따라 이득이나 위험이 생깁니다.'+e
    +b('직업')+'처음에는 기본 직업만 쓸 수 있습니다. 던전에서 드물게 나오는 「구조 신호」 이벤트에서 생존자를 구출하면 그 직업이 영구 해금됩니다. 시간 안에 끝내야 합니다.'+e
    +b('심층과 위험도')+'15층 보스를 쓰러뜨리면 귀환해 정복 보상을 받거나, 더 깊은 심층으로 내려갈 수 있습니다. 심층은 끝이 없고 5층마다 강한 보스가 나옵니다. 정복하면 다음 위험도가 열리며, 위험도가 높을수록 적이 강해지고 파편 보상이 늘어납니다.'+e
@@ -8722,7 +8785,10 @@ function renderTitle() {
 }
 /* ============ 도감 설정집 ============ */
 const MLORE=["청소 드론의 자가 패치 개체. 무인 해체 전환 이후 「청소 대상: 생명체」로 분류 코드가 갱신됐다. 부품이 부족해 주변 고철과 절단기를 몸에 붙였고, 손전등 불빛만 따라온다.", "고준위 슬래그 저장고와 폐약품 더미에서 불어난 쥐 무리. 방사선 내성은 있지만 조명을 피하지 않는다. 무리 단위로 둥지 배관을 따라 이동한다.", "구역 경비용 2족 경비 유닛. M.O.T.H.E.R. 무인 해체 모드에서 통행 코드가 말소된 작업자를 「미분류 폐기물」로 처리하도록 덮어씌워졌다. 장갑판은 두껍고 판단 주기는 느리다.", "환기 덕트에 둥지를 튼 절지형 정비 드론 계열. 끊어진 케이블을 끌고 다니며 자가 패치를 반복하다 다리가 엉켜 거미 형태가 됐다. 벽면을 타고 내려와 호흡 호스를 노린다.", "플라즈마 절단기 냉매 누출구에서 발생한 고온 방전체. 배기 팬과 방열핀을 뒤틀어 붙인 잔해가 열을 따라 떠다닌다. 냉각수 배관 통로에서만 관측된다.", "정화조에서 배양 슬러지와 폐오일, 금속 분진이 뭉친 반고체 덩어리. 스스로 이동하지는 않지만 통로 바닥을 덮어 장비를 부식시킨다.", "심층 의료 격납고 배양조에서 유출된 개량 말벌의 후손. 신경독 침에 폐 냉각수 계열 화합물이 섞여 있다. 환기 팬 소리에 반응해 군체로 몰려든다.", "폐선 외판에 붙은 채 자란 갑각형 정비 드론. 슬래그를 먹고 굳은 등딱지가 가시 철판처럼 되어 근접 타격을 반사한다. 전면 공격보다 스킬·상태이상이 유효하다.", "도크 생체 포트 오작동 출력물의 한 형태. 방사화 냉각수에 노출된 작업자 조직과 정화 슬러지가 재생 반응을 일으켜 손상 부위를 고철로 메우며 재생한다. 매 턴 상처가 봉합된다.", "M.O.T.H.E.R. 회수 프로토콜이 남은 회수 드론. 작업자의 가방을 회수 대상으로 분류해 소모품을 뜯어 간다. 처치하면 훔친 물건이 돌아온다.", "배양 슬러지가 자기 복제 성질을 얻어 만든 분열체. 한 번 쓰러져도 작은 덩어리로 다시 뭉친다. 첫 번째 격파는 분열로 처리된다.", "철거 구역에 고정 설치된 구형 레일 포대. 무인 해체 모드에서 전력망에 연결돼 충전을 반복한다. 충전음이 멎으면 발사 직전이다.", "해체 구역 대형 작업기. 안전 제한 장치가 손상돼 피격 횟수를 속도 보정값으로 처리한다. 전투가 길어질수록 공격 속도가 오른다.", "통신망 교란용 소형 드론. 스킬 모듈의 신호를 끊어 일시적으로 사용하지 못하게 만든다. 회로가 낡아 위치를 수시로 바꾼다.", "외벽 냉각재 누출구에서 발생한 고방사성 플라즈마 응집체. 배선과 배터리를 흡수해 형태를 유지한다. 접촉하는 장비의 전력을 빨아들인다.", "보급 상자를 흉내 내는 개체. 생체 포트 오작동으로 출력된 유기 금속 덩어리가 상자 외피를 흡착해 위장하고 내부 온도를 올려 작업자를 유인한다. 주변 상자보다 표면 온도가 높다.", "산소 필터실과 의무 격납고 환기구에서 자란 박쥐형 변이체. 폐혈액과 응고 슬러지를 먹고 자라 살아 있는 개체의 혈액에 반응한다. 피해를 주면 일부를 회복한다.", "폐기된 방화용 소각 드론. 소화 가스가 떨어지고 연료 계통이 손상돼 무인 해체 모드에서도 화염을 계속 분사한다. 지나간 통로에는 그을음과 녹은 배관만 남는다.", "M.O.T.H.E.R. 호위 드론 계열. 첫 일격을 흡수하는 1회용 방벽을 전개한다. 방벽이 소진되면 외피가 얇아져 다음 공격에 취약해진다.", "바이오-스크랩 키메라로 분류된 사냥견형 출력물. 작업자 생체 데이터 두 개체가 하나의 몸으로 잘못 출력돼 머리가 둘이다. 각각 다른 목표를 노리지만 같은 부위를 물어뜯는다.", "생체 포트 주변 방사화 냉각수에서 발생한 위상 변이체. 몸체 일부가 위상 오프셋 상태로 출력돼 실탄이 자주 빗나간다. 스킬·상태이상으로 고정해야 타격이 들어간다.", "자폭 명령 코드만 남은 소형 드론. M.O.T.H.E.R. 해체 모드에서 회수 불가 자산으로 분류돼 근접 시 자체 폭발한다. 접근음 간격이 짧아질수록 폭발이 임박하다.", "정비 구역에 남은 수리 로봇. 통행 코드가 말소된 작업자를 수리 대상 설비로 오인해 적 개체를 수리한다. 장기전 시 매 턴 HP를 회복한다.", "폐약품 탱크와 정화조에서 나온 산성 점액. 생체 포트 오작동 출력물의 잔여 배양액과 금속 가루가 섞여 있다. 접촉하면 방어력이 깎인다.", "고지대 감시탑에 배치된 저격 유닛. 통행 코드 말소 이후 감지 범위 내 작업자를 미분류 폐기물로 분류한다. 방어력의 절반을 무시하는 정밀 조준탄을 쏜다.", "방사선 차폐 장갑판을 겹겹이 두른 철갑 개체. 1세대 핵추진 잔해의 방사화 슬래그를 먹고 자란 작업자 변이체에 고철 외피가 융합된 형태다. 방어력이 높지만 기동이 느리다.", "폐쇄된 아동 거주 모듈에서 발견되는 인형형 개체. 생체 포트 오작동으로 출력된 소형 유기 출력물에 작업복 섬유와 고철 부품이 결합돼 있다. 접촉하면 공격력이 약화된다.", "심층 오염수를 먹고 거대화한 바이오-스크랩 키메라. 작업자 골격 데이터에 용광로용 철골과 슬래그가 융합됐다. 한 대 한 대가 무겁고 강타가 잦다.", "15층 이하에서 처음 보고된 추적형 개체. 심층 냉각 배관을 따라 이동하며 위상 이동으로 공격을 회피한다. 부여된 식별 코드는 없다.", "심층 균열부의 고방사성 슬러지에서 발생한 포식체. 설비와 생체의 전력을 흡수해 몸집을 유지한다. 접근하면 에너지가 빠져나간다.", "심층 폐기물 압축 구역의 슬래그와 고철이 수십 년간 뭉쳐 형성된 거신형 개체. 방어력이 높고 멈추지 않는다. 약점 브레이크로 구조를 파괴해야 한다."];
-const BLORE={"5": "대형 선박 외판을 뜯어내던 중장비 4족 해체 크레인 계열. 「스크래퍼」와 「크라브」 두 기종이 5층 격납고 라인에 배치돼 있었다. 무인 해체 모드 이후 파손 부위를 주변 고철과 용접기로 자가 패치하며 몸집이 불었다. 유기체 소거 명령으로 살아 있는 작업자를 선체로 인식한다.", "10": "10층 중앙 제어실에 연결된 궤도 유지보수 기체 「세라프」와 관리 시스템 M.O.T.H.E.R.의 현장 노드. 원래 고궤도 위성·태양광 패널 보수용 다관절 기체로 레이저 절단기가 주무장이다. M.O.T.H.E.R.의 비용 감사 집행 노드가 같은 전력망에 묶여 있다.", "15": "1세대 핵추진 예인선 잔해와 결합한 최하층 메인 용광로·코어 관리 중기. 탈출선 규격 부품 5종을 내부에 격납하고 있다. 무인 해체 모드에서 예인선 잔해와 자가 결합을 반복해 「리바이어던」으로 분류됐다."};
+const BLORE={"5": "대형 선박 외판을 뜯어내던 중장비 4족 해체 크레인 계열. 「스크래퍼」와 「크라브」 두 기종이 5층 격납고 라인에 배치돼 있었다. 무인 해체 모드 이후 파손 부위를 주변 고철과 용접기로 자가 패치하며 몸집이 불었다. 유기체 소거 명령으로 살아 있는 작업자를 선체로 인식한다.", "10": "10층 중앙 제어실에 연결된 궤도 유지보수 기체 「세라프」와 관리 시스템 M.O.T.H.E.R.의 현장 노드. 원래 고궤도 위성·태양광 패널 보수용 다관절 기체로 레이저 절단기가 주무장이다. M.O.T.H.E.R.의 비용 감사 집행 노드가 같은 전력망에 묶여 있다.", "15": "1세대 핵추진 예인선 잔해와 결합한 최하층 메인 용광로·코어 관리 중기. 탈출선 규격 부품 5종을 내부에 격납하고 있다. 무인 해체 모드에서 예인선 잔해와 자가 결합을 반복해 「리바이어던」으로 분류됐다.",
+ "20": "20층 중앙 제어실에 자리한 공허 거신. 선발대 2조의 기록에서 「네메시스」로 명명됐다. 접근하는 금속과 유기체를 같은 중심으로 끌어들이는 중력 왜곡 장을 몸 주위에 두르고 있다. 작업자를 부수지 않고 벽면에 붙여 둔다. 포획한 선체 부품을 몸에 융합해 체구를 키웠다.",
+ "25": "크로노스 궤도공사의 구 관리자 권한 등급에서 이름을 따온 코어 수호자. 전면에 절대 방벽을 전개해 모든 피해를 되돌려 보낸다. 방벽은 일정 주기로 재충전되며 브레이크 충격으로만 파쇄된다. 방벽이 열린 틈을 노려야 피해가 통한다.",
+ "30": "정거장의 모든 시스템이 연결된 최하층 코어 자체가 각성한 개체. 코어를 먹고 자라난 침식이 매 턴 공격력을 끌어올리고 고열과 감전으로 작업자를 압박한다. 30층 위에서도 모습을 드러내며 정거장이 남아 있는 한 멈추지 않는다."};
 const ILORE={"절단 토치": "해체 현장의 기본 도구. 고철을 자르던 불꽃이 이제는 다른 것을 자른다.", "레일 피스톨": "전자기 가속 방식의 소형 권총. 탄이 아니라 전기를 소비하므로 어디서든 쏠 수 있다.", "플라즈마 커터": "강철 격벽도 단번에 가르는 고출력 절단기. 거리가 가까울수록 위험하고 강력하다.", "용접 건": "원래는 선체 접합용. 출력 조절 노브가 사라진 개체가 많아 항상 최대 출력이다.", "방열 해머": "반응로 정비용 대형 해머. 휘두를 때마다 열기가 훅 끼친다.", "펄스 라이플": "군용 규격의 에너지 소총. 낡았지만 조준 보정 칩은 아직 살아 있다.", "진동 블레이드": "초고주파로 진동하는 칼날. 해체 작업자들은 이것을 \"소리 없는 톱\"이라 불렀다.", "아크 건틀릿": "주먹 위에서 방전하는 작업용 장갑. 한 번 때리면 근처 전기가 모두 따라온다.", "작업복 슈트": "GRAVEYARD-09 작업자의 표준 작업복. 얇지만 어디서나 구할 수 있어 가장 오래 쓰인다.", "방폭 슈트": "폭발 사고 대비용 두꺼운 슈트. 무겁지만 열과 충격을 잘 견딘다.", "중력 갑주": "중력 구역에서 몸을 보호하는 외골격형 갑옷. 방어에는 최고지만 가볍지는 않다.", "차폐 코트": "방사선 차폐 섬유로 짠 긴 코트. 차폐 등급은 낮지만 방사화 구역 통행에 허용된 최소 규격이다.", "스텔스 슈트": "M.O.T.H.E.R. 감시망의 열 감지 센서를 피하도록 만든 슈트. 완전 은폐는 아니지만 추적 주기를 늦춘다.", "나노 섬유복": "손상 부위를 스스로 메우는 나노 섬유 옷. 구하기 어려운 고급 장비다.", "해체 헬멧": "해체 작업자의 헬멧. 이마에 긁힌 자국은 그 사람의 근속 연수를 말해 준다.", "센서 바이저": "전방을 분석하는 내장 센서 바이저. 어둠 속에서도 윤곽이 보인다.", "산소 헬름": "소형 산소 순환기가 달린 헬름. 숨 쉬는 일이 조금 덜 불안해진다.", "전술 고글": "군용 전술 고글. 적의 움직임을 한 박자 먼저 읽게 해 준다.", "합금 투구": "특수 합금으로 만든 단단한 투구. 머리를 지키는 데에만 모든 것을 걸었다.", "에너지 코어": "소형 에너지 코어 모듈. 작지만 EN 흐름을 안정시킨다.", "방사선 필터": "공기 중 방사선 입자를 걸러내는 필터. 숨 쉬는 모든 것이 조금 더 깨끗해진다.", "점프 부스터": "짧은 도약을 돕는 소형 추진기. 피하기 어려운 공격도 가끔 피하게 해 준다.", "보조 배터리": "장비 전원을 유지하는 보조 전원. 오래 버티는 작업자의 필수품이다.", "드론 컴패니언": "작은 정찰 드론. 음성 출력은 없지만 근접 경보와 지형 스캔을 제공한다.", "방벽 발생기": "에너지 방벽을 짧게 펼치는 장치. 구식이라 때때로 먹통이 된다.", "생체 스캐너": "주변 생체 신호를 읽어 약점을 찾는 스캐너. 누가 아직 살아 있는지도 알려 준다.", "분자 절단기": "물질의 결합 자체를 끊는 고출력 절단기. 해체 구역의 기계들은 이 앞에서 장갑의 의미를 잃는다.", "게이트 소총": "폐쇄된 도킹 게이트의 안전장치를 뜯어 만든 장거리 소총. 개조한 작업자가 많아 규격이 제각각이다.", "심우주 외투": "혹한과 방사선을 견디도록 짠 장거리 항해용 외투. 낡았지만 보온만큼은 믿을 만하다.", "리액티브 아머": "충격을 감지하면 반대 방향으로 터지는 반응 장갑. 맞는 순간 몸이 먼저 알아챈다.", "위상 바이저": "시야를 몇 프레임 앞서 보여 주는 바이저. 적의 동작이 반 박자 느리게 보인다.", "방호 마스크": "독가스와 부식성 안개를 걸러 내는 방호 마스크. 정화 필터는 소모품이다.", "시간 지연기": "주변 시간을 미세하게 늦추는 불법 개조 모듈. 부작용으로 단기 기억 손상이 보고된다.", "연료 전지": "함선용 소형 연료 전지를 몸에 맞게 줄인 보조 동력원. 묵직하지만 든든하다."};
 const ISLOT={w:'무기 · 공격력 중심',a:'슈트 · 방어/HP 중심',h:'헬멧 · 방어/HP 중심',m:'모듈 · EN/HP 보조'};
 const ZLORE=["선체 해체 구역 고열 작업반의 강습 장비. 방열 코팅과 회전 톱날로 무인 해체 개체의 외피를 절단한다.", "외벽 수리용으로 지급된 심우주 선외 작업복 계열. 진공을 버티는 세라믹 장갑과 전자기 레일이 특징이다.", "보안 감시망을 피해 지하 환기구를 누비던 정찰 작업반의 야행 장비. 열과 소음을 줄여 어둠 속에 섞인다.", "폭발 사고 최전선에서 살아남은 진압반의 중장갑 방호 계열. 두꺼운 반응장갑과 산탄총으로 정면 돌파를 버틴다.", "GRAVEYARD-09 유지보수 팀의 정비 장비 계열. 고압 리벳과 자율 수리 드론으로 전투 중에도 체력을 유지한다.", "심층 의료 격납고에서 나온 생체 순환 장비 계열. 적의 생체 신호를 빌려 착용자의 상처를 봉합한다.", "발전 구역의 고전압 과부하 장비 계열. 축전기와 아크 방전으로 에너지 순환과 순간 화력을 높인다.", "추적 임무에 배치된 작업자들이 개조한 사냥개 계열 경량 장비. 톱니 클로와 부스터로 급소를 노린다.", "심층 1세대 잔해 주변에서 건져 올린 저밀도 합금으로 짠 장비. 위상 오프셋 코일 덕분에 적의 공격이 자주 빗나간다.", "오염 구역 장기 작업자들이 물과 필터를 엮어 만든 야전 장비. 거친 환경에서 버티는 생존력이 강점이다.", "중력 제어 구역의 자기부상 중장갑 계열. 묵직한 반중력 닻과 중력파 포격으로 전선을 압도한다.", "GRAVEYARD-09 구석의 고철과 파이프를 용접해 만든 장비. 투박하지만 공격과 방어가 고르게 받쳐 준다."];
@@ -8829,8 +8895,9 @@ function cdPop(){
   let sp='',name='',body='';
   if(k==='m'){
     const boss=i>=100,b=boss?BOSSES[i-100]:ENEMIES[i];
-    sp=boss?monSpr({t:'boss',fl:i-100},8):monSpr({t:'x',si:i},9);name=b.n;
-    body=row('분류',boss?'보스':(b.t?'특수 개체':'일반 개체'))+row('기본 HP',b.hp)+row('기본 공격',b.at)+row('기본 방어',b.df)+row('출현 층',boss?(i-100)+'층':((b.mn||1)>=99?'특수 방(미믹)':(b.mn||1)+'층 이상'))
+    if(!b){G.cd=null;cdPop();return}   /* v2.2.0: 알 수 없는 도감 키 방어 */
+    sp=boss?monSpr({t:'boss',fl:i-100,img:b.img},8):monSpr({t:'x',si:i},9);name=b.n;
+    body=row('분류',boss?'보스':(b.t?'특수 개체':'일반 개체'))+row('기본 HP',b.hp)+row('기본 공격',b.at)+row('기본 방어',b.df)+row('출현 층',boss?((i-100)>=30?'30층 이상':(i-100)+'층'):((b.mn||1)>=99?'특수 방(미믹)':(b.mn||1)+'층 이상'))
      +(TRAIT[b.t]?'<div class="hint" style="margin:8px 0 0">'+TRAIT[b.t]+'</div>':'')
      +'<div class="endtx" style="margin-top:10px;font-size:13px;line-height:1.7">'+esc(boss?BLORE[i-100]:MLORE[i])+'</div>';
   }else if(k==='r'){
@@ -8889,7 +8956,7 @@ function codexHtml(){
   };
   const nB=Object.values(BASE).reduce((a,b)=>a+b.length,0),nC=Object.keys(CONS).length,nZ=ESET.length*4,nU=UNI.length,done=ACH.filter(a=>a.ok(m)).length;
   const TERM_ALL=LOGS.length+TERM_TOTAL;
-  const tabs=[['m','몬스터',c.m.length+'/'+(ENEMIES.length+3)],['i','아이템',c.i.length+'/'+(nU+nZ+nB+nC)],['e','이벤트',c.e.length+'/'+(EVENTS.length+1)],['r','유물',(c.r||[]).length+'/'+Object.keys(REL).length],['t','단말 기록',((m.logs||[]).length+(m.term||[]).length)+'/'+TERM_ALL],['a','업적',done+'/'+ACH.length],['j','폐기물',(Array.isArray(m.junk)?m.junk:[]).length+'/'+JUNK_POOL.length]];
+  const tabs=[['m','몬스터',c.m.length+'/'+(ENEMIES.length+6)],['i','아이템',c.i.length+'/'+(nU+nZ+nB+nC)],['e','이벤트',c.e.length+'/'+(EVENTS.length+1)],['r','유물',(c.r||[]).length+'/'+Object.keys(REL).length],['t','단말 기록',((m.logs||[]).length+(m.term||[]).length)+'/'+TERM_ALL],['a','업적',done+'/'+ACH.length],['j','폐기물',(Array.isArray(m.junk)?m.junk:[]).length+'/'+JUNK_POOL.length]];
   let h='<div class="ctabs">'+tabs.map(([k,n,v])=>'<button class="'+(T===k?'pri':'')+'" data-act="ctab" data-t="'+k+'">'+n+'<small>'+v+'</small></button>').join('')+'</div>';
   /* 상단 미수령 보상 일괄 받기 바 — 미수령이 없으면 비활성 + "모든 보상 수령 완료" */
   h+='<div class="cdxbar">'
@@ -8901,7 +8968,8 @@ function codexHtml(){
   if(T==='m'){
     h+='<div class="card"><div class="dim" style="font-size:11px">만난 적만 등록됩니다 · 금색 [받기] 라벨을 누르면 수령, 수령한 카드는 상세 보기</div><div class="cdxg">';
     ENEMIES.forEach((e,i)=>{h+=cell(c.m.includes(i),monSpr({t:'x',si:i},3),e.n,'m',i)});
-    [5,10,15].forEach(f=>{h+=cell(c.m.includes(100+f),monSpr({t:'boss',fl:f},2),BOSSES[f].n,'m',100+f)});
+    /* v2.2.0 S-4: 15층 보스 3종 + 심층 보스 3종(20·25·30층 → 120·125·130) */
+    [5,10,15,20,25,30].forEach(f=>{const bb=BOSSES[f];h+=cell(c.m.includes(100+f),monSpr({t:'boss',fl:f,img:bb.img},2),bb.n,'m',100+f)});
     h+='</div></div>';
   }else if(T==='i'){
     h+='<div class="card"><div class="dim" style="font-size:11px">획득한 아이템만 등록됩니다 · 금색 [받기] 라벨을 누르면 수령, 수령한 카드는 상세 보기</div>';
@@ -10063,7 +10131,8 @@ function renderHub(){
   TERM_SERIES.forEach(S=>{const got=S.ep.filter(e=>tm.includes(e.id));h+='<div style="margin-top:4px"><b class="acc">'+S.n+'</b> <span class="dim">'+got.length+'/'+S.ep.length+' · '+S.cat+'</span><br>'+S.ep.map(e=>tm.includes(e.id)?'<button class="linkbtn" data-act="logshow" data-id="'+e.id+'">'+esc(e.t)+'</button>':'<span class="dim">'+esc(e.t)+' ?</span>').join(' · ')+'</div>'});
   h+='<div style="margin-top:8px"><b class="dim">구역 단말 기록</b><br>'+LOGS.map((t,i)=>lg.includes(i+1)?'<button class="linkbtn" data-act="logshow" data-k="floor" data-id="'+(i+1)+'">'+esc(LOGT[i]||('단말 기록 #'+(i+1)))+'</button>':'<span class="dim">'+esc(LOGT[i]||('단말 기록 #'+(i+1)))+' ?</span>').join(' · ')+'</div>';
   h+='</div><div class="dim" style="font-size:11px;margin-top:4px">구역 단말 기록과 연속 기록은 도감 → 단말 기록 탭에서 다시 읽을 수 있다.</div></div>';
-  h+='<div class="card"><b>접근성</b><div class="row" style="gap:6px;margin-top:6px">'+[[0.9,'작게'],[1,'보통'],[1.12,'크게']].map(x=>'<button data-act="acc" data-k="z" data-v="'+x[0]+'" style="flex:1"'+(ACC.z===x[0]?' class="pri"':'')+'>글자 '+x[1]+'</button>').join('')+'</div><div class="row" style="gap:6px;margin-top:6px">'+[['cb','색약 모드'],['hc','고대비'],['rm','움직임 줄임']].map(x=>'<button data-act="acc" data-k="'+x[0]+'" style="flex:1"'+(ACC[x[0]]?' class="pri"':'')+'>'+x[1]+(ACC[x[0]]?' ON':'')+'</button>').join('')+'</div></div>';
+  h+='<div class="card"><b>접근성</b><div class="row" style="gap:6px;margin-top:6px">'+[[0.9,'작게'],[1,'보통'],[1.12,'크게']].map(x=>'<button data-act="acc" data-k="z" data-v="'+x[0]+'" style="flex:1"'+(ACC.z===x[0]?' class="pri"':'')+'>글자 '+x[1]+'</button>').join('')+'</div><div class="row" style="gap:6px;margin-top:6px">'+[['cb','색약 모드'],['hc','고대비'],['rm','움직임 줄임']].map(x=>'<button data-act="acc" data-k="'+x[0]+'" style="flex:1"'+(ACC[x[0]]?' class="pri"':'')+'>'+x[1]+(ACC[x[0]]?' ON':'')+'</button>').join('')+'</div>'
+   +'<div class="row" style="gap:6px;margin-top:8px;align-items:center"><span class="dim" style="flex:1;font-size:12px">전투 배속</span><button data-act="acc" data-k="spd" data-v="1" style="flex:1"'+(ACC.spd!==2?' class="pri"':'')+'>×1</button><button data-act="acc" data-k="spd" data-v="2" style="flex:1"'+(ACC.spd===2?' class="pri"':'')+'>×2</button></div></div>';
   h+='<div class="card"><b>백업</b><div class="dim" style="font-size:12px;margin:4px 0 6px">계정 데이터를 코드로 내보내거나 불러옵니다. (서버 규칙에 맞게 검증됩니다)</div><div class="row" style="gap:6px"><button data-act="bexp" style="flex:1">내보내기</button><button data-act="bimp" style="flex:1">불러오기</button></div></div>'}
   h+='<button data-act="logout" style="width:100%">'+(SESS?'로그아웃':'타이틀로')+'</button>';
     }
@@ -10306,8 +10375,8 @@ function renderGame(){
     /* v2.0.5 Phase2: 적 카드 상단 턴 배지([ TURN N · MY TURN ] ↔ [ ENEMY TURN ]) + 적 EN 게이지 */
     const isEn=(C.phase==='enemy'||C.busy)&&!C.winPend;   /* v2.1.0 Phase 14: 처치 지연(winPend) 중에는 적 턴이 아니므로 MY TURN 배지 유지 */
     /* v2.1.0 Phase 3: 턴 배지 우측에 보스 2페이즈 크림슨 [PHASE 2] 배지 표시 */
-    h+='<div class="card ecard'+(C.sdArmed?' selfd-arm':'')+(G.esk?' esk-on':'')+'"><div class="turnbar"><span class="tbadge'+(isEn?' en':'')+'">'+(isEn?'[ ENEMY TURN ]':'[ TURN '+(C.turn||1)+' · MY TURN ]')+'</span>'+(e.p2?'<span class="p2badge">PHASE 2</span>':'')+'</div>'+eskCutinHtml()+(C.sdArmed?'<div class="selfd-banner">[ ⚠ 자폭 임박 — 처치 또는 행동 불가로 저지! ]</div>':'')+'<div class="stage'+(C.hit?' hit':'')+(C.eg?' guard':'')+(G.fx?' fx-'+G.fx:'')+(G.fxSkill?' skcast':'')+(G.enWind?' en-wind':'')+(G.esk?' esk-cast':'')+'">'+monSpr(e,e.t==='boss'?9:11,C.dying?'enemy-dead':'')+fxLayer()+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="en-name">'+esc(e.n)+'</span><span class="dim" style="font-size:12px;white-space:nowrap">공격 '+e.at+' · 방어 '+e.df+'</span></div>'+bar(e.hp,e.mhp)+'<div class="dim" style="font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>HP '+e.hp+'/'+e.mhp+'</span><span style="display:flex;align-items:center;gap:4px">'+breakBar()+'<button data-act="cinfo" style="padding:1px 7px;min-height:22px;font-size:11px">ⓘ</button></span></div>'+enemyEnBar()+statusLine()+gateGimmickHtml()+(TRAIT[e.t]?'<div class="hint" style="margin:4px 0 0">'+TRAIT[e.t]+'</div>':'')+(e.sd?'<div class="hint" style="margin:2px 0 0;color:var(--red)">⚠ 자폭 개체 — HP 35% 이하에서 자폭 시퀀스 가동</div>':'')+(e.amb?'<div class="hint" style="margin:2px 0 0;color:var(--acc)">⚡ 기습 개체 — 조우 시 선공한다</div>':'')+(C.jam>0?'<div class="intent hot">스킬 봉인 '+C.jam+'턴</div>':'')+(C.eg&&!eskNow?'<div class="intent acc">⛨ 방어 중 — 내 공격 피해 50%</div>':'')+(C.bs?'<div class="intent acc">방벽 전개 중</div>':'')+(C.st>0?'<div class="intent acc">자극제 효과 '+C.st+'회</div>':'')
-     +(C.tm!=null&&R.rescue?'<div class="intent hot">구조 대상 생명 신호: '+C.tm+'턴</div>':'')+(C.stun>0?'<div class="intent acc">⚡ 마비 상태 — 다음 턴 행동 불가</div>':'<div class="intent tap '+(eskNow?'esk':(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='gcrush'||C.intent==='blast'||C.intent==='selfdest'?'hot':'acc'))+'" data-act="itip">'+(eskNow?'<span class="esk-badge">[ ⚡ 고유 스킬 ]</span>':'')+'▶ '+intentLabel()+' '+previewIncoming()+(C.intent==='selfdest'?' <span class="selfd">[자폭 임박]</span>':'')+'</div>'+(G.itip===C.intent?'<div class="itipbox">💡 '+(ITIP[C.intent]||'')+'</div>':''))+'</div>';
+    h+='<div class="card ecard'+(C.sdArmed?' selfd-arm':'')+(G.esk?' esk-on':'')+'"><div class="turnbar"><span class="tbadge'+(isEn?' en':'')+'">'+(isEn?'[ ENEMY TURN ]':'[ TURN '+(C.turn||1)+' · MY TURN ]')+'</span>'+(e.p2?'<span class="p2badge">PHASE 2</span>':'')+((isEn&&ACC.spd===2&&!document.documentElement.classList.contains('rm'))?'<span class="dim" style="font-size:10.5px;margin-left:auto">×2 · 탭하여 건너뛰기</span>':'')+'</div>'+eskCutinHtml()+(C.sdArmed?'<div class="selfd-banner">[ ⚠ 자폭 임박 — 처치 또는 행동 불가로 저지! ]</div>':'')+'<div class="stage'+(C.hit?' hit':'')+(C.eg?' guard':'')+(G.fx?' fx-'+G.fx:'')+(G.fxSkill?' skcast':'')+(G.enWind?' en-wind':'')+(G.esk?' esk-cast':'')+'">'+monSpr(e,e.t==='boss'?9:11,C.dying?'enemy-dead':'')+fxLayer()+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="en-name">'+esc(e.n)+'</span><span class="dim" style="font-size:12px;white-space:nowrap">공격 '+e.at+' · 방어 '+e.df+'</span></div>'+bar(e.hp,e.mhp)+'<div class="dim" style="font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>HP '+e.hp+'/'+e.mhp+'</span><span style="display:flex;align-items:center;gap:4px">'+breakBar()+'<button data-act="cinfo" style="padding:1px 7px;min-height:22px;font-size:11px">ⓘ</button></span></div>'+enemyEnBar()+statusLine()+gateGimmickHtml()+(TRAIT[e.t]?'<div class="hint" style="margin:4px 0 0">'+TRAIT[e.t]+'</div>':'')+(e.sd?'<div class="hint" style="margin:2px 0 0;color:var(--red)">⚠ 자폭 개체 — HP 35% 이하에서 자폭 시퀀스 가동</div>':'')+(e.amb?'<div class="hint" style="margin:2px 0 0;color:var(--acc)">⚡ 기습 개체 — 조우 시 선공한다</div>':'')+(C.jam>0?'<div class="intent hot">스킬 봉인 '+C.jam+'턴</div>':'')+(C.eg&&!eskNow?'<div class="intent acc">⛨ 방어 중 — 내 공격 피해 50%</div>':'')+(C.bs?'<div class="intent acc">방벽 전개 중</div>':'')+(C.st>0?'<div class="intent acc">자극제 효과 '+C.st+'회</div>':'')
+     +(C.tm!=null&&R.rescue?'<div class="intent hot">구조 대상 생명 신호: '+C.tm+'턴</div>':'')+(C.stun>0?'<div class="intent acc">'+(C.stagger?'⚡ 행동 불가 — 다음 턴을 건너뛴다':'⚡ 마비 상태 — 다음 턴 행동 불가')+'</div>':'<div class="intent tap '+(eskNow?'esk':(C.intent==='heavy'||C.intent==='drain'||C.intent==='crush'||C.intent==='gcrush'||C.intent==='blast'||C.intent==='selfdest'?'hot':'acc'))+'" data-act="itip">'+(eskNow?'<span class="esk-badge">[ ⚡ 고유 스킬 ]</span>':'')+'▶ '+intentLabel()+' '+previewIncoming()+(C.intent==='selfdest'?' <span class="selfd">[자폭 임박]</span>':'')+'</div>'+(G.itip===C.intent?'<div class="itipbox">💡 '+(ITIP[C.intent]||'')+'</div>':''))+'</div>';
     if(C.sub==='item'){
       const items=R.inv.map((it,i)=>[it,i]).filter(x=>x[0].s==='c'&&['kit','medgel','patch','bloodpk','spray','cell','nade','stim','emp','shield','antidote','syringe','smoke','chip','panacea','trap'].includes(x[0].k));
       dock='<div class="cact items">'+(items.map(([it,i])=>'<button data-act="cuse" data-i="'+i+'" '+(C.busy?'disabled':'')+'>'+esc(it.n)+'<small class="dim">'+esc(itemDesc(it))+'</small></button>').join('')||'<div class="dim full">사용할 아이템이 없다.</div>')+'<button class="full" data-act="csub" data-s="">취소</button></div>';
@@ -10325,7 +10394,7 @@ function renderGame(){
       const atkSub=(atkEs?'예상 '+atkEs.lo+'~'+atkEs.hi+' · ':'')+'EN +1';
       /* v2.1.0 Phase 5: 2행 = 방어 | 회피(EN 1) | 아이템 · 도주는 전투 중 하단 보조 바(장비·도주·메뉴 3열)로 이동 */
       const evDis=(C.busy||(R.en|0)<1)?'disabled':'';
-      dock='<div class="cact"><button class="pri s2" data-act="c" data-a="atk" '+bz+'>공격<small class="dim'+(atkEs?' est':'')+'">'+atkSub+'</small></button>'+skillBtn(R.sk,0)+skillBtn(R.sk2,1)+'<button class="s2" data-act="c" data-a="guard" '+bz+'>방어<small class="dim">피해 60%↓ · EN +1</small></button><button class="s2" data-act="c" data-a="evade" '+evDis+'>회피<small class="dim">EN 1 · 회피 +70%</small></button><button class="s2" data-act="csub" data-s="item" '+bz+'>아이템</button></div>';
+      dock='<div class="cact"><button class="pri s2" data-act="c" data-a="atk" '+bz+'>공격<small class="dim'+(atkEs?' est':'')+'">'+atkSub+'</small></button>'+skillBtn(R.sk,0)+skillBtn(R.sk2,1)+'<button class="s2" data-act="c" data-a="guard" '+bz+'>방어<small class="dim">'+guardBtnSub()+'</small></button><button class="s2" data-act="c" data-a="evade" '+evDis+'>회피<small class="dim">EN 1 · 회피 +70%</small></button><button class="s2" data-act="csub" data-s="item" '+bz+'>아이템</button></div>';
     }
   }else if(G.pk&&G.pk.cur){
     const pc=G.pk.cur;
@@ -10341,7 +10410,7 @@ function renderGame(){
       if(o.type==='treasure')ctx+='<button class="pri" data-act="chest">상자를 연다</button>';
       if(o.type==='rest')ctx+='<button class="pri" data-act="rest">충전 스테이션 사용<br><small class="dim">HP 35% · EN · 물 보급 · 경보 -15</small></button>';
       if(o.type==='event'&&G.ev===99)h+='<div class="card" style="text-align:center">'+heroSpr(4,G.rc)+'<div class="acc">「'+CLS[G.rc].n+'」</div><div class="dim" style="font-size:12px">'+CLS[G.rc].d+'</div></div>';
-      if(o.type==='event'&&G.ev!=null)ctx+=evCh(G.ev).map((c,i)=>'<button class="pri" data-act="evc" data-i="'+i+'">'+c+'</button>').join('');
+      if(o.type==='event'&&G.ev!=null)ctx+=evCh(G.ev).map((c,i)=>{const ds=evChoiceDisabled(G.ev,i);return '<button class="pri" data-act="evc" data-i="'+i+'"'+(ds?' disabled':'')+'>'+c+(ds?'<small class="dim" style="display:block">'+ds+'</small>':'')+'</button>'}).join('');
     }
     const hs=Object.keys(o.d).map(k=>{const t=F.rooms[o.d[k]];if(R.vis.includes(t.id)||!NEAR[t.type])return'';const rr=rngFrom(R.seed+'|F'+R.floor+'|H'+t.id);return rr()<0.7?'<i>'+DIR[k][2]+'</i> '+NEAR[t.type]:''}).filter(Boolean);
     h+='<div class="hint">'+(hs.length?hs.join('<br>'):'&nbsp;')+'</div>';
@@ -11131,7 +11200,7 @@ document.addEventListener('click',e=>{
     case'stf':G.st=+d.k;G.sv=$('#seedin')?$('#seedin').value:G.sv;break;
     case'dmc':{const dm=dmToday(),q=DMS[d.k];if(q&&dm.ks.includes(d.k)&&!dm.c.includes(d.k)&&(dm.p[d.k]|0)>=q.n){dm.c.push(d.k);U.meta.shards+=q.r;sfx('unlock');persist(true)}break}
     case'pre':{const k=+d.k,rm=U.meta.risk|0;G.sv=$('#seedin')?$('#seedin').value:G.sv;G.rk=k===0?0:k===1?Math.min(2,rm):rm;G.mods=k===0?[]:k===1?['scarce']:['brute','glass'];break}
-    case'acc':{if(d.k==='z')ACC.z=+d.v;else ACC[d.k]=ACC[d.k]?0:1;try{localStorage.setItem('sc_acc',JSON.stringify(ACC))}catch(e){}applyAcc();break}
+    case'acc':{if(d.k==='z')ACC.z=+d.v;else if(d.k==='spd')ACC.spd=(+d.v===2?2:1);else ACC[d.k]=ACC[d.k]?0:1;try{localStorage.setItem('sc_acc',JSON.stringify(ACC))}catch(e){}applyAcc();break}
     case'mod':{G.sv=$('#seedin')?$('#seedin').value:G.sv;const a2=G.mods||[],i2=a2.indexOf(d.k);if(i2>=0)a2.splice(i2,1);else a2.push(d.k);G.mods=a2;break}
     case'tab':if(d.u)G.upTab=d.u==='bm'?'bm':'up';hubTab(d.t);break;
     /* v2.1.0 Phase 16: 암시장 — 서브탭 전환 · 파편→합금 교환 · 뽑기 · 코스메틱 장착 · 폐기물 상세 */
@@ -11264,7 +11333,7 @@ function flushBeacon(){if(!SESS)return;if(R)syncRun();if(!saveDirty&&!R)return;s
 window.addEventListener('beforeunload',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 window.addEventListener('pagehide',()=>{if(SESS&&(saveDirty||R))flushBeacon()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SESS&&(saveDirty||R))flushBeacon()});
-window.__SC={dockTutOn,dockTutStep,dockTutHlTab,dockTutDone,dockTutNav,hubTab,endTutorialToDock,get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskPrepFx,eskImpactFx,eskCutinHtml,eskPixelFx,clearEskPixelFx,critPopShow,clearCritPop,CRITPOP_MS,evadePopShow,enemyMissShow,clearEvadePop,EVADEPOP_MS,ESK_CAST_MS,ESK_PREP_MS,ESK_IMPACT_MS,ESK_FLASH_MS,clearP2Cutin,p2CutinShow,p2GimmickOf,P2_CUT_MS,P2_AWAKE_MS,P2_GIMMICK,ESK_FX,ESK_PIX_DUR,PFX_HOLD_MS,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_SKILL_MS,TURN_P2_MS,TURN_ESK_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,fxOverlayShow,clearFxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES,COS_POOL,JUNK_POOL,COS_MAP,JUNK_MAP,COS_RAR,COS_CATS,BM_COST1,BM_COST10,BM_ALLOY_COST,BM_JUNK_DONE,BM_DUP_REFUND,BM_TEXT,bmDraw,bmExchange,cosEquip,cosEqOf,cosPool,cosOwned,syncAdminCos,isAdminNow,bmResultHtml,bmHtml,junkCodexHtml,cosBagHtml,bmCineStart,bmCineClose,bmCineHtml,bmcSkipToSeal,bmcTriggerExplosion,SHIP_FULL,junkCntOf,shipSkinPicker,BMC,BMC916,BMCA,BGM_TRACKS,evadePopShow,clearEvadePop,EVADEPOP_MS,enemyDeathFx,clearEnemyDeathFx,EDFX,EDFX_CRT_MS,EDFX_BLOCK,AL_ALERT_DELAY_MS};
+window.__SC={skipEnemyWait,spdMs,guardBtnSub,evChoiceDisabled,BOSSES,get enemyTurnT(){return enemyTurnT},dockTutOn,dockTutStep,dockTutHlTab,dockTutDone,dockTutNav,hubTab,endTutorialToDock,get sfxLast(){return sfxLast},ESK_KEYS,ESK,eskPrep,eskCast,eskPrepFx,eskImpactFx,eskCutinHtml,eskPixelFx,clearEskPixelFx,critPopShow,clearCritPop,CRITPOP_MS,evadePopShow,enemyMissShow,clearEvadePop,EVADEPOP_MS,ESK_CAST_MS,ESK_PREP_MS,ESK_IMPACT_MS,ESK_FLASH_MS,clearP2Cutin,p2CutinShow,p2GimmickOf,P2_CUT_MS,P2_AWAKE_MS,P2_GIMMICK,ESK_FX,ESK_PIX_DUR,PFX_HOLD_MS,enemyTurnResolve,turnDelay,TURN_PRE_MS,TURN_SKILL_MS,TURN_P2_MS,TURN_ESK_MS,TURN_HIT_MS,TURN_AFTER_MS,SFX_KEYS,SFX_VOL,sfxState,sfxFile,checkBossPhase2,gateTurnStart,gateGimmickHtml,intentLabel,shortcutEvent,EV_SHORTCUT,EVENTS,say,enemyTurn,endEnemyTurn,enemyEnBar,checkSelfDest,overloadCheck,selfDestruct,ITIP,INTENT,UINT,cdxAdd,cdxPending,cdxClaim,cdxKeyOf,cdxReward,unlockFloorLog,LOGS,TERM_TOTAL,FLOOR_LOG_N,achPay,prepCard,prepCounts,prepTotal,PREP_COST,DTUT,cancelEnemyTurn,fixU,newUser,UPS,newAch,newIntent,deathConsoleSkip,renderDeathScreen,renderVictoryScreen,victoryConsoleLines,kronosDebt,kronosNum,bgm,startDeathFx,ttTitleStart,ttTitleStop,ttTitleState,render,logArt,logArtHtml,fxGif,FXGIF,healMul,cmpMini,previewStats,touchDeepBest,submitDeep,loadDeepBoard,startTutorial,genTutFloor,showLinkModal,mergeGuestOnLogin,unlockTerm,queueLog,logEntryObj,shopStock,invMax,die,finishSprint,termCodexHtml,useItem,pkNext,pkPick,TERM_SERIES,TERM_FLAT,LOGT,GATE,alSt,alAdd,newIntent,dealToEnemy,statusLine,previewIncoming,breakBar,addBreak,skillFx,playFx,fxLayer,fxOverlay,fxOverlayShow,clearFxOverlay,shakeScreen,jiga,jreul,SKFX,VARIANTS,ROUTES,upCost,SYN,disVal,shopReroll,runSummary,SFX,CRY,CRYMAP,cryOf,cryKeyOf,cry,CRY_BUFS,CRY_LOAD,CRY_ERR,cryPreload,cryState,CRY_GAIN_VAL,SFX_TRIM,TRK,musicSet,musStop,bgmState,bgmSceneKey,bgmApply,bgmSync,sfx,clearReady,goDeep,victory,bossOf,MODS,ACH,perk,calcGain,loadBoard,codexHtml,cdxKey,cdPop,ZLORE_PART,BASE,BASE_FX,travelPath,autoTravel,get MG(){return MG},mgClose,timingStop,memPress,codePress,digGo,digCash,startCombat,ENEMIES,EVENTS,CONS,giveItem,get U(){return U},get R(){return R},get F(){return F},get C(){return C},get SESS(){return SESS},G,genFloor,loadFloor,startRun,playerAct,move,arrive,stats,rngFrom,roomAction,nextFloor,useItem,equip,persist,flush,resumeRun,genItem,fxCompute,partFx,dropPart,SK,skillCost,shipSvg,bagOrder,partName,evCh,SLOTS,castSkill,abandon,mergeMetaServer,wpArch,wpRange,atkRange,rollAtk,calcEstDmg,SK_EST,WP_ARCH,itemDesc,itemDescHtml,fbSend,admOpen,pingVisit,getVid,toast,kstHHMM,FB_TYPES,COS_POOL,JUNK_POOL,COS_MAP,JUNK_MAP,COS_RAR,COS_CATS,BM_COST1,BM_COST10,BM_ALLOY_COST,BM_JUNK_DONE,BM_DUP_REFUND,BM_TEXT,bmDraw,bmExchange,cosEquip,cosEqOf,cosPool,cosOwned,syncAdminCos,isAdminNow,bmResultHtml,bmHtml,junkCodexHtml,cosBagHtml,bmCineStart,bmCineClose,bmCineHtml,bmcSkipToSeal,bmcTriggerExplosion,SHIP_FULL,junkCntOf,shipSkinPicker,BMC,BMC916,BMCA,BGM_TRACKS,evadePopShow,clearEvadePop,EVADEPOP_MS,enemyDeathFx,clearEnemyDeathFx,EDFX,EDFX_CRT_MS,EDFX_BLOCK,AL_ALERT_DELAY_MS};
 boot();
 
 // Netlify 배지 제거 (CSS 보조)
