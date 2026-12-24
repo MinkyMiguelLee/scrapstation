@@ -33,8 +33,17 @@ const VAR_IDS = ['v_burn', 'v_bag', 'v_horde'];
 /* v2.1.0 Phase 16 — 암시장 코스메틱 26종 · 폐기물 20종 화이트리스트 (v2.6.0: 폐기물 30종)
  * v2.1.0 Phase 20 — 신규 SSR 5종(av_anime·av_miguel·shp_itasha·고양이 스킨·shp_flesh) 추가 = 코스메틱 31종
  * v2.4.0 — 화면 테마 5종·고양이 크루저 스킨 제거 = 25종(운영자 전용 av_miguel 포함) */
-const COS_IDS = ['av_scav','av_ghost','av_blade','av_kronos','av_drone','av_boss','av_cat','av_skull','av_anime','av_miguel','tit_scrap','tit_deep','tit_kronos','tit_neon','tit_steel','tit_omega','tit_ghost','tit_king','shp_stealth','shp_crimson','shp_gold','shp_neon','shp_rust','shp_itasha','shp_flesh'];
+const COS_IDS = ['av_scav','av_ghost','av_blade','av_kronos','av_drone','av_boss','av_cat','av_skull','av_anime','av_miguel','av_flesh','tit_scrap','tit_deep','tit_kronos','tit_neon','tit_steel','tit_omega','tit_ghost','tit_king','shp_stealth','shp_crimson','shp_gold','shp_neon','shp_rust','shp_itasha','shp_flesh'];
 const COS_PREFIX = { av: 'av_', tit: 'tit_', shp: 'shp_' };
+/* 함선 갤러리용 장착 코스메틱(av·tit·shp) 추출 — 보유(cos)한 같은 카테고리만 인정(저장 시 정규화 규칙과 동일) */
+const cosEqPick = (m, k) => {
+  const ce = (m && m.cosEq) || {};
+  const v = ce[k];
+  const own = Array.isArray(m && m.cos) ? m.cos : [];
+  return (typeof v === 'string' && v.startsWith(COS_PREFIX[k]) && COS_IDS.includes(v) && own.includes(v)) ? v : '';
+};
+/* v2.6.x: 엔딩 수집 화이트리스트(노멀·트루·배드·아이돌) — 최대 4종, 순서·중복 제거 */
+const ENDING_IDS = ['normal','true','bad','idol'];
 const JUNK_IDS = ['j_bolt','j_can','j_pcb','j_glove','j_lens','j_floppy','j_wrench','j_beacon','j_tin','j_scan','j_cable','j_mask','j_key','j_coil','j_tape','j_tag','j_fuse','j_manual','j_mug','j_photo','j_idcard','j_dosimeter','j_o2cart','j_slag','j_rotor','j_receipt','j_scrip','j_stamp','j_hardhat','j_injector'];
 /* v2.1.0 Phase 20 — 업적 7종(폐기물 I·II·III·폐기물 중의 폐기물·암시장 단골·희귀 콜렉터·전설의 수집가) 파편 보상표.
  *  · 나머지 업적은 기존 상한 150 파편으로 계산한다. 새 업적 보상이 상한 검증에 걸리지 않도록
@@ -217,6 +226,8 @@ function sanitize(d, prev) {
   }
   const junk = unionList(pm.junk, m.junk, JUNK_IDS.length, (x) => (typeof x === 'string' && JUNK_IDS.includes(x)) ? x : -1);
   const junkDone = Math.max(int(pm.junkDone, 0, 1), int(m.junkDone, 0, 1));
+  /* v2.6.x: 엔딩 수집(endings) — 4종 화이트리스트 합집합(순서 유지·중복 제거) */
+  const endings = unionList(pm.endings, m.endings, ENDING_IDS.length, (x) => (typeof x === 'string' && ENDING_IDS.includes(x)) ? x : -1);
   /* v2.1.0 Phase 20: 잡동사니 중복 누적 카운트(junkCnt) — 화이트리스트 키만, 이전 저장과 항목별 최대값, 도감에 있으면 최소 1 */
   const junkCnt = {};
   for (const id of JUNK_IDS) {
@@ -244,6 +255,7 @@ function sanitize(d, prev) {
     junk,
     junkDone,
     junkCnt,
+    endings,
     best: nBest,
     runs: Math.max(int(pm.runs, 0, 1e6), int(m.runs, 0, 1e6)),
     tutDone: (pm.tutDone || m.tutDone) ? 1 : 0,   // v2.0.3: 튜토리얼 완료 표시(신규 로그인 프롤로그 1회 진입 판정)
@@ -390,14 +402,25 @@ export async function handle(req, store) {
     const top = rows.slice(0, 30);
     const out = await Promise.all(top.map(async (r) => {
       let d = int(r.d, 0, HARD_FLOOR);
+      /* row 에 저장된 장착 코스메틱(구버전 row 는 없을 수 있음) — 유저 조회 실패 시 폴백으로 사용 */
+      let av = (typeof r.av === 'string' && r.av.startsWith(COS_PREFIX.av) && COS_IDS.includes(r.av)) ? r.av : '';
+      let tit = (typeof r.tit === 'string' && r.tit.startsWith(COS_PREFIX.tit) && COS_IDS.includes(r.tit)) ? r.tit : '';
+      let shp = (typeof r.shp === 'string' && r.shp.startsWith(COS_PREFIX.shp) && COS_IDS.includes(r.shp)) ? r.shp : '';
       try {
         const nk = await store.get(nkey(String(r.n || '')), { type: 'json' });
         const uid = (nk && nk.id) || r.n;
         const uu = await store.get(key(String(uid).toLowerCase()), { type: 'json' });
-        const dd = uu && uu.data && uu.data.meta && uu.data.meta.deep;
-        if (dd != null) d = int(dd, 0, HARD_FLOOR);
+        const um = uu && uu.data && uu.data.meta;
+        if (um) {
+          const dd = um.deep;
+          if (dd != null) d = int(dd, 0, HARD_FLOOR);
+          /* 최신 장착 코스메틱(av·tit·shp) — 유저 레코드를 읽을 수 있으면 최신값으로 갱신 */
+          av = cosEqPick(um, 'av');
+          tit = cosEqPick(um, 'tit');
+          shp = cosEqPick(um, 'shp');
+        }
       } catch {}
-      return { ...r, d };
+      return { ...r, d, av, tit, shp };
     }));
     return json({ rows: out });
   }
@@ -614,8 +637,9 @@ export async function handle(req, store) {
     const enh = {};
     for (const k of Object.keys(eq)) enh[eq[k]] = int(sh.enh && sh.enh[eq[k]], 0, 3);
     const m = (u.data && u.data.meta) || {};
-    /* v2.1.0 Phase 5: 갤러리 row 에 심층 최고 도달 층(d)도 함께 저장한다. */
-    const row = { n: u.nick, eq, enh, l: int(sh.launched, 0, 99), b: int(m.best, 0, HARD_FLOOR), w: int(m.wins, 0, 1e6), d: int(m.deep, 0, HARD_FLOOR), t: Date.now() };
+    /* v2.1.0 Phase 5: 갤러리 row 에 심층 최고 도달 층(d)도 함께 저장한다.
+     * v2.6.x: 장착 코스메틱(프로필 아바타 av · 칭호 tit · 함선 스킨 shp)도 row 에 함께 저장한다. */
+    const row = { n: u.nick, eq, enh, l: int(sh.launched, 0, 99), b: int(m.best, 0, HARD_FLOOR), w: int(m.wins, 0, 1e6), d: int(m.deep, 0, HARD_FLOOR), av: cosEqPick(m, 'av'), tit: cosEqPick(m, 'tit'), shp: cosEqPick(m, 'shp'), t: Date.now() };
     const rec = (await store.get('g:ships', { type: 'json' })) || { rows: [] };
     rec.rows = rec.rows.filter((x) => x.n.toLowerCase() !== u.nick.toLowerCase());
     rec.rows.push(row);

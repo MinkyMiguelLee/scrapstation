@@ -19,19 +19,39 @@
 const CACHE_NAME = 'gy09-v2.2.0';
 
 /* install 단계에서 미리 받아 둘 최소 셸(오프라인 첫 실행용).
- * 이미지는 용량이 크므로 여기 넣지 않고, 게임을 한 번 실행하며 Network-First로 하나씩 캐시된다. */
+ * 일반 이미지는 용량이 크므로 여기 넣지 않고, 게임을 한 번 실행하며 Network-First로 하나씩 캐시된다. */
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.webmanifest'
 ];
 
-/* ── install: 핵심 셸 프리캐시 → 즉시 활성화 대기 해제 ───────────── */
+/* v2.6.x 엔딩 4종 신규 미디어 — 엔딩 GIF 21종 · 엔딩 BGM 4종 · 출격음 1종 · 오염된 항해자 아바타 1종.
+ *  · 엔딩 컷신은 한 번 시작하면 장면을 연달아 넘기므로, install 때 미리 받아 두어 첫 진입 대기·끊김을 줄인다.
+ *  · addAll 은 하나라도 실패하면 전체가 거부되므로 파일별 add + 개별 catch 로 받는다(하나가 빠져도 나머지·설치가 막히지 않는다). */
+const PRECACHE_MEDIA = [
+  /* 노멀 엔딩 5장면 */
+  '/img/ending/end0.gif', '/img/ending/end1.gif', '/img/ending/end2.gif', '/img/ending/end3.gif', '/img/ending/end4.gif',
+  /* 트루 엔딩 6장면 */
+  '/img/ending/end_true_0.gif', '/img/ending/end_true_1.gif', '/img/ending/end_true_2.gif',
+  '/img/ending/end_true_3.gif', '/img/ending/end_true_4.gif', '/img/ending/end_true_5.gif',
+  /* 배드 엔딩 5장면 */
+  '/img/ending/end_bad_0.gif', '/img/ending/end_bad_1.gif', '/img/ending/end_bad_2.gif', '/img/ending/end_bad_3.gif', '/img/ending/end_bad_4.gif',
+  /* 아이돌 엔딩 5장면 */
+  '/img/ending/end_idol_0.gif', '/img/ending/end_idol_1.gif', '/img/ending/end_idol_2.gif', '/img/ending/end_idol_3.gif', '/img/ending/end_idol_4.gif',
+  /* 엔딩 전용 BGM 4곡 */
+  '/audio/bgm_ending.mp3', '/audio/bgm_true_ending.mp3', '/audio/bgm_bad_ending.mp3', '/audio/bgm_idol_ending.mp3',
+  /* 함선 출격 SFX · 배드 엔딩 전용 아바타 */
+  '/audio/sfx_launch.mp3', '/img/av/av_flesh.png'
+];
+
+/* ── install: 핵심 셸 + 엔딩 미디어 프리캐시 → 즉시 활성화 대기 해제 ── */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       // addAll은 하나라도 실패하면 전체가 거부되므로, 일부 파일이 없어도 설치는 이어지게 catch 한다
-      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))
+      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {})
+        .then(() => Promise.all(PRECACHE_MEDIA.map((u) => cache.add(u).catch(() => {})))))
       .then(() => self.skipWaiting())
   );
 });
